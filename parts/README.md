@@ -1,12 +1,31 @@
-# The parts cache
+# The parts library
 
 One directory per manufacturer part number, exactly as it appears in the
 netlist. Slashes and spaces become underscores in the directory name;
 `pins.md` records the real one.
 
-    LM5106MMX_NOPB/
-        datasheet.pdf
-        pins.md
+    NE556DR/
+        pins.md            the electrical envelope, written by a person
+        datasheet.pdf      (not in git; re-fetchable)
+        part.json          the parsed JLC part: symbol, footprint, 3D metadata,
+                           lcsc id, how it was filed  (`parts get`)
+        symbol/symbol.svg  derived by `parts render`; for looking at
+        footprint/footprint.svg
+        model/NE556DR.step (not in git; `parts get --refresh` brings it back)
+        export/            EDA library files from part.json (`parts export`)
+
+`parts` is the only thing that talks to JLC: `parts get C7427` shells out
+to lcsc2diptrace (`--json` gives the lossless parsed part), files it, and
+draws the SVGs via `sch symbol` / `sch footprint`. `sch` reads part.json
+and never fetches; a circuit naming an unfiled LCSC id gets it filed
+once. `parts find <text>` answers "we got anything that does this?" from
+the library before anyone shops; when nothing matches it says where to
+look (pcbparts MCP, then `parts get`). `parts export NE556DR --for
+diptrace` writes the .elixml from the filed part, so a symbol you replace
+by hand (a multi-part op amp) exports the same way a JLC one does.
+
+Filed 2026-08-27: the Atari Intercom and hall-sensor parts. Hall board
+load went 3 s -> 0.14 s, Atari 20 s -> 0.5 s.
 
 Read it with `parts`. Join it to a board with `netlist-resolve`. Fill it
 with the `board-review` skill, or by hand — it is markdown on purpose, so a

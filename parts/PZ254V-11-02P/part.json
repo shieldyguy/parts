@@ -1,0 +1,243 @@
+{
+ "lcsc_id": "C492401",
+ "manufacturer": "XFCN(\u5174\u98de)",
+ "mpn": "PZ254V-11-02P",
+ "description": "PZ254V-11-02P",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C492401",
+ "jlcpcb_basic_part": false,
+ "package": "HDR-TH_2P-P2.54-V-M",
+ "ref_des": "H",
+ "component_type": "Standard",
+ "category": "Pin Headers",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": -5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": -20.0,
+    "y": 5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -15.0,
+    "width": 20.0,
+    "height": 30.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "HDR-TH_2P-P2.54-V-M",
+  "pads": [
+   {
+    "number": "1",
+    "x": -5.0,
+    "y": 0.0,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "rect",
+    "hole_diameter": 4.7244,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 5.0,
+    "y": 0.0,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 4.7244,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 10.0,
+    "y1": -5.0,
+    "x2": 10.0,
+    "y2": 5.0,
+    "layer": "top_silk",
+    "width": 0.8
+   },
+   {
+    "x1": 10.0,
+    "y1": 5.0,
+    "x2": -10.0,
+    "y2": 5.0,
+    "layer": "top_silk",
+    "width": 0.8
+   },
+   {
+    "x1": -10.0,
+    "y1": 5.0,
+    "x2": -10.0,
+    "y2": -5.0,
+    "layer": "top_silk",
+    "width": 0.8
+   },
+   {
+    "x1": -10.0,
+    "y1": -5.0,
+    "x2": -2.5,
+    "y2": -5.0,
+    "layer": "top_silk",
+    "width": 0.8
+   },
+   {
+    "x1": 10.0,
+    "y1": -5.0,
+    "x2": -2.5,
+    "y2": -5.0,
+    "layer": "top_silk",
+    "width": 0.79921
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -10.0,
+    "cy": 4.921299999999974,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -10.0,
+      4.921299999999974
+     ],
+     [
+      -10.0,
+      -4.921299999999974
+     ],
+     [
+      10.0,
+      -4.921299999999974
+     ],
+     [
+      10.0,
+      4.921299999999974
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.740199999999959,
+      -1.259800000000041
+     ],
+     [
+      6.259800000000041,
+      -1.259800000000041
+     ],
+     [
+      6.259800000000041,
+      1.259800000000041
+     ],
+     [
+      3.740199999999959,
+      1.259800000000041
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -6.259800000000041,
+      -1.259800000000041
+     ],
+     [
+      -3.740199999999959,
+      -1.259800000000041
+     ],
+     [
+      -3.740199999999959,
+      1.259800000000041
+     ],
+     [
+      -6.259800000000041,
+      1.259800000000041
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/efa113086ba8489bb4758f5d6de637cd",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/PZ254V-11-02P/model/PZ254V-11-02P.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 1.265000000000002,
+   "y": 4.773959005888173e-15,
+   "z": 5.999999999950489e-06
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 5.08,
+  "height": 2.54
+ },
+ "_filed": {
+  "from": "C492401",
+  "by": "parts get",
+  "converter": "lcsc2diptrace"
+ }
+}
