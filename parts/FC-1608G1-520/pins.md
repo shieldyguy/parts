@@ -7,6 +7,10 @@
 
 Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
 
+RETIRED (Chris, 8/30): the JLC footprint's polarity reads backwards
+against the part, and the keys-mini seed put its nets on swapped pads.
+Use KT-0603R — the house LED, basic stock.
+
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|
 | 1 | K | passive | - | 5 V abs max reverse | VR 5 V; IF 20 mA max continuous, 50 mA pulsed (0.1 ms, 1/10); Pd 72 mW; Vf 2.3-3.6 V (3.0 typ) at 5 mA, so a 1 k from 5 V gives about 2 mA | abs max and electro-optical tables p.1 |
