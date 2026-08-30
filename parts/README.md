@@ -51,7 +51,9 @@ wrong entry is spottable without running anything.
 **Outputs state what they swing to. Inputs state what they survive.** Those
 two fields on one net are the entire check; everything else is supporting
 cast. Limits may be symbolic — `VDD+0.3`, `VS+0.3` — and resolve against the
-rail the supply pin actually sits on.
+rail the supply pin actually sits on. Every ALL-CAPS word in the limit cell
+is taken as a rail symbol, so `40 V abs max reverse (VRRM)` never resolves:
+numbers and rail names in the limit, the datasheet's symbol names in Notes.
 
 `Pin` accepts `7`, `7,8`, `5-8`, and `*`. A `*` row governs every pin the
 table does not list, which is how a 100-pin MCU gets one abs-max row instead
