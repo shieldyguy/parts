@@ -24,7 +24,7 @@ VDD, 200 mA total GND (Table 3-1).
 | 2 | VDD | power_in | in | -0.3 to 6.0 V abs max | operating 2.0-5.5 V; 3.0-5.3 V with USB or PD enabled; 2.5-5.5 V with ADC | DS Table 3-1 p.23; DS Table 3-2 p.24 |
 | 29 | GND | ground | - | 0 V reference | exposed pad (datasheet pin 0) | DS Table 2-1 p.15 |
 | 26 | PC16 / UDM | logic_io | io | -0.3 to VDD+0.3 V abs max | USB D-; also I2C SDA/SCL remap (needs external pull-up when used as I2C, note 9). PC11 is bonded to this pin in QFN28 | DS Table 3-1 p.23; DS Table 2-1 p.16 notes 4, 9 |
-| 27 | PC17 / UDP | logic_io | io | -0.3 to VDD+0.3 V abs max | USB D+; BOOT detect: high at power-up enters the bootloader (note 8), so a 1.5 k pull-up here is the ISP path. PC10 bonded in QFN28 | DS Table 3-1 p.23; DS Table 2-1 p.16 notes 4, 8 |
+| 27 | PC17 / UDP | logic_io | io | -0.3 to VDD+0.3 V abs max | USB D+; BOOT detect: high at power-up enters the bootloader (note 8; the note gives no pull value). PC10 bonded in QFN28 | DS Table 3-1 p.23; DS Table 2-1 p.16 notes 4, 8 |
 | 28 | PC14 / CC1 | logic_io | io | -0.3 to VDD+0.3 V abs max | USB PD CC1 when the PD PHY is used; plain GPIO otherwise | DS Table 3-1 p.23; DS Table 2-1 p.17 |
 | 1 | PC15 / CC2 | logic_io | io | -0.3 to VDD+0.3 V abs max | USB PD CC2 when the PD PHY is used; plain GPIO otherwise | DS Table 3-1 p.23; DS Table 2-1 p.17 |
 | 16 | PB1 / PB5 | logic_io | io | -0.3 to VDD+0.3 V abs max | PB1 and PB5 are shorted inside the package on G8U6: configure only one of them (note 5). ADC A9 | DS Table 2-1 p.16 note 5 |
