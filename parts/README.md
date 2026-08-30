@@ -59,6 +59,14 @@ numbers and rail names in the limit, the datasheet's symbol names in Notes.
 table does not list, which is how a 100-pin MCU gets one abs-max row instead
 of a hundred.
 
+## The golden bond
+
+A component is EasyEDA's data package: one symbol, one footprint, one
+3D model, filed together as part.json. That bond is NEVER broken — no
+symbol on another part's footprint, no footprint under another part's
+symbol, no hand-grafted pattern on a board (Chris, 8/30: "illegal").
+A wrong part is replaced whole, through `parts get` and the exporters.
+
 ## Type — closed set
 
     power_in  power_out  ground
