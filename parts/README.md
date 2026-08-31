@@ -14,15 +14,18 @@ netlist. Slashes and spaces become underscores in the directory name;
         model/NE556DR.step (not in git; `parts get --refresh` brings it back)
         export/            EDA library files from part.json (`parts export`)
 
-`parts` is the only thing that talks to JLC: `parts get C7427` shells out
-to lcsc2diptrace (`--json` gives the lossless parsed part), files it, and
-draws the SVGs via `sch symbol` / `sch footprint`. `sch` reads part.json
-and never fetches; a circuit naming an unfiled LCSC id gets it filed
-once. `parts find <text>` answers "we got anything that does this?" from
-the library before anyone shops; when nothing matches it says where to
-look (pcbparts MCP, then `parts get`). `parts export NE556DR --for
-diptrace` writes the .elixml from the filed part, so a symbol you replace
-by hand (a multi-part op amp) exports the same way a JLC one does.
+`parts` is the only thing that talks to JLC, and since 8/30 filing is
+EDA-neutral: `parts get C7427` runs lcsc-part (fetch, parse, pcbparts.dev
+enrichment, STEP, seat), files the part.json and STEP it wrote, and draws
+the SVGs via `sch symbol` / `sch footprint`. An MPN and an LCSC id are
+interchangeable on every verb. `sch` reads part.json and never fetches; a
+circuit naming an unfiled LCSC id gets it filed once. `parts find <text>`
+answers "we got anything that does this?" from the library before anyone
+shops; when nothing matches it says where to look (pcbparts MCP, then
+`parts get`). `parts export NE556DR --for diptrace` writes the .elixml and
+`--for altium` an .IntLib with its STEP, both from the filed part.json — so
+a symbol you replace by hand (a multi-part op amp) exports the same way a
+JLC one does.
 
 Filed 2026-08-27: the Atari Intercom and hall-sensor parts. Hall board
 load went 3 s -> 0.14 s, Atari 20 s -> 0.5 s.
