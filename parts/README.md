@@ -22,8 +22,8 @@ interchangeable on every verb. `sch` reads part.json and never fetches; a
 circuit naming an unfiled LCSC id gets it filed once. `parts find <text>`
 answers "we got anything that does this?" from the library before anyone
 shops; when nothing matches it says where to look (pcbparts MCP, then
-`parts get`). `parts export NE556DR --for diptrace` writes the .elixml and
-`--for altium` an .IntLib with its STEP, both from the filed part.json — so
+`parts get`). `parts export NE556DR --for diptrace` writes the .elixml, `--for altium`
+an .IntLib with its STEP, `--for kicad` a .kicad_sym, a .pretty and a .3dshapes (9/5), all from the filed part.json — so
 a symbol you replace by hand (a multi-part op amp) exports the same way a
 JLC one does.
 
