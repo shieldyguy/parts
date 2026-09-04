@@ -87,7 +87,11 @@ A poisoned entry is worse than no entry — it becomes a confident fact that
 propagates into every future board and never gets re-questioned. A citation
 makes a wrong row checkable in ten seconds. `parts --check` reports any row
 without one, any part whose datasheet revision is unstated, and any type
-outside the set above.
+outside the set above. Where part.json is filed too it holds pins.md against
+the symbol: a pin the symbol lacks, a symbol pin with no row and no `*` row,
+a package family that differs (9/4). A section number means something only
+against the revision the datasheet line pins; that line is what makes a
+cite checkable, so it is never optional.
 
 Pin numbering differs between packages of the same part. Never copy a pinout
 from a part family; read the package you have.
