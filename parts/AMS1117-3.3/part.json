@@ -1,0 +1,434 @@
+{
+ "lcsc_id": "C6186",
+ "manufacturer": "AMS",
+ "mpn": "AMS1117-3.3",
+ "description": "Linear Voltage Regulators (LDO). -40C~+125C 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current ProtectionShort Circuit ProtectionThermal shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C6186",
+ "jlcpcb_basic_part": true,
+ "package": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Linear Voltage Regulators (LDO)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "GND",
+    "x": -45.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "VOUT",
+    "x": -45.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "3",
+    "name": "VIN",
+    "x": -45.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "4",
+    "name": "VOUT",
+    "x": 45.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -35.0,
+    "y": -20.0,
+    "width": 70.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+  "pads": [
+   {
+    "number": "1",
+    "x": 11.692700000000059,
+    "y": 9.054999999999836,
+    "width": 9.8425,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 11.692700000000059,
+    "y": 0.0,
+    "width": 9.8425,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 11.692700000000059,
+    "y": -9.054999999999836,
+    "width": 9.8425,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -11.692799999999806,
+    "y": 0.0,
+    "width": 9.2126,
+    "height": 14.1732,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -6.186699999999746,
+    "y1": 13.095299999999952,
+    "x2": -6.186699999999746,
+    "y2": -13.095299999999952,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -6.186699999999746,
+    "y1": -13.095299999999952,
+    "x2": 5.3991000000000895,
+    "y2": -13.095299999999952,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.3991000000000895,
+    "y1": -13.095299999999952,
+    "x2": 5.3991000000000895,
+    "y2": 13.095299999999952,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.3991000000000895,
+    "y1": 13.095299999999952,
+    "x2": -6.186699999999746,
+    "y2": 13.095299999999952,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 13.386200000000372,
+    "cy": 12.795000000000073,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 17.920200000000023,
+    "cy": 8.612999999999829,
+    "radius": 0.984,
+    "layer": "assembly",
+    "line_width": 1.9685
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -7.283599999999751,
+      12.795300000000225
+     ],
+     [
+      -7.283599999999751,
+      -12.795300000000225
+     ],
+     [
+      6.496000000000095,
+      -12.795300000000225
+     ],
+     [
+      6.496000000000095,
+      12.795300000000225
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.45659999999998,
+      -7.578599999999824
+     ],
+     [
+      6.45659999999998,
+      -10.531399999999849
+     ],
+     [
+      10.47230000000036,
+      -10.531399999999849
+     ],
+     [
+      10.47230000000036,
+      -7.578599999999824
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      10.432999999999993,
+      -7.578599999999824
+     ],
+     [
+      10.432999999999993,
+      -10.531399999999849
+     ],
+     [
+      13.38570000000027,
+      -10.531399999999849
+     ],
+     [
+      13.38570000000027,
+      -7.578599999999824
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.45659999999998,
+      1.4764000000000124
+     ],
+     [
+      6.45659999999998,
+      -1.4764000000000124
+     ],
+     [
+      10.47230000000036,
+      -1.4764000000000124
+     ],
+     [
+      10.47230000000036,
+      1.4764000000000124
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      10.432999999999993,
+      1.4764000000000124
+     ],
+     [
+      10.432999999999993,
+      -1.4764000000000124
+     ],
+     [
+      13.38570000000027,
+      -1.4764000000000124
+     ],
+     [
+      13.38570000000027,
+      1.4764000000000124
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.45659999999998,
+      10.531399999999849
+     ],
+     [
+      6.45659999999998,
+      7.578599999999824
+     ],
+     [
+      10.47230000000036,
+      7.578599999999824
+     ],
+     [
+      10.47230000000036,
+      10.531399999999849
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      10.432999999999993,
+      10.531399999999849
+     ],
+     [
+      10.432999999999993,
+      7.578599999999824
+     ],
+     [
+      13.38570000000027,
+      7.578599999999824
+     ],
+     [
+      13.38570000000027,
+      10.531399999999849
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -11.259900000000016,
+      5.905499999999847
+     ],
+     [
+      -11.259900000000016,
+      -5.905499999999847
+     ],
+     [
+      -7.244199999999637,
+      -5.905499999999847
+     ],
+     [
+      -7.244199999999637,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -14.173299999999927,
+      5.905499999999847
+     ],
+     [
+      -14.173299999999927,
+      -5.905499999999847
+     ],
+     [
+      -11.22059999999965,
+      -5.905499999999847
+     ],
+     [
+      -11.22059999999965,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/e80246a9471445bfb635be848806a22e",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/AMS1117-3.3/model/AMS1117-3.3.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": -0.10003789999998136,
+   "y": -1.2700000024734592e-05,
+   "z": 0.049394269197040507
+  },
+  "bbox_center": {
+   "x": -0.10003789999998225,
+   "y": -1.2700000025844815e-05
+  },
+  "width": 7.1094077811559995,
+  "height": 6.499987,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C6186",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
