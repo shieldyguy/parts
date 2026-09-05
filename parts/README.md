@@ -30,6 +30,23 @@ JLC one does.
 Filed 2026-08-27: the Atari Intercom and hall-sensor parts. Hall board
 load went 3 s -> 0.14 s, Atari 20 s -> 0.5 s.
 
+## The KiCad master library (9/5)
+
+`~/tools/library/kicad/` is one `GS.kicad_sym`, `GS.pretty/` and
+`GS.3dshapes/` (GS: Gentle Suggestions, the shop; Lunch is what gets
+designed with it). Every `parts get` adds its part; `parts library add`
+adds one by hand; nothing rewrites a part already there, and `parts
+library rebuild` is the one deliberate exception. A footprint name two
+parts share (every 0603 resistor is R0603) is filed once, from the first
+part; a second part whose drawing differs under the same name is
+reported and kept out. `parts library register` puts the GS row in
+KiCad's global tables with a `GS_LIB` path variable (KiCad closed; a
+version with no tables gets KiCad's template first). `sch build --for
+kicad` writes a project's subset beside the sheet under the same
+nickname, so `GS:<footprint>` resolves from the project folder when
+there is one and from here when there is not. The .kicad_sym and .pretty
+are in git; the STEPs are not, `rebuild` brings them back.
+
 Read it with `parts`. Join it to a board with `netlist-resolve`. Fill it
 with the `board-review` skill, or by hand — it is markdown on purpose, so a
 wrong entry is spottable without running anything.
