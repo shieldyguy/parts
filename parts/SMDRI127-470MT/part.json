@@ -1,0 +1,356 @@
+{
+ "lcsc_id": "C9906",
+ "manufacturer": "SXN(Shun Xiang Nuo Elec)",
+ "mpn": "SMDRI127-470MT",
+ "description": "Power Inductors. 100mohm 2.5A 4.6A 47uH Magnetic Shielded Inductor +/-20% SMD,12.3x12.3mm Power Inductors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C9906",
+ "jlcpcb_basic_part": false,
+ "package": "IND-SMD_L12.3-W12.3",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Power Inductors",
+ "value": "47uH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.88,
+    "start_y": -0.07,
+    "end_x": -8.92,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.4,
+    "start_y": -0.07,
+    "end_x": -0.44,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.07,
+    "start_y": -0.07,
+    "end_x": 8.03,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.7,
+    "start_y": -0.07,
+    "end_x": 16.67,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "IND-SMD_L12.3-W12.3",
+  "pads": [
+   {
+    "number": "1",
+    "x": -21.456600000000037,
+    "y": 0.0,
+    "width": 11.4173,
+    "height": 21.2598,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 21.456699999999955,
+    "y": 0.0,
+    "width": 11.4173,
+    "height": 21.2598,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 24.40889999999996,
+    "y1": -11.539899999999989,
+    "x2": 24.40889999999996,
+    "y2": -24.409400000000005,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 24.40889999999996,
+    "y1": 24.409400000000005,
+    "x2": 24.40889999999996,
+    "y2": 11.539899999999989,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.409899999999993,
+    "y1": 11.539899999999989,
+    "x2": -24.409899999999993,
+    "y2": 24.409400000000005,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.409899999999993,
+    "y1": -24.409400000000005,
+    "x2": -24.409899999999993,
+    "y2": -11.539899999999989,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.409899999999993,
+    "y1": -24.409400000000005,
+    "x2": 24.40889999999996,
+    "y2": -24.409400000000005,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.409899999999993,
+    "y1": 24.409400000000005,
+    "x2": 24.40889999999996,
+    "y2": 24.409400000000005,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 18.5034,
+    "start_y": -12.992099999999994,
+    "end_x": -18.3716,
+    "end_y": -13.17919999999998,
+    "radius": 22.6095,
+    "large_arc": false,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -18.11070000000001,
+    "start_y": 13.385800000000017,
+    "end_x": 17.921699999999987,
+    "end_y": 13.636500000000012,
+    "radius": 22.5202,
+    "large_arc": false,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": 12.155499999999961,
+    "start_y": -19.638500000000022,
+    "end_x": 18.438499999999976,
+    "end_y": -13.93040000000002,
+    "radius": 4.2444,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -17.913299999999992,
+    "start_y": -13.79570000000001,
+    "end_x": -12.205200000000048,
+    "end_y": -20.078700000000026,
+    "radius": 4.2444,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": 17.716000000000008,
+    "start_y": 14.566899999999976,
+    "end_x": 11.523699999999963,
+    "end_y": 20.377400000000023,
+    "radius": 4.2458,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -10.859900000000039,
+    "start_y": 19.728999999999985,
+    "end_x": -17.852100000000007,
+    "end_y": 14.800999999999988,
+    "radius": 4.2773,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "cx": -24.213000000000022,
+    "cy": 24.213000000000022,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      15.354299999999967,
+      -9.842499999999973
+     ],
+     [
+      24.01569999999998,
+      -9.842499999999973
+     ],
+     [
+      24.01569999999998,
+      9.842499999999973
+     ],
+     [
+      15.354299999999967,
+      9.842499999999973
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.015700000000038,
+      -9.842499999999973
+     ],
+     [
+      -15.354300000000023,
+      -9.842499999999973
+     ],
+     [
+      -15.354300000000023,
+      9.842499999999973
+     ],
+     [
+      -24.015700000000038,
+      9.842499999999973
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.213099999999997,
+      24.21260000000001
+     ],
+     [
+      -24.213099999999997,
+      -24.21260000000001
+     ],
+     [
+      24.212099999999964,
+      -24.21260000000001
+     ],
+     [
+      24.212099999999964,
+      24.21260000000001
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/bf26f0e78653494eb3c935395f007944",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/SMDRI127-470MT/model/SMDRI127-470MT.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.00012700000001153455,
+   "y": -1.2699999995646749e-05,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": -0.00012700000001153455,
+   "y": -1.2699999996979017e-05
+  },
+  "width": 12.566884866179999,
+  "height": 12.499975,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C9906",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}

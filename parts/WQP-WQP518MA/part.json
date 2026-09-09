@@ -1,0 +1,394 @@
+{
+ "lcsc_id": "C53058333",
+ "manufacturer": "QingPu",
+ "mpn": "WQP-WQP518MA",
+ "description": "Audio Connectors. - Audio Connectors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C53058333",
+ "jlcpcb_basic_part": false,
+ "package": "CONN-TH_WQP-WQP518MA",
+ "ref_des": "CN",
+ "component_type": "Connectors",
+ "category": "Audio Connectors",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": 25.0,
+    "y": -15.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 25.0,
+    "y": -5.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "3",
+    "name": "3",
+    "x": 25.0,
+    "y": 10.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -25.0,
+    "y": -5.0,
+    "width": 5.0,
+    "height": 20.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -22.0,
+      -5.0
+     ],
+     [
+      -22.0,
+      -15.0
+     ],
+     [
+      5.0,
+      -15.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -5.0
+     ],
+     [
+      5.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      10.0
+     ],
+     [
+      -8.0,
+      5.0
+     ],
+     [
+      -5.0,
+      10.0
+     ],
+     [
+      5.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "CONN-TH_WQP-WQP518MA",
+  "pads": [
+   {
+    "number": "3",
+    "x": 0.0,
+    "y": -22.440999999999804,
+    "width": 7.874,
+    "height": 3.937,
+    "shape": "oval",
+    "hole_diameter": 1.9686,
+    "hole_length": 5.9055,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": 10.236000000000331,
+    "width": 7.874,
+    "height": 4.3307,
+    "shape": "oval",
+    "hole_diameter": 2.3622,
+    "hole_length": 5.9055,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 0.0,
+    "y": 22.44100000000026,
+    "width": 7.0866,
+    "height": 4.3307,
+    "shape": "oval",
+    "hole_diameter": 2.3622,
+    "hole_length": 5.1181,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 17.716499999999996,
+    "y1": -26.692999999999756,
+    "x2": 17.716499999999996,
+    "y2": 14.645500000000084,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -17.716499999999996,
+    "y1": -26.692999999999756,
+    "x2": 17.716499999999996,
+    "y2": -26.692999999999756,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -17.716499999999996,
+    "y1": 14.645500000000084,
+    "x2": -17.716499999999996,
+    "y2": -26.692999999999756,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 17.716499999999996,
+    "y1": 14.645500000000084,
+    "x2": -17.716499999999996,
+    "y2": 14.645500000000084,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 17.716499999999996,
+    "cy": 23.031600000000253,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -1.5747999999998683,
+      21.85050000000001
+     ],
+     [
+      1.5747999999998683,
+      21.85050000000001
+     ],
+     [
+      1.5747999999998683,
+      23.031600000000253
+     ],
+     [
+      -1.5747999999998683,
+      23.031600000000253
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.5747999999998683,
+      9.645500000000084
+     ],
+     [
+      1.5747999999998683,
+      9.645500000000084
+     ],
+     [
+      1.5747999999998683,
+      10.826600000000326
+     ],
+     [
+      -1.5747999999998683,
+      10.826600000000326
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.5747999999998683,
+      -23.031499999999596
+     ],
+     [
+      1.5747999999998683,
+      -23.031499999999596
+     ],
+     [
+      1.5747999999998683,
+      -21.85039999999981
+     ],
+     [
+      -1.5747999999998683,
+      -21.85039999999981
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.5747999999998683,
+      23.031550000000152
+     ],
+     [
+      1.5747999999998683,
+      23.031550000000152
+     ],
+     [
+      1.5747999999998683,
+      14.566800000000057
+     ],
+     [
+      -1.5747999999998683,
+      14.566800000000057
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      14.645500000000084
+     ],
+     [
+      -17.716499999999996,
+      -26.692999999999756
+     ],
+     [
+      17.716499999999996,
+      -26.692999999999756
+     ],
+     [
+      17.716499999999996,
+      14.645500000000084
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -17.820000000000164,
+      14.169000000000324
+     ],
+     [
+      -17.820000000000164,
+      -25.980999999999767
+     ],
+     [
+      17.320000000000164,
+      -26.480999999999767
+     ],
+     [
+      17.820000000000164,
+      14.169000000000324
+     ],
+     [
+      -14.150000000000091,
+      14.669000000000324
+     ],
+     [
+      -16.139999999999873,
+      14.669000000000324
+     ],
+     [
+      -14.150000000000091,
+      13.669000000000324
+     ],
+     [
+      16.820000000000164,
+      13.669000000000324
+     ],
+     [
+      16.820000000000164,
+      -25.480999999999767
+     ],
+     [
+      -16.820000000000164,
+      -25.480999999999767
+     ],
+     [
+      -16.820000000000164,
+      14.169000000000324
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": null,
+ "_filed": {
+  "from": "C53058333",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
