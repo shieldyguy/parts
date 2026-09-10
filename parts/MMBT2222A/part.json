@@ -1,0 +1,421 @@
+{
+ "lcsc_id": "C7420351",
+ "manufacturer": "hongjiacheng",
+ "mpn": "MMBT2222A",
+ "description": "Bipolar Transistors - BJT. -55C~+150C 1 NPN 100 100nA 1V 300MHz 300mW 40V 600mA 6V NPN SOT-23 Bipolar (BJT) ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C7420351",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+ "ref_des": "Q",
+ "component_type": "Transistors",
+ "category": "Bipolar Transistors - BJT",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "E",
+    "x": 10.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "B",
+    "x": -10.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "3",
+    "name": "C",
+    "x": 10.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "up",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      10.0,
+      10.0
+     ],
+     [
+      7.0,
+      5.0
+     ],
+     [
+      4.0,
+      9.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      0.0,
+      -9.0
+     ],
+     [
+      0.0,
+      9.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      10.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      -10.0
+     ],
+     [
+      0.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "pads": [
+   {
+    "number": "1",
+    "x": 3.936999999999898,
+    "y": 3.7399999999997817,
+    "width": 3.937,
+    "height": 2.5591,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 3.936999999999898,
+    "y": -3.7399999999997817,
+    "width": 3.937,
+    "height": 2.5591,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": -3.936999999999898,
+    "y": 0.0,
+    "width": 3.937,
+    "height": 2.5591,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 2.859100000000126,
+    "y1": -6.0086999999998625,
+    "x2": -2.859100000000126,
+    "y2": -6.0086999999998625,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -2.859100000000126,
+    "y1": -6.0086999999998625,
+    "x2": -2.859100000000126,
+    "y2": -1.9472000000000662,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 2.859100000000126,
+    "y1": 6.0086999999998625,
+    "x2": -2.859100000000126,
+    "y2": 6.0086999999998625,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -2.859100000000126,
+    "y1": 6.0086999999998625,
+    "x2": -2.859100000000126,
+    "y2": 1.9472000000000662,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 2.859100000000126,
+    "y1": -1.7928999999999178,
+    "x2": 2.859100000000126,
+    "y2": 1.7928999999999178,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 4.72400000000016,
+    "cy": 5.708999999999833,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 5.748000000000047,
+    "cy": 4.331000000000131,
+    "radius": 0.394,
+    "layer": "assembly",
+    "line_width": 0.7874
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -2.559099999999944,
+      5.708700000000135
+     ],
+     [
+      -2.559099999999944,
+      -5.708700000000135
+     ],
+     [
+      2.559099999999944,
+      -5.708700000000135
+     ],
+     [
+      2.559099999999944,
+      5.708700000000135
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.5196999999998297,
+      -2.893500000000131
+     ],
+     [
+      2.5196999999998297,
+      -4.586499999999887
+     ],
+     [
+      3.5826999999999316,
+      -4.586499999999887
+     ],
+     [
+      3.5826999999999316,
+      -2.893500000000131
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.5432999999998174,
+      -2.893500000000131
+     ],
+     [
+      3.5432999999998174,
+      -4.586499999999887
+     ],
+     [
+      4.72440000000006,
+      -4.586499999999887
+     ],
+     [
+      4.72440000000006,
+      -2.893500000000131
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.5196999999998297,
+      4.586499999999887
+     ],
+     [
+      2.5196999999998297,
+      2.893500000000131
+     ],
+     [
+      3.5826999999999316,
+      2.893500000000131
+     ],
+     [
+      3.5826999999999316,
+      4.586499999999887
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.5432999999998174,
+      4.586499999999887
+     ],
+     [
+      3.5432999999998174,
+      2.893500000000131
+     ],
+     [
+      4.72440000000006,
+      2.893500000000131
+     ],
+     [
+      4.72440000000006,
+      4.586499999999887
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.5826999999999316,
+      0.8465000000001055
+     ],
+     [
+      -3.5826999999999316,
+      -0.8465000000001055
+     ],
+     [
+      -2.5196999999998297,
+      -0.8465000000001055
+     ],
+     [
+      -2.5196999999998297,
+      0.8465000000001055
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -4.72440000000006,
+      0.8465000000001055
+     ],
+     [
+      -4.72440000000006,
+      -0.8465000000001055
+     ],
+     [
+      -3.5432999999998174,
+      -0.8465000000001055
+     ],
+     [
+      -3.5432999999998174,
+      0.8465000000001055
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/d777607a152f4f3aac9bb0d0c14ed6fd",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/MMBT2222A/model/MMBT2222A.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": 1.2699999967780151e-05,
+   "y": -1.270000002606686e-05,
+   "z": -0.050795002727048615
+  },
+  "bbox_center": {
+   "x": 1.2699999967891173e-05,
+   "y": -1.270000002562277e-05
+  },
+  "width": 2.4999949999999997,
+  "height": 2.8999941999999996,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C7420351",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
