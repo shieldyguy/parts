@@ -1,0 +1,289 @@
+{
+ "lcsc_id": "C9905",
+ "manufacturer": "SXN(Shun Xiang Nuo Elec)",
+ "mpn": "SMDRI127-220MT",
+ "description": "Power Inductors. 22uH 3.6A 43mohm 7A Magnetic Shielded Inductor +/-20% SMD,12.3x12.3mm Power Inductors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C9905",
+ "jlcpcb_basic_part": false,
+ "package": "IND-SMD_L12.3-W12.3_SMDRI127",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Power Inductors",
+ "value": "22uH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.88,
+    "start_y": -0.07,
+    "end_x": -8.92,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.4,
+    "start_y": -0.07,
+    "end_x": -0.44,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.07,
+    "start_y": -0.07,
+    "end_x": 8.03,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.7,
+    "start_y": -0.07,
+    "end_x": 16.67,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "IND-SMD_L12.3-W12.3_SMDRI127",
+  "pads": [
+   {
+    "number": "1",
+    "x": -20.66949999999997,
+    "y": 0.0,
+    "width": 11.4173,
+    "height": 21.2598,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 20.669500000000028,
+    "y": 0.0,
+    "width": 11.4173,
+    "height": 21.2598,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -24.212599999999952,
+    "y1": -24.21260000000001,
+    "x2": 24.21260000000001,
+    "y2": -24.21260000000001,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.212599999999952,
+    "y1": 24.21260000000001,
+    "x2": 24.21260000000001,
+    "y2": 24.21260000000001,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.212599999999952,
+    "y1": -24.21260000000001,
+    "x2": -24.212599999999952,
+    "y2": -11.539899999999989,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -24.212599999999952,
+    "y1": 11.539899999999989,
+    "x2": -24.212599999999952,
+    "y2": 24.21260000000001,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 24.21260000000001,
+    "y1": 24.21260000000001,
+    "x2": 24.21260000000001,
+    "y2": 11.539899999999989,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 24.21260000000001,
+    "y1": -11.539899999999989,
+    "x2": 24.21260000000001,
+    "y2": -24.21260000000001,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -24.212599999999952,
+    "cy": 24.21260000000001,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -24.212599999999952,
+      -24.21260000000001
+     ],
+     [
+      24.21260000000001,
+      -24.21260000000001
+     ],
+     [
+      24.21260000000001,
+      24.21260000000001
+     ],
+     [
+      -24.212599999999952,
+      24.21260000000001
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.212599999999952,
+      -9.842499999999973
+     ],
+     [
+      -14.9606,
+      -9.842499999999973
+     ],
+     [
+      -14.9606,
+      9.842499999999973
+     ],
+     [
+      -24.212599999999952,
+      9.842499999999973
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      14.9606,
+      -9.842499999999973
+     ],
+     [
+      24.21260000000001,
+      -9.842499999999973
+     ],
+     [
+      24.21260000000001,
+      9.842499999999973
+     ],
+     [
+      14.9606,
+      9.842499999999973
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/4b3e52950af04e0b902996f968361f10",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/SMDRI127-220MT/model/SMDRI127-220MT.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 1.2699999998311284e-05,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 1.2699999996979017e-05
+  },
+  "width": 12.566884866179999,
+  "height": 12.499975,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C9905",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
