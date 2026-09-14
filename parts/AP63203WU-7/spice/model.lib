@@ -1,0 +1,69 @@
+* AP63203 / AP63205 behavioural model: peak current mode synchronous buck.
+* Numbers from Diodes DS41326 Rev 3-2 (Nov 2024); structure after Diodes'
+* AP64102 PSpice model. Error-amp gm 0.25 mS: fitted to DS41326 Fig. 17 (AP63200,
+* 500 kHz, 5 V, 1 A to 2 A step dips ~250 mV); the AP64102 model uses 1.5 mS.
+* Modelled: 1.1 MHz clock, 0.2 V/A sense, 0.84 V/period slope, 0.25 mS amp into
+* 18k + 7.6nF, internal FB divider (VOUT param), 4 ms soft start restarted
+* by EN, UVLO 3.5/3.1 V, EN 1.18 V, 2.8 A peak limit, 125/68 mOhm switches,
+* diode emulation and PFM (450 mA floor), 80 ns minimum on-time.
+* Not modelled: spread spectrum, hiccup, OVP, thermal, BST (pin loaded only).
+* Pins in the order of the filed symbol: FB EN VIN GND SW BST.
+.subckt AP63203 FB EN VIN GND SW BST params: VOUT=3.3 FSW=1.1meg GM=0.25m
+* enable: UVLO with hysteresis, and the EN threshold
+Bena ena GND V=u(V(EN,GND)-1.18)*(u(V(VIN,GND)-3.5)+(1-u(V(VIN,GND)-3.5))*u(V(VIN,GND)-3.1)*u(V(enad,GND)-0.5))
+Rena ena enad 1k
+Cena enad GND 10p
+* soft start: 0.8 V in 4 ms, discharged while disabled
+Bss GND ssn I=V(ena,GND)*200n*u(0.9-V(ssn,GND))-(1-V(ena,GND))*V(ssn,GND)*1m
+Css ssn GND 1n
+Rss ssn GND 1G
+Bref ref GND V=min(V(ssn,GND),0.8)
+* feedback: FB is the output; the divider is inside
+Rfb FB GND 1Meg
+Bfbi fbi GND V=V(FB,GND)*0.8/{VOUT}
+* error amplifier and compensation (datasheet Fig. 3)
+Bea GND comp I={GM}*(V(ref,GND)-V(fbi,GND))*V(ena,GND)
+Rea comp GND 20Meg
+Rc comp cc 18k
+Cc cc GND 7.6n
+Cp comp GND 2p
+Dclh comp clh Dcl
+Vclh clh GND 1.6
+Dcll cll comp Dcl
+Vcll cll GND -0.2
+* clock and slope ramp, one period
+Vclk clk GND PULSE(0 1 0 1n 1n 20n {1/FSW})
+Vramp ramp GND PULSE(0 0.84 0 {1/FSW-2n} 1n 0 {1/FSW})
+* PWM latch: set by the clock unless COMP asks for less than the PFM floor;
+* the pulse runs to at least 450 mA, so light load bursts like the chip
+Bset set GND V=u(V(clk,GND)-0.5)*u(V(comp,GND)-0.09)*V(ena,GND)
+Bton ton GND V=u(V(qon,GND)-0.5)
+Rton q qon 1k
+Cton qon GND 80f
+Brst rst GND V=min(1,u(V(ton,GND)-0.5)*(u(0.2*I(Vhs)+V(ramp,GND)-V(comp,GND))*u(I(Vhs)-0.45)+u(I(Vhs)-2.8))+(1-V(ena,GND)))
+Bq q GND V=(1-V(rst,GND))*(V(set,GND)+(1-V(set,GND))*u(V(qd,GND)-0.5))
+Rq q qd 1
+Cq qd GND 5p
+* low side: on after the high side, off at zero current (diode emulation)
+Bzc zc GND V=u(V(lsg,GND)-0.5)*u(-I(Vls)-10m)
+Blsok lsok GND V=(1-V(zc,GND))*(V(set,GND)+(1-V(set,GND))*u(V(lsokd,GND)-0.5))
+Rlsok lsok lsokd 1
+Clsok lsokd GND 5p
+Rdt q qdt 1k
+Cdt qdt GND 10f
+Bhsg hsg GND V=u(V(q,GND)-0.5)*u(V(qdt,GND)-0.5)*V(ena,GND)
+Blsg lsg GND V=(1-u(V(q,GND)-0.5))*(1-u(V(qdt,GND)-0.5))*u(V(lsokd,GND)-0.5)*V(ena,GND)
+* power stage
+Vhs VIN nhs 0
+Shs nhs SW hsg GND SWhs
+Vls nls SW 0
+Sls nls GND lsg GND SWls
+Dhs SW VIN Dbody
+Dls GND SW Dbody
+Rbst BST SW 10Meg
+Rq0 VIN GND 540k
+.model SWhs SW(Ron=125m Roff=10Meg Vt=0.5 Vh=0)
+.model SWls SW(Ron=68m Roff=10Meg Vt=0.5 Vh=0)
+.model Dbody D(Is=1e-9 N=1.5 Rs=20m Cjo=50p)
+.model Dcl D(Is=1e-14 N=0.1)
+.ends AP63203
