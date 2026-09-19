@@ -1,25 +1,34 @@
-# SMBJ26A — 600 W unidirectional TVS, 26 V stand-off (DO-214AA/SMB)
+# SMBJ26A — 600 W unidirectional TVS, 26 V stand-off, 42.1 V clamp (DO-214AA/SMB)
 
-- datasheet: datasheet.pdf — Zhuhai Hongjiacheng (HJC) SMBJ Series, Rev 1.1 (undated on the sheet;
-  LCSC copy dated 2023-12-28 in its upload filename)
+- datasheet: datasheet.pdf — Zhuhai Hongjiacheng (HJC) SMBJ Series, Rev 1.1 (LCSC copy dated 2023-12-28)
 - package: DO-214AA (SMB), 2-terminal
 - extracted: 2026-09-09
+- repaired: 2026-09-15 — the clamping voltage now leads both limit cells
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09; repaired 2026-09-15; Chris to ratify.
 
-Datasheet does not number its two terminals — the package drawing (p.2, Package Outline
-Dimensions) marks only a physical "Cathode Band (For uni-directional products only)" on one
-end. The filed symbol (part.json) numbers pin 1 = K (cathode), pin 2 = A (anode); no conflict
-to flag since the datasheet gives no competing numeric scheme, only the band mark. For this
-use — cathode to the 12-24 V rail, anode to GND — the cathode is the terminal that blocks in
-normal operation and clamps on a positive surge; the anode is the forward-conducting terminal.
+Pin 1 is the cathode. The datasheet numbers neither terminal: the package outline (p.2,
+Package Outline Dimensions) marks a physical "Cathode Band (For uni-directional products
+only)" on one end and stops there. The filed symbol (part.json, LCSC C19077580) numbers
+pin 1 = K and pin 2 = A, and no numeric scheme in the datasheet competes with it — so
+pin 1 = cathode rests on the symbol plus the band, not on a numbered datasheet pinout.
+These rows assume the normal orientation: cathode on the protected rail, anode to ground.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|
-| 1 | K | passive | - | 26 V stand-off; 28.9-31.9 V breakdown; 42.1 V clamp at 14.25 A pulse | VRWM 26 V; VBR min/max 28.90/31.90 V at IT = 1 mA; VC(max) 42.1 V at IPP 14.25 A (10/1000 us pulse, non-repetitive, derate above Ta=25C per Fig.2); IR 5 uA max at VRWM; PPPM 600 W max (10/1000 us, device-level) | p.2 Electrical Characteristics table, SMBJ26A row; p.1 Maximum Ratings (PPPM) |
-| 2 | A | passive | - | 3.5 V max forward drop at 25 A; 100 A surge (8.3 ms half-sine, non-repetitive) | VF < 3.5 V at IF=25A, unidirectional only (Note 4, VBR<200V case); IFSM 100 A, 8.3 ms single half sine wave, duty <=4 pulses/min (Note 3) | p.1 Maximum Ratings table & footnotes (3)(4) |
-| * |  | passive | - | -55 to 150 C junction/storage | TJ, TSTG rating; RthJ-L 20 C/W, RthJ-A 100 C/W | p.1 Maximum Ratings table |
+| 1 | K | passive | - | 42.1 V max clamping voltage; 26 V stand-off; 28.90-31.90 V breakdown at 1 mA | VC 42.1 V at IPP 14.25 A (10/1000 us, non-repetitive, derated above Ta 25 C per Fig. 2); VRWM 26 V; VBR 28.90 V min / 31.90 V max at IT 1 mA; IR 5 uA max at VRWM; PPPM 600 W, PM(AV) 5.0 W at TL 75 C | p.2 Electrical Characteristics, SMBJ26A row; p.1 Maximum Ratings (PPPM, PM(AV)) |
+| 2 | A | passive | - | 42.1 V max clamping voltage across the part; 26 V stand-off; 28.90-31.90 V breakdown at 1 mA | the return terminal — the 42.1 V stands cathode-to-anode. Forward direction, anode positive: VF 3.5 V max at IF 25 A, unidirectional only (Note 4, VBR under 200 V); IFSM 100 A for one 8.3 ms half sine, 4 pulses per minute max (Note 3) | p.2 Electrical Characteristics, SMBJ26A row; p.1 Maximum Ratings and Notes (3)(4) |
 
-Downstream buck is rated 40 V abs max: VC(max) here is 42.1 V at the full 14.25 A/600 W pulse,
-2.1 V over that 40 V ceiling. Worth flagging back to the board task rather than silently
-filing — the part clamps close to but not under the buck's absolute maximum at rated surge.
+Junction and storage temperature -55 to +150 C; RthJ-L 20 C/W, RthJ-A 100 C/W (p.1,
+Maximum Ratings). These sat in a `*` row until 2026-09-15 — a temperature in the
+Swing / Limit column resolves as volts, and with both terminals listed nothing could
+ever reach that row.
+
+42.1 V is the maximum across the part at the full rated 14.25 A pulse, so a surge leaves
+the protected rail at 42.1 V, not at 26 V. Everything on that rail has to survive 42.1 V.
+A 30 V or 40 V part behind this TVS is not protected by it — which part to fit is a
+selection question this TVS does not answer.
+
+A note here until 2026-09-15 said a downstream buck was rated 40 V abs max and that the
+clamp cleared it by 2.1 V. It named no buck. On the CleanPAP test board the part on this
+rail is an LMR16030SDDAR, 65 V abs max; the claim is removed rather than carried.
