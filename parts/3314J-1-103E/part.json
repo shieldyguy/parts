@@ -1,0 +1,447 @@
+{
+ "lcsc_id": "C36376",
+ "manufacturer": "BOURNS",
+ "mpn": "3314J-1-103E",
+ "description": "Variable Resistors/Potentiometers. 1 10kohm 250mW +/-100ppm/C +/-20% SMD,4.5x4.5mm Potentiometers, Variable Resistors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C36376",
+ "jlcpcb_basic_part": false,
+ "package": "RES-ADJ-SMD_3314J",
+ "ref_des": "R",
+ "component_type": "Resistors",
+ "category": "Variable Resistors/Potentiometers",
+ "value": "10k\u03a9",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": 5.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "up",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": -10.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "3",
+    "name": "3",
+    "x": 5.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      1.0,
+      10.0
+     ],
+     [
+      1.0,
+      -10.0
+     ],
+     [
+      11.0,
+      -10.0
+     ],
+     [
+      11.0,
+      10.0
+     ],
+     [
+      1.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -1.0,
+      0.0
+     ],
+     [
+      -6.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      -4.0,
+      2.0
+     ],
+     [
+      -4.0,
+      -2.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "RES-ADJ-SMD_3314J",
+  "pads": [
+   {
+    "number": "3",
+    "x": -4.626399999999876,
+    "y": 7.874000000000024,
+    "width": 7.874,
+    "height": 5.1181,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 4.626400000000103,
+    "y": 7.874000000000024,
+    "width": 7.874,
+    "height": 5.1181,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": -7.874000000000024,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -8.095499999999902,
+    "y1": 9.0,
+    "x2": -8.5,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.858299999999872,
+    "y1": -3.937000000000012,
+    "x2": -8.858299999999872,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 1.1573000000000775,
+    "y1": 9.0,
+    "x2": -1.1573000000000775,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 4.84699999999998,
+    "y1": -9.0,
+    "x2": 9.0,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 9.0,
+    "y1": -9.0,
+    "x2": 9.0,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 9.0,
+    "y1": 9.0,
+    "x2": 8.09550000000013,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.858299999999872,
+    "y1": -3.937000000000012,
+    "x2": -8.858299999999872,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.858299999999872,
+    "y1": -9.0,
+    "x2": -4.84699999999998,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 0.0,
+    "y1": 2.9528000000000247,
+    "x2": 0.0,
+    "y2": -2.952699999999993,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.858299999999872,
+    "y1": -3.937000000000012,
+    "x2": -6.889799999999923,
+    "y2": -3.937000000000012,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -6.889799999999923,
+    "y1": -3.937000000000012,
+    "x2": -6.889799999999923,
+    "y2": 2.9528000000000247,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -6.889799999999923,
+    "y1": 2.9528000000000247,
+    "x2": -8.858299999999872,
+    "y2": 2.9528000000000247,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 8.8583000000001,
+    "y1": 2.9528000000000247,
+    "x2": 6.889799999999923,
+    "y2": 2.9528000000000247,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 6.889799999999923,
+    "y1": 2.9528000000000247,
+    "x2": 6.889799999999923,
+    "y2": -3.937000000000012,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 6.889799999999923,
+    "y1": -3.937000000000012,
+    "x2": 8.8583000000001,
+    "y2": -3.937000000000012,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 8.858200000000124,
+    "cy": 9.842600000000004,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 5.0,
+    "cy": 8.5,
+    "radius": 0.7874,
+    "layer": "assembly",
+    "line_width": 1.5748
+   },
+   {
+    "cx": 0.024999999999977263,
+    "cy": -0.0016204038709939361,
+    "radius": 3.11248,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "cx": 9.0,
+    "cy": 11.0,
+    "radius": 0.7071,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -8.858299999999872,
+      8.858299999999986
+     ],
+     [
+      -8.858299999999872,
+      -8.85820000000001
+     ],
+     [
+      8.858200000000124,
+      -8.85820000000001
+     ],
+     [
+      8.858200000000124,
+      8.858299999999986
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.201199999999972,
+      5.905599999999993
+     ],
+     [
+      6.201199999999972,
+      9.842600000000004
+     ],
+     [
+      3.0516000000000076,
+      9.842600000000004
+     ],
+     [
+      3.0516000000000076,
+      5.905599999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.0516000000000076,
+      5.905599999999993
+     ],
+     [
+      -3.0516000000000076,
+      9.842600000000004
+     ],
+     [
+      -6.201199999999972,
+      9.842600000000004
+     ],
+     [
+      -6.201199999999972,
+      5.905599999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.559099999999944,
+      -9.842499999999973
+     ],
+     [
+      2.559099999999944,
+      -9.842499999999973
+     ],
+     [
+      2.559099999999944,
+      -5.905500000000018
+     ],
+     [
+      -2.559099999999944,
+      -5.905500000000018
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/f57408a890c9411ba5ee5e00336fe33a",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/3314J-1-103E/model/3314J-1-103E.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 8.881784197001252e-16,
+   "y": 0.0,
+   "z": 7.047314121155779e-16
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 4.5999908,
+  "height": 4.91999016,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C36376",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
