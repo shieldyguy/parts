@@ -1,0 +1,383 @@
+{
+ "lcsc_id": "C382776",
+ "manufacturer": "Shandong Jingdao Microelectronics",
+ "mpn": "S1J",
+ "description": "Diodes - General Purpose. -55C~+150C 1.1V@1A 1A 30A 5uA@600V 600V Independent SMA(DO-214AC) Diodes - General Purpose ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C382776",
+ "jlcpcb_basic_part": false,
+ "package": "SMA_L4.4-W2.6-LS5.0-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "Diodes - General Purpose",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "C",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -5.0,
+      6.0
+     ],
+     [
+      -5.0,
+      -6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -6.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      6.0
+     ],
+     [
+      5.0,
+      -6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SMA_L4.4-W2.6-LS5.0-RD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 8.632000000000062,
+    "y": 0.0,
+    "width": 7.0866,
+    "height": 6.6929,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -8.632000000000062,
+    "y": 0.0,
+    "width": 7.0866,
+    "height": 6.6929,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -4.711899999999787,
+    "y1": -5.516599999999926,
+    "x2": -4.711899999999787,
+    "y2": 5.516599999999926,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.733200000000124,
+    "y1": -5.516599999999926,
+    "x2": 10.733200000000124,
+    "y2": -5.516599999999926,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.733200000000124,
+    "y1": 5.516599999999926,
+    "x2": 10.733200000000124,
+    "y2": 5.516599999999926,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.733200000000124,
+    "y1": -5.516599999999926,
+    "x2": 10.733200000000124,
+    "y2": -3.9358000000001994,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.733200000000124,
+    "y1": 5.516599999999926,
+    "x2": 10.733200000000124,
+    "y2": 3.9358000000001994,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -10.039000000000215,
+    "cy": 4.920999999999822,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.315000000000055,
+      -2.8542999999999665
+     ],
+     [
+      -5.315000000000055,
+      2.8542999999999665
+     ],
+     [
+      -10.039400000000114,
+      2.8542999999999665
+     ],
+     [
+      -10.039400000000114,
+      -2.8542999999999665
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      5.315000000000055,
+      2.8542999999999665
+     ],
+     [
+      5.315000000000055,
+      -2.8542999999999665
+     ],
+     [
+      10.039400000000114,
+      -2.8542999999999665
+     ],
+     [
+      10.039400000000114,
+      2.8542999999999665
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.464599999999791,
+      4.921299999999974
+     ],
+     [
+      -8.464599999999791,
+      -4.921299999999974
+     ],
+     [
+      8.464599999999791,
+      -4.921299999999974
+     ],
+     [
+      8.464599999999791,
+      4.921299999999974
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.433100000000195,
+      -5.816499999999905
+     ],
+     [
+      -10.433100000000195,
+      -3.7357999999999265
+     ],
+     [
+      -12.233099999999922,
+      -3.7357999999999265
+     ],
+     [
+      -12.233099999999922,
+      -5.816499999999905
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.433100000000195,
+      5.816499999999905
+     ],
+     [
+      -10.433100000000195,
+      3.7357999999999265
+     ],
+     [
+      -12.233099999999922,
+      3.7357999999999265
+     ],
+     [
+      -12.233099999999922,
+      5.816499999999905
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -9.65059999999994,
+      0.3912000000000262
+     ],
+     [
+      -9.65059999999994,
+      -0.3912000000000262
+     ],
+     [
+      -6.5207000000000335,
+      -0.3912000000000262
+     ],
+     [
+      -6.5207000000000335,
+      0.3912000000000262
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      9.65059999999994,
+      0.3912000000000262
+     ],
+     [
+      9.65059999999994,
+      -0.3912000000000262
+     ],
+     [
+      6.5207000000000335,
+      -0.3912000000000262
+     ],
+     [
+      6.5207000000000335,
+      0.3912000000000262
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.476900000000114,
+      2.608299999999872
+     ],
+     [
+      8.476900000000114,
+      -2.608299999999872
+     ],
+     [
+      7.69439999999986,
+      -2.608299999999872
+     ],
+     [
+      7.69439999999986,
+      2.608299999999872
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/972d26354d034239a6c09eb6538bb96b",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/S1J/model/S1J.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -1.2699999967891173e-05,
+   "z": 0.09999999999998317
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": -1.2699999967891173e-05
+  },
+  "width": 5.1999896,
+  "height": 2.4999949999999997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C382776",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
