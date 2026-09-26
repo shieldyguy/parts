@@ -149,6 +149,36 @@
 	)
 	(fp_poly
 		(pts
+			(xy -5.45 0.2)
+			(xy -5.45 -0.2)
+			(xy -3.24 -0.2)
+			(xy -3.24 0.2)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "fdad3888-2104-4ca8-8c6f-168a1358e4ff")
+	)
+	(fp_poly
+		(pts
+			(xy 5.45 -0.2)
+			(xy 5.45 0.2)
+			(xy 3.24 0.2)
+			(xy 3.24 -0.2)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "10c62d35-1b6b-4a04-8863-aff03e6eb772")
+	)
+	(fp_poly
+		(pts
 			(xy -3.25 -1.15)
 			(xy 3.25 -1.15)
 			(xy 3.25 1.15)
@@ -160,7 +190,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "fdad3888-2104-4ca8-8c6f-168a1358e4ff")
+		(uuid "fbbce401-af6d-45cb-9463-93f2439d49f4")
 	)
 	(fp_line
 		(start -6.2 -1.4)
@@ -170,7 +200,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "10c62d35-1b6b-4a04-8863-aff03e6eb772")
+		(uuid "90d0085c-02d8-4f7c-9d92-4dc49b822445")
 	)
 	(fp_line
 		(start 6.2 -1.4)
@@ -180,7 +210,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fbbce401-af6d-45cb-9463-93f2439d49f4")
+		(uuid "d6dd3441-c622-4f1c-b190-cdd48ac9ea27")
 	)
 	(fp_line
 		(start 6.2 1.4)
@@ -190,7 +220,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "90d0085c-02d8-4f7c-9d92-4dc49b822445")
+		(uuid "43c86fb9-de33-4186-9515-611fe17f8399")
 	)
 	(fp_line
 		(start -6.2 1.4)
@@ -200,7 +230,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "d6dd3441-c622-4f1c-b190-cdd48ac9ea27")
+		(uuid "32280c2f-d1b5-47af-80e4-2259e9a426b4")
 	)
 	(pad "1" thru_hole oval
 		(at -5.2499 0)
@@ -208,7 +238,7 @@
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "43c86fb9-de33-4186-9515-611fe17f8399")
+		(uuid "5dca3f4f-9111-4f14-bd7a-30cfc4a2ad02")
 	)
 	(pad "2" thru_hole oval
 		(at 5.2499 0)
@@ -216,7 +246,7 @@
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "32280c2f-d1b5-47af-80e4-2259e9a426b4")
+		(uuid "7e8bbe52-838d-4a90-9c3a-45ff2b4f1c20")
 	)
 	(model "${GS_LIB}/GS.3dshapes/MF1_4W-1K1%T52.step"
 		(offset
