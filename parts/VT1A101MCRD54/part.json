@@ -1,0 +1,455 @@
+{
+ "lcsc_id": "C264228",
+ "manufacturer": "VT(Vertical Technology)",
+ "mpn": "VT1A101MCRD54",
+ "description": "Aluminum Electrolytic Capacitors - SMD. -40C~+105C 100uF 10V 2000hrs@105C 5.4mm 5mm +/-20% SMD,D5xL5.4mm Aluminum Electrolytic Capacitors - SMD ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C264228",
+ "jlcpcb_basic_part": false,
+ "package": "CAP-SMD_BD5.0-L5.3-W5.3-FD",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Aluminum Electrolytic Capacitors - SMD",
+ "value": "100uF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": 0.0,
+    "y": -20.0,
+    "length": 17.0,
+    "orientation": "up",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 0.0,
+    "y": 20.0,
+    "length": 19.0,
+    "orientation": "down",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -6.0,
+    "width": 4.0,
+    "height": 0.1,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "x": -8.0,
+    "y": -8.0,
+    "width": 0.1,
+    "height": 4.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": 0.0,
+    "start_y": 1.0,
+    "end_x": 10.0,
+    "end_y": 4.0,
+    "radius": 16.0836,
+    "large_arc": false,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -10.0,
+    "start_y": 4.0,
+    "end_x": 0.0,
+    "end_y": 1.0,
+    "radius": 16.2917,
+    "large_arc": false,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -10.0,
+      -3.0
+     ],
+     [
+      10.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "CAP-SMD_BD5.0-L5.3-W5.3-FD",
+  "pads": [
+   {
+    "number": "1",
+    "x": -8.268000000000029,
+    "y": 0.0,
+    "width": 11.0236,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 8.268000000000029,
+    "y": 0.0,
+    "width": 11.0236,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 10.4699999999998,
+    "y1": -2.3899999999998727,
+    "x2": 10.4699999999998,
+    "y2": -10.429999999999836,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.4699999999998,
+    "y1": -10.429999999999836,
+    "x2": -5.309999999999945,
+    "y2": -10.429999999999836,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.309999999999945,
+    "y1": -10.429999999999836,
+    "x2": -10.4699999999998,
+    "y2": -5.2800000000002,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.4699999999998,
+    "y1": -5.2800000000002,
+    "x2": -10.4699999999998,
+    "y2": -2.3899999999998727,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.429999999999836,
+    "y1": 2.3899999999998727,
+    "x2": 10.429999999999836,
+    "y2": 10.309999999999945,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.429999999999836,
+    "y1": 10.309999999999945,
+    "x2": -5.400000000000091,
+    "y2": 10.309999999999945,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.400000000000091,
+    "y1": 10.309999999999945,
+    "x2": -10.4699999999998,
+    "y2": 5.239999999999782,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.4699999999998,
+    "y1": 5.239999999999782,
+    "x2": -10.4699999999998,
+    "y2": 2.3899999999998727,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -11.614000000000033,
+    "cy": 10.432999999999993,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      8.88189999999986,
+      -0.28350000000000364
+     ],
+     [
+      8.88189999999986,
+      0.28350000000000364
+     ],
+     [
+      6.6141999999999825,
+      0.28350000000000364
+     ],
+     [
+      6.6141999999999825,
+      -0.28350000000000364
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.88189999999986,
+      -0.28350000000000364
+     ],
+     [
+      -8.88189999999986,
+      0.28350000000000364
+     ],
+     [
+      -6.6141999999999825,
+      0.28350000000000364
+     ],
+     [
+      -6.6141999999999825,
+      -0.28350000000000364
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.031500000000051,
+      -1.8897999999999229
+     ],
+     [
+      -8.031500000000051,
+      1.8897999999999229
+     ],
+     [
+      -7.464599999999791,
+      1.8897999999999229
+     ],
+     [
+      -7.464599999999791,
+      -1.8897999999999229
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -11.614199999999983,
+      -1.299199999999928
+     ],
+     [
+      -3.3463999999999032,
+      -1.299199999999928
+     ],
+     [
+      -3.3463999999999032,
+      1.2597999999998137
+     ],
+     [
+      -11.614199999999983,
+      1.2597999999998137
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      11.61409999999978,
+      1.2597999999998137
+     ],
+     [
+      3.3463000000001557,
+      1.2597999999998137
+     ],
+     [
+      3.3463000000001557,
+      -1.299199999999928
+     ],
+     [
+      11.61409999999978,
+      -1.299199999999928
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      10.433100000000195,
+      -10.433100000000195
+     ],
+     [
+      10.433100000000195,
+      10.433100000000195
+     ],
+     [
+      -5.315000000000055,
+      10.433100000000195
+     ],
+     [
+      -10.433100000000195,
+      5.315000000000055
+     ],
+     [
+      -10.433100000000195,
+      -5.315000000000055
+     ],
+     [
+      -5.315000000000055,
+      -10.433100000000195
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.88189999999986,
+      4.063000000000102
+     ],
+     [
+      8.88189999999986,
+      4.629899999999907
+     ],
+     [
+      6.6141999999999825,
+      4.629899999999907
+     ],
+     [
+      6.6141999999999825,
+      4.063000000000102
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.88189999999986,
+      4.063000000000102
+     ],
+     [
+      -8.88189999999986,
+      4.629899999999907
+     ],
+     [
+      -6.6141999999999825,
+      4.629899999999907
+     ],
+     [
+      -6.6141999999999825,
+      4.063000000000102
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.031500000000051,
+      2.4567000000001826
+     ],
+     [
+      -8.031500000000051,
+      6.236199999999826
+     ],
+     [
+      -7.464599999999791,
+      6.236199999999826
+     ],
+     [
+      -7.464599999999791,
+      2.4567000000001826
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/f456c8d8d68c459ba60c1ae3a143feff",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/VT1A101MCRD54/model/VT1A101MCRD54.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -1.2699999967891173e-05,
+   "y": 1.2700000025178682e-05,
+   "z": 0.1
+  },
+  "bbox_center": {
+   "x": -1.2699999967891173e-05,
+   "y": 1.270000002562277e-05
+  },
+  "width": 5.499989,
+  "height": 5.2999894,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C264228",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}

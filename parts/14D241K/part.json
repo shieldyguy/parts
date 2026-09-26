@@ -1,0 +1,256 @@
+{
+ "lcsc_id": "C137821",
+ "manufacturer": "Hongzhi Elec",
+ "mpn": "14D241K",
+ "description": "Varistors. 150V 200V 216V~264V 395V 4.5kA 43.2J 600mW 710pF@1kHz ,P=7.5mm Varistors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C137821",
+ "jlcpcb_basic_part": false,
+ "package": "RES-TH_L16.5-W4.6-P7.50-D0.8-S2.40",
+ "ref_des": "R",
+ "component_type": "Resistors",
+ "category": "Varistors",
+ "value": "710pF@1kHz",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -4.0,
+    "width": 20.0,
+    "height": 8.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      6.600000000000023,
+      -8.0
+     ],
+     [
+      -8.399999999999977,
+      7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      4.600000000000023,
+      -8.0
+     ],
+     [
+      8.600000000000023,
+      -10.0
+     ],
+     [
+      6.600000000000023,
+      -6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "RES-TH_L16.5-W4.6-P7.50-D0.8-S2.40",
+  "pads": [
+   {
+    "number": "1",
+    "x": -14.76299999999992,
+    "y": -4.72400000000016,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 4.724,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 14.762899999999718,
+    "y": 4.72400000000016,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 4.724,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 16.924599999999828,
+    "y1": 9.055100000000039,
+    "x2": 32.47929999999997,
+    "y2": 9.055100000000039,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -32.48120000000017,
+    "y1": 9.055100000000039,
+    "x2": 12.597400000000107,
+    "y2": 9.055100000000039,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -12.599300000000312,
+    "y1": -9.05520000000024,
+    "x2": 32.47929999999997,
+    "y2": -9.05520000000024,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -32.48120000000017,
+    "y1": -9.05520000000024,
+    "x2": -16.926500000000033,
+    "y2": -9.05520000000024,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -32.48120000000017,
+    "y1": -9.05520000000024,
+    "x2": -32.48120000000017,
+    "y2": 9.055100000000039,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 32.47929999999997,
+    "y1": -9.05520000000024,
+    "x2": 32.47929999999997,
+    "y2": 9.055100000000039,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -32.48109999999997,
+    "cy": -9.055100000000039,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 14.760999999999967,
+    "cy": 4.72400000000016,
+    "radius": 0.7874,
+    "layer": "lead_shape",
+    "line_width": 1.5748
+   },
+   {
+    "cx": -14.76299999999992,
+    "cy": -4.72400000000016,
+    "radius": 0.7874,
+    "layer": "lead_shape",
+    "line_width": 1.5748
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -32.48109999999997,
+      9.055100000000039
+     ],
+     [
+      -32.48109999999997,
+      -9.055100000000039
+     ],
+     [
+      32.479399999999714,
+      -9.055100000000039
+     ],
+     [
+      32.479399999999714,
+      9.055100000000039
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/5bc5ca067ec3441da4660ae266f22015",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/14D241K/model/14D241K.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.10021569999999524,
+   "y": -0.09999980000002012,
+   "z": 6.999999999646178e-06
+  },
+  "bbox_center": {
+   "x": -0.10021569999999524,
+   "y": -0.09999980000002057
+  },
+  "width": 16.4833554,
+  "height": 4.590978818024,
+  "seated": true,
+  "seat_note": "AUTO-FLAG: vertex-filtered bbox 8.929x4.386 mm disagrees with EasyEDA's declared 16.483x4.591 mm by 7.557 mm (tolerance 0.1). Offset is the best automatic guess."
+ },
+ "_filed": {
+  "from": "C137821",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}

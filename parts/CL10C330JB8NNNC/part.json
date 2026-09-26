@@ -1,0 +1,346 @@
+{
+ "lcsc_id": "C1663",
+ "manufacturer": "Samsung Electro-Mechanics",
+ "mpn": "CL10C330JB8NNNC",
+ "description": "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 33pF 50V C0G +/-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C1663",
+ "jlcpcb_basic_part": true,
+ "package": "C0603",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+ "value": "33pF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      -2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      -8.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "C0603",
+  "pads": [
+   {
+    "number": "2",
+    "x": 2.755999999999858,
+    "y": 0.0,
+    "width": 3.1496,
+    "height": 3.5433,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -2.755999999999858,
+    "y": 0.0,
+    "width": 3.1496,
+    "height": 3.5433,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -1.103099999999813,
+    "y1": 2.7935999999999694,
+    "x2": -4.252599999999802,
+    "y2": 2.7935999999999694,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 1.103399999999965,
+    "y1": 2.7953999999999724,
+    "x2": 4.252899999999954,
+    "y2": 2.7953999999999724,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -1.103099999999813,
+    "y1": -2.7957000000001244,
+    "x2": -4.252599999999802,
+    "y2": -2.7957000000001244,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 1.103399999999965,
+    "y1": -2.7937999999999192,
+    "x2": 4.252899999999954,
+    "y2": -2.7937999999999192,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -5.472099999999955,
+    "y1": 1.5738000000001193,
+    "x2": -5.472099999999955,
+    "y2": -1.5760000000000218,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 5.4724999999998545,
+    "y1": -1.5738999999998668,
+    "x2": 5.4724999999998545,
+    "y2": 1.575800000000072,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 4.252700000000004,
+    "start_y": -2.7937999999999192,
+    "end_x": 5.4724999999998545,
+    "end_y": -1.5738999999998668,
+    "radius": 1.2198,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": 5.4724999999998545,
+    "start_y": 1.5756000000001222,
+    "end_x": 4.252700000000004,
+    "end_y": 2.7953999999999724,
+    "radius": 1.2198,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -4.252399999999852,
+    "start_y": 2.7935999999999694,
+    "end_x": -5.472099999999955,
+    "end_y": 1.5738000000001193,
+    "radius": 1.2198,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -5.472099999999955,
+    "start_y": -1.5756999999998698,
+    "end_x": -4.252399999999852,
+    "end_y": -2.7957000000001244,
+    "radius": 1.2198,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "cx": -3.150000000000091,
+    "cy": 1.574999999999818,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -3.1496000000001914,
+      1.5747999999998683
+     ],
+     [
+      -3.1496000000001914,
+      -1.5747999999998683
+     ],
+     [
+      -1.968499999999949,
+      -1.5747999999998683
+     ],
+     [
+      -1.968499999999949,
+      1.5747999999998683
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.1496000000001914,
+      1.5747999999998683
+     ],
+     [
+      3.1496000000001914,
+      -1.5747999999998683
+     ],
+     [
+      1.968499999999949,
+      -1.5747999999998683
+     ],
+     [
+      1.968499999999949,
+      1.5747999999998683
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.1496000000001914,
+      1.5747999999998683
+     ],
+     [
+      -3.1496000000001914,
+      -1.5747999999998683
+     ],
+     [
+      3.1496000000001914,
+      -1.5747999999998683
+     ],
+     [
+      3.1496000000001914,
+      1.5747999999998683
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/ac9b32e974bc448eab36b1293f859dcb",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/CL10C330JB8NNNC/model/CL10C330JB8NNNC.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -1.3322676295501878e-15,
+   "z": 0.39999999999999997
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 1.5999968,
+  "height": 0.7999984,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C1663",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}

@@ -1,0 +1,454 @@
+{
+ "lcsc_id": "C14857",
+ "manufacturer": "Samsung Electro-Mechanics",
+ "mpn": "CL21C470JBANNNC",
+ "description": "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 47pF 50V C0G +/-5% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C14857",
+ "jlcpcb_basic_part": true,
+ "package": "C0805",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+ "value": "47pF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      -2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      -8.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "C0805",
+  "pads": [
+   {
+    "number": "2",
+    "x": 3.936999999999898,
+    "y": 0.0,
+    "width": 5.5512,
+    "height": 5.315,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -3.936999999999898,
+    "y": 0.0,
+    "width": 5.5512,
+    "height": 5.315,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 7.130700000000161,
+    "y1": -3.557499999999891,
+    "x2": 1.5794999999998254,
+    "y2": -3.557499999999891,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 1.5794999999998254,
+    "y1": 3.557499999999891,
+    "x2": 7.130700000000161,
+    "y2": 3.557499999999891,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 7.73070000000007,
+    "y1": 2.957499999999982,
+    "x2": 7.73070000000007,
+    "y2": -2.957499999999982,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -7.130700000000161,
+    "y1": -3.557499999999891,
+    "x2": -1.5794999999998254,
+    "y2": -3.557499999999891,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -1.5794999999998254,
+    "y1": 3.557499999999891,
+    "x2": -7.130700000000161,
+    "y2": 3.557499999999891,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -7.73070000000007,
+    "y1": 2.957499999999982,
+    "x2": -7.73070000000007,
+    "y2": -2.957499999999982,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 7.130700000000161,
+    "start_y": 3.557499999999891,
+    "end_x": 7.73070000000007,
+    "end_y": 2.957499999999982,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": 7.73070000000007,
+    "start_y": -2.957499999999982,
+    "end_x": 7.130700000000161,
+    "end_y": -3.557499999999891,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": -7.130700000000161,
+    "start_y": 3.557499999999891,
+    "end_x": -7.73070000000007,
+    "end_y": 2.957499999999982,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": -7.73070000000007,
+    "start_y": -2.957499999999982,
+    "end_x": -7.130700000000161,
+    "end_y": -3.557499999999891,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   }
+  ],
+  "circles": [
+   {
+    "cx": -3.936999999999898,
+    "cy": 2.4609999999997854,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -3.936999999999898,
+      2.4605999999998858
+     ],
+     [
+      -3.936999999999898,
+      -2.4605999999998858
+     ],
+     [
+      -1.968499999999949,
+      -2.4605999999998858
+     ],
+     [
+      -1.968499999999949,
+      2.4605999999998858
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.936999999999898,
+      -2.4605999999998858
+     ],
+     [
+      3.936999999999898,
+      2.4605999999998858
+     ],
+     [
+      1.968499999999949,
+      2.4605999999998858
+     ],
+     [
+      1.968499999999949,
+      -2.4605999999998858
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.936999999999898,
+      2.4605999999998858
+     ],
+     [
+      -3.936999999999898,
+      -2.4605999999998858
+     ],
+     [
+      3.936999999999898,
+      -2.4605999999998858
+     ],
+     [
+      3.936999999999898,
+      2.4605999999998858
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -6.712500000000091,
+      2.5196999999998297
+     ],
+     [
+      -6.712500000000091,
+      -2.519600000000082
+     ],
+     [
+      -6.515600000000177,
+      -2.7164999999999964
+     ],
+     [
+      -1.987999999999829,
+      -2.7164999999999964
+     ],
+     [
+      -1.7912000000001171,
+      -2.519600000000082
+     ],
+     [
+      -1.7714000000000851,
+      -0.9052999999998974
+     ],
+     [
+      -3.5430999999998676,
+      -0.9052999999998974
+     ],
+     [
+      -3.5430999999998676,
+      0.8663000000001375
+     ],
+     [
+      -1.8108000000001994,
+      0.8663000000001375
+     ],
+     [
+      -1.7912000000001171,
+      2.5196999999998297
+     ],
+     [
+      -1.987999999999829,
+      2.7166000000001986
+     ],
+     [
+      -6.515600000000177,
+      2.7166000000001986
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.712500000000091,
+      -2.5196999999998297
+     ],
+     [
+      6.712500000000091,
+      2.519600000000082
+     ],
+     [
+      6.515600000000177,
+      2.7164999999999964
+     ],
+     [
+      1.987999999999829,
+      2.7164999999999964
+     ],
+     [
+      1.7912000000001171,
+      2.519600000000082
+     ],
+     [
+      1.7714000000000851,
+      0.9052999999998974
+     ],
+     [
+      3.5430999999998676,
+      0.9052999999998974
+     ],
+     [
+      3.5430999999998676,
+      -0.8663000000001375
+     ],
+     [
+      1.8108000000001994,
+      -0.8663000000001375
+     ],
+     [
+      1.7912000000001171,
+      -2.5196999999998297
+     ],
+     [
+      1.987999999999829,
+      -2.7166000000001986
+     ],
+     [
+      6.515600000000177,
+      -2.7166000000001986
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/b87ab0c5465a48b3a1c9a6dac8d30bc5",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/CL21C470JBANNNC/model/CL21C470JBANNNC.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 1.2699999965892772e-05,
+   "z": 0.6500000000000001
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 1.2699999967946685e-05
+  },
+  "width": 1.9999959999999999,
+  "height": 1.2999974,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C14857",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}

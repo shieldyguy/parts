@@ -1,0 +1,279 @@
+{
+ "lcsc_id": "C5632432",
+ "manufacturer": "KNSCHA",
+ "mpn": "178MU0008",
+ "description": "Multilayer Ceramic Capacitors MLCC - Leaded. 10nF 5.08mm 50V X7R +/-10% Plugin,P=5.08mm Multilayer Ceramic Capacitors MLCC - Leaded ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C5632432",
+ "jlcpcb_basic_part": false,
+ "package": "CAP-TH_L5.8-W3.6-P5.0-D0.6",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Multilayer Ceramic Capacitors MLCC - Leaded",
+ "value": "10nF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      8.0
+     ],
+     [
+      -2.0,
+      -8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      -8.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -2.0,
+      0.0
+     ],
+     [
+      -10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "CAP-TH_L5.8-W3.6-P5.0-D0.6",
+  "pads": [
+   {
+    "number": "1",
+    "x": -9.842499999999745,
+    "y": 0.0,
+    "width": 5.1181,
+    "height": 5.1181,
+    "shape": "oval",
+    "hole_diameter": 3.1496,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 9.8425000000002,
+    "y": 0.0,
+    "width": 5.1181,
+    "height": 5.1181,
+    "shape": "oval",
+    "hole_diameter": 3.1496,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -11.417799999999716,
+    "y1": -3.0898000000001957,
+    "x2": -11.417799999999716,
+    "y2": -3.1849999999999454,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 11.416799999999967,
+    "y1": 3.0898000000001957,
+    "x2": 11.416799999999967,
+    "y2": 7.0866000000000895,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 11.416799999999967,
+    "y1": 7.0866000000000895,
+    "x2": -11.417799999999716,
+    "y2": 7.0866000000000895,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -11.417799999999716,
+    "y1": 7.0866000000000895,
+    "x2": -11.417799999999716,
+    "y2": 3.0898000000001957,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -11.417799999999716,
+    "y1": -3.0898000000001957,
+    "x2": -11.417799999999716,
+    "y2": -7.0866000000000895,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -11.417799999999716,
+    "y1": -7.0866000000000895,
+    "x2": 11.416799999999967,
+    "y2": -7.0866000000000895,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 11.416799999999967,
+    "y1": -7.0866000000000895,
+    "x2": 11.416799999999967,
+    "y2": -3.0898000000001957,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -11.417500000000018,
+    "cy": 7.086999999999989,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 9.8425000000002,
+    "cy": 0.0,
+    "radius": 0.492,
+    "layer": "lead_shape",
+    "line_width": 0.9843
+   },
+   {
+    "cx": -9.842499999999745,
+    "cy": 0.0,
+    "radius": 0.492,
+    "layer": "lead_shape",
+    "line_width": 0.9843
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -11.417799999999716,
+      7.0866000000000895
+     ],
+     [
+      -11.417799999999716,
+      -7.0866000000000895
+     ],
+     [
+      11.416799999999967,
+      -7.0866000000000895
+     ],
+     [
+      11.416799999999967,
+      7.0866000000000895
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/74dcae8ecb8a4760a51624fa9dde4624",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/178MU0008/model/178MU0008.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 5.706546346573305e-14,
+   "y": 0.004987299999974382,
+   "z": 2.900010000000001
+  },
+  "bbox_center": {
+   "x": 5.773159728050814e-14,
+   "y": -1.2700000025733793e-05
+  },
+  "width": 5.799988399999999,
+  "height": 3.60999278,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C5632432",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ }
+}
