@@ -1,0 +1,387 @@
+{
+ "lcsc_id": "C5656554",
+ "manufacturer": "MW(MEAN WELL Enterprises)",
+ "mpn": "IRM-90-24",
+ "description": "Power Module/Power Supply. 1 24V 3.75A 80VAC~305VAC 90W 93% DIP,87x52mm Power Module/Power Supply ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C5656554",
+ "jlcpcb_basic_part": false,
+ "package": "PWRM-TH_MW_IRM-90-XX",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Power Module/Power Supply",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "4",
+    "name": "VO-",
+    "x": 40.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "3",
+    "name": "VO+",
+    "x": 40.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "AC/L",
+    "x": -40.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "AC/N",
+    "x": -40.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -30.0,
+    "y": -30.0,
+    "width": 60.0,
+    "height": 60.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "PWRM-TH_MW_IRM-90-XX",
+  "pads": [
+   {
+    "number": "1",
+    "x": -149.60600000000022,
+    "y": -81.20049999999992,
+    "width": 9.8425,
+    "height": 9.8425,
+    "shape": "oval",
+    "hole_diameter": 5.5118,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -149.60600000000022,
+    "y": -54.62549999999965,
+    "width": 9.8425,
+    "height": 9.8425,
+    "shape": "oval",
+    "hole_diameter": 5.5118,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 149.60599999999977,
+    "y": 81.20049999999992,
+    "width": 13.7795,
+    "height": 13.7795,
+    "shape": "oval",
+    "hole_diameter": 9.4488,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 149.60599999999977,
+    "y": 59.54750000000013,
+    "width": 13.7795,
+    "height": 13.7795,
+    "shape": "oval",
+    "hole_diameter": 9.4488,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -170.4720000000002,
+    "y1": -100.88549999999987,
+    "x2": 172.0469999999998,
+    "y2": -100.88549999999987,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 172.0469999999998,
+    "y1": -100.88549999999987,
+    "x2": 172.0469999999998,
+    "y2": 103.83850000000012,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 172.0469999999998,
+    "y1": 103.83850000000012,
+    "x2": -170.4720000000002,
+    "y2": 103.83850000000012,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -170.4720000000002,
+    "y1": 103.83850000000012,
+    "x2": -170.4720000000002,
+    "y2": -100.88549999999987,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -170.47170000000006,
+    "cy": -100.88560000000007,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -149.60600000000022,
+    "cy": -54.62549999999965,
+    "radius": 0.9843,
+    "layer": "lead_shape",
+    "line_width": 1.9685
+   },
+   {
+    "cx": -149.60600000000022,
+    "cy": -81.20049999999992,
+    "radius": 0.9843,
+    "layer": "lead_shape",
+    "line_width": 1.9685
+   },
+   {
+    "cx": 149.60599999999977,
+    "cy": 59.54750000000013,
+    "radius": 1.9685,
+    "layer": "lead_shape",
+    "line_width": 3.937
+   },
+   {
+    "cx": 149.60599999999977,
+    "cy": 81.20049999999992,
+    "radius": 1.9685,
+    "layer": "lead_shape",
+    "line_width": 3.937
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -170.47170000000006,
+      103.83840000000009
+     ],
+     [
+      -170.47170000000006,
+      -100.88560000000007
+     ],
+     [
+      172.04730000000018,
+      -100.88560000000007
+     ],
+     [
+      172.04730000000018,
+      103.83840000000009
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      129.5,
+      60.00019999999995
+     ],
+     [
+      129.5,
+      60.50019999999995
+     ],
+     [
+      136.0,
+      60.50019999999995
+     ],
+     [
+      136.0,
+      60.00019999999995
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      129.5,
+      80.00019999999995
+     ],
+     [
+      129.5,
+      80.50019999999995
+     ],
+     [
+      136.0,
+      80.50019999999995
+     ],
+     [
+      136.0,
+      80.00019999999995
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      132.4997000000003,
+      83.5005000000001
+     ],
+     [
+      132.9997000000003,
+      83.5005000000001
+     ],
+     [
+      132.9997000000003,
+      77.0005000000001
+     ],
+     [
+      132.4997000000003,
+      77.0005000000001
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": [
+   {
+    "text": "M 3862.91 3016.3157 L 3860 3023.9457 M 3862.91 3016.3157 L 3865.82 3023.9457 M 3861.09 3021.4057 L 3864.73 3021.4057 M 3873.67 3018.1357 L 3873.31 3017.4057 L 3872.58 3016.6757 L 3871.85 3016.3157 L 3870.4 3016.3157 L 3869.67 3016.6757 L 3868.95 3017.4057 L 3868.58 3018.1357 L 3868.22 3019.2257 L 3868.22 3021.0357 L 3868.58 3022.1357 L 3868.95 3022.8557 L 3869.67 3023.5857 L 3870.4 3023.9457 L 3871.85 3023.9457 L 3872.58 3023.5857 L 3873.31 3022.8557 L 3873.67 3022.1357 M 3882.62 3014.8557 L 3876.07 3026.4957 M 3885.02 3016.3157 L 3885.02 3023.9457 M 3885.02 3016.3157 L 3890.11 3023.9457 M 3890.11 3016.3157 L 3890.11 3023.9457",
+    "x": -140.0,
+    "y": -76.4994999999999,
+    "layer": "top_silk",
+    "size": 8.0,
+    "rotation": 0.0
+   },
+   {
+    "text": "M 3862.91 3042.81 L 3860 3050.45 M 3862.91 3042.81 L 3865.82 3050.45 M 3861.09 3047.9 L 3864.73 3047.9 M 3873.67 3044.63 L 3873.31 3043.9 L 3872.58 3043.18 L 3871.85 3042.81 L 3870.4 3042.81 L 3869.67 3043.18 L 3868.95 3043.9 L 3868.58 3044.63 L 3868.22 3045.72 L 3868.22 3047.54 L 3868.58 3048.63 L 3868.95 3049.36 L 3869.67 3050.09 L 3870.4 3050.45 L 3871.85 3050.45 L 3872.58 3050.09 L 3873.31 3049.36 L 3873.67 3048.63 M 3882.62 3041.36 L 3876.07 3052.99 M 3885.02 3042.81 L 3885.02 3050.45 M 3885.02 3050.45 L 3889.38 3050.45",
+    "x": -140.0,
+    "y": -49.9994999999999,
+    "layer": "top_silk",
+    "size": 8.0,
+    "rotation": 0.0
+   },
+   {
+    "text": "M 4113 3156.81 L 4115.91 3164.45 M 4118.82 3156.81 L 4115.91 3164.45 M 4123.4 3156.81 L 4122.67 3157.18 L 4121.95 3157.9 L 4121.58 3158.63 L 4121.22 3159.72 L 4121.22 3161.54 L 4121.58 3162.63 L 4121.95 3163.36 L 4122.67 3164.09 L 4123.4 3164.45 L 4124.85 3164.45 L 4125.58 3164.09 L 4126.31 3163.36 L 4126.67 3162.63 L 4127.04 3161.54 L 4127.04 3159.72 L 4126.67 3158.63 L 4126.31 3157.9 L 4125.58 3157.18 L 4124.85 3156.81 L 4123.4 3156.81 M 4129.44 3161.18 L 4135.98 3161.18",
+    "x": 113.0,
+    "y": 64.0005000000001,
+    "layer": "top_silk",
+    "size": 8.0,
+    "rotation": 0.0
+   },
+   {
+    "text": "M 4113 3176.81 L 4115.91 3184.45 M 4118.82 3176.81 L 4115.91 3184.45 M 4123.4 3176.81 L 4122.67 3177.18 L 4121.95 3177.9 L 4121.58 3178.63 L 4121.22 3179.72 L 4121.22 3181.54 L 4121.58 3182.63 L 4121.95 3183.36 L 4122.67 3184.09 L 4123.4 3184.45 L 4124.85 3184.45 L 4125.58 3184.09 L 4126.31 3183.36 L 4126.67 3182.63 L 4127.04 3181.54 L 4127.04 3179.72 L 4126.67 3178.63 L 4126.31 3177.9 L 4125.58 3177.18 L 4124.85 3176.81 L 4123.4 3176.81 M 4132.71 3177.9 L 4132.71 3184.45 M 4129.44 3181.18 L 4135.98 3181.18",
+    "x": 113.0,
+    "y": 84.0005000000001,
+    "layer": "top_silk",
+    "size": 8.0,
+    "rotation": 0.0
+   }
+  ]
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/54bad67d54b2414ba95df0bafb85cd75",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/IRM-90-24/model/IRM-90-24.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": 0.20004960000003535,
+   "y": -0.3750564000000498,
+   "z": 29.500007
+  },
+  "bbox_center": {
+   "x": 0.1999996000000408,
+   "y": -0.37505640000004803
+  },
+  "width": 86.999924999802,
+  "height": 51.999896,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C5656554",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Output Current(Max)": "3.75A",
+  "Conversion Efficiency": "93%",
+  "Output Power": "90W",
+  "Voltage - Input(AC)": "80VAC~305VAC",
+  "Output Voltage": "24V",
+  "Number of Outputs": "1"
+ },
+ "ratings": {}
+}
