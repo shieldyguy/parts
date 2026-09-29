@@ -287,6 +287,36 @@
 	)
 	(fp_poly
 		(pts
+			(xy -0.9721 -0.16)
+			(xy -0.9721 0.16)
+			(xy -0.8121 0.16)
+			(xy -0.8121 -0.16)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "ae25d87b-11e1-4699-812c-2cf7c7ba037c")
+	)
+	(fp_poly
+		(pts
+			(xy 0.972 0.16)
+			(xy 0.972 -0.16)
+			(xy 0.812 -0.16)
+			(xy 0.812 0.16)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "00461ad5-d3e5-4180-87ff-d024fc2302c3")
+	)
+	(fp_poly
+		(pts
 			(xy -0.8501 0.65)
 			(xy -0.8501 -0.65)
 			(xy 0.8499 -0.65)
@@ -298,7 +328,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "ae25d87b-11e1-4699-812c-2cf7c7ba037c")
+		(uuid "e2f8b13e-9205-4199-9266-b021ef1b7a0e")
 	)
 	(fp_poly
 		(pts
@@ -313,7 +343,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "00461ad5-d3e5-4180-87ff-d024fc2302c3")
+		(uuid "ed625ea1-fb44-4360-8a6a-f73eeb59f38f")
 	)
 	(fp_poly
 		(pts
@@ -336,7 +366,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "e2f8b13e-9205-4199-9266-b021ef1b7a0e")
+		(uuid "eb6fc733-4a8f-4fed-8d66-8249847b2353")
 	)
 	(fp_line
 		(start -1.705 -0.885)
@@ -346,7 +376,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "ed625ea1-fb44-4360-8a6a-f73eeb59f38f")
+		(uuid "cc754f80-a77c-4b26-86c5-20d963a05119")
 	)
 	(fp_line
 		(start 1.705 -0.885)
@@ -356,7 +386,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "eb6fc733-4a8f-4fed-8d66-8249847b2353")
+		(uuid "521fd26a-cedf-455a-9e4b-22e19acd6bda")
 	)
 	(fp_line
 		(start 1.705 0.885)
@@ -366,7 +396,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "cc754f80-a77c-4b26-86c5-20d963a05119")
+		(uuid "4144f1b6-ae02-4e44-b760-a27c1dd49a26")
 	)
 	(fp_line
 		(start -1.705 0.885)
@@ -376,21 +406,21 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "521fd26a-cedf-455a-9e4b-22e19acd6bda")
+		(uuid "fe9ce4c8-bc6a-42e2-a656-fb232fb9b955")
 	)
 	(pad "1" smd rect
 		(at -1.14 0 90)
 		(size 0.63 0.83)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "4144f1b6-ae02-4e44-b760-a27c1dd49a26")
+		(uuid "00feab77-1733-4fde-9236-8ad466ee9aae")
 	)
 	(pad "2" smd rect
 		(at 1.14 0 90)
 		(size 0.63 0.83)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "fe9ce4c8-bc6a-42e2-a656-fb232fb9b955")
+		(uuid "8f8c3ee8-71cb-47e8-9ece-e19b9d3eb9e1")
 	)
 	(model "${GS_LIB}/GS.3dshapes/BAT54WS.step"
 		(offset

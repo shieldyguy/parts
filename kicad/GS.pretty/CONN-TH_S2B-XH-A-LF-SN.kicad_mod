@@ -287,6 +287,36 @@
 	)
 	(fp_poly
 		(pts
+			(xy -1.6 0.35)
+			(xy -0.9 0.35)
+			(xy -0.9 -0.4)
+			(xy -1.6 -0.4)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "04bcecd4-0896-4a19-87f9-c078c026075d")
+	)
+	(fp_poly
+		(pts
+			(xy 0.9007 0.3501)
+			(xy 1.6007 0.3501)
+			(xy 1.6007 -0.3999)
+			(xy 0.9007 -0.3999)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "2378a679-bf89-45d7-b713-5bb028d2456a")
+	)
+	(fp_poly
+		(pts
 			(xy 2.6 0)
 			(xy 2.6 2.25)
 			(xy 2.5 2.3)
@@ -305,7 +335,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "04bcecd4-0896-4a19-87f9-c078c026075d")
+		(uuid "824d8559-f332-4dd7-8b54-71f710413e80")
 	)
 	(fp_line
 		(start -3.951 -9.45)
@@ -315,7 +345,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "2378a679-bf89-45d7-b713-5bb028d2456a")
+		(uuid "9a28df55-108f-4baf-9fe6-e1ae0e1533b3")
 	)
 	(fp_line
 		(start 3.95 -9.45)
@@ -325,7 +355,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "824d8559-f332-4dd7-8b54-71f710413e80")
+		(uuid "8b3e1bd8-bd54-48ed-b211-3aab1b1e843c")
 	)
 	(fp_line
 		(start 3.95 2.55)
@@ -335,7 +365,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "9a28df55-108f-4baf-9fe6-e1ae0e1533b3")
+		(uuid "3c6c830b-51c9-4369-a00e-5ecb21da5a5a")
 	)
 	(fp_line
 		(start -3.951 2.55)
@@ -345,7 +375,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "8b3e1bd8-bd54-48ed-b211-3aab1b1e843c")
+		(uuid "f7321bdd-41c7-409b-8b38-97cefea0669a")
 	)
 	(pad "1" thru_hole oval
 		(at 1.27 0)
@@ -353,7 +383,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "3c6c830b-51c9-4369-a00e-5ecb21da5a5a")
+		(uuid "1c8b22f9-bf1c-4a10-a964-888fd10d50c7")
 	)
 	(pad "2" thru_hole oval
 		(at -1.27 0)
@@ -361,7 +391,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "f7321bdd-41c7-409b-8b38-97cefea0669a")
+		(uuid "5d707a54-76db-40fa-9f0f-0fec99d2d42f")
 	)
 	(model "${GS_LIB}/GS.3dshapes/S2B-XH-A(LF)(SN).step"
 		(offset

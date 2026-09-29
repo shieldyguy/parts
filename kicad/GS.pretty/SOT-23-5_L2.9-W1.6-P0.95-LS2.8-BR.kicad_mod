@@ -16,7 +16,7 @@
 			)
 		)
 	)
-	(property "Value" "INA180A2IDBVR(LX)"
+	(property "Value" "74LVC1G125GV-TP"
 		(at 0 2.724 0)
 		(layer "F.Fab")
 		(uuid "228cf16f-8a9c-419a-ad57-fd9de4b63073")
@@ -134,6 +134,21 @@
 	)
 	(fp_poly
 		(pts
+			(xy -0.79 1.1499)
+			(xy -0.96 1.1499)
+			(xy -0.96 0.7499)
+			(xy -0.79 0.7499)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "55d0a35a-ecc8-4720-9522-0accaf215cea")
+	)
+	(fp_poly
+		(pts
 			(xy -0.9501 -0.75)
 			(xy -1.4 -0.75)
 			(xy -1.4 -1.15)
@@ -145,7 +160,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "55d0a35a-ecc8-4720-9522-0accaf215cea")
+		(uuid "31732a14-e58b-4ea4-864e-a468dfbed1ae")
+	)
+	(fp_poly
+		(pts
+			(xy -0.79 -0.75)
+			(xy -0.96 -0.75)
+			(xy -0.96 -1.15)
+			(xy -0.79 -1.1499)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "faf5ce79-e9ad-4b4a-9c2b-ee842b2ce153")
 	)
 	(fp_poly
 		(pts
@@ -160,7 +190,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "31732a14-e58b-4ea4-864e-a468dfbed1ae")
+		(uuid "5851762b-9dd0-42e8-af31-fb5899c9458f")
+	)
+	(fp_poly
+		(pts
+			(xy 0.96 1.1499)
+			(xy 0.7899 1.15)
+			(xy 0.79 0.7499)
+			(xy 0.96 0.7499)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "bed0fc94-1121-4297-8b27-423e4fcb50c7")
 	)
 	(fp_poly
 		(pts
@@ -175,7 +220,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "faf5ce79-e9ad-4b4a-9c2b-ee842b2ce153")
+		(uuid "57c3ffec-0ec4-492d-87c6-071104d0c78a")
+	)
+	(fp_poly
+		(pts
+			(xy 0.96 -0.75)
+			(xy 0.79 -0.75)
+			(xy 0.79 -1.15)
+			(xy 0.96 -1.15)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "cd918063-2056-4cdf-bb97-7a0e9974a1a5")
 	)
 	(fp_poly
 		(pts
@@ -190,7 +250,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "5851762b-9dd0-42e8-af31-fb5899c9458f")
+		(uuid "f64e621a-1ea6-4362-a373-889229c7d0c1")
+	)
+	(fp_poly
+		(pts
+			(xy 0.96 0.2)
+			(xy 0.79 0.2)
+			(xy 0.79 -0.2)
+			(xy 0.96 -0.2)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "17b6d288-43a9-424b-9c22-2b51cb10f651")
 	)
 	(fp_poly
 		(pts
@@ -205,7 +280,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "bed0fc94-1121-4297-8b27-423e4fcb50c7")
+		(uuid "e84ca6d9-8905-474a-9b32-f079f3814495")
 	)
 	(fp_line
 		(start -1.65 -1.7)
@@ -215,7 +290,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "57c3ffec-0ec4-492d-87c6-071104d0c78a")
+		(uuid "a8e81478-a7f5-41b9-ba59-259ba22a6685")
 	)
 	(fp_line
 		(start 1.65 -1.7)
@@ -225,7 +300,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "cd918063-2056-4cdf-bb97-7a0e9974a1a5")
+		(uuid "98636d66-b1da-43ab-a04d-69096c261034")
 	)
 	(fp_line
 		(start 1.65 1.774)
@@ -235,7 +310,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "f64e621a-1ea6-4362-a373-889229c7d0c1")
+		(uuid "854b3b83-19c5-485e-a586-a332a1dc55f2")
 	)
 	(fp_line
 		(start -1.65 1.774)
@@ -245,44 +320,44 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "17b6d288-43a9-424b-9c22-2b51cb10f651")
+		(uuid "955444f6-06b3-40a3-8ee8-0ea173322db8")
 	)
 	(pad "2" smd rect
 		(at 1.1 0.0001 90)
 		(size 0.6 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "e84ca6d9-8905-474a-9b32-f079f3814495")
+		(uuid "b04ada60-127e-405a-9bce-11d4108211aa")
 	)
 	(pad "3" smd rect
 		(at 1.1 -0.9498 90)
 		(size 0.6 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "a8e81478-a7f5-41b9-ba59-259ba22a6685")
+		(uuid "9a7ff234-2356-40b5-a24b-3b5634ace14d")
 	)
 	(pad "1" smd rect
 		(at 1.1 0.9498 90)
 		(size 0.6 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "98636d66-b1da-43ab-a04d-69096c261034")
+		(uuid "307be44e-8c0b-470c-a7fb-cfc27e1cb5a1")
 	)
 	(pad "4" smd rect
 		(at -1.1002 -0.9501 90)
 		(size 0.6 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "854b3b83-19c5-485e-a586-a332a1dc55f2")
+		(uuid "edcbbc29-baf7-4725-8c40-f23fe17d1926")
 	)
 	(pad "5" smd rect
 		(at -1.1002 0.9501 90)
 		(size 0.6 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "955444f6-06b3-40a3-8ee8-0ea173322db8")
+		(uuid "cd6b7873-dc83-4ee5-93b9-35be4351ac67")
 	)
-	(model "${GS_LIB}/GS.3dshapes/INA180A2IDBVR(LX).step"
+	(model "${GS_LIB}/GS.3dshapes/74LVC1G125GV-TP.step"
 		(offset
 			(xyz 0 0 0.7)
 		)

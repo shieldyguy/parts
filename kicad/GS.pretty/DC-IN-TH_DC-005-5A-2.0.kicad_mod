@@ -182,6 +182,21 @@
 	)
 	(fp_poly
 		(pts
+			(xy -1.25 2.4983)
+			(xy 1.25 2.4983)
+			(xy 1.25 2.0983)
+			(xy -1.25 2.0983)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "0d2c51dd-846b-42f4-9c36-8b578a62de3b")
+	)
+	(fp_poly
+		(pts
 			(xy -10.6 -6.8516)
 			(xy 3.4 -6.8516)
 			(xy 3.4033 2.1483)
@@ -193,7 +208,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "0d2c51dd-846b-42f4-9c36-8b578a62de3b")
+		(uuid "0288f590-00b5-4429-afa9-ca426b0e0c9a")
 	)
 	(fp_poly
 		(pts
@@ -208,7 +223,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "0288f590-00b5-4429-afa9-ca426b0e0c9a")
+		(uuid "68f7ef9c-cdb0-4bc6-b12e-f1bcaa57d889")
 	)
 	(fp_line
 		(start -10.85 -7.102)
@@ -218,7 +233,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "68f7ef9c-cdb0-4bc6-b12e-f1bcaa57d889")
+		(uuid "8d871a6b-1e20-4a7f-a0bc-6300a47bb69b")
 	)
 	(fp_line
 		(start 5.35 -7.102)
@@ -228,7 +243,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "8d871a6b-1e20-4a7f-a0bc-6300a47bb69b")
+		(uuid "fdfab3da-9bf6-4834-a433-53acea8de544")
 	)
 	(fp_line
 		(start 5.35 3.502)
@@ -238,7 +253,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fdfab3da-9bf6-4834-a433-53acea8de544")
+		(uuid "03cfca74-70ad-4074-b03e-61e965d0cf4d")
 	)
 	(fp_line
 		(start -10.85 3.502)
@@ -248,7 +263,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "03cfca74-70ad-4074-b03e-61e965d0cf4d")
+		(uuid "17c112fd-ba7e-4584-b79e-de99ddec16c1")
 	)
 	(pad "1" thru_hole oval
 		(at 3 -2.3517 90)
@@ -256,7 +271,7 @@
 		(drill oval 1 3.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "17c112fd-ba7e-4584-b79e-de99ddec16c1")
+		(uuid "994ecee9-c8a2-4b7a-8abd-bd5fceacf40f")
 	)
 	(pad "2" thru_hole oval
 		(at -3 -2.3517 270)
@@ -264,7 +279,7 @@
 		(drill oval 1 3.3)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "994ecee9-c8a2-4b7a-8abd-bd5fceacf40f")
+		(uuid "9b7587ce-105c-4095-9fc0-d5ed245ff168")
 	)
 	(pad "3" thru_hole oval
 		(at -0.0003 2.3517)
@@ -272,7 +287,7 @@
 		(drill oval 1 3.3)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "9b7587ce-105c-4095-9fc0-d5ed245ff168")
+		(uuid "a4fcde66-6a1c-4221-a410-d8270f709351")
 	)
 	(model "${GS_LIB}/GS.3dshapes/DC-005-5A-2.0.step"
 		(offset

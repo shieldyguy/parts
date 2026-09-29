@@ -221,6 +221,21 @@
 	)
 	(fp_poly
 		(pts
+			(xy 1.5109 0.3002)
+			(xy 1.5109 -0.2998)
+			(xy 1.3399 -0.2998)
+			(xy 1.3399 0.3002)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "28aa0cbc-b9e7-4da1-b6d7-6beff7e2f100")
+	)
+	(fp_poly
+		(pts
 			(xy 1.8509 0.3002)
 			(xy 1.5009 0.3002)
 			(xy 1.5009 -0.2998)
@@ -232,7 +247,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "28aa0cbc-b9e7-4da1-b6d7-6beff7e2f100")
+		(uuid "e2297edc-284e-4fce-a3d6-6be28960b9f0")
+	)
+	(fp_poly
+		(pts
+			(xy -1.5109 -0.3002)
+			(xy -1.5109 0.2998)
+			(xy -1.3399 0.2998)
+			(xy -1.3399 -0.3002)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "033f0cb1-1cf9-4b06-a0e6-ae2539ed5682")
 	)
 	(fp_poly
 		(pts
@@ -247,7 +277,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "e2297edc-284e-4fce-a3d6-6be28960b9f0")
+		(uuid "bf530f72-3eef-476c-95d0-e5a42961d4f4")
 	)
 	(fp_line
 		(start -2.3 -1.176)
@@ -257,7 +287,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "033f0cb1-1cf9-4b06-a0e6-ae2539ed5682")
+		(uuid "4b5c854d-f687-48d4-affa-06ac22e80c80")
 	)
 	(fp_line
 		(start 2.3 -1.176)
@@ -267,7 +297,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "bf530f72-3eef-476c-95d0-e5a42961d4f4")
+		(uuid "738b3785-cd12-465d-86f3-4a3532d39e8d")
 	)
 	(fp_line
 		(start 2.3 1.176)
@@ -277,7 +307,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "4b5c854d-f687-48d4-affa-06ac22e80c80")
+		(uuid "bc75ab27-2402-449a-aeeb-d5d88907ed57")
 	)
 	(fp_line
 		(start -2.3 1.176)
@@ -287,21 +317,21 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "738b3785-cd12-465d-86f3-4a3532d39e8d")
+		(uuid "4194404c-fa21-4f89-b75b-64e3dfb3ebcd")
 	)
 	(pad "1" smd rect
 		(at -1.6101 0 180)
 		(size 0.88 0.96)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "bc75ab27-2402-449a-aeeb-d5d88907ed57")
+		(uuid "3dd97d62-c7ce-4407-9362-90d5a8d80fdf")
 	)
 	(pad "2" smd rect
 		(at 1.6101 0 180)
 		(size 0.88 0.96)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "4194404c-fa21-4f89-b75b-64e3dfb3ebcd")
+		(uuid "8cfebb39-7514-454f-93d0-ccd64ee9b7f5")
 	)
 	(model "${GS_LIB}/GS.3dshapes/BAT46W.step"
 		(offset

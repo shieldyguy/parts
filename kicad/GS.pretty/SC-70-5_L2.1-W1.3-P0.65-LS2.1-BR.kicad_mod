@@ -174,6 +174,21 @@
 	)
 	(fp_poly
 		(pts
+			(xy 0.615 0.7625)
+			(xy 0.615 0.5375)
+			(xy 0.7 0.5375)
+			(xy 0.7 0.7625)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "35f047a5-15ef-448d-a081-2528e8bc335d")
+	)
+	(fp_poly
+		(pts
 			(xy 0.69 0.7625)
 			(xy 0.69 0.5375)
 			(xy 1.05 0.5375)
@@ -185,7 +200,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "35f047a5-15ef-448d-a081-2528e8bc335d")
+		(uuid "ec38cdce-b90c-43a0-b663-cc275608c940")
+	)
+	(fp_poly
+		(pts
+			(xy 0.615 0.1125)
+			(xy 0.615 -0.1124)
+			(xy 0.7 -0.1124)
+			(xy 0.7 0.1125)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "71909c7e-79ef-46a7-93d0-dc215cf79f58")
 	)
 	(fp_poly
 		(pts
@@ -200,7 +230,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "ec38cdce-b90c-43a0-b663-cc275608c940")
+		(uuid "97c39b50-3145-4537-929b-5f202d386e0d")
+	)
+	(fp_poly
+		(pts
+			(xy 0.615 -0.5374)
+			(xy 0.615 -0.7624)
+			(xy 0.7 -0.7624)
+			(xy 0.7 -0.5374)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "2966b2c5-f588-4340-8e05-9754c05c46e5")
 	)
 	(fp_poly
 		(pts
@@ -215,7 +260,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "71909c7e-79ef-46a7-93d0-dc215cf79f58")
+		(uuid "b9aa2dd5-0e69-450d-8128-10caca44e166")
+	)
+	(fp_poly
+		(pts
+			(xy -0.7 -0.5374)
+			(xy -0.7 -0.7624)
+			(xy -0.615 -0.7624)
+			(xy -0.615 -0.5374)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "1d73fce2-9591-496b-9186-59acc1820c00")
 	)
 	(fp_poly
 		(pts
@@ -230,7 +290,22 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "97c39b50-3145-4537-929b-5f202d386e0d")
+		(uuid "f74b5aca-7f1c-4053-889d-3e5dd735e874")
+	)
+	(fp_poly
+		(pts
+			(xy -0.7 0.7625)
+			(xy -0.7 0.5375)
+			(xy -0.615 0.5375)
+			(xy -0.615 0.7625)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "ecedf474-2769-4634-b1b9-cc7eb805b8d3")
 	)
 	(fp_poly
 		(pts
@@ -245,7 +320,7 @@
 		)
 		(fill solid)
 		(layer "F.Fab")
-		(uuid "2966b2c5-f588-4340-8e05-9754c05c46e5")
+		(uuid "69499907-8330-478c-8329-ad41bc9c1ffe")
 	)
 	(fp_line
 		(start -1.55 -1.4)
@@ -255,7 +330,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "b9aa2dd5-0e69-450d-8128-10caca44e166")
+		(uuid "a7e614f4-4676-4217-8c5d-5ed73f4fb5d5")
 	)
 	(fp_line
 		(start 1.55 -1.4)
@@ -265,7 +340,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "1d73fce2-9591-496b-9186-59acc1820c00")
+		(uuid "ea556a4a-b76d-4024-84f6-345b1f760c8a")
 	)
 	(fp_line
 		(start 1.55 1.4)
@@ -275,7 +350,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "f74b5aca-7f1c-4053-889d-3e5dd735e874")
+		(uuid "66b57aa9-6d27-4d7f-b341-ea2c9aa79416")
 	)
 	(fp_line
 		(start -1.55 1.4)
@@ -285,42 +360,42 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "ecedf474-2769-4634-b1b9-cc7eb805b8d3")
+		(uuid "c5cf9872-f745-49fd-8d5b-fa1673d51763")
 	)
 	(pad "5" smd rect
 		(at -1.1001 0.65 90)
 		(size 0.4 0.9)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "69499907-8330-478c-8329-ad41bc9c1ffe")
+		(uuid "7e5a4b88-5cdc-4ded-85cb-fff87a891acb")
 	)
 	(pad "4" smd rect
 		(at -1.1001 -0.6499 90)
 		(size 0.4 0.9)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "a7e614f4-4676-4217-8c5d-5ed73f4fb5d5")
+		(uuid "3e8234fe-9056-4596-817f-fefae97a7e7d")
 	)
 	(pad "3" smd rect
 		(at 1.1001 -0.6499 90)
 		(size 0.4 0.9)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "ea556a4a-b76d-4024-84f6-345b1f760c8a")
+		(uuid "84c842de-8726-4a1a-b384-5b5ad62f11e9")
 	)
 	(pad "2" smd rect
 		(at 1.1001 0.0001 90)
 		(size 0.4 0.9)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "66b57aa9-6d27-4d7f-b341-ea2c9aa79416")
+		(uuid "dd6ab390-37f8-48f9-9241-153a5c97b1a9")
 	)
 	(pad "1" smd rect
 		(at 1.1001 0.65 90)
 		(size 0.4 0.9)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
-		(uuid "c5cf9872-f745-49fd-8d5b-fa1673d51763")
+		(uuid "ce0aa0b8-59fd-4a86-b686-85e081ec4851")
 	)
 	(model "${GS_LIB}/GS.3dshapes/SN74LV1T34DCKR.step"
 		(offset
