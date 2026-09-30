@@ -1,0 +1,441 @@
+{
+ "lcsc_id": "C2128",
+ "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+ "mpn": "1N4148WS",
+ "description": "Switching Diode. 1.25V@150mA 100V 150mA 1uA@75V 200mW 2A 4ns Independent SOD-323 Switching Diodes ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2128",
+ "jlcpcb_basic_part": true,
+ "package": "SOD-323_L1.8-W1.3-LS2.5-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "Switching Diode",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   },
+   {
+    "number": "1",
+    "name": "K",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -5.0,
+      6.0
+     ],
+     [
+      -5.0,
+      -6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -6.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      6.0
+     ],
+     [
+      5.0,
+      -6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOD-323_L1.8-W1.3-LS2.5-RD",
+  "pads": [
+   {
+    "number": "1",
+    "x": -4.6159999999999854,
+    "y": 0.0,
+    "width": 3.937,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 4.6159999999999854,
+    "y": 0.0,
+    "width": 3.937,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 3.5482999999999265,
+    "y1": 2.859400000000278,
+    "x2": 3.5482999999999265,
+    "y2": 2.0476000000003296,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 3.5482999999999265,
+    "y1": -2.858600000000024,
+    "x2": 3.5482999999999265,
+    "y2": -2.086399999999685,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.3512000000000626,
+    "y1": -2.858600000000024,
+    "x2": 3.5482999999999265,
+    "y2": -2.858600000000024,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -3.3512000000000626,
+    "y1": 2.859400000000278,
+    "x2": 3.5482999999999265,
+    "y2": 2.859400000000278,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -1.7588000000000648,
+    "y1": -2.858600000000024,
+    "x2": -1.7588000000000648,
+    "y2": 2.859400000000278,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -4.822999999999865,
+    "cy": 2.5599999999999454,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      4.263899999999921,
+      -2.086199999999735
+     ],
+     [
+      4.263899999999921,
+      2.008299999999963
+     ],
+     [
+      3.649699999999939,
+      2.008299999999963
+     ],
+     [
+      3.649699999999939,
+      -2.086199999999735
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      5.177200000000084,
+      -0.35379999999986467
+     ],
+     [
+      5.177200000000084,
+      0.2602999999999156
+     ],
+     [
+      2.7204000000001543,
+      0.2602999999999156
+     ],
+     [
+      2.7204000000001543,
+      -0.35379999999986467
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.822799999999916,
+      -0.2750999999998385
+     ],
+     [
+      -4.822799999999916,
+      0.33910000000014406
+     ],
+     [
+      -2.3658000000000357,
+      0.33910000000014406
+     ],
+     [
+      -2.3658000000000357,
+      -0.2750999999998385
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.4450000000001637,
+      -2.5585000000000946
+     ],
+     [
+      3.4450000000001637,
+      2.5595000000002983
+     ],
+     [
+      -3.247899999999845,
+      2.5595000000002983
+     ],
+     [
+      -3.247899999999845,
+      -2.5585000000000946
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.0511999999998807,
+      3.159599999999955
+     ],
+     [
+      -3.0511999999998807,
+      1.772200000000339
+     ],
+     [
+      -4.251099999999951,
+      1.772200000000339
+     ],
+     [
+      -4.251099999999951,
+      3.159599999999955
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.0511999999998807,
+      -3.1586999999999534
+     ],
+     [
+      -3.0511999999998807,
+      -1.7711999999996806
+     ],
+     [
+      -4.251099999999951,
+      -1.7711999999996806
+     ],
+     [
+      -4.251099999999951,
+      -3.1586999999999534
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.208599999999933,
+      -0.6290999999996529
+     ],
+     [
+      -3.208599999999933,
+      0.6307999999999083
+     ],
+     [
+      -3.6808999999998377,
+      0.6307999999999083
+     ],
+     [
+      -3.6808999999998377,
+      -0.6290999999996529
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -3.6417999999998756,
+      -0.6290999999996529
+     ],
+     [
+      -3.6417999999998756,
+      0.6307999999999083
+     ],
+     [
+      -4.822799999999916,
+      0.6307999999999083
+     ],
+     [
+      -4.822799999999916,
+      -0.6290999999996529
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.8780000000001564,
+      -0.6290999999996529
+     ],
+     [
+      3.8780000000001564,
+      0.6307999999999083
+     ],
+     [
+      3.4056000000000495,
+      0.6307999999999083
+     ],
+     [
+      3.4056000000000495,
+      -0.6290999999996529
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      5.019999999999982,
+      -0.6290999999996529
+     ],
+     [
+      5.019999999999982,
+      0.6307999999999083
+     ],
+     [
+      3.838600000000042,
+      0.6307999999999083
+     ],
+     [
+      3.838600000000042,
+      -0.6290999999996529
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/7459fe65e23146c0a8d836e46a0add72",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/1N4148WS/model/1N4148WS.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -0.00011430000005807628,
+   "z": 1.6940658945086007e-16
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": -0.00011430000005790975
+  },
+  "width": 2.6499947,
+  "height": 1.2999974,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2128",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Voltage - Forward(Vf@If)": "1.25V@150mA",
+  "Non-Repetitive Peak Forward Surge Current": "2A",
+  "Voltage - DC Reverse(Vr)": "100V",
+  "Operating Junction Temperature Range": "-",
+  "Reverse Recovery Time (trr)": "4ns",
+  "Diode Configuration": "Standalone",
+  "Current - Rectified": "150mA",
+  "Pd - Power Dissipation": "200mW",
+  "Reverse Leakage Current (Ir)": "1uA@75V"
+ },
+ "ratings": {
+  "power": "200mW"
+ }
+}

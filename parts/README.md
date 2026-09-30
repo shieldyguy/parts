@@ -14,6 +14,15 @@ netlist. Slashes and spaces become underscores in the directory name;
         model/NE556DR.step (not in git; `parts get --refresh` brings it back)
         export/            EDA library files from part.json (`parts export`)
 
+A part JLC does not carry is filed quarantined (9/30): `parts adopt
+SHEET.kicad_sch REF [--name MPN] [--step FILE]` takes the symbol from the
+sheet's own lib_symbols entry and the footprint from the .kicad_mod beside
+it (sch.part_adopt), writes the same part.json, and marks
+`_filed.quarantine`: no datasheet, no envelope, no STEP until a person
+clears it. `parts find` prints such a part as QUARANTINED. The Ryco relay
+(A102CS12VDC) and the Deutsch DT15-12PA came in this way from the Altium
+import; everything with an LCSC id goes through `parts get`.
+
 `parts` is the only thing that talks to JLC, and since 8/30 filing is
 EDA-neutral: `parts get C7427` runs lcsc-part (fetch, parse, pcbparts.dev
 enrichment, STEP, seat), files the part.json and STEP it wrote, and draws
