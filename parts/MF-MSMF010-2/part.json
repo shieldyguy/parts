@@ -1,0 +1,452 @@
+{
+ "lcsc_id": "C12430",
+ "manufacturer": "BOURNS",
+ "mpn": "MF-MSMF010-2",
+ "description": "Resettable Fuses. -40C~+85C 100mA 15ohm 3.2mm 300mA 40A 5.4mm 60V 700mohm 1812 Resettable Fuses ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C12430",
+ "jlcpcb_basic_part": false,
+ "package": "F1812",
+ "ref_des": "F",
+ "component_type": "Fuses",
+ "category": "Resettable Fuses",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -35.0,
+    "y": 5.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 35.0,
+    "y": 5.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -15.0,
+      5.0
+     ],
+     [
+      -10.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      5.0
+     ],
+     [
+      15.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "F1812",
+  "pads": [
+   {
+    "number": "2",
+    "x": 7.2970000000000255,
+    "y": 0.0,
+    "width": 5.5381,
+    "height": 13.7764,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -7.2970000000000255,
+    "y": 0.0,
+    "width": 5.5381,
+    "height": 13.7764,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -11.0,
+    "y1": -7.077800000000025,
+    "x2": -11.0,
+    "y2": 6.922199999999975,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 11.0,
+    "y1": -7.0,
+    "x2": 11.0,
+    "y2": 7.0,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -5.0,
+    "y1": 8.0,
+    "x2": -10.0,
+    "y2": 8.0,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.0,
+    "y1": 8.0,
+    "x2": 10.0,
+    "y2": 8.0,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.0,
+    "y1": -8.0,
+    "x2": -4.86200000000008,
+    "y2": -8.0,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.0,
+    "y1": -8.0,
+    "x2": 5.0,
+    "y2": -8.0,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 0.0,
+    "start_y": 0.0,
+    "end_x": 0.0,
+    "end_y": 2.5,
+    "radius": 1.25,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.5984
+   },
+   {
+    "start_x": 0.0,
+    "start_y": 0.0,
+    "end_x": 0.0,
+    "end_y": -2.5,
+    "radius": 1.25,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.5984
+   }
+  ],
+  "circles": [
+   {
+    "cx": -8.95699999999988,
+    "cy": 6.378000000000156,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -8.956700000000183,
+      6.378000000000156
+     ],
+     [
+      -8.956700000000183,
+      -6.378000000000156
+     ],
+     [
+      -6.003900000000158,
+      -6.378000000000156
+     ],
+     [
+      -6.003900000000158,
+      6.378000000000156
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.956700000000183,
+      6.378000000000156
+     ],
+     [
+      8.956700000000183,
+      -6.378000000000156
+     ],
+     [
+      6.003900000000158,
+      -6.378000000000156
+     ],
+     [
+      6.003900000000158,
+      6.378000000000156
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.956700000000183,
+      6.378000000000156
+     ],
+     [
+      -8.956700000000183,
+      -6.378000000000156
+     ],
+     [
+      8.956700000000183,
+      -6.378000000000156
+     ],
+     [
+      8.956700000000183,
+      6.378000000000156
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      4.527599999999893,
+      6.494499999999789
+     ],
+     [
+      4.527599999999893,
+      2.735700000000179
+     ],
+     [
+      4.921299999999974,
+      2.3420000000000982
+     ],
+     [
+      6.016799999999876,
+      2.3420000000000982
+     ],
+     [
+      6.410499999999956,
+      1.9483000000000175
+     ],
+     [
+      6.410499999999956,
+      -1.9483000000000175
+     ],
+     [
+      6.016799999999876,
+      -2.3420000000000982
+     ],
+     [
+      4.921299999999974,
+      -2.3420000000000982
+     ],
+     [
+      4.527599999999893,
+      -2.735700000000179
+     ],
+     [
+      4.527599999999893,
+      -6.494499999999789
+     ],
+     [
+      4.921299999999974,
+      -6.88819999999987
+     ],
+     [
+      9.671899999999823,
+      -6.88819999999987
+     ],
+     [
+      10.065599999999904,
+      -6.494499999999789
+     ],
+     [
+      10.065599999999904,
+      6.494499999999789
+     ],
+     [
+      9.671899999999823,
+      6.88819999999987
+     ],
+     [
+      4.921299999999974,
+      6.88819999999987
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.527599999999893,
+      6.494499999999789
+     ],
+     [
+      -4.527599999999893,
+      2.735700000000179
+     ],
+     [
+      -4.921299999999974,
+      2.3420000000000982
+     ],
+     [
+      -6.016799999999876,
+      2.3420000000000982
+     ],
+     [
+      -6.410499999999956,
+      1.9483000000000175
+     ],
+     [
+      -6.410499999999956,
+      -1.9483000000000175
+     ],
+     [
+      -6.016799999999876,
+      -2.3420000000000982
+     ],
+     [
+      -4.921299999999974,
+      -2.3420000000000982
+     ],
+     [
+      -4.527599999999893,
+      -2.735700000000179
+     ],
+     [
+      -4.527599999999893,
+      -6.494499999999789
+     ],
+     [
+      -4.921299999999974,
+      -6.88819999999987
+     ],
+     [
+      -9.671899999999823,
+      -6.88819999999987
+     ],
+     [
+      -10.065599999999904,
+      -6.494499999999789
+     ],
+     [
+      -10.065599999999904,
+      6.494499999999789
+     ],
+     [
+      -9.671899999999823,
+      6.88819999999987
+     ],
+     [
+      -4.921299999999974,
+      6.88819999999987
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/f8be6105a8d64dcca382e4bf731dc2b6",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/MF-MSMF010-2/model/MF-MSMF010-2.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 1.2699999968335263e-05,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 1.2699999967891173e-05,
+   "y": 0.0
+  },
+  "width": 4.499991,
+  "height": 3.1999936,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C12430",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Voltage - Max": "60V",
+  "Power Dissipation": "800mW",
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "Time to Trip(Max)": "1.5s",
+  "Length": "5.4mm",
+  "Resistance - Initial (Ri) (Min)": "700m\u03a9",
+  "Trip Current": "300mA",
+  "Pitch": "-",
+  "Hold Current": "100mA",
+  "Height": "1.1mm",
+  "Current - Max": "40A",
+  "Width": "3.2mm",
+  "Resistance - Post Trip (R1) (Max)": "15\u03a9"
+ },
+ "ratings": {}
+}
