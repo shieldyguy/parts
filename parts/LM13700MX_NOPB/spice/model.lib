@@ -1,0 +1,35 @@
+* LM13700: one amplifier with its linearizing diodes and Darlington buffer, from
+* the datasheet's equivalent circuit on generic IC transistors. Copied from
+* legs sim/ota13700d.lib (design/2026-09-19-legs), where comp_13700_*.txt and
+* diode_lin.txt check it; the Wilson mirrors are what set the headroom on 3.3 V.
+* Left out: the halves' mismatch, noise, the output's gm roll-off beyond the
+* transistors' own capacitances.
+.subckt OTA13700D ABC INP INN OUT VP VN BIN BOUT DB
+* amplifier bias: NPN Wilson, ABC sits two Vbe above V-
+Q1 ABC M1 VN QN
+Q2 M1 M1 VN QN
+Q3 TAIL ABC M1 QN
+* input pair
+Q4 CA INN TAIL QN
+Q5 CB INP TAIL QN
+* linearizing diodes: common anode DB, emitters on the inputs
+QD1 DB DB INP QN
+QD2 DB DB INN QN
+* PNP Wilson, IN+ side, sources into OUT
+Q6 CB M2 VP QP
+Q7 M2 M2 VP QP
+Q8 OUT CB M2 QP
+* PNP Wilson, IN- side, into the lower mirror
+Q9 CA M3 VP QP
+Q10 M3 M3 VP QP
+Q11 DN CA M3 QP
+* NPN Wilson, sinks from OUT
+Q12 DN M4 VN QN
+Q13 M4 M4 VN QN
+Q14 OUT DN M4 QN
+* Darlington buffer, collectors on V+; needs an external pulldown
+Q15 VP BIN BM QN
+Q16 VP BM BOUT QN
+.model QN NPN(IS=5e-16 BF=500 VAF=80 RB=100 CJE=0.5p CJC=0.4p CJS=1p TF=0.35n)
+.model QP PNP(IS=5e-16 BF=40 VAF=40 RB=200 CJE=0.5p CJC=1p TF=20n)
+.ends
