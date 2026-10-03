@@ -358,8 +358,8 @@
    "z": 0.0
   },
   "offset": {
-   "x": -0.0040000000000000036,
-   "y": 0.9059479034074682,
+   "x": 0.0,
+   "y": 0.0,
    "z": 1.000006
   },
   "bbox_center": {
@@ -369,7 +369,7 @@
   "width": 12.999974,
   "height": 10.994136,
   "seated": true,
-  "seat_note": "AUTO-FLAG: vertex-filtered bbox 13.008x10.812 mm disagrees with EasyEDA's declared 13.000x10.994 mm by 0.182 mm (tolerance 0.1). Offset is the best automatic guess."
+  "seat_note": "10/3: the 8/31 hand seat of MT-0-102-A101-M200-RS, whose STEP is this one byte for byte (md5 b33b8906): the automatic seat's -0.906 mm y skew came from the spline-modelled lever; pins at x +-4.7/0, y 0 on the pads with no XY correction"
  },
  "_filed": {
   "from": "C1788493",
@@ -391,5 +391,22 @@
  },
  "ratings": {
   "current": "5A"
+ },
+ "panel": {
+  "feature": "lever",
+  "at": [
+   0,
+   0
+  ],
+  "from": "YF MT-0-103-A101-M200-RS drawing SM00229ZNR (datasheet.pdf p.2), side and bottom views: the M6 bushing's axis, the lever's pivot, over pin 2; pins 1 and 3 4.7 either side",
+  "moved_by": [
+   0.0,
+   0.0
+  ],
+  "pad": [
+   "1",
+   -4.7,
+   0.0
+  ]
  }
 }

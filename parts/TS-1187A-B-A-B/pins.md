@@ -4,6 +4,7 @@
 - package: SMD-4P 5.1 x 5.1 mm. Terminals A (top left), B (top right), C (bottom left), D (bottom right) in the top view; the filed symbol numbers them 1 A, 2 B, 3 C, 4 D.
 - supply pin: none
 - extracted: 2026-08-30
+- footprint origin: the button's centre (10/3, `parts origin`, no shift), from the top view and P.C.B LAYOUT: the 2.0 mm keystake on the 5.1 mm body's centrelines, the four pads symmetric about them.
 
 Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
 

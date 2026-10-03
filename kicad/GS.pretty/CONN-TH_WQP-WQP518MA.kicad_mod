@@ -6,7 +6,7 @@
 	(descr "CONN-TH_WQP-WQP518MA")
 	(tags "")
 	(property "Reference" "REF**"
-		(at 0 -7.98 0)
+		(at 0 -7.2 0)
 		(layer "F.SilkS")
 		(uuid "87324839-1609-4b40-9bcc-85ee66040764")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "WQP-WQP518MA"
-		(at 0 7.45 0)
+		(at 0 8.23 0)
 		(layer "F.Fab")
 		(uuid "c0f05b16-1aec-40a5-b222-e29d4a731ce6")
 		(effects
@@ -55,8 +55,8 @@
 	)
 	(attr through_hole)
 	(fp_line
-		(start 4.5 -6.78)
-		(end 4.5 3.72)
+		(start 4.5 -6)
+		(end 4.5 4.5)
 		(stroke
 			(width 0.254)
 			(type solid)
@@ -65,8 +65,8 @@
 		(uuid "408d1c65-50f5-4be8-af79-b17ab4705267")
 	)
 	(fp_line
-		(start -4.5 -6.78)
-		(end 4.5 -6.78)
+		(start -4.5 -6)
+		(end 4.5 -6)
 		(stroke
 			(width 0.254)
 			(type solid)
@@ -75,8 +75,8 @@
 		(uuid "5b5eb57e-b585-40b8-8065-ae5b12d6f7e3")
 	)
 	(fp_line
-		(start -4.5 3.72)
-		(end -4.5 -6.78)
+		(start -4.5 4.5)
+		(end -4.5 -6)
 		(stroke
 			(width 0.254)
 			(type solid)
@@ -85,8 +85,8 @@
 		(uuid "f4976ad0-d321-4954-8c3a-8d0b0ddb64e8")
 	)
 	(fp_line
-		(start 4.5 3.72)
-		(end -4.5 3.72)
+		(start 4.5 4.5)
+		(end -4.5 4.5)
 		(stroke
 			(width 0.254)
 			(type solid)
@@ -95,8 +95,8 @@
 		(uuid "21da7430-f87e-4de7-88d9-73eb531a921a")
 	)
 	(fp_circle
-		(center 4.5 5.85)
-		(end 4.53 5.85)
+		(center 4.5 6.63)
+		(end 4.53 6.63)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -107,10 +107,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -0.4 5.55)
-			(xy 0.4 5.55)
-			(xy 0.4 5.85)
-			(xy -0.4 5.85)
+			(xy -0.4 6.33)
+			(xy 0.4 6.33)
+			(xy 0.4 6.63)
+			(xy -0.4 6.63)
 		)
 		(stroke
 			(width 0)
@@ -122,10 +122,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -0.4 2.45)
-			(xy 0.4 2.45)
-			(xy 0.4 2.75)
-			(xy -0.4 2.75)
+			(xy -0.4 3.23)
+			(xy 0.4 3.23)
+			(xy 0.4 3.53)
+			(xy -0.4 3.53)
 		)
 		(stroke
 			(width 0)
@@ -137,10 +137,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -0.4 -5.85)
-			(xy 0.4 -5.85)
-			(xy 0.4 -5.55)
-			(xy -0.4 -5.55)
+			(xy -0.4 -5.07)
+			(xy 0.4 -5.07)
+			(xy 0.4 -4.77)
+			(xy -0.4 -4.77)
 		)
 		(stroke
 			(width 0)
@@ -152,10 +152,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -0.4 5.85)
-			(xy 0.4 5.85)
-			(xy 0.4 3.7)
-			(xy -0.4 3.7)
+			(xy -0.4 6.63)
+			(xy 0.4 6.63)
+			(xy 0.4 4.48)
+			(xy -0.4 4.48)
 		)
 		(stroke
 			(width 0.1)
@@ -167,10 +167,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -4.5 3.72)
-			(xy -4.5 -6.78)
-			(xy 4.5 -6.78)
-			(xy 4.5 3.72)
+			(xy -4.5 4.5)
+			(xy -4.5 -6)
+			(xy 4.5 -6)
+			(xy 4.5 4.5)
 		)
 		(stroke
 			(width 0)
@@ -182,17 +182,17 @@
 	)
 	(fp_poly
 		(pts
-			(xy -4.5263 3.5989)
-			(xy -4.5263 -6.5992)
-			(xy 4.3993 -6.7262)
-			(xy 4.5263 3.5989)
-			(xy -3.5941 3.7259)
-			(xy -4.0996 3.7259)
-			(xy -3.5941 3.4719)
-			(xy 4.2723 3.4719)
-			(xy 4.2723 -6.4722)
-			(xy -4.2723 -6.4722)
-			(xy -4.2723 3.5989)
+			(xy -4.5263 4.3789)
+			(xy -4.5263 -5.8192)
+			(xy 4.3993 -5.9462)
+			(xy 4.5263 4.3789)
+			(xy -3.5941 4.5059)
+			(xy -4.0996 4.5059)
+			(xy -3.5941 4.2519)
+			(xy 4.2723 4.2519)
+			(xy 4.2723 -5.6922)
+			(xy -4.2723 -5.6922)
+			(xy -4.2723 4.3789)
 		)
 		(stroke
 			(width 0)
@@ -203,8 +203,8 @@
 		(uuid "d8c58201-439c-475b-9323-53fd94ff8a7e")
 	)
 	(fp_line
-		(start -4.75 -7.03)
-		(end 4.75 -7.03)
+		(start -4.75 -6.25)
+		(end 4.75 -6.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -213,8 +213,8 @@
 		(uuid "9d5d89c1-42ad-4add-aed3-6608d966b8f8")
 	)
 	(fp_line
-		(start 4.75 -7.03)
-		(end 4.75 6.5)
+		(start 4.75 -6.25)
+		(end 4.75 7.28)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -223,8 +223,8 @@
 		(uuid "ccdd3c5d-41c7-47a1-942a-0550f8b155f0")
 	)
 	(fp_line
-		(start 4.75 6.5)
-		(end -4.75 6.5)
+		(start 4.75 7.28)
+		(end -4.75 7.28)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -233,8 +233,8 @@
 		(uuid "568f83c0-469e-4a35-9623-9966b3703804")
 	)
 	(fp_line
-		(start -4.75 6.5)
-		(end -4.75 -7.03)
+		(start -4.75 7.28)
+		(end -4.75 -6.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -243,7 +243,7 @@
 		(uuid "52bce969-7699-4dd3-b647-6c952e846065")
 	)
 	(pad "3" thru_hole oval
-		(at 0 -5.7)
+		(at 0 -4.92)
 		(size 2 1)
 		(drill oval 0.5 1.5)
 		(layers "*.Cu" "*.Mask")
@@ -251,7 +251,7 @@
 		(uuid "4942265c-cf02-427b-a9a0-4959716ec34f")
 	)
 	(pad "2" thru_hole oval
-		(at 0 2.5999)
+		(at 0 3.3799)
 		(size 2 1.1)
 		(drill oval 0.6 1.5)
 		(layers "*.Cu" "*.Mask")
@@ -259,7 +259,7 @@
 		(uuid "cfbc0c46-e31d-4493-ad1e-699358f96e2a")
 	)
 	(pad "1" thru_hole oval
-		(at 0 5.7)
+		(at 0 6.48)
 		(size 1.8 1.1)
 		(drill oval 0.6 1.3)
 		(layers "*.Cu" "*.Mask")

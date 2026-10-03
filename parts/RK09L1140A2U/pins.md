@@ -4,6 +4,7 @@
 - package: through-hole, 3 electrical terminals (1, 2, 3) + 2 frame/mounting lug pads (both stamped pin 4)
 - supply pin: none
 - extracted: 2026-09-09
+- footprint origin: the shaft's centre (10/3, `parts origin`), from p.307 outline No.2, the PCB mounting-hole drawing: on the lug line midway between the two lug slots (11.3 mm over), 7.5 mm from the pin row. Pins at y +7.5, lugs at y 0, x +-4.75; the filed silk arc (r 3) is centred on it too.
 
 This exact MPN is a named row in the standard product table (p.306):
 single-gang, Vertical-mount, 平轴 (flat shaft), L1 = 20 mm, no center detent

@@ -12,3 +12,4 @@
 - ratings: 30 V, 500 mA (LCSC listing). Thonk's note: the switch's spring is the
   "normal" for a patch jack; it carries no rating of its own.
 - stock: JLC lists C53058333 at zero (10/3); Thonk, Exploding Shed and Danesi stock it.
+- footprint origin: the bore's centre (10/3, `parts origin`), from the PCB LAYOUT (top view): on the pin line, 6.48 mm from pin 1, 3.38 from pin 2, 4.92 from pin 3; pads at y +6.48, +3.38, -4.92 mm. The filed silk box then runs 6 mm above it and 4.5 below, as the front view draws the body about the bore.
