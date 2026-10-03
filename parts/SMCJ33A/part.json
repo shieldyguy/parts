@@ -1,0 +1,491 @@
+{
+ "lcsc_id": "C42371548",
+ "manufacturer": "hongjiacheng",
+ "mpn": "SMCJ33A",
+ "description": "ESD and Surge Protection (TVS/ESD). -55C~+150C 1 1.5kW@10/1000us 1uA 28.2A 33V 36.7V 53.3V IEC 61000-4-2 TVS Unidirectional SMC(DO-214AB) ESD and Surge Protection (TVS/ESD) ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C42371548",
+ "jlcpcb_basic_part": false,
+ "package": "DO-214AB_L6.9-W5.9-LS7.9-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "ESD and Surge Protection (TVS/ESD)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "-",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "+",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -7.0,
+      -5.0
+     ],
+     [
+      -7.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      7.0
+     ],
+     [
+      -3.0,
+      7.0
+     ],
+     [
+      -3.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      7.0
+     ],
+     [
+      5.0,
+      -7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "DO-214AB_L6.9-W5.9-LS7.9-RD",
+  "pads": [
+   {
+    "number": "1",
+    "x": -14.51299999999992,
+    "y": 0.0,
+    "width": 10.6299,
+    "height": 12.9921,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 14.51299999999992,
+    "y": 0.0,
+    "width": 10.6299,
+    "height": 12.9921,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -8.144999999999982,
+    "y1": -11.914299999999912,
+    "x2": -8.144999999999982,
+    "y2": 11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -2.0,
+    "y1": 0.0,
+    "x2": 2.0,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 2.0,
+    "y1": 2.0,
+    "x2": 2.0,
+    "y2": -2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 2.0,
+    "y1": -2.0,
+    "x2": -2.0,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -2.0,
+    "y1": 0.0,
+    "x2": -2.0,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -2.0,
+    "y1": 2.0,
+    "x2": -2.0,
+    "y2": -2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 4.0,
+    "y1": 0.0,
+    "x2": -4.0,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -15.654300000000148,
+    "y1": -11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": -11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -15.654300000000148,
+    "y1": 11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": 11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 15.654300000000148,
+    "y1": -11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": -7.177999999999884,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 15.654300000000148,
+    "y1": 11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": 7.177999999999884,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -15.55099999999993,
+    "cy": 11.417300000000068,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -15.55099999999993,
+      -5.905499999999847
+     ],
+     [
+      -11.023400000000038,
+      -5.905499999999847
+     ],
+     [
+      -11.023400000000038,
+      5.905499999999847
+     ],
+     [
+      -15.55099999999993,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      11.023499999999785,
+      -5.905499999999847
+     ],
+     [
+      15.551100000000133,
+      -5.905499999999847
+     ],
+     [
+      15.551100000000133,
+      5.905499999999847
+     ],
+     [
+      11.023499999999785,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -13.385800000000017,
+      11.417300000000068
+     ],
+     [
+      -13.385800000000017,
+      -11.417300000000068
+     ],
+     [
+      13.385800000000017,
+      -11.417300000000068
+     ],
+     [
+      13.385800000000017,
+      11.417300000000068
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.354299999999967,
+      12.214199999999892
+     ],
+     [
+      -15.354299999999967,
+      6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      12.214199999999892
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.354299999999967,
+      -12.214199999999892
+     ],
+     [
+      -15.354299999999967,
+      -6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      -6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      -12.214199999999892
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -17.0,
+      -1.0
+     ],
+     [
+      -10.0,
+      -1.0
+     ],
+     [
+      -10.0,
+      1.0
+     ],
+     [
+      -17.0,
+      1.0
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      11.920799999999872,
+      -0.63149999999996
+     ],
+     [
+      18.920799999999872,
+      -0.63149999999996
+     ],
+     [
+      18.920799999999872,
+      1.36850000000004
+     ],
+     [
+      11.920799999999872,
+      1.36850000000004
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      14.5,
+      -4.0
+     ],
+     [
+      16.5,
+      -4.0
+     ],
+     [
+      16.5,
+      5.0
+     ],
+     [
+      14.5,
+      5.0
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/c4333e91907e4192a4ab2279d5eeb0a9",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/SMCJ33A/model/SMCJ33A.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -1.2699999967891173e-05,
+   "y": -1.270000002606686e-05,
+   "z": 1.26
+  },
+  "bbox_center": {
+   "x": -1.2699999967891173e-05,
+   "y": -1.2700000025844815e-05
+  },
+  "width": 7.8999842000000005,
+  "height": 5.8999882,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C42371548",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-55\u2103~+150\u2103",
+  "Type": "TVS",
+  "Peak Pulse Power Dissipation (Ppp)": "1.5kW@10/1000us",
+  "Number of Channels": "1",
+  "level of protection": "IEC 61000-4-2",
+  "Clamping Voltage": "53.3V",
+  "Polarity": "Unidirectional",
+  "Peak Pulse Current (Ipp)": "28.2A",
+  "Voltage - Breakdown": "36.7V",
+  "Reverse Stand-Off Voltage (Vrwm)": "33V",
+  "Reverse Leakage Current (Ir)": "1uA"
+ },
+ "ratings": {}
+}
