@@ -14,8 +14,8 @@
   The drawing's blades are 0.6 x 1.3, 0.6 x 1.5, 0.5 x 1.5 mm. KiCad's own library
   has no PJ366ST footprint (10/3, release, nightly and GitLab master).
 - body shared with the mono WQP518MA; the stereo moves only internals (Chris, 10/3). 9 mm body
-  over the board; bushing 5.5 mm, M6 threaded 4.5 mm; the panel seats on the body top, 9 mm
-  up, and takes a 6 mm hole. QingPu's drawing gives its outline 10 mm wide (the mono's says
+  over the board; bushing 5.5 mm, M6 threaded 4.5 mm; the panel seats 10 mm up, level with an
+  RK09 pot's (Chris, 10/3), and takes a 6 mm hole. QingPu's drawing gives its outline 10 mm wide (the mono's says
   9); the footprint keeps 10.
 - 3D: Chris's PJ301M-12 Thonkiconn v0.2 SIMPLE, no threads; seated by hand from its pins.
 - ratings: none on QingPu's page.
