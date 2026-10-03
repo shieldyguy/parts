@@ -13,7 +13,7 @@
   10 mm), pads renamed 1/2/3 to the drawing; holes 1.22 mm (1), 1.42 (2), 1.43 (3).
   The drawing's blades are 0.6 x 1.3, 0.6 x 1.5, 0.5 x 1.5 mm. KiCad's own library
   has no PJ366ST footprint (10/3, release, nightly and GitLab master).
-- body shared with the mono WQP518MA; the stereo moves only internals (Chris, 10/3). 9 mm tall
+- body shared with the mono WQP518MA; the stereo moves only internals (Chris, 10/3). 9 mm body
   over the board; bushing 5.5 mm, M6 threaded 4.5 mm; the panel seats on the body top, 9 mm
   up, and takes a 6 mm hole. QingPu's drawing gives its outline 10 mm wide (the mono's says
   9); the footprint keeps 10.
