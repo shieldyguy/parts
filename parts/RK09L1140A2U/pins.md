@@ -64,3 +64,4 @@ general/tone-use law and 3B ("V", vol.control) is the law Alps designates
 for volume applications — if a log/audio response is wanted at the volume
 pot, this part number is the wrong law by Alps' own classification and a
 3B-suffixed RK09L1140 variant should be checked for stock instead.
+- footprint: the two frame lugs are both pad 4, one piece of metal: the footprint says duplicate_pad_numbers_are_jumpers yes, so KiCad does not ask for a track between them (10/4).
