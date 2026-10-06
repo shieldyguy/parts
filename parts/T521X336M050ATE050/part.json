@@ -1,0 +1,488 @@
+{
+ "lcsc_id": "C2158776",
+ "manufacturer": "KEMET",
+ "mpn": "T521X336M050ATE050",
+ "description": "Tantalum Capacitors. -55C~+125C 33uF 50V 50mohm@100kHz +/-20% 2917 Tantalum Capacitors ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2158776",
+ "jlcpcb_basic_part": false,
+ "package": "CAP-SMD_L7.3-W4.3-FD",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Tantalum Capacitors",
+ "value": "33uF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": 4.439999999999998,
+    "start_y": 6.899999999999977,
+    "end_x": 4.529999999999973,
+    "end_y": -7.029999999999973,
+    "radius": 10.0,
+    "large_arc": false,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -7.0
+     ],
+     [
+      -2.0,
+      7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -9.0,
+      -5.0
+     ],
+     [
+      -5.0,
+      -5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -7.0,
+      -7.0
+     ],
+     [
+      -7.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "CAP-SMD_L7.3-W4.3-FD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 13.529999999999745,
+    "y": 0.0,
+    "width": 8.6024,
+    "height": 10.2047,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -13.5300000000002,
+    "y": 0.0,
+    "width": 8.6024,
+    "height": 10.2047,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -14.68020000000024,
+    "y1": 8.764599999999973,
+    "x2": 14.660199999999804,
+    "y2": 8.764599999999973,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -8.658700000000408,
+    "y1": -8.764599999999973,
+    "x2": -8.658700000000408,
+    "y2": 8.764599999999973,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -14.68020000000024,
+    "y1": -8.764599999999973,
+    "x2": 14.660199999999804,
+    "y2": -8.764599999999973,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 14.660199999999804,
+    "y1": -8.764599999999973,
+    "x2": 14.660199999999804,
+    "y2": -5.902300000000196,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 14.660199999999804,
+    "y1": 8.764599999999973,
+    "x2": 14.660199999999804,
+    "y2": 5.902300000000196,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -14.380100000000311,
+    "cy": 8.464599999999791,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -13.110400000000027,
+      0.6347999999998137
+     ],
+     [
+      -13.110400000000027,
+      -0.6347999999998137
+     ],
+     [
+      -8.0317,
+      -0.6347999999998137
+     ],
+     [
+      -8.0317,
+      0.6347999999998137
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.09039999999959,
+      0.6347999999998137
+     ],
+     [
+      13.09039999999959,
+      -0.6347999999998137
+     ],
+     [
+      8.011699999999564,
+      -0.6347999999998137
+     ],
+     [
+      8.011699999999564,
+      0.6347999999998137
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -11.205900000000383,
+      -4.232300000000123
+     ],
+     [
+      -11.205900000000383,
+      4.232300000000123
+     ],
+     [
+      -9.936200000000099,
+      4.232300000000123
+     ],
+     [
+      -9.936200000000099,
+      -4.232300000000123
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -14.5,
+      -8.5
+     ],
+     [
+      -12.5,
+      -8.5
+     ],
+     [
+      -12.5,
+      -5.5
+     ],
+     [
+      -14.5,
+      -5.5
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -14.499900000000252,
+      5.277799999999843
+     ],
+     [
+      -12.499900000000252,
+      5.277799999999843
+     ],
+     [
+      -12.499900000000252,
+      8.277799999999843
+     ],
+     [
+      -14.499900000000252,
+      8.277799999999843
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -14.380100000000311,
+      8.464599999999791
+     ],
+     [
+      -14.380100000000311,
+      -8.464599999999791
+     ],
+     [
+      14.360099999999875,
+      -8.464599999999791
+     ],
+     [
+      14.360099999999875,
+      8.464599999999791
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -14.380100000000311,
+      -9.064600000000155
+     ],
+     [
+      -14.380100000000311,
+      -5.702400000000125
+     ],
+     [
+      -16.18010000000004,
+      -5.702400000000125
+     ],
+     [
+      -16.18010000000004,
+      -9.064600000000155
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -14.380100000000311,
+      9.064600000000155
+     ],
+     [
+      -14.380100000000311,
+      5.702400000000125
+     ],
+     [
+      -16.18010000000004,
+      5.702400000000125
+     ],
+     [
+      -16.18010000000004,
+      9.064600000000155
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      9.241899999999987,
+      4.72440000000006
+     ],
+     [
+      9.241899999999987,
+      -4.72440000000006
+     ],
+     [
+      14.359999999999673,
+      -4.72440000000006
+     ],
+     [
+      14.359999999999673,
+      4.72440000000006
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -9.261900000000423,
+      4.72440000000006
+     ],
+     [
+      -9.261900000000423,
+      -4.72440000000006
+     ],
+     [
+      -14.38000000000011,
+      -4.72440000000006
+     ],
+     [
+      -14.38000000000011,
+      4.72440000000006
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/a7253e4667014c2b8171994ff34e6c41",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/T521X336M050ATE050/model/T521X336M050ATE050.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.0025400000000554424,
+   "y": 0.0,
+   "z": 2.2037613190513192
+  },
+  "bbox_center": {
+   "x": -0.0025400000000554424,
+   "y": 0.0
+  },
+  "width": 7.300010800000001,
+  "height": 4.2999914,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2158776",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-55\u2103~+125\u2103",
+  "Equivalent Series Resistance(ESR)": "50m\u03a9@100kHz",
+  "Current - Leakage": "-",
+  "Voltage Rating": "50V",
+  "Tolerance": "\u00b120%",
+  "Capacitance": "33uF",
+  "Ripple Current": "-"
+ },
+ "ratings": {
+  "voltage": "50V",
+  "tolerance": "\u00b120%"
+ }
+}
