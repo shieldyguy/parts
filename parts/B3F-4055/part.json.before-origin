@@ -1,0 +1,658 @@
+{
+ "lcsc_id": "C84931",
+ "manufacturer": "Omron Electronics",
+ "mpn": "B3F-4055",
+ "description": "Tactile Switches. -25C~+70C 1,000,000 cycles 12mm 12mm 2.6N 24V 50mA 7.3mm PC Pin Rectangular Button SPST-NO Through Hole -4P,12x12mm Tactile Switches ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C84931",
+ "jlcpcb_basic_part": false,
+ "package": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+ "ref_des": "KEY",
+ "component_type": "Relays",
+ "category": "Tactile Switches",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "3",
+    "name": "3",
+    "x": 20.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "4",
+    "x": -20.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": -20.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": 20.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 0.0,
+    "cy": 3.0,
+    "radius": 1.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "cx": 0.0,
+    "cy": -3.0,
+    "radius": 1.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "polylines": [
+   {
+    "points": [
+     [
+      -5.0,
+      4.0
+     ],
+     [
+      -1.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      0.0,
+      6.0
+     ],
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      0.0,
+      -10.0
+     ],
+     [
+      0.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      0.0,
+      10.0
+     ],
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      -10.0
+     ],
+     [
+      10.0,
+      -10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      10.0
+     ],
+     [
+      10.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+  "pads": [
+   {
+    "number": "",
+    "x": 0.0,
+    "y": -17.716499999999996,
+    "width": 7.0866,
+    "height": 7.0866,
+    "shape": "circle",
+    "hole_diameter": 7.0866,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "npth",
+    "plated": false,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "",
+    "x": 0.0,
+    "y": 17.716499999999996,
+    "width": 7.0866,
+    "height": 7.0866,
+    "shape": "circle",
+    "hole_diameter": 7.0866,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "npth",
+    "plated": false,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 24.605999999999995,
+    "y": 9.842499999999973,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 5.1182,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -24.605999999999995,
+    "y": 9.842499999999973,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 5.1182,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 24.605999999999995,
+    "y": -9.84250000000003,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 5.1182,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -24.605999999999995,
+    "y": -9.84250000000003,
+    "width": 7.874,
+    "height": 7.874,
+    "shape": "oval",
+    "hole_diameter": 5.1182,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 0.040000000000020464,
+    "y1": 7.863499999999988,
+    "x2": 0.040000000000020464,
+    "y2": 3.926499999999976,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 0.040000000000020464,
+    "y1": 3.926499999999976,
+    "x2": 5.946000000000026,
+    "y2": -1.9784999999999968,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 0.040000000000020464,
+    "y1": -3.947499999999991,
+    "x2": 0.040000000000020464,
+    "y2": -7.884500000000003,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -1.9279999999999973,
+    "y1": -7.884500000000003,
+    "x2": 2.0090000000000146,
+    "y2": -7.884500000000003,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -1.9279999999999973,
+    "y1": 7.863499999999988,
+    "x2": 2.0090000000000146,
+    "y2": 7.863499999999988,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -23.581999999999994,
+    "y1": -14.792599999999993,
+    "x2": -23.581999999999994,
+    "y2": -23.632499999999993,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -23.581999999999994,
+    "y1": -23.632499999999993,
+    "x2": 23.662000000000035,
+    "y2": -23.632499999999993,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 23.662000000000035,
+    "y1": -23.632499999999993,
+    "x2": 23.662000000000035,
+    "y2": -14.644400000000019,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 23.662000000000035,
+    "y1": -4.830100000000016,
+    "x2": 23.662000000000035,
+    "y2": 4.897299999999973,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 23.662000000000035,
+    "y1": 14.687099999999987,
+    "x2": 23.662000000000035,
+    "y2": 23.611499999999978,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 23.662000000000035,
+    "y1": 23.611499999999978,
+    "x2": -23.581999999999994,
+    "y2": 23.611499999999978,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -23.581999999999994,
+    "y1": 23.611499999999978,
+    "x2": -23.581999999999994,
+    "y2": 14.690600000000018,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -23.581999999999994,
+    "y1": -4.9587999999999965,
+    "x2": -23.581999999999994,
+    "y2": 5.0674999999999955,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -27.755899999999997,
+    "cy": 23.62149999999997,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 0.0,
+    "cy": 17.716499999999996,
+    "radius": 1.575,
+    "layer": "assembly",
+    "line_width": 3.1496
+   },
+   {
+    "cx": 0.0,
+    "cy": -17.716499999999996,
+    "radius": 1.575,
+    "layer": "assembly",
+    "line_width": 3.1496
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      27.755600000000015,
+      11.810200000000009
+     ],
+     [
+      27.755700000000047,
+      7.873199999999997
+     ],
+     [
+      23.543200000000013,
+      7.873299999999972
+     ],
+     [
+      23.543200000000013,
+      11.810200000000009
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      27.755800000000022,
+      -7.874599999999987
+     ],
+     [
+      27.755800000000022,
+      -11.811500000000024
+     ],
+     [
+      23.543300000000045,
+      -11.811500000000024
+     ],
+     [
+      23.543300000000045,
+      -7.874599999999987
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -27.75559999999996,
+      7.87360000000001
+     ],
+     [
+      -27.75559999999996,
+      11.81049999999999
+     ],
+     [
+      -23.54309999999998,
+      11.81049999999999
+     ],
+     [
+      -23.54309999999998,
+      7.87360000000001
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -27.755799999999965,
+      -11.811500000000024
+     ],
+     [
+      -27.755799999999965,
+      -7.874500000000012
+     ],
+     [
+      -23.543299999999988,
+      -7.874500000000012
+     ],
+     [
+      -23.543299999999988,
+      -11.811500000000024
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      25.5908,
+      -11.811800000000005
+     ],
+     [
+      25.5908,
+      -7.874799999999993
+     ],
+     [
+      23.622299999999996,
+      -7.874799999999993
+     ],
+     [
+      23.622299999999996,
+      -11.811800000000005
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      25.5908,
+      7.873199999999997
+     ],
+     [
+      25.5908,
+      11.810200000000009
+     ],
+     [
+      23.622299999999996,
+      11.810200000000009
+     ],
+     [
+      23.622299999999996,
+      7.873199999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -23.622500000000002,
+      7.873499999999979
+     ],
+     [
+      -23.622500000000002,
+      11.81049999999999
+     ],
+     [
+      -25.59099999999995,
+      11.81049999999999
+     ],
+     [
+      -25.59099999999995,
+      7.873499999999979
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -23.622500000000002,
+      -11.811500000000024
+     ],
+     [
+      -23.622500000000002,
+      -7.874500000000012
+     ],
+     [
+      -25.59099999999995,
+      -7.874500000000012
+     ],
+     [
+      -25.59099999999995,
+      -11.811500000000024
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -23.621999999999957,
+      23.62149999999997
+     ],
+     [
+      -23.621999999999957,
+      -23.622500000000002
+     ],
+     [
+      23.622000000000014,
+      -23.622500000000002
+     ],
+     [
+      23.622000000000014,
+      23.62149999999997
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/ca13360db5d54550a11550852a0f41e8",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/B3F-4055/model/B3F-4055.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -1.2699999996979017e-05,
+   "y": 0.003624200000003963,
+   "z": 0.21967357738843996
+  },
+  "bbox_center": {
+   "x": -1.2699999996979017e-05,
+   "y": 0.003124200000002908
+  },
+  "width": 14.090341819259999,
+  "height": 11.999976,
+  "seated": true,
+  "seat_note": "AUTO-FLAG: vertex-filtered bbox 13.962x12.001 mm disagrees with EasyEDA's declared 14.090x12.000 mm by 0.128 mm (tolerance 0.1). Offset is the best automatic guess."
+ },
+ "_filed": {
+  "from": "C84931",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-25\u2103~+70\u2103",
+  "Contact Current": "50mA",
+  "Operating Force": "2.6N",
+  "Length": "12mm",
+  "Termination Style": "PC Pin",
+  "Voltage Rating": "24V",
+  "Life": "1 million cycles",
+  "Actuator Style": "Rectangular Button",
+  "Circuit": "SPST-NO",
+  "Switch Height": "7.3mm",
+  "Mounting Type": "Through Hole",
+  "With Lamp": "-",
+  "Width": "12mm"
+ },
+ "ratings": {
+  "voltage": "24V"
+ }
+}
