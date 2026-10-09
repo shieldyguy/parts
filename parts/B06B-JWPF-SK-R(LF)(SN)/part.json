@@ -213,6 +213,22 @@
     "polygon_points": null,
     "paste_expansion": null,
     "mask_expansion": null
+   },
+   {
+    "number": "",
+    "x": -17.519685,
+    "y": -9.448819,
+    "width": 4.330709,
+    "height": 4.330709,
+    "shape": "circle",
+    "hole_diameter": 4.330709,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "npth",
+    "plated": false,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
    }
   ],
   "lines": [
@@ -308,7 +324,18 @@
   "arcs": [],
   "circles": [],
   "polygons": [],
-  "text": []
+  "text": [
+   {
+    "text": "1",
+    "x": 14.173228,
+    "y": -3.543307,
+    "layer": "top_silk",
+    "size": 19.685039,
+    "rotation": 0.0,
+    "path": [],
+    "stroke_width": 0.6
+   }
+  ]
  },
  "model_3d": null,
  "_filed": {
@@ -318,5 +345,8 @@
   "quarantine": "2026-10-05: geometry from the sheet's own library (FP-B06B-JWPF-SK-R_LF_SN-MFG.kicad_mod); no datasheet, no envelope, no STEP. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
  },
  "specs": {},
- "ratings": {}
+ "ratings": {},
+ "notes": [
+  "2026-10-08: locating peg, dia 1.1 +0.1/0 NPTH at (-4.45, -2.4), 2.45 beyond pin 3's column and 1.5 beyond the 1-2-3 row, per JST eJWPF-WB p.2 'PC board layout, dual-row, 6 circuits'; the side is read from that unnumbered catalog figure and is checked against a part in hand before order. '1' on silk beside pad 1."
+ ]
 }

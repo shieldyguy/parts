@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "DRV5032FBLPGM"
-		(at 0 1.72 0)
+		(at 0 1.9 0)
 		(layer "F.Fab")
 		(uuid "4f18506b-144b-46eb-a1cc-a77059392678")
 		(effects
@@ -285,7 +285,7 @@
 	)
 	(fp_line
 		(start 2.24 -1.25)
-		(end 2.24 0.77)
+		(end 2.24 0.95)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -294,8 +294,8 @@
 		(uuid "5b95b28e-b5e9-462d-824e-4a00aa4ba363")
 	)
 	(fp_line
-		(start 2.24 0.77)
-		(end -2.25 0.77)
+		(start 2.24 0.95)
+		(end -2.25 0.95)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -304,7 +304,7 @@
 		(uuid "f55e37b2-05d7-4176-84b4-009a0217b61d")
 	)
 	(fp_line
-		(start -2.25 0.77)
+		(start -2.25 0.95)
 		(end -2.25 -1.25)
 		(stroke
 			(width 0.05)
@@ -315,7 +315,7 @@
 	)
 	(pad "1" thru_hole oval
 		(at 1.27 0)
-		(size 1 1)
+		(size 1.07 1.4)
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -323,7 +323,7 @@
 	)
 	(pad "2" thru_hole oval
 		(at 0 0)
-		(size 1 1)
+		(size 1.07 1.4)
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -331,7 +331,7 @@
 	)
 	(pad "3" thru_hole oval
 		(at -1.27 0)
-		(size 1 1)
+		(size 1.07 1.4)
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)

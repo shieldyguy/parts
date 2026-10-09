@@ -164,6 +164,17 @@
 		(layer "Dwgs.User")
 		(uuid "38265b9f-d893-4f17-800e-a11901fdbade")
 	)
+	(fp_text user "1"
+		(at 3.6 -0.9 0)
+		(layer "F.SilkS")
+		(uuid "4422a18d-e10f-4f99-ac01-de8efd804b8a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(fp_line
 		(start -5.35 -6.75)
 		(end 5.25 -6.75)
@@ -172,7 +183,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "4422a18d-e10f-4f99-ac01-de8efd804b8a")
+		(uuid "692b7842-fa64-41d4-96e9-a3ea3a28502e")
 	)
 	(fp_line
 		(start 5.25 -6.75)
@@ -182,7 +193,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "692b7842-fa64-41d4-96e9-a3ea3a28502e")
+		(uuid "a50c8c79-a0b3-484e-a35b-6ae8c00c6189")
 	)
 	(fp_line
 		(start 5.25 6.75)
@@ -192,7 +203,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a50c8c79-a0b3-484e-a35b-6ae8c00c6189")
+		(uuid "45594366-852d-46df-a8b5-e7e41ca2ffd1")
 	)
 	(fp_line
 		(start -5.35 6.75)
@@ -202,7 +213,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "45594366-852d-46df-a8b5-e7e41ca2ffd1")
+		(uuid "0e43f246-47fb-43d4-a06a-5ed4dcc4058f")
 	)
 	(pad "1" thru_hole rect
 		(at 2 -0.9)
@@ -210,7 +221,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "0e43f246-47fb-43d4-a06a-5ed4dcc4058f")
+		(uuid "7124e068-9a8a-493f-bde1-7737a1f8ab37")
 	)
 	(pad "2" thru_hole circle
 		(at 0 -0.9)
@@ -218,7 +229,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "7124e068-9a8a-493f-bde1-7737a1f8ab37")
+		(uuid "b5084ee9-77f4-441e-8862-39edb66de64e")
 	)
 	(pad "3" thru_hole circle
 		(at -2 -0.9)
@@ -226,7 +237,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b5084ee9-77f4-441e-8862-39edb66de64e")
+		(uuid "f9096e32-8d8b-4058-963e-4917eeb1a823")
 	)
 	(pad "4" thru_hole circle
 		(at 2 3.1)
@@ -234,7 +245,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "f9096e32-8d8b-4058-963e-4917eeb1a823")
+		(uuid "b3ee9d89-ad22-4c12-9240-73977ef30e28")
 	)
 	(pad "5" thru_hole circle
 		(at 0 3.1)
@@ -242,7 +253,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b3ee9d89-ad22-4c12-9240-73977ef30e28")
+		(uuid "1d7dc017-0a37-494c-8156-3dbe83f5160d")
 	)
 	(pad "6" thru_hole circle
 		(at -2 3.1)
@@ -250,7 +261,14 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "1d7dc017-0a37-494c-8156-3dbe83f5160d")
+		(uuid "368bf270-7625-4be5-89ec-4982514c5e53")
+	)
+	(pad "" np_thru_hole circle
+		(at -4.45 -2.4)
+		(size 1.1 1.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "462f2a76-d36a-4c02-8016-f52ed868481d")
 	)
 	(embedded_fonts no)
 )
