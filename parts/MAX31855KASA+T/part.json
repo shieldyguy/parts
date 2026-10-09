@@ -1,0 +1,847 @@
+{
+ "lcsc_id": "C52028",
+ "manufacturer": "Analog Devices Inc./Maxim Integrated",
+ "mpn": "MAX31855KASA+T",
+ "description": "Sensor Interface ICs. -40C~+125C 14 1500uA 3V~3.6V Built-in temperature sensor SPI Thermocouple-to-Digital Converter SO-8 ADCs/DACs - Special Purpose ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C52028",
+ "jlcpcb_basic_part": false,
+ "package": "SO-8_L4.9-W3.9-P1.27-LS5.9-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Sensor Interface ICs",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "GND",
+    "x": 50.0,
+    "y": 25.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "T-",
+    "x": 50.0,
+    "y": -15.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "T+",
+    "x": 50.0,
+    "y": -25.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "VCC",
+    "x": -50.0,
+    "y": 25.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "SCK",
+    "x": -50.0,
+    "y": -25.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "CS#",
+    "x": -50.0,
+    "y": -5.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "7",
+    "name": "SO",
+    "x": -50.0,
+    "y": -15.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "output",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "8",
+    "name": "DNC",
+    "x": 50.0,
+    "y": 5.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -30.0,
+    "y": -35.0,
+    "width": 60.0,
+    "height": 70.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SO-8_L4.9-W3.9-P1.27-LS5.9-BL",
+  "pads": [
+   {
+    "number": "1",
+    "x": -7.5,
+    "y": 10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -2.5,
+    "y": 10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 2.5,
+    "y": 10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 7.5,
+    "y": 10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "8",
+    "x": -7.5,
+    "y": -10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "7",
+    "x": -2.5,
+    "y": -10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 2.5,
+    "y": -10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": 7.5,
+    "y": -10.626000000000204,
+    "width": 2.2598,
+    "height": 7.4331,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -9.8425000000002,
+    "y1": 7.873999999999796,
+    "x2": -9.8425000000002,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -9.8425000000002,
+    "y1": -7.873999999999796,
+    "x2": -9.8425000000002,
+    "y2": -2.5,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 9.8425000000002,
+    "y1": -7.873999999999796,
+    "x2": 9.8425000000002,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 9.533199999999852,
+    "y1": 7.873999999999796,
+    "x2": 9.8425000000002,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 4.533199999999852,
+    "y1": 7.873999999999796,
+    "x2": 5.466800000000148,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -0.46680000000014843,
+    "y1": 7.873999999999796,
+    "x2": 0.46680000000014843,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -5.466800000000148,
+    "y1": 7.873999999999796,
+    "x2": -4.533199999999852,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -9.8425000000002,
+    "y1": 7.873999999999796,
+    "x2": -9.533199999999852,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 9.533199999999852,
+    "y1": -7.873999999999796,
+    "x2": 9.8425000000002,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 4.533199999999852,
+    "y1": -7.873999999999796,
+    "x2": 5.466800000000148,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -0.46680000000014843,
+    "y1": -7.873999999999796,
+    "x2": 0.46680000000014843,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -5.466800000000148,
+    "y1": -7.873999999999796,
+    "x2": -4.533199999999852,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -9.8425000000002,
+    "y1": -7.873999999999796,
+    "x2": -9.533199999999852,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": -9.8425000000002,
+    "start_y": 2.5,
+    "end_x": -9.840000000000146,
+    "end_y": -2.5,
+    "radius": 2.5,
+    "large_arc": false,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "cx": -9.645700000000033,
+    "cy": 12.007900000000063,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -7.5,
+    "cy": 13.583000000000084,
+    "radius": 0.591,
+    "layer": "assembly",
+    "line_width": 1.1811
+   },
+   {
+    "cx": -7.5,
+    "cy": 5.0,
+    "radius": 0.591,
+    "layer": "top_silk",
+    "line_width": 1.1811
+   },
+   {
+    "cx": -11.0,
+    "cy": 10.0,
+    "radius": 0.591,
+    "layer": "top_silk",
+    "line_width": 1.1811
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -9.645700000000033,
+      7.696899999999914
+     ],
+     [
+      -9.645700000000033,
+      -7.696899999999914
+     ],
+     [
+      9.645700000000033,
+      -7.696899999999914
+     ],
+     [
+      9.645700000000033,
+      7.696899999999914
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.307099999999991,
+      12.007900000000063
+     ],
+     [
+      -8.307099999999991,
+      10.0
+     ],
+     [
+      -6.692900000000009,
+      10.0
+     ],
+     [
+      -6.692900000000009,
+      12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.307099999999991,
+      10.039400000000114
+     ],
+     [
+      -8.307099999999991,
+      7.6574999999998
+     ],
+     [
+      -6.692900000000009,
+      7.6574999999998
+     ],
+     [
+      -6.692900000000009,
+      10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -3.3070999999999913,
+      12.007900000000063
+     ],
+     [
+      -3.3070999999999913,
+      10.0
+     ],
+     [
+      -1.6929000000000087,
+      10.0
+     ],
+     [
+      -1.6929000000000087,
+      12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.3070999999999913,
+      10.039400000000114
+     ],
+     [
+      -3.3070999999999913,
+      7.6574999999998
+     ],
+     [
+      -1.6929000000000087,
+      7.6574999999998
+     ],
+     [
+      -1.6929000000000087,
+      10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      1.6929000000000087,
+      12.007900000000063
+     ],
+     [
+      1.6929000000000087,
+      10.0
+     ],
+     [
+      3.3070999999999913,
+      10.0
+     ],
+     [
+      3.3070999999999913,
+      12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.6929000000000087,
+      10.039400000000114
+     ],
+     [
+      1.6929000000000087,
+      7.6574999999998
+     ],
+     [
+      3.3070999999999913,
+      7.6574999999998
+     ],
+     [
+      3.3070999999999913,
+      10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      6.692900000000009,
+      12.007900000000063
+     ],
+     [
+      6.692900000000009,
+      10.0
+     ],
+     [
+      8.307099999999991,
+      10.0
+     ],
+     [
+      8.307099999999991,
+      12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.692900000000009,
+      10.039400000000114
+     ],
+     [
+      6.692900000000009,
+      7.6574999999998
+     ],
+     [
+      8.307099999999991,
+      7.6574999999998
+     ],
+     [
+      8.307099999999991,
+      10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -8.307099999999991,
+      -12.007900000000063
+     ],
+     [
+      -8.307099999999991,
+      -10.0
+     ],
+     [
+      -6.692900000000009,
+      -10.0
+     ],
+     [
+      -6.692900000000009,
+      -12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.307099999999991,
+      -10.039400000000114
+     ],
+     [
+      -8.307099999999991,
+      -7.6574999999998
+     ],
+     [
+      -6.692900000000009,
+      -7.6574999999998
+     ],
+     [
+      -6.692900000000009,
+      -10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -3.3070999999999913,
+      -12.007900000000063
+     ],
+     [
+      -3.3070999999999913,
+      -10.0
+     ],
+     [
+      -1.6929000000000087,
+      -10.0
+     ],
+     [
+      -1.6929000000000087,
+      -12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.3070999999999913,
+      -10.039400000000114
+     ],
+     [
+      -3.3070999999999913,
+      -7.6574999999998
+     ],
+     [
+      -1.6929000000000087,
+      -7.6574999999998
+     ],
+     [
+      -1.6929000000000087,
+      -10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      1.6929000000000087,
+      -12.007900000000063
+     ],
+     [
+      1.6929000000000087,
+      -10.0
+     ],
+     [
+      3.3070999999999913,
+      -10.0
+     ],
+     [
+      3.3070999999999913,
+      -12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.6929000000000087,
+      -10.039400000000114
+     ],
+     [
+      1.6929000000000087,
+      -7.6574999999998
+     ],
+     [
+      3.3070999999999913,
+      -7.6574999999998
+     ],
+     [
+      3.3070999999999913,
+      -10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      6.692900000000009,
+      -12.007900000000063
+     ],
+     [
+      6.692900000000009,
+      -10.0
+     ],
+     [
+      8.307099999999991,
+      -10.0
+     ],
+     [
+      8.307099999999991,
+      -12.007900000000063
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.692900000000009,
+      -10.039400000000114
+     ],
+     [
+      6.692900000000009,
+      -7.6574999999998
+     ],
+     [
+      8.307099999999991,
+      -7.6574999999998
+     ],
+     [
+      8.307099999999991,
+      -10.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/3936dbd423424b148317d27cdee29b93",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/MAX31855KASA+T/model/MAX31855KASA+T.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 270.0
+  },
+  "offset": {
+   "x": 1.2700000025844815e-05,
+   "y": -1.270000002562277e-05,
+   "z": 0.04942472784608594
+  },
+  "bbox_center": {
+   "x": 1.2700000025844815e-05,
+   "y": -1.270000002562277e-05
+  },
+  "width": 6.105919788136,
+  "height": 4.8999902,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C52028",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Integral non - linearity": "-",
+  "Operating Temperature": "-40\u2103~+125\u2103",
+  "The Chip Type": "Thermocouple-to-Digital Converter",
+  "Architecture": "-",
+  "Number of Channels": "-",
+  "Voltage - Supply": "3V~3.6V",
+  "Quiescent Current (Iq)": "1500uA",
+  "Sampling Rate": "-",
+  "Features": "Built-in temperature sensor",
+  "Differential Non - linearity": "-",
+  "Resolution (Bits)": "14",
+  "Interface Type": "SPI"
+ },
+ "ratings": {}
+}
