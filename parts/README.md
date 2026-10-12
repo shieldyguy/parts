@@ -5,7 +5,7 @@ netlist. Slashes and spaces become underscores in the directory name;
 `pins.md` records the real one.
 
     NE556DR/
-        pins.md            the electrical envelope, written by a person
+        pins.md            the electrical envelope, from the datasheet
         datasheet.pdf      (not in git; re-fetchable)
         part.json          the parsed JLC part: symbol, footprint, 3D metadata,
                            lcsc id, how it was filed  (`parts get`)
