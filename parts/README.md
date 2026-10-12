@@ -39,7 +39,7 @@ JLC one does.
 Filed 2026-08-27: the Atari Intercom and hall-sensor parts. Hall board
 load went 3 s -> 0.14 s, Atari 20 s -> 0.5 s.
 
-## The KiCad master library (9/5)
+## The KiCad main library (9/5)
 
 `~/tools/library/kicad/` is one `GS.kicad_sym`, `GS.pretty/` and
 `GS.3dshapes/` (GS: Gentle Suggestions, the shop; Lunch is what gets
