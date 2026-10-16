@@ -4,6 +4,10 @@ One directory per manufacturer part number, exactly as it appears in the
 netlist. Slashes and spaces become underscores in the directory name;
 `pins.md` records the real one.
 
+A pin's name and number come from the maker's drawing, never inferred
+from pin spacing or a lookalike footprint; a panel part's footprint
+origin is its panel feature (Chris, 10/3).
+
     NE556DR/
         pins.md            the electrical envelope, from the datasheet
         datasheet.pdf      (not in git; re-fetchable)
