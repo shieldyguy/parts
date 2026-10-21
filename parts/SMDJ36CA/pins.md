@@ -8,7 +8,7 @@ Drafted by Claude from the datasheet, 2026-10-08; Chris to ratify.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|
-| 1 | - | passive | - | VR 36 V standoff either way | VBR 40.00 min / 44.20 max at IT 1 mA (the 44.2 V some listings print is the max); VC 58.1 V max at Ipp 51.6 A (10/1000 us); IR 2 uA max at VR | p.2 SMDJ36CA row |
+| 1 | - | passive | - | 36 V standoff (reverse stand-off) either way | VBR 40.00 min / 44.20 max at IT 1 mA (the 44.2 V some listings print is the max); VC 58.1 V max at Ipp 51.6 A (10/1000 us); IR 2 uA max at VR | p.2 SMDJ36CA row |
 | 2 | - | passive | - | as pin 1 | bidirectional: either pin to either rail | p.2 |
 
 PPPM 3000 W at 10/1000 us, TA 25 C (p.1). VBR moves with junction temperature:
