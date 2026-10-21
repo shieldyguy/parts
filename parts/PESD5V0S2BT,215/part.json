@@ -18,7 +18,7 @@
     "number": "1",
     "name": "1",
     "x": -20.0,
-    "y": 40.0,
+    "y": 50.0,
     "length": 20.0,
     "orientation": "down",
     "electrical_type": "input",
@@ -31,7 +31,7 @@
     "number": "2",
     "name": "2",
     "x": 20.0,
-    "y": 40.0,
+    "y": 50.0,
     "length": 20.0,
     "orientation": "down",
     "electrical_type": "input",
@@ -44,7 +44,7 @@
     "number": "3",
     "name": "3",
     "x": 0.0,
-    "y": -40.0,
+    "y": -50.0,
     "length": 20.0,
     "orientation": "up",
     "electrical_type": "input",
@@ -57,9 +57,9 @@
   "rectangles": [
    {
     "x": -40.0,
-    "y": -20.0,
-    "width": 80.0,
-    "height": 40.0,
+    "y": -27.0,
+    "width": 81.0,
+    "height": 54.0,
     "line_width": 10.0,
     "owner_part_id": 1
    }
@@ -68,8 +68,8 @@
   "arcs": [],
   "circles": [
    {
-    "cx": 5.000001249699793e-07,
-    "cy": -9.998999999999999,
+    "cx": 5.000001250810016e-07,
+    "cy": -16.999,
     "radius": 1.0,
     "line_width": 0.0,
     "owner_part_id": 1
@@ -80,15 +80,15 @@
     "points": [
      [
       -20.0,
-      20.0
+      14.0
      ],
      [
       -20.0,
-      -10.0
+      -17.0
      ],
      [
       20.0,
-      -10.0
+      -17.0
      ]
     ],
     "line_width": 10.0,
@@ -98,11 +98,11 @@
     "points": [
      [
       0.0,
-      -20.0
+      -27.0
      ],
      [
       0.0,
-      -10.0
+      -17.0
      ]
     ],
     "line_width": 10.0,
@@ -112,15 +112,15 @@
     "points": [
      [
       -30.0,
-      0.0
+      10.0
      ],
      [
       -20.0,
-      10.0
+      20.0
      ],
      [
       -10.0,
-      0.0
+      10.0
      ]
     ],
     "line_width": 10.0,
@@ -130,38 +130,10 @@
     "points": [
      [
       -10.0,
-      10.0
+      20.0
      ],
      [
       -31.0,
-      10.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      -31.0,
-      10.0
-     ],
-     [
-      -31.0,
-      7.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      20.0,
-      -10.0
-     ],
-     [
-      20.0,
       20.0
      ]
     ],
@@ -171,16 +143,44 @@
    {
     "points": [
      [
-      10.0,
-      0.0
+      -31.0,
+      20.0
+     ],
+     [
+      -31.0,
+      17.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      20.0,
+      -17.0
      ],
      [
       20.0,
+      14.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
       10.0
      ],
      [
+      20.0,
+      20.0
+     ],
+     [
       30.0,
-      0.0
+      10.0
      ]
     ],
     "line_width": 10.0,
@@ -190,11 +190,11 @@
     "points": [
      [
       30.0,
-      10.0
+      20.0
      ],
      [
       9.0,
-      10.0
+      20.0
      ]
     ],
     "line_width": 10.0,
@@ -204,11 +204,131 @@
     "points": [
      [
       9.0,
-      10.0
+      20.0
      ],
      [
       9.0,
-      7.0
+      17.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -20.0,
+      17.0
+     ],
+     [
+      -20.0,
+      27.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      20.0,
+      17.0
+     ],
+     [
+      20.0,
+      26.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      30.0,
+      3.0
+     ],
+     [
+      20.0,
+      -7.0
+     ],
+     [
+      10.0,
+      3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      -7.0
+     ],
+     [
+      31.0,
+      -7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      31.0,
+      -7.0
+     ],
+     [
+      31.0,
+      -4.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      3.0
+     ],
+     [
+      -20.0,
+      -7.0
+     ],
+     [
+      -30.0,
+      3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -30.0,
+      -7.0
+     ],
+     [
+      -9.0,
+      -7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -9.0,
+      -7.0
+     ],
+     [
+      -9.0,
+      -4.0
      ]
     ],
     "line_width": 10.0,
@@ -511,14 +631,15 @@
  "_filed": {
   "from": "C49338",
   "by": "parts get",
-  "converter": "lcsc-part"
+  "converter": "lcsc-part",
+  "symbol": "drawing taken from NUP2105LT1G (C14486), the same two-line bidirectional SOT-23 with lines on 1, 2 and the common on 3: the EasyEDA drawing for C49338 showed unidirectional diodes (review 2026-10-21, finding 5)"
  },
  "specs": {
   "Type": "ESD",
   "Junction Capacitance": "35pF",
   "Peak Pulse Power Dissipation (Ppp)": "130W@8/20us",
   "Number of Channels": "2",
-  "level of protection": "IEC 61000-4-2\u3001IEC 61000-4-5",
+  "level of protection": "IEC 61000-4-2、IEC 61000-4-5",
   "Clamping Voltage": "14V",
   "Polarity": "Bidirectional",
   "Peak Pulse Current (Ipp)": "12A",
