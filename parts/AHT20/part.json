@@ -1,0 +1,557 @@
+{
+ "lcsc_id": "C2757850",
+ "manufacturer": "Aosong (Guangzhou) Elec",
+ "mpn": "AHT20",
+ "description": "Humidity Sensors/Temperature and Humidity Sensors. -40C~+120C 0%RH~100%RH 2.2V~5.5V 20bit 570uA I2C +/-0.3C +/-2%RH SMD Temperature and Humidity Sensor ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2757850",
+ "jlcpcb_basic_part": false,
+ "package": "SENSOR-SMD_L3.0-W3.0-P1.00-BR",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Humidity Sensors/Temperature and Humidity Sensors",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "NC",
+    "x": -35.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "VDD",
+    "x": -35.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "SCL",
+    "x": -35.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "SDA",
+    "x": 35.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "GND",
+    "x": 35.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "NC",
+    "x": 35.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -25.0,
+    "y": -20.0,
+    "width": 50.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SENSOR-SMD_L3.0-W3.0-P1.00-BR",
+  "pads": [
+   {
+    "number": "1",
+    "x": 3.936899999999696,
+    "y": 3.9369000000001506,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 3.936899999999696,
+    "y": -9.999999974752427e-05,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 3.936899999999696,
+    "y": -3.9370999999996457,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -3.9371000000001004,
+    "y": -3.9370999999996457,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": -3.9371000000001004,
+    "y": -9.999999974752427e-05,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": -3.9371000000001004,
+    "y": 3.9369000000001506,
+    "width": 3.1496,
+    "height": 1.9685,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 6.000299999999697,
+    "y1": -5.426899999999932,
+    "x2": 6.000299999999697,
+    "y2": -6.000599999999849,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": 6.000299999999697,
+    "y1": -6.000599999999849,
+    "x2": -5.999700000000303,
+    "y2": -6.000599999999849,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": -5.999700000000303,
+    "y1": -6.000599999999849,
+    "x2": -5.999700000000303,
+    "y2": -5.426899999999932,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": -5.999700000000303,
+    "y1": 5.425900000000183,
+    "x2": -5.999700000000303,
+    "y2": 5.999400000000151,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": -5.999700000000303,
+    "y1": 5.999400000000151,
+    "x2": 6.000299999999697,
+    "y2": 5.999400000000151,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": -5.999700000000303,
+    "y1": 1.4889000000002852,
+    "x2": -5.999700000000303,
+    "y2": 2.446900000000369,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": -5.999700000000303,
+    "y1": -2.4481000000000677,
+    "x2": -5.999700000000303,
+    "y2": -1.490099999999984,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": 6.000299999999697,
+    "y1": -1.490099999999984,
+    "x2": 6.000299999999697,
+    "y2": -2.4481000000000677,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": 6.000299999999697,
+    "y1": 2.446900000000369,
+    "x2": 6.000299999999697,
+    "y2": 1.4889000000002852,
+    "layer": "top_silk",
+    "width": 0.5906
+   },
+   {
+    "x1": 6.000299999999697,
+    "y1": 5.999400000000151,
+    "x2": 6.000299999999697,
+    "y2": 5.425900000000183,
+    "layer": "top_silk",
+    "width": 0.5906
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 5.905899999999747,
+    "cy": 5.904899999999998,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 6.999899999999798,
+    "cy": 3.9989000000000487,
+    "radius": 0.394,
+    "layer": "assembly",
+    "line_width": 0.7874
+   },
+   {
+    "cx": 7.5,
+    "cy": 4.0,
+    "radius": 0.3937,
+    "layer": "top_silk",
+    "line_width": 0.7874
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -0.12420000000020082,
+      4.670800000000327
+     ],
+     [
+      1.8777000000000044,
+      4.673200000000179
+     ],
+     [
+      1.8577000000000226,
+      3.07320000000027
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.853900000000067,
+      -3.1502000000000407
+     ],
+     [
+      -5.01929999999993,
+      -3.1502000000000407
+     ],
+     [
+      -5.01929999999993,
+      -4.724999999999909
+     ],
+     [
+      -2.853900000000067,
+      -4.724999999999909
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.853900000000067,
+      0.7868000000003121
+     ],
+     [
+      -5.01929999999993,
+      0.7868000000003121
+     ],
+     [
+      -5.01929999999993,
+      -0.7880000000000109
+     ],
+     [
+      -2.853900000000067,
+      -0.7880000000000109
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.853900000000067,
+      4.72380000000021
+     ],
+     [
+      -5.01929999999993,
+      4.72380000000021
+     ],
+     [
+      -5.01929999999993,
+      3.149000000000342
+     ],
+     [
+      -2.853900000000067,
+      3.149000000000342
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      5.020099999999729,
+      4.72380000000021
+     ],
+     [
+      2.854699999999866,
+      4.72380000000021
+     ],
+     [
+      2.854699999999866,
+      3.149000000000342
+     ],
+     [
+      5.020099999999729,
+      3.149000000000342
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      5.020099999999729,
+      0.7868000000003121
+     ],
+     [
+      2.854699999999866,
+      0.7868000000003121
+     ],
+     [
+      2.854699999999866,
+      -0.7880000000000109
+     ],
+     [
+      5.020099999999729,
+      -0.7880000000000109
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      5.020099999999729,
+      -3.1502000000000407
+     ],
+     [
+      2.854699999999866,
+      -3.1502000000000407
+     ],
+     [
+      2.854699999999866,
+      -4.724999999999909
+     ],
+     [
+      5.020099999999729,
+      -4.724999999999909
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.905099999999948,
+      5.904899999999998
+     ],
+     [
+      -5.905099999999948,
+      -5.906099999999697
+     ],
+     [
+      5.905899999999747,
+      -5.906099999999697
+     ],
+     [
+      5.905899999999747,
+      5.904899999999998
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.10980000000017753,
+      4.6702000000000226
+     ],
+     [
+      1.8921000000000276,
+      4.67260000000033
+     ],
+     [
+      1.8721000000000458,
+      3.072599999999966
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/a308fd17fbe8498ab74fbda4bd74586a",
+  "step_file_path": "/Users/chrismcdowell/tools/parts/AHT20/model/AHT20.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": -2.5399999994513206e-05,
+   "y": -0.0004746000000060979,
+   "z": 0.01
+  },
+  "bbox_center": {
+   "x": -2.5399999993624967e-05,
+   "y": 2.5399999993624967e-05
+  },
+  "width": 2.999994,
+  "height": 2.999994,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2757850",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Temperature Tolerance": "\u00b10.3\u2103",
+  "Voltage - Supply": "2.2V~5.5V",
+  "Humidity": "0%RH~100%RH",
+  "Temperature Range": "-40\u2103~+120\u2103",
+  "Features": "Factory calibration",
+  "Current - Supply": "570uA",
+  "Interface": "I2C",
+  "Resolution": "20bit",
+  "Humidity Tolerance": "\u00b12%RH"
+ },
+ "ratings": {}
+}
