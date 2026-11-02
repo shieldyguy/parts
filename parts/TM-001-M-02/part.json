@@ -17,7 +17,7 @@
    {
     "number": "1",
     "name": "1",
-    "x": -20.0,
+    "x": -10.0,
     "y": -30.0,
     "length": 10.0,
     "orientation": "up",
@@ -31,21 +31,7 @@
    {
     "number": "2",
     "name": "2",
-    "x": -20.0,
-    "y": 30.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "is_hidden": false,
-    "show_name": false,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "3",
-    "name": "3",
-    "x": 20.0,
+    "x": -30.0,
     "y": -30.0,
     "length": 10.0,
     "orientation": "up",
@@ -57,9 +43,23 @@
     "number_size": null
    },
    {
+    "number": "3",
+    "name": "3",
+    "x": -30.0,
+    "y": 30.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
     "number": "4",
     "name": "4",
-    "x": 20.0,
+    "x": -10.0,
     "y": 30.0,
     "length": 10.0,
     "orientation": "down",
@@ -73,10 +73,10 @@
    {
     "number": "5",
     "name": "-",
-    "x": -40.0,
-    "y": 0.0,
+    "x": 20.0,
+    "y": -30.0,
     "length": 10.0,
-    "orientation": "left",
+    "orientation": "up",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -87,10 +87,10 @@
    {
     "number": "6",
     "name": "+",
-    "x": 40.0,
-    "y": 0.0,
+    "x": 20.0,
+    "y": 30.0,
     "length": 10.0,
-    "orientation": "right",
+    "orientation": "down",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -104,16 +104,16 @@
   "arcs": [],
   "circles": [
    {
-    "cx": -10.0,
-    "cy": 0.0,
-    "radius": 2.0,
+    "cx": -20.0,
+    "cy": -9.0,
+    "radius": 1.0,
     "line_width": 10.0,
     "owner_part_id": 1
    },
    {
-    "cx": 10.0,
-    "cy": 0.0,
-    "radius": 2.0,
+    "cx": -20.0,
+    "cy": 9.0,
+    "radius": 1.0,
     "line_width": 10.0,
     "owner_part_id": 1
    }
@@ -122,12 +122,12 @@
    {
     "points": [
      [
-      -12.0,
-      -5.0
+      -30.0,
+      -20.0
      ],
      [
-      11.0,
-      -5.0
+      -10.0,
+      -20.0
      ]
     ],
     "line_width": 10.0,
@@ -136,11 +136,11 @@
    {
     "points": [
      [
-      0.0,
-      -5.0
+      -20.0,
+      -20.0
      ],
      [
-      0.0,
+      -20.0,
       -10.0
      ]
     ],
@@ -150,39 +150,11 @@
    {
     "points": [
      [
-      -12.0,
-      0.0
+      -30.0,
+      20.0
      ],
      [
-      -20.0,
-      0.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      12.0,
-      0.0
-     ],
-     [
-      20.0,
-      0.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      -20.0,
-      -20.0
-     ],
-     [
-      -20.0,
+      -10.0,
       20.0
      ]
     ],
@@ -192,34 +164,12 @@
    {
     "points": [
      [
-      20.0,
-      -20.0
-     ],
-     [
-      20.0,
+      -20.0,
       20.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      -30.0,
-      0.0
      ],
      [
-      -30.0,
+      -20.0,
       10.0
-     ],
-     [
-      30.0,
-      10.0
-     ],
-     [
-      30.0,
-      0.0
      ]
     ],
     "line_width": 10.0,
@@ -228,25 +178,11 @@
    {
     "points": [
      [
-      22.0,
-      6.0
+      -21.0,
+      -9.0
      ],
      [
-      26.0,
-      6.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      24.0,
-      4.0
-     ],
-     [
-      24.0,
+      -31.0,
       8.0
      ]
     ],
@@ -256,12 +192,134 @@
    {
     "points": [
      [
-      -26.0,
-      6.0
+      20.0,
+      -20.0
      ],
      [
-      -23.0,
-      6.0
+      20.0,
+      -5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      20.0,
+      5.0
+     ],
+     [
+      20.0,
+      20.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      14.0,
+      -5.0
+     ],
+     [
+      26.0,
+      -5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      14.0,
+      5.0
+     ],
+     [
+      26.0,
+      5.0
+     ],
+     [
+      20.0,
+      -5.0
+     ],
+     [
+      14.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      28.0,
+      4.0
+     ],
+     [
+      35.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      35.0,
+      -3.0
+     ],
+     [
+      31.0,
+      -1.0
+     ],
+     [
+      33.0,
+      1.0
+     ],
+     [
+      35.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      28.0,
+      -3.0
+     ],
+     [
+      35.0,
+      -10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      35.0,
+      -10.0
+     ],
+     [
+      31.0,
+      -8.0
+     ],
+     [
+      33.0,
+      -6.0
+     ],
+     [
+      35.0,
+      -10.0
      ]
     ],
     "line_width": 10.0,
@@ -926,5 +984,6 @@
  },
  "ratings": {
   "voltage": "12V"
- }
+ },
+ "symbol_drawn": "switch:1,2/4,3 led:5/6"
 }
