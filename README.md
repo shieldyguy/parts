@@ -1,0 +1,19 @@
+# parts
+
+Chris McDowell's parts library: every part filed for his designs, complete.
+Plain git, everything committed, so one clone is the whole library, offline.
+
+    parts/<MPN>/       part.json (JLC/EasyEDA record), pins.md (the electrical
+                       envelope), datasheet.pdf, model/<MPN>.step, symbol/ and
+                       footprint/ previews. The part folder is the source.
+    kicad/             the KiCad library built from the parts:
+      GS.kicad_sym     symbols
+      GS.pretty/       footprints
+      GS.3dshapes/     STEP models, a plain copy of each part's model, by name
+
+KiCad finds it through the GS_LIB path variable, set to <this repo>/kicad.
+The tools (github.com/shieldyguy/tools: `parts`, `sch`, `pcb`) read and write
+it; `parts get <LCSC>` files a new part. See parts/README.md for the formats.
+
+Model file names are load-bearing: boards name models by file
+(${GS_LIB}/GS.3dshapes/<MPN>.step). Never rename or merge them.
