@@ -1,0 +1,496 @@
+{
+ "lcsc_id": "C2297",
+ "manufacturer": "KENTO",
+ "mpn": "KT-0805G",
+ "description": "Light Emitting Diodes (LED). 0805",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2297",
+ "jlcpcb_basic_part": true,
+ "package": "LED0805-R-RD",
+ "ref_des": "LED",
+ "component_type": "Diodes",
+ "category": "Light Emitting Diodes (LED)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "K",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -16.0,
+      -13.0
+     ],
+     [
+      -12.0,
+      -11.0
+     ],
+     [
+      -14.0,
+      -9.0
+     ],
+     [
+      -16.0,
+      -13.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -12.0,
+      -17.0
+     ],
+     [
+      -8.0,
+      -15.0
+     ],
+     [
+      -10.0,
+      -13.0
+     ],
+     [
+      -12.0,
+      -17.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -9.0,
+      -6.0
+     ],
+     [
+      -16.0,
+      -13.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      -10.0
+     ],
+     [
+      -12.0,
+      -17.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      -8.0
+     ],
+     [
+      -5.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      6.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      -7.0
+     ],
+     [
+      5.0,
+      6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "LED0805-R-RD",
+  "pads": [
+   {
+    "number": "2",
+    "x": -4.134999999999991,
+    "y": 0.0,
+    "width": 3.937,
+    "height": 5.51,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 4.134999999999991,
+    "y": 0.0,
+    "width": 3.937,
+    "height": 5.51,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 0.787399999999991,
+    "y1": -1.968500000000006,
+    "x2": -0.787399999999991,
+    "y2": -0.3937000000000239,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -0.787399999999991,
+    "y1": -0.3937000000000239,
+    "x2": -1.181100000000015,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -1.181100000000015,
+    "y1": 0.0,
+    "x2": -0.787399999999991,
+    "y2": 0.3947000000000003,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -0.787399999999991,
+    "y1": 0.3947000000000003,
+    "x2": 0.787399999999991,
+    "y2": 1.9694999999999823,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 0.787399999999991,
+    "y1": -1.968500000000006,
+    "x2": 0.787399999999991,
+    "y2": 1.9694999999999823,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 1.7450000000000045,
+    "y1": 4.0049999999999955,
+    "x2": 7.84499999999997,
+    "y2": 4.0049999999999955,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 7.84499999999997,
+    "y1": 4.0049999999999955,
+    "x2": 7.84499999999997,
+    "y2": -3.9950000000000045,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 7.84499999999997,
+    "y1": -3.9950000000000045,
+    "x2": 1.7450000000000045,
+    "y2": -3.9950000000000045,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -1.3550000000000182,
+    "y1": 4.105000000000018,
+    "x2": -7.15500000000003,
+    "y2": 4.105000000000018,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.15500000000003,
+    "y1": 4.105000000000018,
+    "x2": -8.754999999999995,
+    "y2": 2.5049999999999955,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.754999999999995,
+    "y1": 2.5049999999999955,
+    "x2": -8.754999999999995,
+    "y2": -2.4950000000000045,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -8.754999999999995,
+    "y1": -2.4950000000000045,
+    "x2": -7.2549999999999955,
+    "y2": -3.9950000000000045,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.2549999999999955,
+    "y1": -3.9950000000000045,
+    "x2": -1.2549999999999955,
+    "y2": -3.9950000000000045,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 3.937000000000012,
+    "cy": -2.4610000000000127,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      3.937000000000012,
+      2.4605999999999995
+     ],
+     [
+      2.362199999999973,
+      2.4605999999999995
+     ],
+     [
+      2.362199999999973,
+      -2.4605999999999995
+     ],
+     [
+      3.937000000000012,
+      -2.4605999999999995
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.36220000000003,
+      2.4605999999999995
+     ],
+     [
+      -3.937000000000012,
+      2.4605999999999995
+     ],
+     [
+      -3.937000000000012,
+      -2.4605999999999995
+     ],
+     [
+      -2.36220000000003,
+      -2.4605999999999995
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.937000000000012,
+      2.4606999999999744
+     ],
+     [
+      -3.937000000000012,
+      -2.4605999999999995
+     ],
+     [
+      3.937000000000012,
+      -2.4605999999999995
+     ],
+     [
+      3.937000000000012,
+      2.4606999999999744
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.7047000000000025,
+      2.188699999999983
+     ],
+     [
+      3.7047000000000025,
+      -2.141999999999996
+     ],
+     [
+      4.4920999999999935,
+      -2.141999999999996
+     ],
+     [
+      4.4920999999999935,
+      2.188699999999983
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.946300000000008,
+      -0.23460000000000036
+     ],
+     [
+      6.276999999999987,
+      -0.23460000000000036
+     ],
+     [
+      6.276999999999987,
+      0.5527999999999906
+     ],
+     [
+      1.946300000000008,
+      0.5527999999999906
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.946300000000008,
+      0.43029999999998836
+     ],
+     [
+      -6.276999999999987,
+      0.43029999999998836
+     ],
+     [
+      -6.276999999999987,
+      -0.35710000000000264
+     ],
+     [
+      -1.946300000000008,
+      -0.35710000000000264
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/695f4abe86624a1eb9bf94cea2804287",
+  "step_file_path": "model/KT-0805G.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -0.004999999999999838,
+   "z": 0.010000000000000035
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 2.0199858,
+  "height": 1.2499974999999999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2297",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Mounting Style": "-",
+  "Wavelength - Dominant": "513nm~528nm",
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "Color Temperature": "-",
+  "Test Current": "5mA",
+  "Viewing Angle": "120\u00b0",
+  "Lamp Holder Type": "2mm x 1.25mm square LED",
+  "Luminous Intensity": "430mcd",
+  "Power(Watts)": "100mW",
+  "Diode Configuration": "Discrete Diode",
+  "Illumination Color": "Emerald Green",
+  "Lens Color": "Water Clear",
+  "Peak Wavelength": "525nm",
+  "Voltage - Forward(Vf)": "2.6V~3.1V"
+ },
+ "ratings": {
+  "power": "100mW"
+ }
+}

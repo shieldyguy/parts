@@ -1,0 +1,656 @@
+{
+ "lcsc_id": "C10002",
+ "manufacturer": "Texas Instruments",
+ "mpn": "LM2596SX-5.0/NOPB",
+ "description": "DC-DC Converters. LM2596SX-5.0/NOPB",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C10002",
+ "jlcpcb_basic_part": false,
+ "package": "TO-263-5_L10.2-W8.9-P1.70-TL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "DC-DC Converters",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "VIN",
+    "x": 45.0,
+    "y": 40.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "OUTPUT",
+    "x": 45.0,
+    "y": 20.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "GND",
+    "x": -45.0,
+    "y": -10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "FB",
+    "x": 45.0,
+    "y": -20.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "ON#/OFF",
+    "x": 45.0,
+    "y": -40.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "GND",
+    "x": -45.0,
+    "y": 10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -25.0,
+    "y": -60.0,
+    "width": 50.0,
+    "height": 120.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "TO-263-5_L10.2-W8.9-P1.70-TL",
+  "pads": [
+   {
+    "number": "5",
+    "x": -19.715500000000247,
+    "y": 13.400000000000091,
+    "width": 12.5984,
+    "height": 4.5276,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -19.715500000000247,
+    "y": 6.699999999999818,
+    "width": 12.5984,
+    "height": 4.5276,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -19.715500000000247,
+    "y": -6.699999999999818,
+    "width": 12.5984,
+    "height": 4.5276,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": -19.715500000000247,
+    "y": 0.0,
+    "width": 12.5984,
+    "height": 4.5276,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -19.715500000000247,
+    "y": -13.400000000000091,
+    "width": 12.5984,
+    "height": 4.5276,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 19.715499999999793,
+    "y": 1.25,
+    "width": 32.0,
+    "height": 43.0,
+    "shape": "polygon",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": [
+     [
+      3.7154999999997926,
+      -14.5
+     ],
+     [
+      29.715499999999793,
+      -14.5
+     ],
+     [
+      29.715499999999793,
+      -21.5
+     ],
+     [
+      35.71549999999979,
+      -21.5
+     ],
+     [
+      35.71549999999979,
+      21.5
+     ],
+     [
+      29.715499999999793,
+      21.5
+     ],
+     [
+      29.715499999999793,
+      16.998000000000047
+     ],
+     [
+      3.7154999999997926,
+      16.998000000000047
+     ]
+    ],
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -1.284400000000005,
+    "y1": 20.000100000000202,
+    "x2": -7.334400000000187,
+    "y2": 20.000100000000202,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.334400000000187,
+    "y1": 20.000100000000202,
+    "x2": -7.334400000000187,
+    "y2": -19.999899999999798,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.334400000000187,
+    "y1": -19.999899999999798,
+    "x2": -1.284400000000005,
+    "y2": -19.999899999999798,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -21.821500000000015,
+    "cy": -20.5,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -23.69250000000011,
+    "cy": -13.338999999999942,
+    "radius": 0.591,
+    "layer": "assembly",
+    "line_width": 1.1811
+   },
+   {
+    "cx": -18.284500000000207,
+    "cy": -18.5,
+    "radius": 0.5,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -21.82190000000037,
+      -14.971900000000005
+     ],
+     [
+      -16.82190000000037,
+      -14.971900000000005
+     ],
+     [
+      -16.82190000000037,
+      -11.822299999999814
+     ],
+     [
+      -21.82190000000037,
+      -11.822299999999814
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -21.82190000000037,
+      -1.5747999999998683
+     ],
+     [
+      -16.82190000000037,
+      -1.5747999999998683
+     ],
+     [
+      -16.82190000000037,
+      1.5747999999998683
+     ],
+     [
+      -21.82190000000037,
+      1.5747999999998683
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -21.82190000000037,
+      -8.274800000000141
+     ],
+     [
+      -16.82190000000037,
+      -8.274800000000141
+     ],
+     [
+      -16.82190000000037,
+      -5.12519999999995
+     ],
+     [
+      -21.82190000000037,
+      -5.12519999999995
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -21.82190000000037,
+      5.12519999999995
+     ],
+     [
+      -16.82190000000037,
+      5.12519999999995
+     ],
+     [
+      -16.82190000000037,
+      8.274800000000141
+     ],
+     [
+      -21.82190000000037,
+      8.274800000000141
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -21.82190000000037,
+      11.825200000000223
+     ],
+     [
+      -16.82190000000037,
+      11.825200000000223
+     ],
+     [
+      -16.82190000000037,
+      14.97479999999996
+     ],
+     [
+      -21.82190000000037,
+      14.97479999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      31.215599999999995,
+      -20.499899999999798
+     ],
+     [
+      34.215599999999995,
+      -20.499899999999798
+     ],
+     [
+      34.215599999999995,
+      20.500100000000202
+     ],
+     [
+      31.215599999999995,
+      20.500100000000202
+     ],
+     [
+      31.215599999999995,
+      13.500100000000202
+     ],
+     [
+      23.715599999999995,
+      13.500100000000202
+     ],
+     [
+      23.715599999999995,
+      15.500100000000202
+     ],
+     [
+      23.715599999999995,
+      15.500100000000202
+     ],
+     [
+      23.716499999999996,
+      16.000100000000202
+     ],
+     [
+      5.215599999999995,
+      16.000100000000202
+     ],
+     [
+      5.215599999999995,
+      -13.999899999999798
+     ],
+     [
+      23.715599999999995,
+      -13.999899999999798
+     ],
+     [
+      23.715599999999995,
+      -11.999899999999798
+     ],
+     [
+      31.215599999999995,
+      -11.999899999999798
+     ],
+     [
+      31.215599999999995,
+      -20.499899999999798
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -17.114300000000185,
+      14.998199999999997
+     ],
+     [
+      -17.114300000000185,
+      11.848599999999806
+     ],
+     [
+      -6.090700000000197,
+      11.848599999999806
+     ],
+     [
+      -6.090700000000197,
+      14.998199999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.136200000000372,
+      8.277799999999843
+     ],
+     [
+      -17.136200000000372,
+      5.128200000000106
+     ],
+     [
+      -6.112600000000384,
+      5.128200000000106
+     ],
+     [
+      -6.112600000000384,
+      8.277799999999843
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.099300000000312,
+      1.5556000000001404
+     ],
+     [
+      -17.099300000000312,
+      -1.594000000000051
+     ],
+     [
+      -6.0757000000003245,
+      -1.594000000000051
+     ],
+     [
+      -6.0757000000003245,
+      1.5556000000001404
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.202900000000227,
+      -5.107300000000123
+     ],
+     [
+      -17.202900000000227,
+      -8.25689999999986
+     ],
+     [
+      -6.179300000000239,
+      -8.25689999999986
+     ],
+     [
+      -6.179300000000239,
+      -5.107300000000123
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.16220000000021,
+      -11.822200000000066
+     ],
+     [
+      -17.16220000000021,
+      -14.971799999999803
+     ],
+     [
+      -6.138600000000224,
+      -14.971799999999803
+     ],
+     [
+      -6.138600000000224,
+      -11.822200000000066
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -6.784400000000005,
+      20.000100000000202
+     ],
+     [
+      -6.784400000000005,
+      -20.23610000000008
+     ],
+     [
+      34.160499999999956,
+      -20.23610000000008
+     ],
+     [
+      34.160499999999956,
+      20.000100000000202
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/d7bbe008f7644750b0331176fa9be5bf",
+  "step_file_path": "model/LM2596SX-5.0_NOPB.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 270.0
+  },
+  "offset": {
+   "x": -5.5242472421473625,
+   "y": -0.002031999999950545,
+   "z": 0.014705349972216845
+  },
+  "bbox_center": {
+   "x": 1.5787750999999668,
+   "y": -0.00203199999995185
+  },
+  "width": 10.1999796,
+  "height": 14.228520542901999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C10002",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-40\u2103~+125\u2103@(TJ)",
+  "Function": "Step-down type",
+  "Synchronous Rectifier": "No",
+  "Frequency - Switching": "150kHz",
+  "Output Type": "Fixed",
+  "Voltage - Supply": "4.5V~40V",
+  "Output Current": "3A",
+  "Quiescent Current": "5mA",
+  "Features": "Overcurrent Protection",
+  "Switch tube (built-in/external)": "Built-in",
+  "Topology": "Buck",
+  "Output Voltage": "5V",
+  "Number of Outputs": "1"
+ },
+ "ratings": {}
+}

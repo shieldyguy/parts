@@ -1,0 +1,289 @@
+{
+ "lcsc_id": "C32346",
+ "manufacturer": "Seiko Epson",
+ "mpn": "Q13FC13500004",
+ "description": "Crystals. 32.768KHz +/-20ppm 12.5pF",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C32346",
+ "jlcpcb_basic_part": true,
+ "package": "FC-135R_L3.2-W1.5",
+ "ref_des": "X",
+ "component_type": "Crystal Oscillators",
+ "category": "Crystals",
+ "value": "32.768kHz",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -2.0,
+    "y": -7.0,
+    "width": 4.0,
+    "height": 14.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -4.0,
+      -7.0
+     ],
+     [
+      -4.0,
+      7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      4.0,
+      -7.0
+     ],
+     [
+      4.0,
+      7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      0.0
+     ],
+     [
+      -4.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "FC-135R_L3.2-W1.5",
+  "pads": [
+   {
+    "number": "1",
+    "x": -4.9214999999999804,
+    "y": 0.0004999999999881766,
+    "width": 7.0866,
+    "height": 3.937,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 4.9214999999999804,
+    "y": 0.0004999999999881766,
+    "width": 7.0866,
+    "height": 3.937,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -2.0,
+    "y1": -3.0,
+    "x2": 2.0,
+    "y2": -3.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 2.0,
+    "y1": 3.0,
+    "x2": -2.0,
+    "y2": 3.0,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -6.889499999999998,
+    "cy": 3.5434999999999945,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -6.88979999999998,
+      -3.5433000000000447
+     ],
+     [
+      6.88979999999998,
+      -3.5433000000000447
+     ],
+     [
+      6.88979999999998,
+      3.543299999999988
+     ],
+     [
+      -6.88979999999998,
+      3.543299999999988
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -6.88979999999998,
+      3.543299999999988
+     ],
+     [
+      -6.88979999999998,
+      -3.5433000000000447
+     ],
+     [
+      -2.9528000000000247,
+      -3.5433000000000447
+     ],
+     [
+      -2.9528000000000247,
+      3.543299999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.9528000000000247,
+      3.543299999999988
+     ],
+     [
+      2.9528000000000247,
+      -3.5433000000000447
+     ],
+     [
+      6.88979999999998,
+      -3.5433000000000447
+     ],
+     [
+      6.88979999999998,
+      3.543299999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/fd4574cdfbe94d00a9458103bda2310c",
+  "step_file_path": "model/Q13FC13500004.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 1.1102230246251565e-16,
+   "y": 1.2700000004362e-05,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 1.2700000004028933e-05
+  },
+  "width": 3.1999936,
+  "height": 1.499997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C32346",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Load Capacitance": "12.5pF",
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "Type": "SMD crystal oscillator",
+  "Normal temperature Frequency Tolerance": "\u00b120ppm",
+  "Equivalent Series Resistance(ESR)": "70k\u03a9",
+  "Frequency": "32.768kHz"
+ },
+ "ratings": {}
+}

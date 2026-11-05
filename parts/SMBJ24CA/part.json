@@ -1,0 +1,438 @@
+{
+ "lcsc_id": "C19077579",
+ "manufacturer": "hongjiacheng",
+ "mpn": "SMBJ24CA",
+ "description": "TVS. SMBJ24CA_C19077579",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C19077579",
+ "jlcpcb_basic_part": false,
+ "package": "SMB_L4.6-W3.6-LS5.4-BI",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "TVS",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -10.0,
+      -5.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -10.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      -5.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      0.0,
+      -6.0
+     ],
+     [
+      0.0,
+      6.0
+     ],
+     [
+      1.0,
+      7.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SMB_L4.6-W3.6-LS5.4-BI",
+  "pads": [
+   {
+    "number": "2",
+    "x": 10.20199999999977,
+    "y": 0.0,
+    "width": 8.061,
+    "height": 8.8228,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -10.202000000000226,
+    "y": 0.0,
+    "width": 8.061,
+    "height": 8.8228,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 10.5,
+    "y1": 7.5,
+    "x2": -10.233600000000024,
+    "y2": 7.442399999999907,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.48319999999967,
+    "y1": -7.5,
+    "x2": -10.200000000000273,
+    "y2": -7.429999999999836,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -10.66000000000031,
+    "cy": 7.126000000000204,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -10.629900000000362,
+      -4.035400000000209
+     ],
+     [
+      -10.629900000000362,
+      4.035400000000209
+     ],
+     [
+      -6.171400000000176,
+      4.035400000000209
+     ],
+     [
+      -6.171400000000176,
+      -4.035400000000209
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      10.629899999999907,
+      -4.035400000000209
+     ],
+     [
+      10.629899999999907,
+      4.035400000000209
+     ],
+     [
+      6.171399999999721,
+      4.035400000000209
+     ],
+     [
+      6.171399999999721,
+      -4.035400000000209
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.956699999999728,
+      -7.0866000000000895
+     ],
+     [
+      8.956699999999728,
+      7.0866000000000895
+     ],
+     [
+      -8.956700000000183,
+      7.0866000000000895
+     ],
+     [
+      -8.956700000000183,
+      -7.0866000000000895
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.5,
+      7.5
+     ],
+     [
+      -10.5,
+      4.785400000000209
+     ],
+     [
+      -8.700000000000273,
+      4.785400000000209
+     ],
+     [
+      -8.700000000000273,
+      7.5
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.5,
+      -7.5
+     ],
+     [
+      -10.5,
+      -4.785400000000209
+     ],
+     [
+      -8.700000000000273,
+      -4.785400000000209
+     ],
+     [
+      -8.700000000000273,
+      -7.5
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      9.0,
+      -7.5
+     ],
+     [
+      9.0,
+      -4.785400000000209
+     ],
+     [
+      10.799999999999727,
+      -4.785400000000209
+     ],
+     [
+      10.799999999999727,
+      -7.5
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      9.0,
+      7.5
+     ],
+     [
+      9.0,
+      4.785400000000209
+     ],
+     [
+      10.799999999999727,
+      4.785400000000209
+     ],
+     [
+      10.799999999999727,
+      7.5
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.5000999999997475,
+      3.0
+     ],
+     [
+      3.5000999999997475,
+      3.0
+     ],
+     [
+      3.5000999999997475,
+      3.5
+     ],
+     [
+      1.0000999999997475,
+      1.0
+     ],
+     [
+      9.999999974752427e-05,
+      0.0
+     ],
+     [
+      -3.4999000000002525,
+      3.5
+     ],
+     [
+      -3.4999000000002525,
+      3.0
+     ],
+     [
+      -3.4999000000002525,
+      3.0
+     ],
+     [
+      -3.4999000000002525,
+      -3.5
+     ],
+     [
+      9.999999974752427e-05,
+      0.0
+     ],
+     [
+      3.5000999999997475,
+      -3.5
+     ],
+     [
+      3.5000999999997475,
+      3.0
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/8b0a86bc543b4675b3a4f34f85a257ff",
+  "step_file_path": "model/SMBJ24CA.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -5.773159728050814e-14,
+   "y": -1.270000002562277e-05,
+   "z": 1.175
+  },
+  "bbox_center": {
+   "x": -5.773159728050814e-14,
+   "y": -1.270000002562277e-05
+  },
+  "width": 5.399989199999999,
+  "height": 3.6199927599999997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C19077579",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-55\u2103~+150\u2103",
+  "Type": "TVS",
+  "Junction Capacitance": "-",
+  "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+  "Number of Channels": "Single-channel",
+  "level of protection": "IEC 61000-4-2",
+  "Clamping Voltage": "38.9V",
+  "Polarity": "Bidirectional",
+  "Peak Pulse Current (Ipp)": "15.42A@10/1000us",
+  "Voltage - Breakdown": "29.5V",
+  "Reverse Stand-Off Voltage (Vrwm)": "24V",
+  "Reverse Leakage Current (Ir)": "5uA"
+ },
+ "ratings": {}
+}

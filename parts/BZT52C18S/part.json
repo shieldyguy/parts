@@ -1,0 +1,569 @@
+{
+ "lcsc_id": "C19077450",
+ "manufacturer": "hongjiacheng",
+ "mpn": "BZT52C18S",
+ "description": "Zener Diodes. BZT52C18S_C19077450",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C19077450",
+ "jlcpcb_basic_part": false,
+ "package": "SOD-323_L1.7-W1.3-LS2.6-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "Zener Diodes",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "K",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -8.0,
+      -8.0
+     ],
+     [
+      -5.0,
+      -6.0
+     ],
+     [
+      -5.0,
+      6.0
+     ],
+     [
+      -2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      7.0
+     ],
+     [
+      5.0,
+      -7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOD-323_L1.7-W1.3-LS2.6-RD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 4.487999999999829,
+    "y": 0.0,
+    "width": 2.4803,
+    "height": 3.2677,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -4.487999999999829,
+    "y": 0.0,
+    "width": 2.4803,
+    "height": 3.2677,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 4.429999999999836,
+    "y1": 1.949999999999818,
+    "x2": 4.429999999999836,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 4.429999999999836,
+    "y1": 2.5,
+    "x2": 3.5,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 3.5,
+    "y1": -2.5,
+    "x2": 4.429099999999835,
+    "y2": -2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 4.429099999999835,
+    "y1": -2.5,
+    "x2": 4.429099999999835,
+    "y2": -1.949500000000171,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -4.25,
+    "y1": 1.949999999999818,
+    "x2": -3.5,
+    "y2": 1.949999999999818,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": 1.949999999999818,
+    "x2": -3.5,
+    "y2": 1.949500000000171,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": -1.949200000000019,
+    "x2": -4.251999999999953,
+    "y2": -1.949200000000019,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.880000000000109,
+    "y1": -1.949200000000019,
+    "x2": -3.880000000000109,
+    "y2": -2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.949999999999818,
+    "y1": 2.5,
+    "x2": -3.880000000000109,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.880000000000109,
+    "y1": 2.5,
+    "x2": -3.880000000000109,
+    "y2": 1.949500000000171,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": 1.949500000000171,
+    "x2": -3.5,
+    "y2": 2.3431000000000495,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": -2.3431000000000495,
+    "x2": -3.5,
+    "y2": -1.949200000000019,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -4.25,
+    "y1": 1.949999999999818,
+    "x2": -4.25,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -4.25,
+    "y1": 2.5,
+    "x2": -3.5,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": -2.5,
+    "x2": -4.251999999999953,
+    "y2": -2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -4.251999999999953,
+    "y1": -2.5,
+    "x2": -4.251999999999953,
+    "y2": -1.949200000000019,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": 2.3431000000000495,
+    "x2": -3.5,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": -2.5,
+    "x2": -3.5,
+    "y2": -2.3431000000000495,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": 2.5,
+    "x2": 3.5,
+    "y2": 2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -3.5,
+    "y1": -2.5,
+    "x2": 3.5,
+    "y2": -2.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 0.75,
+    "y1": -1.5,
+    "x2": 0.75,
+    "y2": 1.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 0.75,
+    "y1": 1.5,
+    "x2": -0.75,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -0.75,
+    "y1": 0.0,
+    "x2": -0.75,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -0.75,
+    "y1": 0.0,
+    "x2": 0.75,
+    "y2": -1.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 2.0,
+    "y1": 0.0,
+    "x2": -2.0,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -1.0,
+    "y1": -1.5,
+    "x2": -1.0,
+    "y2": 1.5,
+    "layer": "top_silk",
+    "width": 0.5984
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -5.117999999999938,
+    "cy": 2.5590000000001965,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.117999999999938,
+      0.6891999999998006
+     ],
+     [
+      -5.117999999999938,
+      -0.688799999999901
+     ],
+     [
+      -3.149399999999787,
+      -0.688799999999901
+     ],
+     [
+      -3.149399999999787,
+      0.6891999999998006
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.149399999999787,
+      0.688799999999901
+     ],
+     [
+      3.149399999999787,
+      -0.6891999999998006
+     ],
+     [
+      5.117999999999938,
+      -0.6891999999998006
+     ],
+     [
+      5.117999999999938,
+      0.688799999999901
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.3463999999999032,
+      2.5590000000001965
+     ],
+     [
+      -3.3463999999999032,
+      -2.559099999999944
+     ],
+     [
+      3.3465000000001055,
+      -2.559099999999944
+     ],
+     [
+      3.3465000000001055,
+      2.5590000000001965
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.25,
+      -0.25
+     ],
+     [
+      3.25,
+      0.25
+     ],
+     [
+      4.25,
+      0.25
+     ],
+     [
+      4.25,
+      1.25
+     ],
+     [
+      4.75,
+      1.25
+     ],
+     [
+      4.75,
+      0.25
+     ],
+     [
+      5.75,
+      0.25
+     ],
+     [
+      5.75,
+      -0.25
+     ],
+     [
+      4.75,
+      -0.25
+     ],
+     [
+      4.75,
+      -1.25
+     ],
+     [
+      4.25,
+      -1.25
+     ],
+     [
+      4.25,
+      -0.25
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.75,
+      -0.25
+     ],
+     [
+      -5.75,
+      0.25
+     ],
+     [
+      -3.25,
+      0.25
+     ],
+     [
+      -3.25,
+      -0.25
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/c6673309ce1b457a9955e10bf8ae3b08",
+  "step_file_path": "model/BZT52C18S.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 1.1102230246251565e-16,
+   "z": 0.15999999999999998
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 2.5500076000000003,
+  "height": 1.2499974999999999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C19077450",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Junction Temperature Range": "-55\u2103~+150\u2103",
+  "Diode Configuration": "1 Independent",
+  "Impedance(Zzk)": "225\u03a9",
+  "Tolerance": "-",
+  "Impedance(Zzt)": "45\u03a9",
+  "Zener Voltage(Range)": "16.8V~19.1V",
+  "Zener Voltage(Nom)": "18V",
+  "Pd - Power Dissipation": "200mW",
+  "Reverse Leakage Current (Ir)": "100nA@12.6V"
+ },
+ "ratings": {
+  "power": "200mW"
+ }
+}

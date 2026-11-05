@@ -1,0 +1,528 @@
+{
+ "lcsc_id": "C32574",
+ "manufacturer": "TOPPOWER(Nanjing Extension Microelectronics)",
+ "mpn": "TP4054-42-SOT25R",
+ "description": "Battery Management ICs. TP4054",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C32574",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Battery Management ICs",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "5",
+    "name": "PROG",
+    "x": 50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "VCC",
+    "x": 50.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "BAT",
+    "x": -50.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "GND",
+    "x": -50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "CHRG",
+    "x": -50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -40.0,
+    "y": -20.0,
+    "width": 80.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+  "pads": [
+   {
+    "number": "1",
+    "x": -3.7399999999997817,
+    "y": 4.541999999999916,
+    "width": 1.9291,
+    "height": 4.5551,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": 4.541999999999916,
+    "width": 1.9291,
+    "height": 4.5551,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 3.7399999999997817,
+    "y": 4.541999999999916,
+    "width": 1.9291,
+    "height": 4.5551,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 3.7399999999997817,
+    "y": -4.541999999999916,
+    "width": 1.9291,
+    "height": 4.626,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": -3.7399999999997817,
+    "y": -4.541999999999916,
+    "width": 1.9291,
+    "height": 4.626,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -6.0086999999998625,
+    "y1": 3.3512000000000626,
+    "x2": -6.0086999999998625,
+    "y2": -3.3512000000000626,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 6.0086999999998625,
+    "y1": 3.3512000000000626,
+    "x2": 6.0086999999998625,
+    "y2": -3.3512000000000626,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 1.8755999999998494,
+    "y1": -3.3512000000000626,
+    "x2": -1.8755999999998494,
+    "y2": -3.3512000000000626,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -6.5,
+    "cy": 4.5,
+    "radius": 0.591,
+    "layer": "top_silk",
+    "line_width": 1.1811
+   },
+   {
+    "cx": -3.7399999999997817,
+    "cy": 6.938999999999851,
+    "radius": 0.394,
+    "layer": "assembly",
+    "line_width": 0.7874
+   },
+   {
+    "cx": -5.5909999999998945,
+    "cy": 5.3935999999998785,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.708700000000135,
+      -3.0511999999998807
+     ],
+     [
+      5.708700000000135,
+      -3.0511999999998807
+     ],
+     [
+      5.708700000000135,
+      3.0511999999998807
+     ],
+     [
+      -5.708700000000135,
+      3.0511999999998807
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.429000000000087,
+      -2.9133999999999105
+     ],
+     [
+      -4.429000000000087,
+      -3.9764000000000124
+     ],
+     [
+      -3.050999999999931,
+      -3.9764000000000124
+     ],
+     [
+      -3.050999999999931,
+      -2.9133999999999105
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -4.429000000000087,
+      -3.936999999999898
+     ],
+     [
+      -4.429000000000087,
+      -5.511800000000221
+     ],
+     [
+      -3.050999999999931,
+      -5.511800000000221
+     ],
+     [
+      -3.050999999999931,
+      -3.936999999999898
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.050999999999931,
+      -2.9133999999999105
+     ],
+     [
+      3.050999999999931,
+      -3.9764000000000124
+     ],
+     [
+      4.429000000000087,
+      -3.9764000000000124
+     ],
+     [
+      4.429000000000087,
+      -2.9133999999999105
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.050999999999931,
+      -3.936999999999898
+     ],
+     [
+      3.050999999999931,
+      -5.511800000000221
+     ],
+     [
+      4.429000000000087,
+      -5.511800000000221
+     ],
+     [
+      4.429000000000087,
+      -3.936999999999898
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.050999999999931,
+      3.9764000000000124
+     ],
+     [
+      3.050999999999931,
+      2.9133999999999105
+     ],
+     [
+      4.429000000000087,
+      2.9133999999999105
+     ],
+     [
+      4.429000000000087,
+      3.9764000000000124
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.050999999999931,
+      5.511800000000221
+     ],
+     [
+      3.050999999999931,
+      3.936999999999898
+     ],
+     [
+      4.429000000000087,
+      3.936999999999898
+     ],
+     [
+      4.429000000000087,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.6889999999998508,
+      3.9764000000000124
+     ],
+     [
+      -0.6889999999998508,
+      2.9133999999999105
+     ],
+     [
+      0.6889999999998508,
+      2.9133999999999105
+     ],
+     [
+      0.6889999999998508,
+      3.9764000000000124
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -0.6889999999998508,
+      5.511800000000221
+     ],
+     [
+      -0.6889999999998508,
+      3.936999999999898
+     ],
+     [
+      0.6889999999998508,
+      3.936999999999898
+     ],
+     [
+      0.6889999999998508,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.429000000000087,
+      3.9764000000000124
+     ],
+     [
+      -4.429000000000087,
+      2.9133999999999105
+     ],
+     [
+      -3.050999999999931,
+      2.9133999999999105
+     ],
+     [
+      -3.050999999999931,
+      3.9764000000000124
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -4.429000000000087,
+      5.511800000000221
+     ],
+     [
+      -4.429000000000087,
+      3.936999999999898
+     ],
+     [
+      -3.050999999999931,
+      3.936999999999898
+     ],
+     [
+      -3.050999999999931,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/460193f9bf2d42e58cf3c2f675b07dc6",
+  "step_file_path": "model/TP4054-42-SOT25R.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": 1.2700000024734592e-05,
+   "y": 1.2699999968002196e-05,
+   "z": 0.04908319978594287
+  },
+  "bbox_center": {
+   "x": 1.270000002562277e-05,
+   "y": 1.2699999968002196e-05
+  },
+  "width": 3.012549974888,
+  "height": 2.8999941999999996,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C32574",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Charging Saturation Voltage": "4.2V",
+  "Supply Current (Iq)": "45uA",
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "Type of Battery": "Lithium Battery",
+  "Charge Current - Max": "450mA",
+  "Number of Cells": "1",
+  "Battery Temperature Detection": "Not supported",
+  "The Chip Type": "Charging IC",
+  "Balance Current": "-",
+  "Voltage - Supply": "4V~9V",
+  "End-Off Voltage": "-",
+  "Features": "Constant current charging\u3001Constant voltage charging\u3001Trickle charging\u3001Automatic recharge\u3001Charge termination\u3001Programmable charging current\u3001Soft-start\u3001Under-voltage lockout",
+  "Interface": "-",
+  "0V Battery Charge": "Not supported"
+ },
+ "ratings": {}
+}

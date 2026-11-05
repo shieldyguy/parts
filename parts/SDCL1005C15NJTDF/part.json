@@ -1,0 +1,337 @@
+{
+ "lcsc_id": "C27143",
+ "manufacturer": "Sunlord",
+ "mpn": "SDCL1005C15NJTDF",
+ "description": "Inductors/Coils/Transformers. 15nH +/-5%",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C27143",
+ "jlcpcb_basic_part": false,
+ "package": "L0402",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Inductors/Coils/Transformers",
+ "value": "15nH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.88,
+    "start_y": -0.07,
+    "end_x": -8.92,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.4,
+    "start_y": -0.07,
+    "end_x": -0.44,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.07,
+    "start_y": -0.07,
+    "end_x": 8.03,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.7,
+    "start_y": -0.07,
+    "end_x": 16.67,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "L0402",
+  "pads": [
+   {
+    "number": "2",
+    "x": 1.6534999999998945,
+    "y": 0.0,
+    "width": 2.126,
+    "height": 2.126,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -1.6534999999998945,
+    "y": 0.0,
+    "width": 2.126,
+    "height": 2.126,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -0.49949999999989814,
+    "y1": 2.0,
+    "x2": -3.610099999999875,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -3.610099999999875,
+    "y1": 2.0,
+    "x2": -4.210199999999986,
+    "y2": 1.4000999999998385,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -4.210199999999986,
+    "y1": 1.4000999999998385,
+    "x2": -4.210199999999986,
+    "y2": -1.3258999999998196,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -4.210199999999986,
+    "y1": -1.3258999999998196,
+    "x2": -3.610099999999875,
+    "y2": -1.925799999999981,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -3.610099999999875,
+    "y1": -1.925799999999981,
+    "x2": -0.49949999999989814,
+    "y2": -1.925799999999981,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 0.5005000000001019,
+    "y1": 2.0,
+    "x2": 3.6104999999997744,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 3.6104999999997744,
+    "y1": 2.0,
+    "x2": 4.210500000000138,
+    "y2": 1.400000000000091,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 4.210500000000138,
+    "y1": 1.400000000000091,
+    "x2": 4.210500000000138,
+    "y2": -1.2899999999999636,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 4.210500000000138,
+    "y1": -1.2899999999999636,
+    "x2": 3.570499999999811,
+    "y2": -1.9299999999998363,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 3.570499999999811,
+    "y1": -1.9299999999998363,
+    "x2": 0.5005000000001019,
+    "y2": -1.9299999999998363,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -1.9679999999998472,
+    "cy": 0.9839999999999236,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      -1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      -0.9843000000000757,
+      -0.9843000000000757
+     ],
+     [
+      -0.9843000000000757,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      0.9843000000000757,
+      -0.9843000000000757
+     ],
+     [
+      0.9843000000000757,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      -1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/c498e8771bc24312a11c6413631665a8",
+  "step_file_path": "model/SDCL1005C15NJTDF.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 1.2700000024887248e-05,
+   "z": 0.25
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 1.270000002569216e-05
+  },
+  "width": 0.9999979999999999,
+  "height": 0.49999899999999997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C27143",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Inductance": "15nH",
+  "Current - Saturation (Isat)": "-",
+  "Q @ Frequency": "8@100MHz",
+  "Frequency - Self Resonant": "2.3GHz",
+  "Tolerance": "\u00b15%",
+  "Current Rating": "300mA",
+  "Application Grade": "Consumer grade",
+  "DC Resistance(DCR)": "500m\u03a9"
+ },
+ "ratings": {
+  "tolerance": "\u00b15%",
+  "current": "300mA"
+ }
+}

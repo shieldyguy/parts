@@ -1,0 +1,488 @@
+{
+ "lcsc_id": "C18199208",
+ "manufacturer": "hongjiacheng",
+ "mpn": "SS310C",
+ "description": "Schottky Barrier Diodes (SBD). SS310C_C18199208",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C18199208",
+ "jlcpcb_basic_part": false,
+ "package": "SMC_L6.9-W5.9-LS7.9-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "Schottky Barrier Diodes (SBD)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "K",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -7.0,
+      -5.0
+     ],
+     [
+      -7.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      7.0
+     ],
+     [
+      -3.0,
+      7.0
+     ],
+     [
+      -3.0,
+      5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      7.0
+     ],
+     [
+      5.0,
+      -7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SMC_L6.9-W5.9-LS7.9-RD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 14.51299999999992,
+    "y": 0.0,
+    "width": 10.6299,
+    "height": 12.9921,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -14.51299999999992,
+    "y": 0.0,
+    "width": 10.6299,
+    "height": 12.9921,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -8.145100000000184,
+    "y1": -11.914299999999912,
+    "x2": -8.145100000000184,
+    "y2": 11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -2.0,
+    "y1": 0.0,
+    "x2": 2.0,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 2.0,
+    "y1": 2.0,
+    "x2": 2.0,
+    "y2": -2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 2.0,
+    "y1": -2.0,
+    "x2": -2.0,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -2.0,
+    "y1": 0.0,
+    "x2": -2.0,
+    "y2": 2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -2.0,
+    "y1": 2.0,
+    "x2": -2.0,
+    "y2": -2.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 4.0,
+    "y1": 0.0,
+    "x2": -4.0,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -15.654300000000148,
+    "y1": -11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": -11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -15.654300000000148,
+    "y1": 11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": 11.914299999999912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 15.654300000000148,
+    "y1": -11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": -7.177999999999884,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 15.654300000000148,
+    "y1": 11.914299999999912,
+    "x2": 15.654300000000148,
+    "y2": 7.177999999999884,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -15.55099999999993,
+    "cy": 11.614000000000033,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -13.61220000000003,
+      0.8710999999998421
+     ],
+     [
+      -13.61220000000003,
+      -0.8710999999998421
+     ],
+     [
+      -6.643700000000081,
+      -0.8710999999998421
+     ],
+     [
+      -6.643700000000081,
+      0.8710999999998421
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.61220000000003,
+      0.8710999999998421
+     ],
+     [
+      13.61220000000003,
+      -0.8710999999998421
+     ],
+     [
+      6.643700000000081,
+      -0.8710999999998421
+     ],
+     [
+      6.643700000000081,
+      0.8710999999998421
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      10.998999999999796,
+      5.807099999999991
+     ],
+     [
+      10.998999999999796,
+      -5.807099999999991
+     ],
+     [
+      9.25689999999986,
+      -5.807099999999991
+     ],
+     [
+      9.25689999999986,
+      5.807099999999991
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.551100000000133,
+      5.905499999999847
+     ],
+     [
+      -15.551100000000133,
+      -5.905499999999847
+     ],
+     [
+      -10.629899999999907,
+      -5.905499999999847
+     ],
+     [
+      -10.629899999999907,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      15.551100000000133,
+      5.905499999999847
+     ],
+     [
+      15.551100000000133,
+      -5.905499999999847
+     ],
+     [
+      10.629899999999907,
+      -5.905499999999847
+     ],
+     [
+      10.629899999999907,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -13.582699999999932,
+      11.5
+     ],
+     [
+      -13.582699999999932,
+      -11.728399999999965
+     ],
+     [
+      13.582699999999932,
+      -11.728399999999965
+     ],
+     [
+      13.582699999999932,
+      11.5
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.354299999999967,
+      -12.214199999999892
+     ],
+     [
+      -15.354299999999967,
+      -6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      -6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      -12.214199999999892
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.354299999999967,
+      12.214199999999892
+     ],
+     [
+      -15.354299999999967,
+      6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      6.9780000000000655
+     ],
+     [
+      -17.15430000000015,
+      12.214199999999892
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/181deed3e51b4528a83dd624c23bafda",
+  "step_file_path": "model/SS310C.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.09999999999998102
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 7.9999839999999995,
+  "height": 5.999988,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C18199208",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Voltage - Forward(Vf@If)": "850mV@3A",
+  "Power Dissipation": "-",
+  "Non-Repetitive Peak Forward Surge Current": "80A",
+  "Voltage - DC Reverse(Vr)": "100V",
+  "Operating Junction Temperature Range": "-55\u2103~+150\u2103",
+  "Diode Configuration": "Standalone",
+  "Current - Rectified": "3A",
+  "Reverse Leakage Current (Ir)": "50uA@100V"
+ },
+ "ratings": {}
+}

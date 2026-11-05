@@ -1,0 +1,359 @@
+{
+ "lcsc_id": "C47339",
+ "manufacturer": "Samsung Electro-Mechanics",
+ "mpn": "CL05A474KP5NNNC",
+ "description": "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 470nF (474) +/-10% 10V",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C47339",
+ "jlcpcb_basic_part": false,
+ "package": "C0402",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+ "value": "470nF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      -2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      -8.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "C0402",
+  "pads": [
+   {
+    "number": "2",
+    "x": 1.6539999999999964,
+    "y": 0.0,
+    "width": 1.9685,
+    "height": 2.126,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -1.6539999999999964,
+    "y": 0.0,
+    "width": 1.9685,
+    "height": 2.126,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -2.840099999999893,
+    "y1": -1.9587999999998829,
+    "x2": -0.871599999999944,
+    "y2": -1.9587999999998829,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -3.4402000000000044,
+    "y1": 1.3670999999999367,
+    "x2": -3.4402000000000044,
+    "y2": -1.358900000000176,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -0.871599999999944,
+    "y1": 1.9670999999998457,
+    "x2": -2.840099999999893,
+    "y2": 1.9670999999998457,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 2.840099999999893,
+    "y1": 1.9587000000001353,
+    "x2": 0.871599999999944,
+    "y2": 1.9587000000001353,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 0.871599999999944,
+    "y1": -1.9670000000000982,
+    "x2": 2.840099999999893,
+    "y2": -1.9670000000000982,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 3.4402000000000044,
+    "y1": -1.367200000000139,
+    "x2": 3.4402000000000044,
+    "y2": 1.358900000000176,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 2.840099999999893,
+    "start_y": -1.9670999999998457,
+    "end_x": 3.440099999999802,
+    "end_y": -1.3670999999999367,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": 3.440099999999802,
+    "start_y": 1.358900000000176,
+    "end_x": 2.840099999999893,
+    "end_y": 1.9589000000000851,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": -2.840099999999893,
+    "start_y": 1.9670999999998457,
+    "end_x": -3.440099999999802,
+    "end_y": 1.3670999999999367,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   },
+   {
+    "start_x": -3.440099999999802,
+    "start_y": -1.358900000000176,
+    "end_x": -2.840099999999893,
+    "end_y": -1.9589000000000851,
+    "radius": 0.6,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "top_silk",
+    "line_width": 0.6
+   }
+  ],
+  "circles": [
+   {
+    "cx": -1.9679999999998472,
+    "cy": 0.9839999999999236,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      -1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      -0.9843000000000757,
+      -0.9843000000000757
+     ],
+     [
+      -0.9843000000000757,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      0.9843000000000757,
+      -0.9843000000000757
+     ],
+     [
+      0.9843000000000757,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.968499999999949,
+      0.9843000000000757
+     ],
+     [
+      -1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      -0.9843000000000757
+     ],
+     [
+      1.968499999999949,
+      0.9843000000000757
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/32fe2cf9314f444ca2785a33c2db7189",
+  "step_file_path": "model/CL05A474KP5NNNC.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 1.2700000024887248e-05,
+   "z": 0.25
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 1.270000002569216e-05
+  },
+  "width": 0.9999979999999999,
+  "height": 0.49999899999999997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C47339",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Voltage Rating": "10V",
+  "Tolerance": "\u00b110%",
+  "Capacitance": "470nF",
+  "Temperature Coefficient": "X5R"
+ },
+ "ratings": {
+  "voltage": "10V",
+  "tolerance": "\u00b110%",
+  "tempco": "X5R"
+ }
+}

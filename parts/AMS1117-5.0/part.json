@@ -1,0 +1,453 @@
+{
+ "lcsc_id": "C6187",
+ "manufacturer": "Advanced Monolithic Systems",
+ "mpn": "AMS1117-5.0",
+ "description": "Linear Voltage Regulators (LDO). AMS1117-5.0",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C6187",
+ "jlcpcb_basic_part": true,
+ "package": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Linear Voltage Regulators (LDO)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "GND",
+    "x": -45.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "VOUT",
+    "x": -45.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "VIN",
+    "x": -45.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "VOUT",
+    "x": 45.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -35.0,
+    "y": -20.0,
+    "width": 70.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+  "pads": [
+   {
+    "number": "1",
+    "x": 11.25,
+    "y": 9.054999999999836,
+    "width": 9.7047,
+    "height": 4.1339,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 11.25,
+    "y": 0.0,
+    "width": 9.7047,
+    "height": 4.1339,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 11.25,
+    "y": -9.054999999999836,
+    "width": 9.7047,
+    "height": 4.1339,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -11.25,
+    "y": 0.0,
+    "width": 9.7047,
+    "height": 13.937,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -5.497600000000148,
+    "y1": 13.390600000000177,
+    "x2": -5.497600000000148,
+    "y2": -13.390600000000177,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.497600000000148,
+    "y1": -13.390600000000177,
+    "x2": 5.497600000000148,
+    "y2": -13.390600000000177,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.497600000000148,
+    "y1": -13.390600000000177,
+    "x2": 5.497600000000148,
+    "y2": 13.390600000000177,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.497600000000148,
+    "y1": 13.390600000000177,
+    "x2": -5.497600000000148,
+    "y2": 13.390600000000177,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 13.779500000000098,
+    "cy": 12.795399999999972,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 16.648099999999886,
+    "cy": 8.963000000000193,
+    "radius": 0.9843,
+    "layer": "assembly",
+    "line_width": 1.9685
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      6.889799999999923,
+      12.795399999999972
+     ],
+     [
+      -6.889700000000175,
+      12.795399999999972
+     ],
+     [
+      -6.889700000000175,
+      -12.795200000000023
+     ],
+     [
+      6.889799999999923,
+      -12.795200000000023
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.850399999999809,
+      -7.677000000000135
+     ],
+     [
+      6.850399999999809,
+      -10.432999999999993
+     ],
+     [
+      11.259799999999814,
+      -10.432999999999993
+     ],
+     [
+      11.259799999999814,
+      -7.677000000000135
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      11.220499999999902,
+      -7.677000000000135
+     ],
+     [
+      11.220499999999902,
+      -10.432999999999993
+     ],
+     [
+      13.779500000000098,
+      -10.432999999999993
+     ],
+     [
+      13.779500000000098,
+      -7.677000000000135
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.850399999999809,
+      1.3780000000001564
+     ],
+     [
+      6.850399999999809,
+      -1.3780000000001564
+     ],
+     [
+      11.259799999999814,
+      -1.3780000000001564
+     ],
+     [
+      11.259799999999814,
+      1.3780000000001564
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      11.220499999999902,
+      1.3780000000001564
+     ],
+     [
+      11.220499999999902,
+      -1.3780000000001564
+     ],
+     [
+      13.779500000000098,
+      -1.3780000000001564
+     ],
+     [
+      13.779500000000098,
+      1.3780000000001564
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      6.850399999999809,
+      10.432999999999993
+     ],
+     [
+      6.850399999999809,
+      7.677000000000135
+     ],
+     [
+      11.259799999999814,
+      7.677000000000135
+     ],
+     [
+      11.259799999999814,
+      10.432999999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      11.220499999999902,
+      10.432999999999993
+     ],
+     [
+      11.220499999999902,
+      7.677000000000135
+     ],
+     [
+      13.779500000000098,
+      7.677000000000135
+     ],
+     [
+      13.779500000000098,
+      10.432999999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.700800000000072,
+      5.905499999999847
+     ],
+     [
+      -8.700800000000072,
+      -5.905499999999847
+     ],
+     [
+      -6.850399999999809,
+      -5.905499999999847
+     ],
+     [
+      -6.850399999999809,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -13.779500000000098,
+      5.905499999999847
+     ],
+     [
+      -13.779500000000098,
+      -5.905499999999847
+     ],
+     [
+      -8.661399999999958,
+      -5.905499999999847
+     ],
+     [
+      -8.661399999999958,
+      5.905499999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/e80246a9471445bfb635be848806a22e",
+  "step_file_path": "model/AMS1117-5.0.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": 1.270000002651095e-05,
+   "y": 1.2700000026955038e-05,
+   "z": 0.049394269197040507
+  },
+  "bbox_center": {
+   "x": 1.270000002562277e-05,
+   "y": 1.2700000025844815e-05
+  },
+  "width": 7.1094077811559995,
+  "height": 6.499987,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C6187",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Power Supply Rejection Ratio (PSRR)": "60dB",
+  "Operating Temperature": "-40\u2103~+125\u2103",
+  "standby current": "5mA",
+  "Noise": "0.003%Vout",
+  "Voltage - Supply": "15V",
+  "Output Type": "Fixed",
+  "Output Current": "1A",
+  "Features": "Short Circuit Protection\u3001Thermal shutdown",
+  "Output Configuration": "Positive",
+  "Voltage Dropout": "1.3V",
+  "Output Voltage": "5V",
+  "Number of Outputs": "1"
+ },
+ "ratings": {}
+}

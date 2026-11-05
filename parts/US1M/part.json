@@ -1,0 +1,419 @@
+{
+ "lcsc_id": "C412437",
+ "manufacturer": "MDD(Microdiode Semiconductor)",
+ "mpn": "US1M",
+ "description": "Diodes - Fast Recovery Rectifiers. US1MG_C412437",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C412437",
+ "jlcpcb_basic_part": true,
+ "package": "SMA_L4.4-W2.8-LS5.4-RD",
+ "ref_des": "D",
+ "component_type": "Diodes",
+ "category": "Diodes - Fast Recovery Rectifiers",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "A",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "C",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 15.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      5.0,
+      6.0
+     ],
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      5.0,
+      -7.0
+     ],
+     [
+      5.0,
+      6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      -7.0
+     ],
+     [
+      -5.0,
+      6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SMA_L4.4-W2.8-LS5.4-RD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 10.099999999999909,
+    "y": 0.0,
+    "width": 8.0566,
+    "height": 6.378,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -10.099999999999909,
+    "y": 0.0,
+    "width": 8.0566,
+    "height": 6.378,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -10.634399999999914,
+    "y1": -5.368800000000192,
+    "x2": 10.634599999999864,
+    "y2": -5.368800000000192,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.634399999999914,
+    "y1": 5.369000000000142,
+    "x2": 10.634599999999864,
+    "y2": 5.369000000000142,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.271400000000085,
+    "y1": -5.368800000000192,
+    "x2": -5.271400000000085,
+    "y2": 5.369000000000142,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.634599999999864,
+    "y1": -5.368800000000192,
+    "x2": 10.634599999999864,
+    "y2": -3.9888999999998305,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.634599999999864,
+    "y1": 5.369000000000142,
+    "x2": 10.634599999999864,
+    "y2": 3.9890999999997803,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -11.023999999999887,
+    "cy": 5.413000000000011,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -11.023599999999988,
+      2.8542999999999665
+     ],
+     [
+      -11.023599999999988,
+      -2.8542999999999665
+     ],
+     [
+      -6.496000000000095,
+      -2.8542999999999665
+     ],
+     [
+      -6.496000000000095,
+      2.8542999999999665
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      11.059099999999944,
+      -2.8542999999999665
+     ],
+     [
+      11.059099999999944,
+      2.8542999999999665
+     ],
+     [
+      6.531500000000051,
+      2.8542999999999665
+     ],
+     [
+      6.531500000000051,
+      -2.8542999999999665
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.858299999999872,
+      5.4133999999999105
+     ],
+     [
+      -8.858299999999872,
+      -5.4133999999999105
+     ],
+     [
+      8.858200000000124,
+      -5.4133999999999105
+     ],
+     [
+      8.858200000000124,
+      5.4133999999999105
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.334499999999935,
+      -5.668799999999919
+     ],
+     [
+      -10.334499999999935,
+      -3.7889000000000124
+     ],
+     [
+      -12.134500000000116,
+      -3.7889000000000124
+     ],
+     [
+      -12.134500000000116,
+      -5.668799999999919
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.334499999999935,
+      5.668999999999869
+     ],
+     [
+      -10.334499999999935,
+      3.789099999999962
+     ],
+     [
+      -12.134500000000116,
+      3.789099999999962
+     ],
+     [
+      -12.134500000000116,
+      5.668999999999869
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -9.574200000000019,
+      0.38029999999980646
+     ],
+     [
+      -9.574200000000019,
+      -0.38009999999985666
+     ],
+     [
+      -6.532900000000154,
+      -0.38009999999985666
+     ],
+     [
+      -6.532900000000154,
+      0.38029999999980646
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      9.574399999999969,
+      0.38029999999980646
+     ],
+     [
+      9.574399999999969,
+      -0.38009999999985666
+     ],
+     [
+      6.533100000000104,
+      -0.38009999999985666
+     ],
+     [
+      6.533100000000104,
+      0.38029999999980646
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.433899999999994,
+      2.5345000000002074
+     ],
+     [
+      8.433899999999994,
+      -2.534299999999803
+     ],
+     [
+      7.673600000000079,
+      -2.534299999999803
+     ],
+     [
+      7.673600000000079,
+      2.5345000000002074
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.511800000000221,
+      5.11810000000014
+     ],
+     [
+      -4.921200000000226,
+      5.11810000000014
+     ],
+     [
+      -4.921200000000226,
+      -5.11810000000014
+     ],
+     [
+      -5.511800000000221,
+      -5.11810000000014
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/2d6815f402d44d04bc2f16e0aa372649",
+  "step_file_path": "model/US1M.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 2.220446049250313e-16,
+   "z": 0.09999999999998233
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 5.1999896,
+  "height": 2.5999948,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C412437",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Voltage - Forward(Vf@If)": "1.65V@1A",
+  "Non-Repetitive Peak Forward Surge Current": "30A",
+  "Voltage - DC Reverse(Vr)": "1kV",
+  "Operating Junction Temperature Range": "-55\u2103~+150\u2103",
+  "Reverse Recovery Time (trr)": "75ns",
+  "Diode Configuration": "1 Independent",
+  "Current - Rectified": "1A",
+  "Pd - Power Dissipation": "-",
+  "Reverse Leakage Current (Ir)": "5uA@1kV"
+ },
+ "ratings": {}
+}

@@ -1,0 +1,413 @@
+{
+ "lcsc_id": "C1035",
+ "manufacturer": "Sunlord",
+ "mpn": "SDFL1608S100KTF",
+ "description": "Inductors/Coils/Transformers. 10uH +/-10%",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C1035",
+ "jlcpcb_basic_part": true,
+ "package": "L0603",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Inductors/Coils/Transformers",
+ "value": "10uH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 3.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.88,
+    "start_y": -0.07,
+    "end_x": -8.92,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.4,
+    "start_y": -0.07,
+    "end_x": -0.44,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.07,
+    "start_y": -0.07,
+    "end_x": 8.03,
+    "end_y": -0.07,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.7,
+    "start_y": -0.07,
+    "end_x": 16.67,
+    "end_y": -0.06,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "L0603",
+  "pads": [
+   {
+    "number": "1",
+    "x": -2.755500000000211,
+    "y": 0.0,
+    "width": 3.1496,
+    "height": 3.4016,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 2.755500000000211,
+    "y": 0.0,
+    "width": 3.1496,
+    "height": 3.4016,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -5.0,
+    "y1": 2.5643999999997504,
+    "x2": -5.606699999999819,
+    "y2": 1.9645999999997912,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.606699999999819,
+    "y1": 1.9645999999997912,
+    "x2": -5.606699999999819,
+    "y2": -2.0371000000000095,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.606699999999819,
+    "y1": -2.0371000000000095,
+    "x2": -5.0,
+    "y2": -2.5590000000001965,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.0,
+    "y1": -2.5590000000001965,
+    "x2": 5.606900000000223,
+    "y2": -1.9645000000000437,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.606900000000223,
+    "y1": -1.9645000000000437,
+    "x2": 5.606900000000223,
+    "y2": 2.037199999999757,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 5.606900000000223,
+    "y1": 2.037199999999757,
+    "x2": 5.0,
+    "y2": 2.559099999999944,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.007900000000063,
+    "y1": -2.5590000000001965,
+    "x2": -2.0079000000000633,
+    "y2": -2.5590000000001965,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 5.008100000000013,
+    "y1": 2.559099999999944,
+    "x2": 2.008100000000013,
+    "y2": 2.559099999999944,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": -5.007900000000063,
+    "y1": 2.559099999999944,
+    "x2": -2.0079000000000633,
+    "y2": 2.559099999999944,
+    "layer": "top_silk",
+    "width": 0.5984
+   },
+   {
+    "x1": 5.008100000000013,
+    "y1": -2.5590000000001965,
+    "x2": 2.008100000000013,
+    "y2": -2.5590000000001965,
+    "layer": "top_silk",
+    "width": 0.5984
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -3.149499999999989,
+    "cy": 1.574999999999818,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      3.149199999999837,
+      1.5747999999998683
+     ],
+     [
+      1.9679999999998472,
+      1.5747999999998683
+     ],
+     [
+      1.9679999999998472,
+      -1.574800000000323
+     ],
+     [
+      3.149199999999837,
+      -1.574800000000323
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -1.9679999999998472,
+      1.5747999999998683
+     ],
+     [
+      -3.149199999999837,
+      1.5747999999998683
+     ],
+     [
+      -3.149199999999837,
+      -1.574800000000323
+     ],
+     [
+      -1.9679999999998472,
+      -1.574800000000323
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.1496000000001914,
+      1.5742999999997664
+     ],
+     [
+      -3.1496000000001914,
+      1.5742999999997664
+     ],
+     [
+      -3.1496000000001914,
+      -1.575300000000425
+     ],
+     [
+      3.1496000000001914,
+      -1.575300000000425
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.9906000000000859,
+      -0.5629000000003543
+     ],
+     [
+      -0.9906000000000859,
+      0.5256999999996879
+     ],
+     [
+      -2.0700999999999112,
+      1.6821999999997388
+     ],
+     [
+      -4.051500000000033,
+      1.6821999999997388
+     ],
+     [
+      -4.3034999999999854,
+      1.430199999999786
+     ],
+     [
+      -4.3034999999999854,
+      -1.4673999999999978
+     ],
+     [
+      -4.051500000000033,
+      -1.7194000000004053
+     ],
+     [
+      -2.0700999999999112,
+      -1.7194000000004053
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.0394999999998618,
+      -0.6072000000003754
+     ],
+     [
+      1.0394999999998618,
+      0.48139999999966676
+     ],
+     [
+      2.119000000000142,
+      1.6378999999997177
+     ],
+     [
+      4.100399999999809,
+      1.6378999999997177
+     ],
+     [
+      4.352400000000216,
+      1.385899999999765
+     ],
+     [
+      4.352400000000216,
+      -1.511700000000019
+     ],
+     [
+      4.100399999999809,
+      -1.7637000000004264
+     ],
+     [
+      2.119000000000142,
+      -1.7637000000004264
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/a7f84688c5004aa68dbcbddc99bd5473",
+  "step_file_path": "model/SDFL1608S100KTF.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": 0.002387600000035961,
+   "y": 0.015976600000032204,
+   "z": 0.25000000000000017
+  },
+  "bbox_center": {
+   "x": 0.002387600000035961,
+   "y": 0.01597660000003226
+  },
+  "width": 1.5999968,
+  "height": 0.7999984,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C1035",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Inductance": "10uH",
+  "Current - Saturation (Isat)": "-",
+  "Q @ Frequency": "30@2MHz",
+  "Frequency - Self Resonant": "17MHz",
+  "Tolerance": "\u00b110%",
+  "Current Rating": "3mA",
+  "Application Grade": "Consumer grade",
+  "DC Resistance(DCR)": "1.85\u03a9"
+ },
+ "ratings": {
+  "tolerance": "\u00b110%",
+  "current": "3mA"
+ }
+}

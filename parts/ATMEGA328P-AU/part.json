@@ -1,0 +1,2563 @@
+{
+ "lcsc_id": "C14877",
+ "manufacturer": "Microchip Tech",
+ "mpn": "ATMEGA328P-AU",
+ "description": "ATMEL & AVR. ATMEGA328P-AU",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C14877",
+ "jlcpcb_basic_part": false,
+ "package": "TQFP-32_L7.0-W7.0-P0.80-LS9.0-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "ATMEL & AVR",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "(PCINT19/OC2B/INT1)PD3",
+    "x": -170.0,
+    "y": -75.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "(PCINT20/XCK/T0)PD4",
+    "x": -170.0,
+    "y": -65.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "GND",
+    "x": -170.0,
+    "y": -55.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "VCC",
+    "x": -170.0,
+    "y": -45.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "GND",
+    "x": -170.0,
+    "y": -35.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "VCC",
+    "x": -170.0,
+    "y": -25.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "7",
+    "name": "(PCINT6/XTAL1/TOSC1)PB6",
+    "x": -170.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "8",
+    "name": "(PCINT7/XTAL2/TOSC2)PB7",
+    "x": -170.0,
+    "y": -5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "9",
+    "name": "(PCINT21/OC0B/T1)PD5",
+    "x": -170.0,
+    "y": 5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "10",
+    "name": "(PCINT22/OC0A/AIN0)PD6",
+    "x": -170.0,
+    "y": 15.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "11",
+    "name": "(PCINT23/AIN1)PD7",
+    "x": -170.0,
+    "y": 25.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "12",
+    "name": "(PCINT0/CLKO/ICP1)PB0",
+    "x": -170.0,
+    "y": 35.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "13",
+    "name": "(PCINT1/OC1A)PB1",
+    "x": -170.0,
+    "y": 45.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "14",
+    "name": "(PCINT2/SS#/OC1B)PB2",
+    "x": -170.0,
+    "y": 55.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "15",
+    "name": "(PCINT3/OC2A/MOSI)PB3",
+    "x": -170.0,
+    "y": 65.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "16",
+    "name": "(PCINT4/MISO)PB4",
+    "x": -170.0,
+    "y": 75.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "17",
+    "name": "PB5(SCK/PCINT5)",
+    "x": 170.0,
+    "y": 75.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "18",
+    "name": "AVCC",
+    "x": 170.0,
+    "y": 65.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "19",
+    "name": "ADC6",
+    "x": 170.0,
+    "y": 55.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "20",
+    "name": "AREF",
+    "x": 170.0,
+    "y": 45.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "21",
+    "name": "GND",
+    "x": 170.0,
+    "y": 35.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "22",
+    "name": "ADC7",
+    "x": 170.0,
+    "y": 25.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "23",
+    "name": "PC0(ADC0/PCINT8)",
+    "x": 170.0,
+    "y": 15.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "24",
+    "name": "PC1(ADC1/PCINT9)",
+    "x": 170.0,
+    "y": 5.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "25",
+    "name": "PC2(ADC2/PCINT10)",
+    "x": 170.0,
+    "y": -5.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "26",
+    "name": "PC3(ADC3/PCINT11)",
+    "x": 170.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "27",
+    "name": "PC4(ADC4/SDA/PCINT12)",
+    "x": 170.0,
+    "y": -25.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "28",
+    "name": "PC5(ADC5/SCL/PCINT13)",
+    "x": 170.0,
+    "y": -35.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "29",
+    "name": "PC6(RESET#/PCINT14)",
+    "x": 170.0,
+    "y": -45.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "30",
+    "name": "PD0(RXD/PCINT16)",
+    "x": 170.0,
+    "y": -55.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "31",
+    "name": "PD1(TXD/PCINT17)",
+    "x": 170.0,
+    "y": -65.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "32",
+    "name": "PD2(INT0/PCINT18)",
+    "x": 170.0,
+    "y": -75.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -160.0,
+    "y": -85.0,
+    "width": 320.0,
+    "height": 170.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "TQFP-32_L7.0-W7.0-P0.80-LS9.0-BL",
+  "pads": [
+   {
+    "number": "32",
+    "x": -17.25,
+    "y": 11.023599999999988,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "31",
+    "x": -17.25,
+    "y": 7.873999999999967,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "30",
+    "x": -17.25,
+    "y": 4.724400000000003,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "29",
+    "x": -17.25,
+    "y": 1.574799999999982,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "28",
+    "x": -17.25,
+    "y": -1.5748000000000388,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "27",
+    "x": -17.25,
+    "y": -4.724400000000003,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "26",
+    "x": -17.25,
+    "y": -7.874000000000024,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "25",
+    "x": -17.25,
+    "y": -11.023599999999988,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "24",
+    "x": -11.023599999999988,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "23",
+    "x": -7.874000000000024,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "22",
+    "x": -4.724400000000003,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "21",
+    "x": -1.574799999999982,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "20",
+    "x": 1.574799999999982,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "19",
+    "x": 4.724400000000003,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "18",
+    "x": 7.874000000000024,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "17",
+    "x": 11.023599999999988,
+    "y": -17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "16",
+    "x": 17.25,
+    "y": -11.023599999999988,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "15",
+    "x": 17.25,
+    "y": -7.874000000000024,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "14",
+    "x": 17.25,
+    "y": -4.724400000000003,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "13",
+    "x": 17.25,
+    "y": -1.5748000000000388,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "12",
+    "x": 17.25,
+    "y": 1.574799999999982,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "11",
+    "x": 17.25,
+    "y": 4.724400000000003,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "10",
+    "x": 17.25,
+    "y": 7.873999999999967,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "9",
+    "x": 17.25,
+    "y": 11.023599999999988,
+    "width": 6.4961,
+    "height": 1.7717,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "8",
+    "x": 11.023599999999988,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "7",
+    "x": 7.874000000000024,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 4.724400000000003,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": 1.574799999999982,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -1.574799999999982,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": -4.724400000000003,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -7.874000000000024,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -11.023599999999988,
+    "y": 17.19999999999999,
+    "width": 1.7717,
+    "height": 6.4961,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -11.663999999999987,
+    "y1": -11.614000000000033,
+    "x2": -11.663999999999987,
+    "y2": 11.613999999999976,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -11.663999999999987,
+    "y1": 11.613999999999976,
+    "x2": 11.564000000000021,
+    "y2": 11.613999999999976,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 11.564000000000021,
+    "y1": 11.613999999999976,
+    "x2": 11.564000000000021,
+    "y2": -11.614000000000033,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 11.564000000000021,
+    "y1": -11.614000000000033,
+    "x2": -11.663999999999987,
+    "y2": -11.614000000000033,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": -11.682999999999993,
+    "start_y": 19.0,
+    "end_x": -10.516999999999996,
+    "end_y": 19.0,
+    "radius": 0.583,
+    "large_arc": true,
+    "sweep": true,
+    "layer": "assembly",
+    "line_width": 1.0
+   },
+   {
+    "start_x": -10.516999999999996,
+    "start_y": 19.0,
+    "end_x": -11.682999999999993,
+    "end_y": 19.0,
+    "radius": 0.583,
+    "large_arc": true,
+    "sweep": true,
+    "layer": "assembly",
+    "line_width": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "cx": -17.716499999999996,
+    "cy": 17.716499999999996,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -11.100000000000023,
+    "cy": 19.0,
+    "radius": 0.5,
+    "layer": "assembly",
+    "line_width": 1.0
+   },
+   {
+    "cx": -14.795000000000016,
+    "cy": 16.590578834703717,
+    "radius": 0.5906,
+    "layer": "top_silk",
+    "line_width": 1.1811
+   },
+   {
+    "cx": -8.704999999999984,
+    "cy": 8.657384124808221,
+    "radius": 0.7874,
+    "layer": "top_silk",
+    "line_width": 1.5748
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -13.779499999999985,
+      -13.779499999999985
+     ],
+     [
+      13.779499999999985,
+      -13.779499999999985
+     ],
+     [
+      13.779499999999985,
+      13.779499999999985
+     ],
+     [
+      -13.779499999999985,
+      13.779499999999985
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -11.751899999999978,
+      15.393699999999967
+     ],
+     [
+      -11.751899999999978,
+      13.740200000000016
+     ],
+     [
+      -10.295299999999997,
+      13.740200000000016
+     ],
+     [
+      -10.295299999999997,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -11.751899999999978,
+      17.716499999999996
+     ],
+     [
+      -11.751899999999978,
+      15.354299999999967
+     ],
+     [
+      -10.295299999999997,
+      15.354299999999967
+     ],
+     [
+      -10.295299999999997,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.602300000000014,
+      15.393699999999967
+     ],
+     [
+      -8.602300000000014,
+      13.740200000000016
+     ],
+     [
+      -7.145699999999977,
+      13.740200000000016
+     ],
+     [
+      -7.145699999999977,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -8.602300000000014,
+      17.716499999999996
+     ],
+     [
+      -8.602300000000014,
+      15.354299999999967
+     ],
+     [
+      -7.145699999999977,
+      15.354299999999967
+     ],
+     [
+      -7.145699999999977,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.452699999999993,
+      15.393699999999967
+     ],
+     [
+      -5.452699999999993,
+      13.740200000000016
+     ],
+     [
+      -3.9961000000000126,
+      13.740200000000016
+     ],
+     [
+      -3.9961000000000126,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.452699999999993,
+      17.716499999999996
+     ],
+     [
+      -5.452699999999993,
+      15.354299999999967
+     ],
+     [
+      -3.9961000000000126,
+      15.354299999999967
+     ],
+     [
+      -3.9961000000000126,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.303099999999972,
+      15.393699999999967
+     ],
+     [
+      -2.303099999999972,
+      13.740200000000016
+     ],
+     [
+      -0.8464999999999918,
+      13.740200000000016
+     ],
+     [
+      -0.8464999999999918,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -2.303099999999972,
+      17.716499999999996
+     ],
+     [
+      -2.303099999999972,
+      15.354299999999967
+     ],
+     [
+      -0.8464999999999918,
+      15.354299999999967
+     ],
+     [
+      -0.8464999999999918,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      0.8464999999999918,
+      15.393699999999967
+     ],
+     [
+      0.8464999999999918,
+      13.740200000000016
+     ],
+     [
+      2.303099999999972,
+      13.740200000000016
+     ],
+     [
+      2.303099999999972,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      0.8464999999999918,
+      17.716499999999996
+     ],
+     [
+      0.8464999999999918,
+      15.354299999999967
+     ],
+     [
+      2.303099999999972,
+      15.354299999999967
+     ],
+     [
+      2.303099999999972,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.9961000000000126,
+      15.393699999999967
+     ],
+     [
+      3.9961000000000126,
+      13.740200000000016
+     ],
+     [
+      5.452699999999993,
+      13.740200000000016
+     ],
+     [
+      5.452699999999993,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.9961000000000126,
+      17.716499999999996
+     ],
+     [
+      3.9961000000000126,
+      15.354299999999967
+     ],
+     [
+      5.452699999999993,
+      15.354299999999967
+     ],
+     [
+      5.452699999999993,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      7.145699999999977,
+      15.393699999999967
+     ],
+     [
+      7.145699999999977,
+      13.740200000000016
+     ],
+     [
+      8.602300000000014,
+      13.740200000000016
+     ],
+     [
+      8.602300000000014,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      7.145699999999977,
+      17.716499999999996
+     ],
+     [
+      7.145699999999977,
+      15.354299999999967
+     ],
+     [
+      8.602300000000014,
+      15.354299999999967
+     ],
+     [
+      8.602300000000014,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      10.295299999999997,
+      15.393699999999967
+     ],
+     [
+      10.295299999999997,
+      13.740200000000016
+     ],
+     [
+      11.751899999999978,
+      13.740200000000016
+     ],
+     [
+      11.751899999999978,
+      15.393699999999967
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      10.295299999999997,
+      17.716499999999996
+     ],
+     [
+      10.295299999999997,
+      15.354299999999967
+     ],
+     [
+      11.751899999999978,
+      15.354299999999967
+     ],
+     [
+      11.751899999999978,
+      17.716499999999996
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      11.751899999999978
+     ],
+     [
+      13.740200000000016,
+      10.295299999999997
+     ],
+     [
+      15.393700000000024,
+      10.295299999999997
+     ],
+     [
+      15.393700000000024,
+      11.751899999999978
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      11.751899999999978
+     ],
+     [
+      15.354300000000023,
+      10.295299999999997
+     ],
+     [
+      17.716499999999996,
+      10.295299999999997
+     ],
+     [
+      17.716499999999996,
+      11.751899999999978
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      8.602300000000014
+     ],
+     [
+      13.740200000000016,
+      7.145699999999977
+     ],
+     [
+      15.393700000000024,
+      7.145699999999977
+     ],
+     [
+      15.393700000000024,
+      8.602300000000014
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      8.602300000000014
+     ],
+     [
+      15.354300000000023,
+      7.145699999999977
+     ],
+     [
+      17.716499999999996,
+      7.145699999999977
+     ],
+     [
+      17.716499999999996,
+      8.602300000000014
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      5.452699999999993
+     ],
+     [
+      13.740200000000016,
+      3.9961000000000126
+     ],
+     [
+      15.393700000000024,
+      3.9961000000000126
+     ],
+     [
+      15.393700000000024,
+      5.452699999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      5.452699999999993
+     ],
+     [
+      15.354300000000023,
+      3.9961000000000126
+     ],
+     [
+      17.716499999999996,
+      3.9961000000000126
+     ],
+     [
+      17.716499999999996,
+      5.452699999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      2.303099999999972
+     ],
+     [
+      13.740200000000016,
+      0.8464999999999918
+     ],
+     [
+      15.393700000000024,
+      0.8464999999999918
+     ],
+     [
+      15.393700000000024,
+      2.303099999999972
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      2.303099999999972
+     ],
+     [
+      15.354300000000023,
+      0.8464999999999918
+     ],
+     [
+      17.716499999999996,
+      0.8464999999999918
+     ],
+     [
+      17.716499999999996,
+      2.303099999999972
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      -0.8464999999999918
+     ],
+     [
+      13.740200000000016,
+      -2.303100000000029
+     ],
+     [
+      15.393700000000024,
+      -2.303100000000029
+     ],
+     [
+      15.393700000000024,
+      -0.8464999999999918
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      -0.8464999999999918
+     ],
+     [
+      15.354300000000023,
+      -2.303100000000029
+     ],
+     [
+      17.716499999999996,
+      -2.303100000000029
+     ],
+     [
+      17.716499999999996,
+      -0.8464999999999918
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      -3.9961000000000126
+     ],
+     [
+      13.740200000000016,
+      -5.452699999999993
+     ],
+     [
+      15.393700000000024,
+      -5.452699999999993
+     ],
+     [
+      15.393700000000024,
+      -3.9961000000000126
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      -3.9961000000000126
+     ],
+     [
+      15.354300000000023,
+      -5.452699999999993
+     ],
+     [
+      17.716499999999996,
+      -5.452699999999993
+     ],
+     [
+      17.716499999999996,
+      -3.9961000000000126
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      -7.1457000000000335
+     ],
+     [
+      13.740200000000016,
+      -8.602300000000014
+     ],
+     [
+      15.393700000000024,
+      -8.602300000000014
+     ],
+     [
+      15.393700000000024,
+      -7.1457000000000335
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      -7.1457000000000335
+     ],
+     [
+      15.354300000000023,
+      -8.602300000000014
+     ],
+     [
+      17.716499999999996,
+      -8.602300000000014
+     ],
+     [
+      17.716499999999996,
+      -7.1457000000000335
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      13.740200000000016,
+      -10.295299999999997
+     ],
+     [
+      13.740200000000016,
+      -11.751900000000035
+     ],
+     [
+      15.393700000000024,
+      -11.751900000000035
+     ],
+     [
+      15.393700000000024,
+      -10.295299999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      15.354300000000023,
+      -10.295299999999997
+     ],
+     [
+      15.354300000000023,
+      -11.751900000000035
+     ],
+     [
+      17.716499999999996,
+      -11.751900000000035
+     ],
+     [
+      17.716499999999996,
+      -10.295299999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      10.295299999999997,
+      -13.740200000000016
+     ],
+     [
+      10.295299999999997,
+      -15.393700000000024
+     ],
+     [
+      11.751899999999978,
+      -15.393700000000024
+     ],
+     [
+      11.751899999999978,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      10.295299999999997,
+      -15.354300000000023
+     ],
+     [
+      10.295299999999997,
+      -17.716499999999996
+     ],
+     [
+      11.751899999999978,
+      -17.716499999999996
+     ],
+     [
+      11.751899999999978,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      7.145699999999977,
+      -13.740200000000016
+     ],
+     [
+      7.145699999999977,
+      -15.393700000000024
+     ],
+     [
+      8.602300000000014,
+      -15.393700000000024
+     ],
+     [
+      8.602300000000014,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      7.145699999999977,
+      -15.354300000000023
+     ],
+     [
+      7.145699999999977,
+      -17.716499999999996
+     ],
+     [
+      8.602300000000014,
+      -17.716499999999996
+     ],
+     [
+      8.602300000000014,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.9961000000000126,
+      -13.740200000000016
+     ],
+     [
+      3.9961000000000126,
+      -15.393700000000024
+     ],
+     [
+      5.452699999999993,
+      -15.393700000000024
+     ],
+     [
+      5.452699999999993,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.9961000000000126,
+      -15.354300000000023
+     ],
+     [
+      3.9961000000000126,
+      -17.716499999999996
+     ],
+     [
+      5.452699999999993,
+      -17.716499999999996
+     ],
+     [
+      5.452699999999993,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      0.8464999999999918,
+      -13.740200000000016
+     ],
+     [
+      0.8464999999999918,
+      -15.393700000000024
+     ],
+     [
+      2.303099999999972,
+      -15.393700000000024
+     ],
+     [
+      2.303099999999972,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      0.8464999999999918,
+      -15.354300000000023
+     ],
+     [
+      0.8464999999999918,
+      -17.716499999999996
+     ],
+     [
+      2.303099999999972,
+      -17.716499999999996
+     ],
+     [
+      2.303099999999972,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.303099999999972,
+      -13.740200000000016
+     ],
+     [
+      -2.303099999999972,
+      -15.393700000000024
+     ],
+     [
+      -0.8464999999999918,
+      -15.393700000000024
+     ],
+     [
+      -0.8464999999999918,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -2.303099999999972,
+      -15.354300000000023
+     ],
+     [
+      -2.303099999999972,
+      -17.716499999999996
+     ],
+     [
+      -0.8464999999999918,
+      -17.716499999999996
+     ],
+     [
+      -0.8464999999999918,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.452699999999993,
+      -13.740200000000016
+     ],
+     [
+      -5.452699999999993,
+      -15.393700000000024
+     ],
+     [
+      -3.9961000000000126,
+      -15.393700000000024
+     ],
+     [
+      -3.9961000000000126,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.452699999999993,
+      -15.354300000000023
+     ],
+     [
+      -5.452699999999993,
+      -17.716499999999996
+     ],
+     [
+      -3.9961000000000126,
+      -17.716499999999996
+     ],
+     [
+      -3.9961000000000126,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -8.602300000000014,
+      -13.740200000000016
+     ],
+     [
+      -8.602300000000014,
+      -15.393700000000024
+     ],
+     [
+      -7.145699999999977,
+      -15.393700000000024
+     ],
+     [
+      -7.145699999999977,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -8.602300000000014,
+      -15.354300000000023
+     ],
+     [
+      -8.602300000000014,
+      -17.716499999999996
+     ],
+     [
+      -7.145699999999977,
+      -17.716499999999996
+     ],
+     [
+      -7.145699999999977,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -11.751899999999978,
+      -13.740200000000016
+     ],
+     [
+      -11.751899999999978,
+      -15.393700000000024
+     ],
+     [
+      -10.295299999999997,
+      -15.393700000000024
+     ],
+     [
+      -10.295299999999997,
+      -13.740200000000016
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -11.751899999999978,
+      -15.354300000000023
+     ],
+     [
+      -11.751899999999978,
+      -17.716499999999996
+     ],
+     [
+      -10.295299999999997,
+      -17.716499999999996
+     ],
+     [
+      -10.295299999999997,
+      -15.354300000000023
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      -10.295299999999997
+     ],
+     [
+      -15.393700000000024,
+      -11.751900000000035
+     ],
+     [
+      -13.740200000000016,
+      -11.751900000000035
+     ],
+     [
+      -13.740200000000016,
+      -10.295299999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      -10.295299999999997
+     ],
+     [
+      -17.716499999999996,
+      -11.751900000000035
+     ],
+     [
+      -15.354300000000023,
+      -11.751900000000035
+     ],
+     [
+      -15.354300000000023,
+      -10.295299999999997
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      -7.1457000000000335
+     ],
+     [
+      -15.393700000000024,
+      -8.602300000000014
+     ],
+     [
+      -13.740200000000016,
+      -8.602300000000014
+     ],
+     [
+      -13.740200000000016,
+      -7.1457000000000335
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      -7.1457000000000335
+     ],
+     [
+      -17.716499999999996,
+      -8.602300000000014
+     ],
+     [
+      -15.354300000000023,
+      -8.602300000000014
+     ],
+     [
+      -15.354300000000023,
+      -7.1457000000000335
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      -3.9961000000000126
+     ],
+     [
+      -15.393700000000024,
+      -5.452699999999993
+     ],
+     [
+      -13.740200000000016,
+      -5.452699999999993
+     ],
+     [
+      -13.740200000000016,
+      -3.9961000000000126
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      -3.9961000000000126
+     ],
+     [
+      -17.716499999999996,
+      -5.452699999999993
+     ],
+     [
+      -15.354300000000023,
+      -5.452699999999993
+     ],
+     [
+      -15.354300000000023,
+      -3.9961000000000126
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      -0.8464999999999918
+     ],
+     [
+      -15.393700000000024,
+      -2.303100000000029
+     ],
+     [
+      -13.740200000000016,
+      -2.303100000000029
+     ],
+     [
+      -13.740200000000016,
+      -0.8464999999999918
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      -0.8464999999999918
+     ],
+     [
+      -17.716499999999996,
+      -2.303100000000029
+     ],
+     [
+      -15.354300000000023,
+      -2.303100000000029
+     ],
+     [
+      -15.354300000000023,
+      -0.8464999999999918
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      2.303099999999972
+     ],
+     [
+      -15.393700000000024,
+      0.8464999999999918
+     ],
+     [
+      -13.740200000000016,
+      0.8464999999999918
+     ],
+     [
+      -13.740200000000016,
+      2.303099999999972
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      2.303099999999972
+     ],
+     [
+      -17.716499999999996,
+      0.8464999999999918
+     ],
+     [
+      -15.354300000000023,
+      0.8464999999999918
+     ],
+     [
+      -15.354300000000023,
+      2.303099999999972
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      5.452699999999993
+     ],
+     [
+      -15.393700000000024,
+      3.9961000000000126
+     ],
+     [
+      -13.740200000000016,
+      3.9961000000000126
+     ],
+     [
+      -13.740200000000016,
+      5.452699999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      5.452699999999993
+     ],
+     [
+      -17.716499999999996,
+      3.9961000000000126
+     ],
+     [
+      -15.354300000000023,
+      3.9961000000000126
+     ],
+     [
+      -15.354300000000023,
+      5.452699999999993
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      8.602300000000014
+     ],
+     [
+      -15.393700000000024,
+      7.145699999999977
+     ],
+     [
+      -13.740200000000016,
+      7.145699999999977
+     ],
+     [
+      -13.740200000000016,
+      8.602300000000014
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      8.602300000000014
+     ],
+     [
+      -17.716499999999996,
+      7.145699999999977
+     ],
+     [
+      -15.354300000000023,
+      7.145699999999977
+     ],
+     [
+      -15.354300000000023,
+      8.602300000000014
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -15.393700000000024,
+      11.751899999999978
+     ],
+     [
+      -15.393700000000024,
+      10.295299999999997
+     ],
+     [
+      -13.740200000000016,
+      10.295299999999997
+     ],
+     [
+      -13.740200000000016,
+      11.751899999999978
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -17.716499999999996,
+      11.751899999999978
+     ],
+     [
+      -17.716499999999996,
+      10.295299999999997
+     ],
+     [
+      -15.354300000000023,
+      10.295299999999997
+     ],
+     [
+      -15.354300000000023,
+      11.751899999999978
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/4d9f6c3430024506b87ce44b53201fc5",
+  "step_file_path": "model/ATMEGA328P-AU.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": -0.003028939713943579,
+   "y": 0.0012982528250335967,
+   "z": -0.0009168002140570463
+  },
+  "bbox_center": {
+   "x": -0.0010033000000011505,
+   "y": 0.001993900000004434
+  },
+  "width": 9.016588966786,
+  "height": 9.016589966784,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C14877",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "EEPROM": "1KB",
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "CPU Maximum Speed": "20MHz",
+  "Program Memory Type": "FLASH",
+  "Program Storage Size": "32KB",
+  "Voltage - Supply": "1.8V~5.5V",
+  "RAM Size": "2KB",
+  "Core Size": "8 Bit",
+  "CPU Core": "AVR",
+  "Number of I/O": "23",
+  "Features": "Power-on reset (POR)\u3001Undervoltage detection (BOR/LVD/LVR/LVI)\u3001External pin reset (NRST)\u3001Built-in general-purpose timer\u3001Programmable watchdog\u3001Touch function",
+  "ADC (Bit)": "10bit",
+  "Oscillator Type": "Built-in"
+ },
+ "ratings": {}
+}
