@@ -337,7 +337,28 @@
    }
   ]
  },
- "model_3d": null,
+ "model_3d": {
+  "step_url": "",
+  "step_file_path": "model/B06B-JWPF-SK-R(LF)(SN).step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 0.29,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 0.0,
+  "height": 0.0,
+  "seated": true,
+  "seat_note": "placed by hand: the Altium import's own model line (offset 0, 0.29, 0; rotate 0); body on the board, pins in holes, peg in the NPTH (kicad-cli renders 2026-11-05)"
+ },
  "_filed": {
   "from": "Desktop/shieldy/Contract/JTT/Projects/Ryco Motorsports/electronics/turn-signal/design/2026-10-05-ccb-match/kicad/turn-signal.kicad_sch:J1",
   "by": "parts adopt",
@@ -347,6 +368,7 @@
  "specs": {},
  "ratings": {},
  "notes": [
-  "2026-10-08: locating peg, dia 1.1 +0.1/0 NPTH at (-4.45, -2.4), 2.45 beyond pin 3's column and 1.5 beyond the 1-2-3 row, per JST eJWPF-WB p.2 'PC board layout, dual-row, 6 circuits'; the side is read from that unnumbered catalog figure and is checked against a part in hand before order. '1' on silk beside pad 1."
+  "2026-10-08: locating peg, dia 1.1 +0.1/0 NPTH at (-4.45, -2.4), 2.45 beyond pin 3's column and 1.5 beyond the 1-2-3 row, per JST eJWPF-WB p.2 'PC board layout, dual-row, 6 circuits'; the side is read from that unnumbered catalog figure and is checked against a part in hand before order. '1' on silk beside pad 1.",
+  "2026-11-05: 3D model is NOT JST's own: it is the STEP embedded in the Ryco turn-signal Altium import (design/2026-09-29-altium-import, footprint Vault:FP-B06B-JWPF-SK-R_LF_SN-MFG, file Conn_JST_B06B-JWPF-SK-R_LF_SN_eec.STEP), an Autodesk Inventor 2015 export of 2022-07-02 by an unnamed author, named for this exact part. JST's own STEP (jst-mfg.com series 151) sits behind a licence form asking company, name, address, phone and e-mail; replace this with it when Chris downloads it. Its six pins land in the six holes and its locating peg in the NPTH at (-4.45, -2.4), agreeing with the 2026-10-08 note on the peg's side."
  ]
 }

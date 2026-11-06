@@ -532,26 +532,26 @@
   "text": []
  },
  "model_3d": {
-  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/59d898c409064a23bc2865218267ec4d",
-  "step_file_path": null,
+  "step_url": "",
+  "step_file_path": "model/KF141V-2.54-2P.step",
   "rotation": {
-   "x": 0.0,
+   "x": -90.0,
    "y": 0.0,
-   "z": 180.0
+   "z": 90.0
   },
   "offset": {
-   "x": 1.5101188999999906,
-   "y": 0.8388476999999703,
-   "z": -3.4999930000000004
+   "x": 0.27,
+   "y": 0.0,
+   "z": 0.0
   },
   "bbox_center": {
-   "x": 1.5101188999999906,
-   "y": 0.8388476999999703
+   "x": 0.0,
+   "y": 0.0
   },
-  "width": 7.6199746,
-  "height": 12.6999746,
-  "seated": false,
-  "seat_note": null
+  "width": 0.0,
+  "height": 0.0,
+  "seated": true,
+  "seat_note": "placed by hand: the old footprint CONN-TH_2P-P2.54_KF141V-2.54-2P's model line (offset 0.27, 0, 0; rotate -90, 0, -90)"
  },
  "_filed": {
   "from": "C475114",
@@ -576,5 +576,8 @@
  "ratings": {
   "voltage": "150V",
   "current": "2A"
- }
+ },
+ "notes": [
+  "2026-11-05: 3D model is Chris's own drawing of this part (Fusion export 2020-12-15, 'KF141V-2.54-2P v1.step'), the file the old footprint CONN-TH_2P-P2.54_KF141V-2.54-2P already named in GS.3dshapes; EasyEDA lists a model (59d898c409064a23bc2865218267ec4d) for C475114 but serves no STEP for it (404). Offset and rotation are the old footprint's, whose pads are identical."
+ ]
 }

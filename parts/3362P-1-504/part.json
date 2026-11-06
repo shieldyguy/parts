@@ -671,7 +671,28 @@
   ],
   "text": []
  },
- "model_3d": null,
+ "model_3d": {
+  "step_url": "",
+  "step_file_path": "model/3362P-1-504.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -1.12,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 0.0,
+  "height": 0.0,
+  "seated": true,
+  "seat_note": "placed by hand: Bourns 3362P body from EasyEDA (C72529); z 0 puts the body's base on the board (the STEP's base is its z=0); y -1.12 centres its pins on the pads"
+ },
  "_filed": {
   "from": "C49190494",
   "by": "parts get",
@@ -688,5 +709,8 @@
   "tolerance": "\u00b110%",
   "tempco": "\u00b1250ppm/\u2103",
   "power": "500mW"
- }
+ },
+ "notes": [
+  "2026-11-05: 3D model is Bourns' 3362P body (EasyEDA model a6cbae76b59d458998b211faaecd6066, filed for LCSC C72529, Bourns 3362P-1-504LF); EasyEDA has no model for this part's own LCSC C49190494 (jieerrui 3362P-1-504, a 3362P-pattern copy). The model's pins are on 2.54 mm, the footprint's on 2.50: 0.02 mm off each hole. Same STEP as 3362P-1-103. Seated by eye in kicad-cli renders: body bottom on the board (z 0), pin 1 left as the footprint's pad 1."
+ ]
 }

@@ -721,7 +721,28 @@
   ],
   "text": []
  },
- "model_3d": null,
+ "model_3d": {
+  "step_url": "",
+  "step_file_path": "model/WS2812B-2020-V6.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 0.005,
+   "z": 0.02
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 0.0,
+  "height": 0.0,
+  "seated": true,
+  "seat_note": "placed by hand: EasyEDA C965555's model and its seat (offset 0, 0.005, 0.02 as lcsc-part's seat_model_3d computes it)"
+ },
  "_filed": {
   "from": "C52917434",
   "by": "parts get",
@@ -756,5 +777,8 @@
   "Lens Color": "-",
   "Peak Wavelength - G": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "notes": [
+  "2026-11-05: 3D model is EasyEDA's for Worldsemi WS2812B-2020 (LCSC C965555, model caa88715b11f4aa189b02e52bbb84e4f), the same maker's 2.0x2.0x0.84 package before the V6 revision; EasyEDA has no model for this part's own LCSC C52917434. Pads 1-4 sit at the same corners on both footprints; the body is symmetric and carries no pin-1 mark of its own."
+ ]
 }
