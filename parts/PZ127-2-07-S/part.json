@@ -467,6 +467,13 @@
     "radius": 0.118,
     "layer": "component_polarity",
     "line_width": 0.2362
+   },
+   {
+    "cx": -19.2913,
+    "cy": 8.6614,
+    "radius": 0.3937,
+    "layer": "top_silk",
+    "line_width": 0.7874
    }
   ],
   "polygons": [
@@ -474,7 +481,7 @@
     "points": [
      [
       -17.5,
-      6.693000000000211
+      2.756
      ],
      [
       -17.5,
@@ -486,6 +493,10 @@
      ],
      [
       17.5,
+      6.693000000000211
+     ],
+     [
+      -13.563,
       6.693000000000211
      ]
     ],
@@ -858,5 +869,8 @@
    ],
    "from": "HCTL PZ127-2-N-S-1.0-XX(L5.3) rev A, Recommended P.C.B Layout (Top Side): 1.2 between rows, W+1 = 6.5 across"
   }
+ ],
+ "notes": [
+  "2026-11-05: pin-1 marks carried from the old package footprint HDR-SMD_14P-P1.27-V-M-R2-C7-LS5.3 (tools 0cf79cd9, 10/14), lost when the library was rebuilt one footprint per part: the F.Fab body's 1 mm chamfer at pin 1's corner, and a 0.4 mm silk dot at (-4.9, 2.2) mm outside pin 1 (there a filled circle r 0.125 stroke 0.15; here r 0.1 stroke 0.2, the same 0.4 mm disc, since the writer draws circles unfilled)."
  ]
 }
