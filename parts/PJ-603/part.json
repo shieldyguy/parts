@@ -895,18 +895,18 @@
    "z": 0.0
   },
   "offset": {
-   "x": -7.04999859999997,
-   "y": -5.81756864903582e-14,
-   "z": -0.9999890000000002
+   "x": -7.05,
+   "y": 0.0,
+   "z": 0.0
   },
   "bbox_center": {
-   "x": -7.04999859999997,
-   "y": -5.773159728050814e-14
+   "x": 0.0,
+   "y": 0.0
   },
-  "width": 33.999932,
-  "height": 13.999972000000001,
+  "width": 0.0,
+  "height": 0.0,
   "seated": true,
-  "seat_note": null
+  "seat_note": "placed by hand from a footprint's model line (parts model)"
  },
  "_filed": {
   "from": "C309272",
@@ -930,5 +930,8 @@
  "ratings": {
   "voltage": "30V",
   "current": "500mA"
- }
+ },
+ "notes": [
+  "2026-11-05: model seated on its two 2.3 x 1.5 mm locating posts, z 0 (was -1, the body's flat underside on the board and the posts 1.0 mm into it). HOOYA's PJ-603 drawing (LCSC datasheet C309272, p.4, rev A) measures the 12.7 body height and the 4.5 +-0.3 pin length from the posts' bottom, and its P.C.B LAYOUT TOP VIEW has only the four terminal slots 2#-5#, no post holes: the posts are standoffs, the body stands 1.0 mm off the board."
+ ]
 }

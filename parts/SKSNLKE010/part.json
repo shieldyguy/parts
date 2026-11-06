@@ -228,67 +228,43 @@
   "lines": [
    {
     "x1": -10.0394,
-    "y1": 0.23600000000004684,
+    "y1": 6.7323,
     "x2": -10.0394,
-    "y2": 6.535200000000032,
-    "layer": "board_outline",
-    "width": 0.5984
+    "y2": 2.2047,
+    "layer": "edge_cuts",
+    "width": 0.3937
+   },
+   {
+    "x1": -8.0709,
+    "y1": 0.2362,
+    "x2": 8.0709,
+    "y2": 0.2362,
+    "layer": "edge_cuts",
+    "width": 0.3937
    },
    {
     "x1": 10.0394,
-    "y1": -0.0018000000000029104,
+    "y1": 2.2047,
     "x2": 10.0394,
-    "y2": 6.49430000000001,
-    "layer": "board_outline",
-    "width": 0.5984
+    "y2": 6.7323,
+    "layer": "edge_cuts",
+    "width": 0.3937
+   },
+   {
+    "x1": -15.748,
+    "y1": 6.7323,
+    "x2": -10.0394,
+    "y2": 6.7323,
+    "layer": "document",
+    "width": 0.3937
    },
    {
     "x1": 10.0394,
-    "y1": 6.49430000000001,
-    "x2": 11.929100000000005,
-    "y2": 6.49430000000001,
-    "layer": "board_outline",
-    "width": 0.5984
-   },
-   {
-    "x1": 11.929100000000005,
-    "y1": 6.49430000000001,
-    "x2": 11.929100000000005,
-    "y2": 6.496100000000013,
-    "layer": "board_outline",
-    "width": 0.5984
-   },
-   {
-    "x1": -10.0394,
-    "y1": 6.535200000000032,
-    "x2": -12.4409,
-    "y2": 6.535200000000032,
-    "layer": "board_outline",
-    "width": 0.5984
-   },
-   {
-    "x1": -12.4409,
-    "y1": 6.535200000000032,
-    "x2": -12.4409,
-    "y2": 6.535400000000038,
-    "layer": "board_outline",
-    "width": 0.5984
-   },
-   {
-    "x1": 10.0394,
-    "y1": -0.0018000000000029104,
-    "x2": -10.0394,
-    "y2": -0.0018000000000029104,
-    "layer": "board_outline",
-    "width": 0.5984
-   },
-   {
-    "x1": -10.0394,
-    "y1": -0.0018000000000029104,
-    "x2": -10.0394,
-    "y2": 0.23600000000004684,
-    "layer": "board_outline",
-    "width": 0.5984
+    "y1": 6.7323,
+    "x2": 15.748,
+    "y2": 6.7323,
+    "layer": "document",
+    "width": 0.3937
    },
    {
     "x1": -12.212600000000009,
@@ -403,7 +379,30 @@
     "width": 0.5984
    }
   ],
-  "arcs": [],
+  "arcs": [
+   {
+    "start_x": -10.0394,
+    "start_y": 2.2047,
+    "end_x": -8.0709,
+    "end_y": 0.2362,
+    "radius": 1.9685,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "edge_cuts",
+    "line_width": 0.3937
+   },
+   {
+    "start_x": 8.0709,
+    "start_y": 0.2362,
+    "end_x": 10.0394,
+    "end_y": 2.2047,
+    "radius": 1.9685,
+    "large_arc": false,
+    "sweep": true,
+    "layer": "edge_cuts",
+    "line_width": 0.3937
+   }
+  ],
   "circles": [
    {
     "cx": -12.205499999999972,
@@ -677,5 +676,8 @@
  },
  "ratings": {
   "voltage": "16V"
- }
+ },
+ "notes": [
+  "2026-11-05: the board notch the switch hangs through, on Edge.Cuts, from Alps' SKSNLKE010 land pattern (tech.alpsalpine.com/prod/c/html/tact/surfacemount/sksn/sksnlke010.html, LCSC C2925579 copy p.3): 5.1 (+0.1/0) wide, 1.65 deep from the board edge, R0.5 inner corners. Alps dimensions the pads from the board edge (small 0.45-1.25, large 2.05-3.1); fitted to these pads the edge is y 1.71 (small pads say 1.70, large 1.725), so the notch runs y 0.06-1.71, x +-2.55. The notch is open at the board edge: the board's own Edge.Cuts must run along y 1.71 (marked on Dwgs.User) and meet the notch's sides at (+-2.55, 1.71). Replaces EasyEDA's board_outline lines (drawn on Dwgs.User, inner edge at y 0, edge at 1.65)."
+ ]
 }
