@@ -6,7 +6,7 @@
 	(descr "SolderWire-1sqmm_1x08_P5.4mm_D1.75mm_OD2.75mm")
 	(tags "")
 	(property "Reference" "REF**"
-		(at 0 -2.575 0)
+		(at 0 -2.8 0)
 		(layer "F.SilkS")
 		(uuid "60b1258a-4819-43f3-a2de-d3a23cb384eb")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "WIRE-1SQMM-1x08"
-		(at 0 2.575 0)
+		(at 0 2.8 0)
 		(layer "F.Fab")
 		(uuid "9ee5917b-7e78-4cde-b3de-07f828da1496")
 		(effects
@@ -65,44 +65,84 @@
 		(uuid "13bf00d5-b162-4d51-8d36-473dfb235439")
 	)
 	(fp_line
-		(start -2.35 -1.625)
-		(end 39.425 -1.625)
+		(start -1.6 -1.6)
+		(end 39.4 -1.6)
 		(stroke
-			(width 0.05)
+			(width 0.1)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "F.Fab")
 		(uuid "b0f72f3e-560f-4a5b-98c5-ca90bd19e8bf")
 	)
 	(fp_line
-		(start 39.425 -1.625)
-		(end 39.425 1.625)
+		(start 39.4 -1.6)
+		(end 39.4 1.6)
 		(stroke
-			(width 0.05)
+			(width 0.1)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "F.Fab")
 		(uuid "3866e7b4-e160-4431-966b-f5f964024594")
 	)
 	(fp_line
-		(start 39.425 1.625)
-		(end -2.35 1.625)
+		(start 39.4 1.6)
+		(end -1.6 1.6)
 		(stroke
-			(width 0.05)
+			(width 0.1)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "F.Fab")
 		(uuid "9408158e-ce63-4083-9a9d-9812586a4338")
 	)
 	(fp_line
-		(start -2.35 1.625)
-		(end -2.35 -1.625)
+		(start -1.6 1.6)
+		(end -1.6 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bb417549-1340-4e93-87a4-bfaeb64b9850")
+	)
+	(fp_line
+		(start -2.35 -1.85)
+		(end 39.65 -1.85)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "bb417549-1340-4e93-87a4-bfaeb64b9850")
+		(uuid "f5b96b55-29a1-4e54-8acf-1eda828b0362")
+	)
+	(fp_line
+		(start 39.65 -1.85)
+		(end 39.65 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1511101f-d1b0-4c38-ad47-64901029fd97")
+	)
+	(fp_line
+		(start 39.65 1.85)
+		(end -2.35 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2e5ffbd1-d59e-45d3-8357-187401d49e89")
+	)
+	(fp_line
+		(start -2.35 1.85)
+		(end -2.35 -1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f5a1b530-0808-40a9-93cc-3c91436b0a22")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -110,7 +150,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "f5b96b55-29a1-4e54-8acf-1eda828b0362")
+		(uuid "1e64a838-3f66-4f17-953d-fc3c1aaef74b")
 	)
 	(pad "2" thru_hole circle
 		(at 5.4 0)
@@ -118,7 +158,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "1511101f-d1b0-4c38-ad47-64901029fd97")
+		(uuid "152d9640-0fcd-4abf-9b4d-7983d41c4eca")
 	)
 	(pad "3" thru_hole circle
 		(at 10.8 0)
@@ -126,7 +166,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "2e5ffbd1-d59e-45d3-8357-187401d49e89")
+		(uuid "de6ad126-d227-4728-8929-6fe7c023968f")
 	)
 	(pad "4" thru_hole circle
 		(at 16.2 0)
@@ -134,7 +174,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "f5a1b530-0808-40a9-93cc-3c91436b0a22")
+		(uuid "eb0da49a-b111-4c43-8a05-a103e077883e")
 	)
 	(pad "5" thru_hole circle
 		(at 21.6 0)
@@ -142,7 +182,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "1e64a838-3f66-4f17-953d-fc3c1aaef74b")
+		(uuid "6722b3aa-5ae8-4d3c-a221-48c877166f56")
 	)
 	(pad "6" thru_hole circle
 		(at 27 0)
@@ -150,7 +190,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "152d9640-0fcd-4abf-9b4d-7983d41c4eca")
+		(uuid "fca61655-1a3d-40a9-83d0-8d146de17eb5")
 	)
 	(pad "7" thru_hole circle
 		(at 32.4 0)
@@ -158,7 +198,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "de6ad126-d227-4728-8929-6fe7c023968f")
+		(uuid "7b17ae21-5751-4340-a6de-4c22c4e270e1")
 	)
 	(pad "8" thru_hole circle
 		(at 37.8 0)
@@ -166,7 +206,7 @@
 		(drill 1.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "eb0da49a-b111-4c43-8a05-a103e077883e")
+		(uuid "61f62c44-0375-4795-9b13-c60d04e1ed00")
 	)
 	(embedded_fonts no)
 )

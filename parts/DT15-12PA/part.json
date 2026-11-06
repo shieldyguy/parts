@@ -200,8 +200,8 @@
     "hole_diameter": 12.598385826771654,
     "hole_length": 0.0,
     "rotation": 0.0,
-    "layer": "tht",
-    "plated": true,
+    "layer": "npth",
+    "plated": false,
     "polygon_points": null,
     "paste_expansion": null,
     "mask_expansion": null
@@ -216,8 +216,8 @@
     "hole_diameter": 12.598385826771654,
     "hole_length": 0.0,
     "rotation": 0.0,
-    "layer": "tht",
-    "plated": true,
+    "layer": "npth",
+    "plated": false,
     "polygon_points": null,
     "paste_expansion": null,
     "mask_expansion": null
@@ -483,5 +483,8 @@
   "quarantine": "2026-09-30: geometry from the sheet's own library (DT15-12PA.kicad_mod); no datasheet, no envelope, no STEP. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
  },
  "specs": {},
- "ratings": {}
+ "ratings": {},
+ "notes": [
+  "2026-11-05: the two 3.2 mm mounting holes are non-plated (np_thru_hole), as in the sheet's own DT15-12PA.kicad_mod it was adopted from and in the library footprint since; part adopt had filed them as plated pads, so a redraw made them plated (as DT15-08PA files them: npth)."
+ ]
 }

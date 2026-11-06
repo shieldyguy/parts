@@ -141,7 +141,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.CrtYd")
 		(uuid "4ddb7a18-3562-46e5-b2cc-6424dfd3fdd9")
 	)
 	(fp_line
@@ -151,7 +151,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.CrtYd")
 		(uuid "e1ce94e7-e8f9-44e5-8a43-14e91911cf58")
 	)
 	(fp_line
@@ -161,7 +161,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.CrtYd")
 		(uuid "3c2e8646-b387-4aee-b841-18a753bdb685")
 	)
 	(fp_line
@@ -171,7 +171,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.CrtYd")
 		(uuid "159fa31c-8825-4f7c-a8c6-470fc634fded")
 	)
 	(fp_line
@@ -181,7 +181,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.Fab")
 		(uuid "669c0e7a-2041-44ec-aa01-8a9a525857bc")
 	)
 	(fp_line
@@ -191,7 +191,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.Fab")
 		(uuid "a33d1fc7-1433-4588-9870-bbd45c37ca65")
 	)
 	(fp_line
@@ -201,7 +201,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.Fab")
 		(uuid "374e5b2a-af24-4196-9510-31c9ee5c0a6d")
 	)
 	(fp_line
@@ -211,7 +211,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.Fab")
 		(uuid "6b319be9-c563-44ba-be80-7e2fcef800ee")
 	)
 	(fp_line
@@ -221,48 +221,8 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "Dwgs.User")
+		(layer "F.Fab")
 		(uuid "c68e0b94-5688-4619-a2f5-6d3b8348ebd2")
-	)
-	(fp_line
-		(start -5.75 -8.15)
-		(end 5.75 -8.15)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "5a05eadf-4375-4cb2-aa63-decead1fc819")
-	)
-	(fp_line
-		(start 5.75 -8.15)
-		(end 5.75 6.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "7e28062e-dc94-44ee-9e8d-d9af4ff5063a")
-	)
-	(fp_line
-		(start 5.75 6.75)
-		(end -5.75 6.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "84e1b47b-4961-4d49-b5b4-e6be1f746a98")
-	)
-	(fp_line
-		(start -5.75 6.75)
-		(end -5.75 -8.15)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "f565f223-2930-4f61-a598-8bf4504333f2")
 	)
 	(pad "2" thru_hole circle
 		(at 0 -3.38)
@@ -270,7 +230,7 @@
 		(drill 1.42)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "408bd412-dca3-445e-96af-7e62c41981ea")
+		(uuid "5a05eadf-4375-4cb2-aa63-decead1fc819")
 	)
 	(pad "1" thru_hole rect
 		(at 0 -6.48)
@@ -278,7 +238,7 @@
 		(drill 1.22)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "a07c2f26-d517-420e-945a-26bebeb98a04")
+		(uuid "7e28062e-dc94-44ee-9e8d-d9af4ff5063a")
 	)
 	(pad "3" thru_hole circle
 		(at 0 4.92)
@@ -286,7 +246,7 @@
 		(drill 1.43)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "cb13f20d-ae42-42e5-9c13-0f3d87708357")
+		(uuid "84e1b47b-4961-4d49-b5b4-e6be1f746a98")
 	)
 	(model "${GS_LIB}/GS.3dshapes/WQP-PJ366ST.step"
 		(offset
