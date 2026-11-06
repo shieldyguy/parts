@@ -1510,9 +1510,26 @@
 	)
 	(pad "49" smd custom
 		(at -1.9751 -1.9751)
-		(size 1.45 1.45)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.725 -0.1248)
+					(xy -0.125 -0.7248)
+					(xy 0.725 -0.7248)
+					(xy 0.725 0.7251)
+					(xy -0.725 0.7251)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "95209523-7911-4abc-97a6-6bc63765d80f")
 	)
 	(pad "49" smd rect

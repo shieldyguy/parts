@@ -308,9 +308,30 @@
 	)
 	(pad "3" smd custom
 		(at 0 -0.43)
-		(size 0.8999 0.78)
+		(size 0.27 0.27)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.45 0.0501)
+					(xy -0.15 0.0501)
+					(xy -0.15 -0.3899)
+					(xy 0.15 -0.3899)
+					(xy 0.15 0.0501)
+					(xy 0.15 0.0501)
+					(xy 0.45 0.0501)
+					(xy 0.45 0.39)
+					(xy -0.45 0.39)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "4045ae37-be72-4182-8234-282f3e53b5b0")
 	)
 	(model "${GS_LIB}/GS.3dshapes/PESD2CANFD27V-QBZ.step"

@@ -6,7 +6,7 @@
 	(descr "TDSON-8_L5.9-W5.2-P1.27-BL-1")
 	(tags "")
 	(property "Reference" "REF**"
-		(at 0 -5.255 0)
+		(at 0 -5.65 0)
 		(layer "F.SilkS")
 		(uuid "d5f7ec19-dc83-4533-9c3e-2235ceac8576")
 		(effects
@@ -397,8 +397,8 @@
 		(uuid "c452ec98-71a7-4ba9-95cb-41f523e59280")
 	)
 	(fp_line
-		(start -2.91 -4.305)
-		(end 2.91 -4.305)
+		(start -2.91 -4.7)
+		(end 2.91 -4.7)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -407,7 +407,7 @@
 		(uuid "cdaadbe0-519f-419b-9fdb-5502abe34deb")
 	)
 	(fp_line
-		(start 2.91 -4.305)
+		(start 2.91 -4.7)
 		(end 2.91 2.475)
 		(stroke
 			(width 0.05)
@@ -428,7 +428,7 @@
 	)
 	(fp_line
 		(start -2.91 2.475)
-		(end -2.91 -4.305)
+		(end -2.91 -4.7)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -438,9 +438,37 @@
 	)
 	(pad "5" smd custom
 		(at 0 -1.775)
-		(size 4.41 4.55)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -2.2051 1.8749)
+					(xy 2.2049 1.8749)
+					(xy 2.2049 -2.6751)
+					(xy 1.6049 -2.6751)
+					(xy 1.6049 -1.8751)
+					(xy 0.9349 -1.8751)
+					(xy 0.9349 -2.6751)
+					(xy 0.3349 -2.6751)
+					(xy 0.3349 -1.8751)
+					(xy -0.3351 -1.8751)
+					(xy -0.3351 -2.6751)
+					(xy -0.9351 -2.6751)
+					(xy -0.9351 -1.8751)
+					(xy -1.6051 -1.8751)
+					(xy -1.6051 -2.6751)
+					(xy -2.2051 -2.6751)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "1e7b2a0f-8e33-48a0-83bf-1ebb5907e243")
 	)
 	(pad "4" smd rect

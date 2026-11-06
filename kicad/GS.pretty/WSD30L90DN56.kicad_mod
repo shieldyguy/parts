@@ -6,7 +6,7 @@
 	(descr "POWERVDFN-8_L6.2-W5.2-P1.27-LS6.0-BL")
 	(tags "")
 	(property "Reference" "REF**"
-		(at 0 -5.03 0)
+		(at 0 -5.325 0)
 		(layer "F.SilkS")
 		(uuid "e3296857-b39c-4419-860f-bf14f08979b9")
 		(effects
@@ -461,8 +461,8 @@
 		(uuid "763b6fe0-db3a-46bb-9d4b-44b82af5e459")
 	)
 	(fp_line
-		(start -2.79 -4.08)
-		(end 2.79 -4.08)
+		(start -2.79 -4.375)
+		(end 2.79 -4.375)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -471,7 +471,7 @@
 		(uuid "34f6b4b8-80af-4235-89bd-36f03f7c840d")
 	)
 	(fp_line
-		(start 2.79 -4.08)
+		(start 2.79 -4.375)
 		(end 2.79 2.525)
 		(stroke
 			(width 0.05)
@@ -492,7 +492,7 @@
 	)
 	(fp_line
 		(start -2.79 2.525)
-		(end -2.79 -4.08)
+		(end -2.79 -4.375)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -530,9 +530,37 @@
 	)
 	(pad "5" smd custom
 		(at 0 -1.7751)
-		(size 4.4 4.1)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -2.1999 1.7501)
+					(xy -2.1999 -2.3499)
+					(xy -1.5999 -2.3499)
+					(xy -1.5999 -1.7499)
+					(xy -0.8999 -1.7499)
+					(xy -0.8999 -2.3499)
+					(xy -0.3999 -2.3499)
+					(xy -0.3999 -1.7499)
+					(xy 0.4001 -1.7499)
+					(xy 0.4001 -2.3499)
+					(xy 0.9 -2.3499)
+					(xy 0.9 -1.7499)
+					(xy 1.6 -1.7499)
+					(xy 1.6 -2.3499)
+					(xy 2.2 -2.3499)
+					(xy 2.2 1.7501)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "452fd873-6d59-4a1a-8513-b363fc65c6d8")
 	)
 	(model "${GS_LIB}/GS.3dshapes/WSD30L90DN56.step"

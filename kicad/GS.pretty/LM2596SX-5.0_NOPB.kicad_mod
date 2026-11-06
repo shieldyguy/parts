@@ -6,7 +6,7 @@
 	(descr "TO-263-5_L10.2-W8.9-P1.70-TL")
 	(tags "")
 	(property "Reference" "REF**"
-		(at 0 -6.344 0)
+		(at 0 -6.661 0)
 		(layer "F.SilkS")
 		(uuid "2046c989-fcbb-4c7a-ab8a-341ac36a1f09")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "LM2596SX-5.0/NOPB"
-		(at 0 6.979 0)
+		(at 0 6.661 0)
 		(layer "F.Fab")
 		(uuid "95cd4dfe-19e4-46fe-b201-9b6f27bd7349")
 		(effects
@@ -309,8 +309,8 @@
 		(uuid "a7b97524-56b1-46d7-83cd-a75036136d41")
 	)
 	(fp_line
-		(start -6.858 -5.394)
-		(end 9.322 -5.394)
+		(start -6.858 -5.711)
+		(end 9.322 -5.711)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -319,8 +319,8 @@
 		(uuid "6fe28e9a-b6cd-408f-950b-654fa9e7e462")
 	)
 	(fp_line
-		(start 9.322 -5.394)
-		(end 9.322 6.029)
+		(start 9.322 -5.711)
+		(end 9.322 5.711)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -329,8 +329,8 @@
 		(uuid "657db21a-a611-464a-8297-8971342402cc")
 	)
 	(fp_line
-		(start 9.322 6.029)
-		(end -6.858 6.029)
+		(start 9.322 5.711)
+		(end -6.858 5.711)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -339,8 +339,8 @@
 		(uuid "99fd4ad1-a589-4176-ba7b-df2241c51ea6")
 	)
 	(fp_line
-		(start -6.858 6.029)
-		(end -6.858 -5.394)
+		(start -6.858 5.711)
+		(end -6.858 -5.711)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -385,9 +385,29 @@
 	)
 	(pad "6" smd custom
 		(at 5.0077 0.3175)
-		(size 8.128 10.922)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -4.064 -4.0005)
+					(xy 2.54 -4.0005)
+					(xy 2.54 -5.7785)
+					(xy 4.064 -5.7785)
+					(xy 4.064 5.1435)
+					(xy 2.54 5.1435)
+					(xy 2.54 4)
+					(xy -4.064 4)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "b9157bca-d0c6-4403-9473-1e04fae032cb")
 	)
 	(model "${GS_LIB}/GS.3dshapes/LM2596SX-5.0_NOPB.step"
