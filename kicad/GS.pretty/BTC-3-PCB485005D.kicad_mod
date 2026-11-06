@@ -1,0 +1,201 @@
+(footprint "BTC-3-PCB485005D"
+	(version 20241229)
+	(generator "lcsc2kicad")
+	(generator_version "0.1")
+	(layer "F.Cu")
+	(descr "TH-2_L6.3-W0.5_BTC-3-PCB485005D")
+	(tags "")
+	(property "Reference" "REF**"
+		(at 0 -2.45 0)
+		(layer "F.SilkS")
+		(uuid "ae54123a-c5e4-4d5a-80dd-2e30cab1f69f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "BTC-3-PCB485005D"
+		(at 0 2.45 0)
+		(layer "F.Fab")
+		(uuid "9d9f688a-9dc7-43e8-ac18-7fb2522caa17")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b9479b00-560b-4446-a482-c6458ce6a6ed")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "TH-2_L6.3-W0.5_BTC-3-PCB485005D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "59f03074-19b8-4bca-a84b-7538e9cefab7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 1.0513 0.25)
+		(end -1.0513 0.25)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a3f4194d-633c-4840-aac3-236180217105")
+	)
+	(fp_line
+		(start -1.0513 -0.25)
+		(end 1 -0.25)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d9af6882-bef9-4c89-b3ec-038994f26370")
+	)
+	(fp_circle
+		(center -3.15 0.2499)
+		(end -3.12 0.2499)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "52c03dd2-52aa-4cf1-bd1e-23ed54b103cb")
+	)
+	(fp_poly
+		(pts
+			(xy 3.15 -0.25)
+			(xy 3.15 0.25)
+			(xy 1.95 0.25)
+			(xy 1.95 -0.25)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "452be884-7f05-48bb-ba8d-34b571c9cfb5")
+	)
+	(fp_poly
+		(pts
+			(xy -1.95 -0.25)
+			(xy -1.95 0.25)
+			(xy -3.15 0.25)
+			(xy -3.15 -0.25)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "8e8c9d27-af42-44f9-b51f-ab584fb4d90a")
+	)
+	(fp_poly
+		(pts
+			(xy -3.15 0.25)
+			(xy -3.15 -0.25)
+			(xy 3.15 -0.25)
+			(xy 3.15 0.25)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "302c8bfc-8d36-49b5-a017-8e9fa2242207")
+	)
+	(fp_line
+		(start -3.5 -1.5)
+		(end 3.5 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6ece5eeb-a51f-45d7-a263-cfc92365f011")
+	)
+	(fp_line
+		(start 3.5 -1.5)
+		(end 3.5 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "452d1e40-1b8d-4265-b093-f635ac3ec157")
+	)
+	(fp_line
+		(start 3.5 1.5)
+		(end -3.5 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "341fea71-757f-458e-b1b3-949082e29902")
+	)
+	(fp_line
+		(start -3.5 1.5)
+		(end -3.5 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8e39d177-d64f-49d8-812d-3c13c83972a8")
+	)
+	(pad "1" thru_hole oval
+		(at -2.5 0 90)
+		(size 1.5 2.5)
+		(drill oval 0.9 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1887fafb-9868-407d-bd44-ebe02197ae1a")
+	)
+	(pad "2" thru_hole oval
+		(at 2.5 0 90)
+		(size 1.5 2.5)
+		(drill oval 0.9 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e4efdb61-075d-4d00-8444-d54e5269bb30")
+	)
+	(model "${GS_LIB}/GS.3dshapes/BTC-3-PCB485005D.step"
+		(offset
+			(xyz 0 0.005 5.75)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)
