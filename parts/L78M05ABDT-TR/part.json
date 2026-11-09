@@ -433,5 +433,37 @@
   "Voltage Dropout": "2V@(350mA)",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   null,
+   35
+  ],
+  "iout": 0.5,
+  "temp": [
+   -40,
+   125
+  ],
+  "vout": 5,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 2,
+    "iout": 0.35
+   }
+  ],
+  "iq": 0.006,
+  "psrr": 62,
+  "accuracy": 2,
+  "enable": false
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-252-2(DPAK)"
 }

@@ -14850,5 +14850,33 @@
   "RDS(on)": "340m\u03a9",
   "Interface": "STEP/DIR\u3001UART"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "motor_driver",
+  "mount": "smd",
+  "motor": [
+   "stepper"
+  ],
+  "vm": [
+   4.75,
+   29
+  ],
+  "current": 2,
+  "interface": [
+   "step_dir",
+   "uart"
+  ],
+  "current_sense": true,
+  "temp": [
+   -40,
+   125
+  ],
+  "rds_on": 0.34
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "datasheet p.76; rds_on 0.34 = typ RONL 0.170 + RONH 0.170 ohm (max 0.21+0.21), datasheet p.76, 25C 200mA",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "QFN-28-EP(5x5)"
 }

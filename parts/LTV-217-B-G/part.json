@@ -637,5 +637,28 @@
   "Fall time": "3us",
   "Voltage - Forward(Vf)": "1.2V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "optocoupler",
+  "mount": "smd",
+  "channels": 1,
+  "output": "phototransistor",
+  "isolation": 3000,
+  "if": 0.05,
+  "temp": [
+   -55,
+   110
+  ],
+  "ctr": [
+   130,
+   260
+  ],
+  "vceo": 80
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-4-175mil"
 }

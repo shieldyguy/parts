@@ -411,5 +411,31 @@
    "drill": null,
    "from": "JLC PTH annular ring >= 0.20 (review 2026-10-08 finding 2); 1.1 round is refused at 0.17 mm pad to pad, so 1.07 across the 1.27 pitch and 1.4 along the lead"
   }
- ]
+ ],
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "magnetic_field"
+  ],
+  "output": [
+   "digital_switch"
+  ],
+  "supply": [
+   1.65,
+   5.5
+  ],
+  "mount": "tht",
+  "iq": 6.9e-07,
+  "hall_function": "omnipolar",
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-92"
 }

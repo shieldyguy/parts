@@ -436,5 +436,31 @@
   "Current - Rectified": "8A",
   "Reverse Leakage Current (Ir)": "20uA@100V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 100.0,
+  "if": 8.0,
+  "vf": [
+   {
+    "value": 0.85,
+    "if": 8.0
+   }
+  ],
+  "ifsm": 150.0,
+  "ir": 2e-05,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   125.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMB"
 }

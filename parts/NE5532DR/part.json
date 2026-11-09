@@ -976,5 +976,33 @@
   "Ib - Input Bias Current": "1uA",
   "Dual Supply": "-15V~15V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 2,
+  "supply": [
+   10,
+   30
+  ],
+  "temp": [
+   0,
+   70
+  ],
+  "gbw": 12000000.0,
+  "slew": 5000000.0,
+  "vos": 0.004,
+  "ib": 2e-07,
+  "iq": 0.003,
+  "noise": 5e-09,
+  "rail_to_rail": "none",
+  "input": "bipolar",
+  "output_current": 0.038
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

@@ -370,5 +370,21 @@
  "notes": [
   "2026-10-08: locating peg, dia 1.1 +0.1/0 NPTH at (-4.45, -2.4), 2.45 beyond pin 3's column and 1.5 beyond the 1-2-3 row, per JST eJWPF-WB p.2 'PC board layout, dual-row, 6 circuits'; the side is read from that unnumbered catalog figure and is checked against a part in hand before order. '1' on silk beside pad 1.",
   "2026-11-05: 3D model is NOT JST's own: it is the STEP embedded in the Ryco turn-signal Altium import (design/2026-09-29-altium-import, footprint Vault:FP-B06B-JWPF-SK-R_LF_SN-MFG, file Conn_JST_B06B-JWPF-SK-R_LF_SN_eec.STEP), an Autodesk Inventor 2015 export of 2022-07-02 by an unnamed author, named for this exact part. JST's own STEP (jst-mfg.com series 151) sits behind a licence form asking company, name, address, phone and e-mail; replace this with it when Chris downloads it. Its six pins land in the six holes and its locating peg in the NPTH at (-4.45, -2.4), agreeing with the 2026-10-08 note on the peg's side."
- ]
+ ],
+ "params": {
+  "kind": "connector",
+  "style": "wire_to_board",
+  "pitch": 2.0,
+  "positions": 6,
+  "rows": 2,
+  "mount": "tht",
+  "orientation": "vertical",
+  "gender": "male",
+  "series": "jst jwpf"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "part number",
+  "date": "2026-11-07"
+ }
 }

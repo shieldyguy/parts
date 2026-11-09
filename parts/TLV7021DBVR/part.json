@@ -605,5 +605,29 @@
   "Propagation Delay Time": "260ns",
   "Output Mode": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "comparator",
+  "mount": "smd",
+  "channels": 1,
+  "supply": [
+   1.6,
+   5.5
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "open_drain",
+  "delay": 2.6e-07,
+  "iq": 5e-06,
+  "vos": 0.008,
+  "rail_to_rail": "in"
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

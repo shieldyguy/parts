@@ -285,5 +285,24 @@
   "Equivalent Series Resistance(ESR)": "70k\u03a9",
   "Frequency": "32.768kHz"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "crystal",
+  "frequency": 32768,
+  "tolerance": 20,
+  "load_capacitance": 1.25e-11,
+  "esr": 70000,
+  "oscillator": false,
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD3215-2P"
 }

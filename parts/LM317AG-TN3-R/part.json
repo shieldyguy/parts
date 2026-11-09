@@ -424,5 +424,33 @@
   "Voltage Dropout": "5V@(500mA)",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "adjustable": true,
+  "vout_range": [
+   1.25,
+   37
+  ],
+  "vin": [
+   null,
+   40
+  ],
+  "iout": 1.5,
+  "psrr": 80,
+  "accuracy": 4,
+  "enable": false,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-252-2(DPAK)"
 }

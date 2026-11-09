@@ -521,5 +521,32 @@
   "Ib - Input Bias Current": "0.5pA",
   "Dual Supply": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 1,
+  "supply": [
+   1.8,
+   5.5
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "gbw": 10000000.0,
+  "slew": 6500000.0,
+  "vos": 0.0016,
+  "ib": 5e-13,
+  "iq": 0.000538,
+  "noise": 1e-08,
+  "rail_to_rail": "in_out",
+  "output_current": 0.05
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

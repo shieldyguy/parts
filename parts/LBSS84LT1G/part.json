@@ -579,5 +579,36 @@
  },
  "ratings": {
   "power": "225mW"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 50,
+  "id": 0.13,
+  "rds_on": [
+   {
+    "value": 10,
+    "vgs": 5
+   }
+  ],
+  "vgs_th": [
+   0.8,
+   2.0
+  ],
+  "vgs_max": 20,
+  "ciss": 3e-11,
+  "power": 0.225,
+  "temp": [
+   -55,
+   150
+  ],
+  "qg": 6e-09
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.2",
+  "date": "2026-11-08"
+ },
+ "jlc_package": "SOT-23"
 }

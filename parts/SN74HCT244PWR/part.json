@@ -1628,5 +1628,29 @@
   "Current - Output Low(IOL)": "6mA",
   "output type": "Tri-State"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "buffer",
+  "family": "74hct",
+  "supply": [
+   4.5,
+   5.5
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "output": "tristate",
+  "schmitt": false,
+  "delay": 2.5e-08,
+  "channels": 8
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TSSOP-20"
 }

@@ -768,5 +768,40 @@
  },
  "ratings": {
   "power": "23W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 30,
+  "id": 30,
+  "rds_on": [
+   {
+    "value": 0.005,
+    "vgs": 10
+   },
+   {
+    "value": 0.0085,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_th": [
+   1.4,
+   2.2
+  ],
+  "vgs_max": 20,
+  "qg": 1.55e-08,
+  "ciss": 1.037e-09,
+  "power": 23,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "DFN-8(3x3)"
 }

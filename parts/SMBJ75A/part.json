@@ -402,5 +402,26 @@
   "Reverse Stand-Off Voltage (Vrwm)": "75V",
   "Reverse Leakage Current (Ir)": "5uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "uni",
+  "vrwm": 75.0,
+  "vbr": 83.3,
+  "clamp": 121.0,
+  "ipp": 4.96,
+  "ppp": 600.0,
+  "channels": 1,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMB(DO-214AA)"
 }

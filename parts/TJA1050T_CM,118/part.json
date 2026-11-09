@@ -768,5 +768,25 @@
   "Current - Supply": "50mA",
   "Quiescent Supply Current": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "can",
+  "mount": "smd",
+  "supply": [
+   4.75,
+   5.25
+  ],
+  "data_rate": 1000000.0,
+  "temp": [
+   -40,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-8"
 }

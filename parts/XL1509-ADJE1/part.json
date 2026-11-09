@@ -760,5 +760,37 @@
   "Output Voltage": "1.23V~37V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   4.5,
+   40
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   1.23,
+   37
+  ],
+  "adjustable": true,
+  "iout": 2,
+  "fsw": [
+   127000.0,
+   173000.0
+  ],
+  "synchronous": false,
+  "iq": 0.002
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

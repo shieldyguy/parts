@@ -694,5 +694,29 @@
   "Propagation Delay Time": "120ns",
   "Dual Supply": "-2.75V~-0.9V\u30010.9V~2.75V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "comparator",
+  "mount": "smd",
+  "channels": 1,
+  "supply": [
+   1.8,
+   5.5
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "output": "open_drain",
+  "delay": 1.2e-07,
+  "iq": 4e-05,
+  "vos": 0.0035,
+  "rail_to_rail": "in"
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

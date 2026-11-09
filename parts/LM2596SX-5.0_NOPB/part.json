@@ -652,5 +652,34 @@
   "Output Voltage": "5V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   null,
+   40
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "integrated_switch": true,
+  "vout": 5,
+  "adjustable": false,
+  "iout": 3,
+  "fsw": [
+   150000.0,
+   150000.0
+  ],
+  "synchronous": false,
+  "iq": 0.005
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-263-5"
 }

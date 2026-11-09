@@ -938,5 +938,32 @@
  },
  "ratings": {
   "power": "78W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 200,
+  "id": 33,
+  "rds_on": [
+   {
+    "value": 0.029,
+    "vgs": 10
+   }
+  ],
+  "vgs_th": [
+   2,
+   4
+  ],
+  "vgs_max": 20,
+  "qg": 2.2e-08,
+  "ciss": 1.7e-09,
+  "power": 78
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-8"
 }

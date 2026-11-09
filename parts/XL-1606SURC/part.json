@@ -524,5 +524,31 @@
  },
  "ratings": {
   "power": "50mW"
- }
+ },
+ "params": {
+  "kind": "led",
+  "mount": "smd",
+  "temp": [
+   -40.0,
+   85.0
+  ],
+  "color": [
+   "red"
+  ],
+  "vf": [
+   {
+    "value": 2.3,
+    "if": 0.02
+   }
+  ],
+  "intensity": 210.0,
+  "if": 0.02,
+  "wavelength": 630.0
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.3: if 20 mA max continuous; intensity 90-210 mcd and dominant wavelength 615-630 nm at 20 mA, filed the max (no typ); vf 1.9-2.3 V, filed the max (260 mcd and 2.4 V matched nothing in it)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SMD,1.7x1.1mm"
 }

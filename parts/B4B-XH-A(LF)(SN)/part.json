@@ -517,5 +517,28 @@
  "panel": {
   "feature": "none",
   "from": "no panel feature: board-internal connector or switch"
- }
+ },
+ "params": {
+  "kind": "connector",
+  "style": "wire_to_board",
+  "pitch": 2.5,
+  "positions": 4,
+  "rows": 1,
+  "mount": "tht",
+  "orientation": "vertical",
+  "gender": "male",
+  "series": "jst xh",
+  "current": 3,
+  "voltage": 250,
+  "temp": [
+   -25,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "Plugin,P=2.5mm"
 }

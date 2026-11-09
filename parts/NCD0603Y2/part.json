@@ -520,5 +520,31 @@
  },
  "ratings": {
   "power": "65mW"
- }
+ },
+ "params": {
+  "kind": "led",
+  "mount": "smd",
+  "temp": [
+   -30.0,
+   85.0
+  ],
+  "color": [
+   "yellow"
+  ],
+  "vf": [
+   {
+    "value": 2.0,
+    "if": 0.015
+   }
+  ],
+  "wavelength": 588.0,
+  "intensity": 100.0,
+  "if": 0.025
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "0603"
 }

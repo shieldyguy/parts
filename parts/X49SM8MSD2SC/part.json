@@ -399,5 +399,25 @@
   "Frequency Stability": "\u00b130ppm",
   "Frequency": "8MHz"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "crystal",
+  "frequency": 8000000.0,
+  "tolerance": 20,
+  "stability": 30,
+  "load_capacitance": 2e-11,
+  "esr": 70,
+  "oscillator": false,
+  "mount": "smd",
+  "temp": [
+   -20,
+   70
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HC-49S-SMD"
 }

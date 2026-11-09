@@ -498,5 +498,26 @@
  "ratings": {
   "voltage": "50V",
   "tolerance": "\u00b120%"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 4.7e-05,
+  "voltage": 50,
+  "tolerance": 20,
+  "dielectric": "polymer",
+  "esr": 0.03,
+  "ripple_current": 1.25,
+  "lifetime": 4000,
+  "mount": "smd",
+  "temp": [
+   -55,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs (hybrid polymer aluminum)",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,D8xL10.2mm"
 }

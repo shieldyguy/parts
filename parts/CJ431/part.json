@@ -470,5 +470,32 @@
  "ratings": {
   "tolerance": "\u00b10.5%",
   "tempco": "50ppm/\u2103"
- }
+ },
+ "params": {
+  "kind": "voltage_reference",
+  "mount": "smd",
+  "shunt": true,
+  "adjustable": true,
+  "vout": 2.5,
+  "vout_range": [
+   2.5,
+   36
+  ],
+  "accuracy": 0.5,
+  "tempco": 50,
+  "current": [
+   0.001,
+   0.1
+  ],
+  "temp": [
+   -25,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

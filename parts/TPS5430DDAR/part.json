@@ -889,5 +889,37 @@
   "Output Voltage": "1.221V~32.04V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   5.5,
+   36
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   1.221,
+   32.04
+  ],
+  "adjustable": true,
+  "iout": 3,
+  "fsw": [
+   500000.0,
+   500000.0
+  ],
+  "synchronous": false,
+  "iq": 0.0044
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8-EP"
 }

@@ -280,5 +280,31 @@
   "Operating Current": "3mA",
   "BHYS": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "magnetic_field"
+  ],
+  "output": [
+   "digital_switch"
+  ],
+  "supply": [
+   2.7,
+   38
+  ],
+  "mount": "tht",
+  "iq": 0.003,
+  "hall_function": "omnipolar",
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-92"
 }

@@ -579,5 +579,30 @@
  },
  "notes": [
   "2026-11-05: 3D model is Chris's own drawing of this part (Fusion export 2020-12-15, 'KF141V-2.54-2P v1.step'), the file the old footprint CONN-TH_2P-P2.54_KF141V-2.54-2P already named in GS.3dshapes; EasyEDA lists a model (59d898c409064a23bc2865218267ec4d) for C475114 but serves no STEP for it (404). Offset and rotation are the old footprint's, whose pads are identical."
- ]
+ ],
+ "params": {
+  "kind": "connector",
+  "style": "terminal_block",
+  "pitch": 2.54,
+  "positions": 2,
+  "rows": 1,
+  "mount": "tht",
+  "current": 2,
+  "voltage": 150,
+  "wire_gauge": [
+   20,
+   26
+  ],
+  "temp": [
+   -40,
+   105
+  ],
+  "gender": "genderless"
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; gender genderless: fixed PCB wire terminal, no mating plug",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "Plugin,P=2.54mm"
 }

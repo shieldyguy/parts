@@ -1349,5 +1349,27 @@
   "Quiescent Supply Current": "5mA",
   "Number of Receivers": "2"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "rs232",
+  "mount": "smd",
+  "supply": [
+   4.5,
+   5.5
+  ],
+  "data_rate": 120000.0,
+  "duplex": "full",
+  "channels": 2,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-16"
 }

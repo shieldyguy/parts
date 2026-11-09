@@ -3610,5 +3610,32 @@
   "Send  Current": "355mA",
   "Wireless Standard": "Bluetooth5.0"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "wireless_module",
+  "radio": [
+   "wifi",
+   "ble"
+  ],
+  "chip": "esp32-s3",
+  "flash": 8388608,
+  "ram": 524288,
+  "antenna": "pcb",
+  "supply": [
+   3,
+   3.6
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd",
+  "psram": 2097152
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,25.5x18mm"
 }

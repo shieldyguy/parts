@@ -752,5 +752,40 @@
  },
  "ratings": {
   "power": "3.1W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 30,
+  "id": 14,
+  "rds_on": [
+   {
+    "value": 0.0095,
+    "vgs": 10
+   },
+   {
+    "value": 0.0147,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_th": [
+   1.3,
+   2.3
+  ],
+  "vgs_max": 25,
+  "qg": 4e-08,
+  "ciss": 2.05e-09,
+  "power": 3.1,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-8"
 }

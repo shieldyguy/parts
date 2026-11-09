@@ -779,5 +779,29 @@
   "Output Mode": "TTL\u3001CMOS",
   "Dual Supply": "-18V~-1V\u30011V~18V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "comparator",
+  "mount": "smd",
+  "channels": 2,
+  "supply": [
+   2,
+   36
+  ],
+  "temp": [
+   0,
+   70
+  ],
+  "output": "open_drain",
+  "delay": 1.3e-06,
+  "iq": 0.0002,
+  "vos": 0.005,
+  "rail_to_rail": "none"
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

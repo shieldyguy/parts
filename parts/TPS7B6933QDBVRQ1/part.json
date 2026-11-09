@@ -522,5 +522,38 @@
   "Voltage Dropout": "800mV@(100mA)",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   4,
+   40
+  ],
+  "iout": 0.15,
+  "temp": [
+   -40,
+   125
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.8,
+    "iout": 0.1
+   }
+  ],
+  "iq": 1.5e-05,
+  "psrr": 60,
+  "accuracy": 3,
+  "enable": false,
+  "automotive": true
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

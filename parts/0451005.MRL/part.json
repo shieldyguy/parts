@@ -444,5 +444,25 @@
  "ratings": {
   "voltage": "125V",
   "current": "5A"
- }
+ },
+ "params": {
+  "kind": "fuse",
+  "current": 5,
+  "voltage": 125,
+  "breaking_capacity": 50,
+  "resettable": false,
+  "speed": "fast",
+  "mount": "smd",
+  "temp": [
+   -55,
+   125
+  ],
+  "i2t": 5.566
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "specs (Melting I2t)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "2410"
 }

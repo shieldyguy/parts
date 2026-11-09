@@ -502,5 +502,26 @@
  "ratings": {
   "voltage": "50V",
   "tolerance": "\u00b120%"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 0.0001,
+  "voltage": 50,
+  "tolerance": 20,
+  "dielectric": "polymer",
+  "esr": 0.025,
+  "ripple_current": 3.1,
+  "lifetime": 2000,
+  "mount": "smd",
+  "temp": [
+   -55,
+   105
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,D8xL12mm"
 }

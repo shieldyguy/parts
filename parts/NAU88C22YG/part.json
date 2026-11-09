@@ -2171,5 +2171,27 @@
   "Features": "Built-in phase-locked loop\u3001Multi-channel audio\u3001On-chip digital gain\u3001Mute control",
   "Interface": "I2S"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "audio",
+  "mount": "smd",
+  "function": "codec",
+  "supply": [
+   2.5,
+   3.6
+  ],
+  "interface": [
+   "i2s"
+  ],
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "QFN-32-EP(5x5)"
 }

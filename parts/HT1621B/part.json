@@ -3726,5 +3726,28 @@
   "Interface": "3-Wire Serial Interface",
   "Display Configurations(Segment)": "32 Segment"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "lcd_driver",
+  "mount": "smd",
+  "supply": [
+   2.4,
+   5.2
+  ],
+  "ports": 32,
+  "temp": [
+   -40,
+   85
+  ],
+  "bus": [
+   "3wire"
+  ]
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "LQFP-48(7x7)"
 }

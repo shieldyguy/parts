@@ -304,5 +304,30 @@
  "ratings": {
   "voltage": "300V",
   "current": "20A"
- }
+ },
+ "params": {
+  "kind": "connector",
+  "style": "terminal_block",
+  "pitch": 8.5,
+  "positions": 2,
+  "rows": 1,
+  "mount": "tht",
+  "current": 20,
+  "voltage": 300,
+  "wire_gauge": [
+   14,
+   22
+  ],
+  "temp": [
+   -40,
+   105
+  ],
+  "gender": "genderless"
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; gender genderless: fixed PCB wire terminal, no mating plug",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "Plugin,P=8.5mm"
 }

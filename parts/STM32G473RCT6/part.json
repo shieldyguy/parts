@@ -5006,5 +5006,45 @@
   "ADC (Bit)": "12bit",
   "Oscillator Type": "Built-in"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "mcu",
+  "core": "cortex-m4",
+  "frequency": 170000000.0,
+  "flash": 262144,
+  "ram": 131072,
+  "gpio": 52,
+  "supply": [
+   1.71,
+   3.6
+  ],
+  "peripherals": [
+   "usb",
+   "usb_pd",
+   "canfd",
+   "uart",
+   "spi",
+   "i2c",
+   "i2s",
+   "sai",
+   "adc",
+   "dac",
+   "comparator",
+   "opamp",
+   "dma",
+   "rtc"
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "adc_bits": 12
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+family datasheet (STM32G474) p.1; no hrtim on G473",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "LQFP-64(10x10)"
 }

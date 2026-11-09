@@ -561,5 +561,33 @@
   "Gain": "20V/V",
   "Dual Supply": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "current_monitor",
+  "mount": "smd",
+  "channels": 1,
+  "temp": [
+   -40,
+   125
+  ],
+  "supply": [
+   2.7,
+   5.5
+  ],
+  "common_mode": [
+   -0.2,
+   26
+  ],
+  "gain": 20,
+  "interface": [
+   "analog"
+  ],
+  "bidirectional": false
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

@@ -1433,5 +1433,30 @@
   "Speaker Channels": "2-Channel",
   "Signal-to-Noise Ratio": "100dB"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "audio",
+  "mount": "smd",
+  "channels": 2,
+  "function": "amplifier",
+  "class": "ab",
+  "power": 0.025,
+  "supply": [
+   2.3,
+   5.5
+  ],
+  "interface": [
+   "analog"
+  ],
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "WQFN-16-EP(3x3)"
 }

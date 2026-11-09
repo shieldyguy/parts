@@ -573,5 +573,40 @@
  },
  "ratings": {
   "power": "680mW"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 100,
+  "id": 0.17,
+  "rds_on": [
+   {
+    "value": 6,
+    "vgs": 10
+   },
+   {
+    "value": 10,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_th": [
+   0.8,
+   2.8
+  ],
+  "vgs_max": 20,
+  "qg": 1.4e-09,
+  "ciss": 2.2e-11,
+  "power": 0.68,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

@@ -798,5 +798,33 @@
   "Peak Current": "3.6A",
   "Interface": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "motor_driver",
+  "mount": "smd",
+  "channels": 1,
+  "motor": [
+   "brushed_dc"
+  ],
+  "vm": [
+   6.5,
+   45
+  ],
+  "current": 3.6,
+  "rds_on": 0.565,
+  "interface": [
+   "pwm"
+  ],
+  "current_sense": true,
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HSOP-8-EP"
 }

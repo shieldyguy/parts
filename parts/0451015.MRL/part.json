@@ -444,5 +444,25 @@
  "ratings": {
   "voltage": "65V",
   "current": "15A"
- }
+ },
+ "params": {
+  "kind": "fuse",
+  "current": 15,
+  "voltage": 65,
+  "breaking_capacity": 50,
+  "resettable": false,
+  "speed": "fast",
+  "mount": "smd",
+  "temp": [
+   -55,
+   125
+  ],
+  "i2t": 97.82
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "specs (Melting I2t)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "2410"
 }

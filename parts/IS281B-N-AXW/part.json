@@ -439,5 +439,28 @@
   "Fall time": "4us",
   "Voltage - Forward(Vf)": "1.4V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "optocoupler",
+  "mount": "smd",
+  "channels": 1,
+  "output": "phototransistor",
+  "isolation": 3750,
+  "if": 0.06,
+  "temp": [
+   -40,
+   110
+  ],
+  "ctr": [
+   130,
+   260
+  ],
+  "vceo": 80
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SSOP-4"
 }

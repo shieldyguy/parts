@@ -469,5 +469,33 @@
  },
  "ratings": {
   "power": "225mW"
- }
+ },
+ "params": {
+  "kind": "diode",
+  "type": "switching",
+  "vr": 70.0,
+  "if": 0.2,
+  "vf": [
+   {
+    "value": 1.25,
+    "if": 0.15
+   }
+  ],
+  "ifsm": 2.0,
+  "ir": 2.5e-06,
+  "trr": 6e-09,
+  "configuration": "dual_common_cathode",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ],
+  "channels": 2
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

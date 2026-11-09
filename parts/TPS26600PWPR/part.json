@@ -1391,5 +1391,30 @@
  },
  "ratings": {
   "voltage": "4.2V~60V"
- }
+ },
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "efuse",
+  "vin": [
+   4.2,
+   60
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 1,
+  "current": 2.23,
+  "rds_on": 0.15,
+  "current_limit": true,
+  "reverse_blocking": true,
+  "external_fet": false
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.1",
+  "date": "2026-11-08"
+ },
+ "jlc_package": "HTSSOP-16-EP"
 }

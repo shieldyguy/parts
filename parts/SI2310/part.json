@@ -568,5 +568,39 @@
  },
  "ratings": {
   "power": "1.5W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 60,
+  "id": 3,
+  "qg": 6e-09,
+  "ciss": 2.47e-10,
+  "power": 1.5,
+  "temp": [
+   -55,
+   150
+  ],
+  "vgs_th": [
+   1.0,
+   2.0
+  ],
+  "rds_on": [
+   {
+    "value": 0.105,
+    "vgs": 10
+   },
+   {
+    "value": 0.125,
+    "vgs": 4.5
+   }
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; GOODWORK datasheet p.1-2: vgs_th 1-2 V min/max; rds_on max 105 mOhm at 10 V and 125 mOhm at 4.5 V (JLC 78 mOhm@4.5V is the 10 V typ); ciss 247 pF, qg 6 nC typ at 4.5 V; vds 60, id 3 A, pd 1.5 W p.1",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23"
 }

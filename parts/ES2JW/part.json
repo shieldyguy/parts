@@ -437,5 +437,32 @@
   "Pd - Power Dissipation": "-",
   "Reverse Leakage Current (Ir)": "5uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "fast_recovery",
+  "vr": 600.0,
+  "if": 2.0,
+  "vf": [
+   {
+    "value": 1.68,
+    "if": 2.0
+   }
+  ],
+  "ifsm": 50.0,
+  "ir": 5e-06,
+  "trr": 3.5e-08,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123FL"
 }

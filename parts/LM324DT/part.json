@@ -1543,5 +1543,33 @@
   "Ib - Input Bias Current": "300nA",
   "Dual Supply": "-15V~-1.5V\u30011.5V~15V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 4,
+  "supply": [
+   3,
+   30
+  ],
+  "temp": [
+   0,
+   70
+  ],
+  "gbw": 1300000.0,
+  "slew": 400000.0,
+  "vos": 0.007,
+  "ib": 2e-08,
+  "iq": 0.0002,
+  "noise": 4e-08,
+  "rail_to_rail": "none",
+  "input": "bipolar",
+  "output_current": 0.04
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "datasheet p.6 (Isource typ 40 mA)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOIC-14"
 }

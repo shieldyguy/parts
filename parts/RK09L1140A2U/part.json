@@ -742,5 +742,27 @@
    7.5001
   ]
  },
- "duplicate_pads_are_jumpers": true
+ "duplicate_pads_are_jumpers": true,
+ "params": {
+  "kind": "potentiometer",
+  "resistance": 10000,
+  "tolerance": 20,
+  "power": 0.05,
+  "style": "panel",
+  "taper": "linear",
+  "switch": false,
+  "temp": [
+   -10,
+   70
+  ],
+  "channels": 1,
+  "mount": "tht",
+  "voltage_max": 10
+ },
+ "params_filed": {
+  "by": "opus-gaps-B",
+  "from": "datasheet p.1 (RK09L series, 10V DC)",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "Plugin"
 }

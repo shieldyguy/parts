@@ -843,5 +843,30 @@
   "Resolution (Bits)": "14",
   "Interface Type": "SPI"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "thermocouple"
+  ],
+  "output": [
+   "spi"
+  ],
+  "supply": [
+   3,
+   3.6
+  ],
+  "mount": "smd",
+  "iq": 0.0015,
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SO-8"
 }

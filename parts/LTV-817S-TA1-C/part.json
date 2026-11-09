@@ -652,5 +652,28 @@
   "Fall time": "3us",
   "Voltage - Forward(Vf)": "1.2V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "optocoupler",
+  "mount": "smd",
+  "channels": 1,
+  "output": "phototransistor",
+  "isolation": 5000,
+  "if": 0.05,
+  "temp": [
+   -30,
+   110
+  ],
+  "ctr": [
+   200,
+   400
+  ],
+  "vceo": 35
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD-4P"
 }

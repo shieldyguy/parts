@@ -985,5 +985,25 @@
  "ratings": {
   "voltage": "12V"
  },
- "symbol_drawn": "switch:1,2/4,3 led:5/6"
+ "symbol_drawn": "switch:1,2/4,3 led:5/6",
+ "params": {
+  "kind": "switch",
+  "style": "tactile",
+  "circuit": "spst_no",
+  "actuation_force": 265,
+  "current": 0.05,
+  "voltage": 12,
+  "orientation": "top",
+  "mount": "smd",
+  "temp": [
+   -25,
+   85
+  ],
+  "illuminated": true
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ }
 }

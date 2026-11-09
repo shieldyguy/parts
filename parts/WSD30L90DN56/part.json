@@ -1018,5 +1018,36 @@
  },
  "ratings": {
   "power": "40W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 30,
+  "id": 90,
+  "rds_on": [
+   {
+    "value": 0.0052,
+    "vgs": 10
+   }
+  ],
+  "vgs_max": 25,
+  "qg": 7e-08,
+  "ciss": 3.2e-09,
+  "power": 40,
+  "temp": [
+   -55,
+   150
+  ],
+  "vgs_th": [
+   1.3,
+   2.3
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2: vgs_th -1.3/-2.3 V min/max; ciss 3200 pF typ, qg 70 nC typ",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "DFN5X6-8"
 }

@@ -615,5 +615,29 @@
   "output type": "Push-pull",
   "Current - Output Low(IOL)": "32mA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "buffer",
+  "family": "74lvc",
+  "supply": [
+   1.65,
+   5.5
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "push_pull",
+  "schmitt": true,
+  "delay": 3.6e-09,
+  "channels": 2
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-363"
 }

@@ -436,5 +436,31 @@
   "Current - Rectified": "3A",
   "Reverse Leakage Current (Ir)": "500uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 40.0,
+  "if": 3.0,
+  "vf": [
+   {
+    "value": 0.55,
+    "if": 3.0
+   }
+  ],
+  "ifsm": 80.0,
+  "ir": 0.0005,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   125.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123FL"
 }

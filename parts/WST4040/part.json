@@ -551,5 +551,36 @@
  },
  "ratings": {
   "power": "1W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 40,
+  "id": 5.8,
+  "rds_on": [
+   {
+    "value": 0.06,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_max": 20,
+  "qg": 6.5e-09,
+  "ciss": 3.96e-10,
+  "power": 1,
+  "temp": [
+   -55,
+   150
+  ],
+  "vgs_th": [
+   0.6,
+   1.6
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2: vgs_th 0.6-1.6 V min/max; qg 6.5 nC typ at 4.5 V (12.5 was the max); ciss 396 pF typ",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23-3L"
 }

@@ -1350,5 +1350,26 @@
   "Turn-off time": "-",
   "Turn-on time": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "analog_switch",
+  "configuration": "2x4:1",
+  "supply": [
+   3,
+   20
+  ],
+  "ron": 125,
+  "bandwidth": 25000000.0,
+  "temp": [
+   -55,
+   125
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-16"
 }

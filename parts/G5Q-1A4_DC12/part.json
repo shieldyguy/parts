@@ -689,5 +689,25 @@
   "Contact Rating": "5A@30VDC\u300110A@250VAC",
   "Width": "10mm"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "relay",
+  "coil_voltage": 12,
+  "contact": "spst_no",
+  "current": 10,
+  "voltage": 277,
+  "solid_state": false,
+  "latching": false,
+  "temp": [
+   -40,
+   105
+  ],
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "Plugin,20x10mm"
 }

@@ -513,5 +513,29 @@
   "RDS(on)": "63m\u03a9",
   "Control Input Logic": "Active High"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "load_switch",
+  "vin": [
+   2.4,
+   5.5
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 1,
+  "current": 2,
+  "rds_on": 0.063,
+  "current_limit": true,
+  "reverse_blocking": true
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

@@ -1542,5 +1542,29 @@
   "output type": "Push-pull",
   "Current - Output Low(IOL)": "5.2mA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "inverter",
+  "family": "74hc",
+  "supply": [
+   2,
+   6
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "push_pull",
+  "schmitt": true,
+  "delay": 2.1e-08,
+  "channels": 6
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-14"
 }

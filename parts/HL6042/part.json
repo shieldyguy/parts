@@ -595,5 +595,48 @@
  },
  "ratings": {
   "power": "1.5W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 20,
+  "id": 5,
+  "rds_on": [
+   {
+    "value": 0.043,
+    "vgs": 4.5
+   },
+   {
+    "value": 0.055,
+    "vgs": 2.5
+   },
+   {
+    "value": 0.075,
+    "vgs": 1.8
+   },
+   {
+    "value": 0.1,
+    "vgs": 1.5
+   }
+  ],
+  "vgs_th": [
+   0.3,
+   0.9
+  ],
+  "vgs_max": 10,
+  "power": 1.5,
+  "temp": [
+   -55,
+   150
+  ],
+  "ciss": 9.05e-10,
+  "qg": 1.1e-08
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "datasheet p.2; ciss 905pF and qg 11nC are the datasheet MAX (p.2 gives only min/max, no typ: ciss 600-905pF, qg 7.4-11nC at VGS -4.5V)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23"
 }

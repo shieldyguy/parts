@@ -712,5 +712,21 @@
  },
  "notes": [
   "2026-11-05: 3D model is Bourns' 3362P body (EasyEDA model a6cbae76b59d458998b211faaecd6066, filed for LCSC C72529, Bourns 3362P-1-504LF); EasyEDA has no model for this part's own LCSC C49190494 (jieerrui 3362P-1-504, a 3362P-pattern copy). The model's pins are on 2.54 mm, the footprint's on 2.50: 0.02 mm off each hole. Same STEP as 3362P-1-103. Seated by eye in kicad-cli renders: body bottom on the board (z 0), pin 1 left as the footprint's pad 1."
- ]
+ ],
+ "params": {
+  "kind": "potentiometer",
+  "resistance": 500000,
+  "tolerance": 10,
+  "power": 0.5,
+  "style": "trimmer",
+  "turns": 1,
+  "mount": "tht",
+  "tempco": 250
+ },
+ "params_filed": {
+  "by": "opus-gaps-B",
+  "from": "specs and description",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "\u63d2\u4ef6-3P,7x6.8mm"
 }

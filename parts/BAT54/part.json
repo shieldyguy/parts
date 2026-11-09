@@ -507,5 +507,28 @@
   "Current - Rectified": "200mA",
   "Reverse Leakage Current (Ir)": "2uA@25V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 30.0,
+  "if": 0.2,
+  "vf": [
+   {
+    "value": 1.0,
+    "if": 0.1
+   }
+  ],
+  "ifsm": 0.6,
+  "configuration": "single",
+  "mount": "smd",
+  "ir": 2e-06,
+  "ir_voltage": 25
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.2",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

@@ -1943,5 +1943,32 @@
     "owner": 4
    }
   ]
- }
+ },
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 4,
+  "supply": [
+   1.8,
+   5.5
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "gbw": 10000000.0,
+  "slew": 6500000.0,
+  "vos": 0.0003,
+  "ib": 5e-13,
+  "iq": 0.000538,
+  "noise": 1.6e-08,
+  "rail_to_rail": "in_out",
+  "output_current": 0.05
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-14"
 }

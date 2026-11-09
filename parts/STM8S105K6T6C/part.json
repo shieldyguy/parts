@@ -2641,5 +2641,36 @@
   "ADC (Bit)": "10bit",
   "Oscillator Type": "Built-in"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "mcu",
+  "core": "stm8",
+  "frequency": 16000000.0,
+  "flash": 32768,
+  "ram": 2048,
+  "gpio": 25,
+  "supply": [
+   2.95,
+   5.5
+  ],
+  "peripherals": [
+   "uart",
+   "spi",
+   "i2c",
+   "adc"
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "adc_bits": 10,
+  "eeprom": 1024
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "LQFP-32(7x7)"
 }

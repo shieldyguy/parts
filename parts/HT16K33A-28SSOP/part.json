@@ -2236,5 +2236,28 @@
   "Interface": "I\u00b2C",
   "Display Configurations(Segment)": "16 segments"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "led_driver",
+  "mount": "smd",
+  "topology": "matrix",
+  "vin": [
+   4.5,
+   5.5
+  ],
+  "interface": [
+   "i2c"
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "matrix": "16x8"
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "specs (Display Configurations 16x8); pins.md ROW0-15 COM0-7",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SSOP-28"
 }

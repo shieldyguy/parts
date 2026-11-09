@@ -527,5 +527,27 @@
   "Reverse Stand-Off Voltage (Vrwm)": "36V",
   "Reverse Leakage Current (Ir)": "1nA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "vrwm": 36.0,
+  "vbr": 37.0,
+  "ipp": 2.3,
+  "cj": 5.4e-12,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ],
+  "esd": 20000.0,
+  "direction": "bi",
+  "channels": 2,
+  "automotive": true
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "DFN1110D-3"
 }

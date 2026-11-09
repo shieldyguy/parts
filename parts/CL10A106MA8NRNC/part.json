@@ -351,5 +351,24 @@
   "voltage": "25V",
   "tolerance": "\u00b120%",
   "tempco": "X5R"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 1e-05,
+  "voltage": 25,
+  "tolerance": 20,
+  "dielectric": "X5R",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   85.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07",
+  "temp": "from the dielectric code"
+ },
+ "jlc_package": "0603"
 }

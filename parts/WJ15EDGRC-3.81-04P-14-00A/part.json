@@ -413,5 +413,27 @@
  "ratings": {
   "voltage": "300V",
   "current": "8A"
- }
+ },
+ "params": {
+  "kind": "connector",
+  "style": "terminal_block",
+  "pitch": 3.81,
+  "positions": 4,
+  "rows": 1,
+  "mount": "tht",
+  "current": 8,
+  "voltage": 300,
+  "orientation": "right_angle",
+  "temp": [
+   -40,
+   105
+  ],
+  "gender": "male"
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; gender male: pluggable PCB header (JLC Board Side/Socket) carries male pins, as DB2ERC-5.08-17P-GN",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "Push-Pull,P=3.81mm"
 }

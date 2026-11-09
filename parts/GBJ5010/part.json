@@ -722,5 +722,29 @@
   "Current - Rectified": "50A",
   "Reverse Leakage Current (Ir)": "10uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "bridge_rectifier",
+  "vr": 1000.0,
+  "if": 50.0,
+  "vf": [
+   {
+    "value": 1.1,
+    "if": 25.0
+   }
+  ],
+  "ifsm": 500.0,
+  "phases": 1,
+  "mount": "tht",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "GBJ"
 }

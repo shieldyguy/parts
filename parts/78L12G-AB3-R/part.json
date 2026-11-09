@@ -826,5 +826,37 @@
   "Output Voltage": "12V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   null,
+   35
+  ],
+  "iout": 0.1,
+  "temp": [
+   -40,
+   85
+  ],
+  "vout": 12,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 1.7,
+    "iout": 0.04
+   }
+  ],
+  "iq": 0.002,
+  "psrr": 65,
+  "accuracy": 4,
+  "enable": false
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-89"
 }

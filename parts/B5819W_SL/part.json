@@ -562,5 +562,26 @@
   "Current - Rectified": "1A",
   "Reverse Leakage Current (Ir)": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 40.0,
+  "if": 1.0,
+  "vf": [
+   {
+    "value": 0.6,
+    "if": 1.0
+   }
+  ],
+  "ifsm": 9.0,
+  "configuration": "single",
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123"
 }

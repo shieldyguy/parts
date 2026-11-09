@@ -768,5 +768,29 @@
   "Quiescent Current(Iq)": "0.25uA",
   "Interface": "I2C"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "rtc",
+  "interface": [
+   "i2c"
+  ],
+  "supply": [
+   1,
+   5.5
+  ],
+  "iq": 2.5e-07,
+  "crystal": false,
+  "alarm": true,
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SO-8"
 }

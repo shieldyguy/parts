@@ -759,5 +759,30 @@
   "Standby Supply Current": "1uA",
   "Program / Erase Cycles": "100,000 cycles"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "memory",
+  "type": "nor_flash",
+  "size": 134217728,
+  "interface": [
+   "spi",
+   "qspi"
+  ],
+  "clock": 133000000.0,
+  "supply": [
+   2.7,
+   3.6
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8-208mil"
 }

@@ -604,5 +604,33 @@
   "Gain": "50V/V",
   "Dual Supply": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "current_monitor",
+  "supply": [
+   2.7,
+   5.5
+  ],
+  "common_mode": [
+   -0.2,
+   26
+  ],
+  "gain": 50,
+  "interface": [
+   "analog"
+  ],
+  "bidirectional": false,
+  "channels": 1,
+  "temp": [
+   -40,
+   125
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

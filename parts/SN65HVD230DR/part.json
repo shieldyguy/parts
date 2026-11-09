@@ -848,5 +848,25 @@
   "Current - Supply": "17mA",
   "Quiescent Supply Current": "370uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "can",
+  "mount": "smd",
+  "supply": [
+   3,
+   3.6
+  ],
+  "data_rate": 1000000.0,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

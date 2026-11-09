@@ -537,5 +537,40 @@
  },
  "ratings": {
   "power": "55W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 60,
+  "id": 20,
+  "rds_on": [
+   {
+    "value": 0.023,
+    "vgs": 10
+   },
+   {
+    "value": 0.029,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_th": [
+   1,
+   2.5
+  ],
+  "vgs_max": 20,
+  "qg": 2.5e-08,
+  "ciss": 1.562e-09,
+  "power": 55,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TO-252"
 }

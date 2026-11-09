@@ -1350,5 +1350,26 @@
   "Turn-on time": "720ns",
   "Turn-off time": "450ns"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "analog_switch",
+  "configuration": "8:1",
+  "supply": [
+   3,
+   20
+  ],
+  "ron": 125,
+  "bandwidth": 20000000.0,
+  "temp": [
+   -55,
+   125
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-16-150mil"
 }

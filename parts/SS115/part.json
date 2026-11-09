@@ -436,5 +436,31 @@
   "Current - Rectified": "1A",
   "Reverse Leakage Current (Ir)": "50uA@150V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 150.0,
+  "if": 1.0,
+  "vf": [
+   {
+    "value": 0.95,
+    "if": 1.0
+   }
+  ],
+  "ifsm": 30.0,
+  "ir": 5e-05,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMA(DO-214AC)"
 }

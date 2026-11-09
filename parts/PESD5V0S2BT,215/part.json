@@ -639,7 +639,7 @@
   "Junction Capacitance": "35pF",
   "Peak Pulse Power Dissipation (Ppp)": "130W@8/20us",
   "Number of Channels": "2",
-  "level of protection": "IEC 61000-4-2、IEC 61000-4-5",
+  "level of protection": "IEC 61000-4-2\u3001IEC 61000-4-5",
   "Clamping Voltage": "14V",
   "Polarity": "Bidirectional",
   "Peak Pulse Current (Ipp)": "12A",
@@ -647,5 +647,29 @@
   "Reverse Stand-Off Voltage (Vrwm)": "5V",
   "Reverse Leakage Current (Ir)": "5nA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 5.0,
+  "vbr": 5.5,
+  "clamp": 14.0,
+  "ipp": 12.0,
+  "ppp": 130.0,
+  "cj": 3.5e-11,
+  "channels": 2,
+  "mount": "smd",
+  "esd": 30000.0,
+  "automotive": true,
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

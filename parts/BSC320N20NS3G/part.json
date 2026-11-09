@@ -832,5 +832,36 @@
  },
  "ratings": {
   "power": "125W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 200,
+  "id": 36,
+  "rds_on": [
+   {
+    "value": 0.032,
+    "vgs": 10
+   }
+  ],
+  "vgs_th": [
+   2,
+   4
+  ],
+  "vgs_max": 20,
+  "qg": 2.2e-08,
+  "ciss": 1.77e-09,
+  "power": 125,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TDSON-8(5x6)"
 }

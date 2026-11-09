@@ -660,5 +660,33 @@
   "Ib - Input Bias Current": "11nA",
   "Dual Supply": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 1,
+  "supply": [
+   2.7,
+   5.5
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "gbw": 1000000.0,
+  "slew": 1000000.0,
+  "vos": 0.007,
+  "ib": 1.1e-08,
+  "iq": 8e-05,
+  "noise": 4.6e-08,
+  "rail_to_rail": "out",
+  "input": "bipolar",
+  "output_current": 0.04
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "datasheet p.7 (IOS typ 40 mA)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23-5"
 }

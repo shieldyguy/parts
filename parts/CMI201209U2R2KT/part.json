@@ -441,5 +441,26 @@
  "ratings": {
   "tolerance": "\u00b110%",
   "current": "50mA"
- }
+ },
+ "params": {
+  "kind": "inductor",
+  "inductance": 2.2e-06,
+  "tolerance": 10,
+  "current": 0.05,
+  "dcr": 0.6,
+  "srf": 50000000.0,
+  "mount": "smd",
+  "q": [
+   {
+    "value": 35,
+    "freq": 10000000.0
+   }
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; q freq from JLC 'Q @ Frequency'",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "0805"
 }

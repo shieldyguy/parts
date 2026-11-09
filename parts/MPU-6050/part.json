@@ -1511,5 +1511,30 @@
   "Accelerometer Sensing Axis": "X,Y,Z",
   "Interface": "I2C"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "acceleration",
+   "rotation"
+  ],
+  "output": [
+   "i2c"
+  ],
+  "supply": [
+   2.375,
+   3.46
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "QFN-24-EP(4x4)"
 }

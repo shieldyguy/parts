@@ -1347,5 +1347,28 @@
   "Current - Supply": "7mA",
   "Quiescent Supply Current": "50uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "usb_uart",
+  "mount": "smd",
+  "supply": [
+   3.3,
+   5
+  ],
+  "data_rate": 2000000.0,
+  "bus": [
+   "usb"
+  ],
+  "temp": [
+   -20,
+   70
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-16"
 }

@@ -1384,5 +1384,34 @@
   "Peak Current": "3.5A",
   "Interface": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "motor_driver",
+  "mount": "smd",
+  "channels": 1,
+  "motor": [
+   "brushed_dc"
+  ],
+  "vm": [
+   4.5,
+   37
+  ],
+  "current": 3.5,
+  "rds_on": 0.7,
+  "interface": [
+   "pwm",
+   "phase_enable"
+  ],
+  "current_sense": true,
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HTSSOP-16-EP"
 }

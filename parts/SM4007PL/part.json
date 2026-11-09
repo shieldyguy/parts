@@ -363,5 +363,31 @@
   "Current - Rectified": "1A",
   "Reverse Leakage Current (Ir)": "10uA@1kV"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "rectifier",
+  "vr": 1000.0,
+  "if": 1.0,
+  "vf": [
+   {
+    "value": 1.1,
+    "if": 1.0
+   }
+  ],
+  "ifsm": 25.0,
+  "ir": 1e-05,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123FL"
 }

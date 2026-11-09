@@ -2,7 +2,7 @@
  "lcsc_id": "C427390",
  "manufacturer": "MDD(Microdiode Semiconductor)",
  "mpn": "MDD2302",
- "description": "MOSFETs. SI2302_C427390",
+ "description": "MOSFETs. MDD MDD2302 20V 4A N-channel enhancement MOSFET, 30mohm@4.5V 35mohm@2.5V max, Vgs(th) 0.5V~1.2V, +/-12V Vgs, 1.25W, -50C~+150C, SOT-23",
  "datasheet_url": "",
  "jlcpcb_part_number": "C427390",
  "jlcpcb_basic_part": false,
@@ -569,5 +569,40 @@
  },
  "ratings": {
   "power": "1.25W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 20,
+  "id": 4,
+  "rds_on": [
+   {
+    "value": 0.03,
+    "vgs": 4.5
+   },
+   {
+    "value": 0.035,
+    "vgs": 2.5
+   }
+  ],
+  "vgs_th": [
+   0.5,
+   1.2
+  ],
+  "vgs_max": 12,
+  "qg": 5.4e-09,
+  "ciss": 3.4e-10,
+  "power": 1.25,
+  "temp": [
+   -50,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

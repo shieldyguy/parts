@@ -445,5 +445,26 @@
   "Reverse Stand-Off Voltage (Vrwm)": "36V",
   "Reverse Leakage Current (Ir)": "2uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 36.0,
+  "vbr": 40.0,
+  "clamp": 58.1,
+  "ipp": 51.6,
+  "ppp": 3000.0,
+  "channels": 1,
+  "mount": "smd",
+  "temp": [
+   -65.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "DO-214AB"
 }

@@ -66,10 +66,10 @@
     "number": "1",
     "x": -15.0,
     "y": 0.0,
-    "width": 11.811,
-    "height": 11.811,
+    "width": 11.811024,
+    "height": 11.811024,
     "shape": "oval",
-    "hole_diameter": 7.4804,
+    "hole_diameter": 6.692913,
     "hole_length": 0.0,
     "rotation": 0.0,
     "layer": "tht",
@@ -82,10 +82,10 @@
     "number": "2",
     "x": 15.0,
     "y": 0.0,
-    "width": 11.811,
-    "height": 11.811,
+    "width": 11.811024,
+    "height": 11.811024,
     "shape": "oval",
-    "hole_diameter": 7.4804,
+    "hole_diameter": 6.692913,
     "hole_length": 0.0,
     "rotation": 0.0,
     "layer": "tht",
@@ -235,5 +235,38 @@
  "ratings": {
   "voltage": "630V",
   "current": "15A"
- }
+ },
+ "params": {
+  "kind": "connector",
+  "style": "terminal_block",
+  "pitch": 7.62,
+  "positions": 2,
+  "rows": 1,
+  "mount": "tht",
+  "current": 15,
+  "voltage": 630,
+  "orientation": "right_angle",
+  "temp": [
+   -40,
+   105
+  ],
+  "gender": "male"
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; gender male: pluggable PCB header (JLC Board Side/Socket) carries male pins, as DB2ERC-5.08-17P-GN",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "Push-Pull,P=7.62mm",
+ "pad_edits": [
+  {
+   "pads": [
+    "1",
+    "2"
+   ],
+   "size": 3.0,
+   "drill": 1.7,
+   "from": "Dorabo DB2ERC-7.62-XXP-C drawing (2022.11.24), PCB Layout and table: PCB hole dia 1.70, pin 1.0x1.0; no land size given, 3.0 kept"
+  }
+ ]
 }

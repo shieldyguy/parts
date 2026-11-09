@@ -445,5 +445,25 @@
   "Width": "3.41mm",
   "Resistance - Post Trip (R1) (Max)": "100m\u03a9"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "fuse",
+  "current": 2,
+  "trip_current": 4,
+  "voltage": 30,
+  "breaking_capacity": 40,
+  "resettable": true,
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "trip_time": 2
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "specs (Time to Trip(Max))",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "1812"
 }

@@ -4940,5 +4940,44 @@
   "Number of I/O": "60",
   "Oscillator Type": "Built-in+External"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "mcu",
+  "core": "cortex-m0+",
+  "frequency": 64000000.0,
+  "flash": 524288,
+  "ram": 147456,
+  "gpio": 60,
+  "supply": [
+   1.7,
+   3.6
+  ],
+  "peripherals": [
+   "usb",
+   "usb_host",
+   "usb_pd",
+   "canfd",
+   "uart",
+   "spi",
+   "i2c",
+   "i2s",
+   "adc",
+   "dac",
+   "comparator",
+   "dma",
+   "rtc"
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "adc_bits": 12
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "LQFP-64(10x10)"
 }

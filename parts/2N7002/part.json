@@ -570,5 +570,35 @@
  },
  "ratings": {
   "power": "225mW"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 60,
+  "id": 0.115,
+  "rds_on": [
+   {
+    "value": 5,
+    "vgs": 10
+   },
+   {
+    "value": 7,
+    "vgs": 5
+   }
+  ],
+  "vgs_max": 20,
+  "ciss": 5e-11,
+  "power": 0.225,
+  "vgs_th": [
+   1.0,
+   2.5
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; datasheet p.2: vgs_th 1-2.5 V min/max; ciss 50 pF is the max, the only figure given; rds_on 7 ohm max @5V, datasheet p.2",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23"
 }

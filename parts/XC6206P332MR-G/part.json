@@ -383,5 +383,36 @@
   "Voltage Dropout": "-",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   1.8,
+   6
+  ],
+  "iout": 0.2,
+  "temp": [
+   -40,
+   85
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.25,
+    "iout": 0.1
+   }
+  ],
+  "iq": 1e-06,
+  "accuracy": 2,
+  "enable": false
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-3L"
 }

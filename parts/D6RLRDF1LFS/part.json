@@ -802,5 +802,22 @@
  },
  "notes": [
   "2026-11-05: model seated on its three bosses (a 3.1 mm square under the plunger and two 1.1 mm ones), z 1.5 (was 0, the body's underside on the board and the bosses 1.5 mm into it). C&K D6 datasheet (20 Oct 20) p.D-15, D6R side view: 5 from the body's underside to the pin tips, 3.5 from the bosses' bottom, so the bosses are 1.5 mm standoffs; p.D-16 illuminated P.C.B LAYOUT is 6 holes dia 1.2 and nothing else. The cap top now stands 1.5 mm higher than before."
- ]
+ ],
+ "params": {
+  "kind": "switch",
+  "style": "push",
+  "circuit": "dpdt",
+  "actuation_force": 133,
+  "mount": "tht",
+  "temp": [
+   -20,
+   60
+  ],
+  "illuminated": true
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ }
 }

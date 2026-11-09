@@ -665,5 +665,39 @@
  },
  "ratings": {
   "power": "200mW"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 30,
+  "id": 0.1,
+  "rds_on": [
+   {
+    "value": 8,
+    "vgs": 4
+   },
+   {
+    "value": 13,
+    "vgs": 2.5
+   }
+  ],
+  "vgs_th": [
+   0.8,
+   1.5
+  ],
+  "vgs_max": 20,
+  "ciss": 1.3e-11,
+  "power": 0.2,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-323"
 }

@@ -848,5 +848,29 @@
   "Quiescent Current(Iq)": "1nA",
   "Interface": "SPI"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "rtc",
+  "interface": [
+   "3wire"
+  ],
+  "supply": [
+   2,
+   5.5
+  ],
+  "iq": 3e-07,
+  "crystal": false,
+  "alarm": false,
+  "temp": [
+   0,
+   70
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

@@ -1389,5 +1389,33 @@
   "Propagation Delay tpLH": "800ns",
   "Current - Output Low(IOL)": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "motor_driver",
+  "mount": "smd",
+  "channels": 4,
+  "motor": [
+   "solenoid",
+   "stepper"
+  ],
+  "vm": [
+   8.2,
+   60
+  ],
+  "current": 2,
+  "rds_on": 0.5,
+  "interface": [
+   "pwm"
+  ],
+  "temp": [
+   -40,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HTSSOP-16-EP"
 }

@@ -622,5 +622,27 @@
   "Voltage - Breakdown": "28V",
   "Reverse Leakage Current (Ir)": "1nA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 27.0,
+  "vbr": 28.0,
+  "ipp": 2.5,
+  "cj": 5.2e-12,
+  "channels": 2,
+  "mount": "smd",
+  "esd": 20000.0,
+  "automotive": true,
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "DFN1110D-3"
 }

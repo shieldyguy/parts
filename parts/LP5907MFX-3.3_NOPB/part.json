@@ -556,5 +556,37 @@
   "Voltage Dropout": "250mV@(250mA)",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   2.2,
+   5.5
+  ],
+  "iout": 0.25,
+  "temp": [
+   -40,
+   125
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.25,
+    "iout": 0.25
+   }
+  ],
+  "iq": 1.2e-05,
+  "psrr": 82,
+  "accuracy": 2,
+  "enable": true
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

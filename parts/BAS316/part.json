@@ -545,5 +545,32 @@
  },
  "ratings": {
   "power": "250mW"
- }
+ },
+ "params": {
+  "kind": "diode",
+  "type": "switching",
+  "vr": 100.0,
+  "if": 0.25,
+  "vf": [
+   {
+    "value": 1.25,
+    "if": 0.15
+   }
+  ],
+  "ifsm": 2.0,
+  "ir": 1e-06,
+  "trr": 4e-09,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-323"
 }

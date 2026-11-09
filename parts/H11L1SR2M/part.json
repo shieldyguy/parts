@@ -878,5 +878,23 @@
   "Voltage - Forward(Vf)": "1.2V",
   "power dissipation": "250mW"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "optocoupler",
+  "mount": "smd",
+  "channels": 1,
+  "output": "logic",
+  "isolation": 4170,
+  "if": 0.03,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOP-6-2.54mm"
 }

@@ -419,5 +419,31 @@
   "Current - Rectified": "5A",
   "Reverse Leakage Current (Ir)": "2uA@1000V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "rectifier",
+  "vr": 1000.0,
+  "if": 5.0,
+  "vf": [
+   {
+    "value": 1.0,
+    "if": 5.0
+   }
+  ],
+  "ifsm": 150.0,
+  "ir": 2e-06,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMB"
 }

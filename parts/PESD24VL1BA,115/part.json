@@ -592,5 +592,27 @@
   "Reverse Stand-Off Voltage (Vrwm)": "24V",
   "Reverse Leakage Current (Ir)": "1nA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 24.0,
+  "vbr": 25.4,
+  "clamp": 70.0,
+  "ipp": 3.0,
+  "ppp": 200.0,
+  "cj": 1.1e-12,
+  "channels": 1,
+  "mount": "smd",
+  "temp": [
+   -65.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-323"
 }

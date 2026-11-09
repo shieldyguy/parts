@@ -501,5 +501,33 @@
  },
  "ratings": {
   "power": "250mW"
- }
+ },
+ "params": {
+  "kind": "diode",
+  "type": "switching",
+  "vr": 250.0,
+  "if": 0.2,
+  "vf": [
+   {
+    "value": 1.25,
+    "if": 0.2
+   }
+  ],
+  "ifsm": 2.5,
+  "trr": 5e-08,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ],
+  "ir": 1e-07,
+  "ir_voltage": 200
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.2",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-323"
 }

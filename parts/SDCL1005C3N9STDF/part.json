@@ -2,7 +2,7 @@
  "lcsc_id": "C14033",
  "manufacturer": "Sunlord",
  "mpn": "SDCL1005C3N9STDF",
- "description": "Inductors/Coils/Transformers. 3.9nH +/-3%",
+ "description": "Inductors/Coils/Transformers. Sunlord SDCL1005 multilayer RF inductor 3.9nH +/-0.3nH, 300mA, 200mohm DCR, Q 8@100MHz, SRF 4GHz, 0402",
  "datasheet_url": "",
  "jlcpcb_part_number": "C14033",
  "jlcpcb_basic_part": false,
@@ -333,5 +333,26 @@
  },
  "ratings": {
   "current": "300mA"
- }
+ },
+ "params": {
+  "kind": "inductor",
+  "inductance": 3.9e-09,
+  "current": 0.3,
+  "dcr": 0.2,
+  "srf": 4000000000.0,
+  "mount": "smd",
+  "q": [
+   {
+    "value": 8,
+    "freq": 100000000.0
+   }
+  ],
+  "tolerance_abs": 3e-10
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs; q freq from JLC 'Q @ Frequency'; tolerance_abs: Sunlord part code letter S = \u00b10.3nH",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "0402"
 }

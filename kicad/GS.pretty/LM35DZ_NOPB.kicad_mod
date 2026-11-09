@@ -1,0 +1,266 @@
+(footprint "LM35DZ_NOPB"
+	(version 20241229)
+	(generator "lcsc2kicad")
+	(generator_version "0.1")
+	(layer "F.Cu")
+	(descr "TO-92-3_L4.9-W3.7-P1.27-L")
+	(tags "")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "d0ef1bc0-5a21-4aa1-9d61-17c431d174fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LM35DZ/NOPB"
+		(at 0 2.7 0)
+		(layer "F.Fab")
+		(uuid "dddd0998-a73e-4999-b007-a6c9c661fc4d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d067d90b-7096-466b-8314-ce88d541d633")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "TO-92-3_L4.9-W3.7-P1.27-L"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ec90078-a4f0-432c-b30b-d0bb27ed3b2a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 1.9799 1.4999)
+		(end -1.9799 1.4999)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b3d2eb89-b930-49ea-9523-67da7231a853")
+	)
+	(fp_arc
+		(start 1.9812 1.5011)
+		(mid 0 -2.4813)
+		(end -1.9812 1.5011)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f4cd1b50-fcd4-4011-89f1-1338503e3987")
+	)
+	(fp_circle
+		(center -2.4841 1.4999)
+		(end -2.4541 1.4999)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "54444afe-9e57-4aba-80a5-8f83a1888379")
+	)
+	(fp_poly
+		(pts
+			(xy -1.905 1.397)
+			(xy 1.905 1.397)
+			(xy 1.905 1.651)
+			(xy -1.905 1.651)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "0255ad29-32b1-4413-9fc7-6f283c03b24b")
+	)
+	(fp_poly
+		(pts
+			(xy -2.29 -1.16)
+			(xy -2.036 -1.16)
+			(xy 2.282 -1.16)
+			(xy 2.155 -1.414)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "14eea47e-9343-4313-9cc3-4b3516e07250")
+	)
+	(fp_poly
+		(pts
+			(xy -1.9799 1.4999)
+			(xy 1.9799 1.4999)
+			(xy 2.1891 1.1576)
+			(xy 2.3424 0.7949)
+			(xy 2.4564 0.3975)
+			(xy 2.484 0.0001)
+			(xy 2.484 -0.1181)
+			(xy -0.1266 -2.4782)
+			(xy -2.4808 -0.0032)
+			(xy -2.4662 0.2075)
+			(xy -2.4427 0.4055)
+			(xy -2.3991 0.598)
+			(xy -2.3403 0.7906)
+			(xy -2.2653 0.9853)
+			(xy -2.1808 1.1556)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "0631adf6-70b7-4d08-a0d0-be19813a77d2")
+	)
+	(fp_poly
+		(pts
+			(xy -1.505 0.22)
+			(xy -1.505 -0.22)
+			(xy -1.035 -0.22)
+			(xy -1.035 0.22)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "7db6535b-9e49-45d3-819c-0b9bd38321de")
+	)
+	(fp_poly
+		(pts
+			(xy -0.235 0.22)
+			(xy -0.235 -0.22)
+			(xy 0.235 -0.22)
+			(xy 0.235 0.22)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "d2074a3c-422c-4b8a-a20c-ede2f553dfb2")
+	)
+	(fp_poly
+		(pts
+			(xy 1.035 0.22)
+			(xy 1.035 -0.22)
+			(xy 1.505 -0.22)
+			(xy 1.505 0.22)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "9c6a8c6a-aaaa-42de-9803-f3b97eb38316")
+	)
+	(fp_line
+		(start -2.23 -1.05)
+		(end 2.23 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "75d76fd4-def4-4b58-b74b-eede2467b96b")
+	)
+	(fp_line
+		(start 2.23 -1.05)
+		(end 2.23 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4e0fb573-fc81-4e96-b0fa-1d532ea91d06")
+	)
+	(fp_line
+		(start 2.23 1.75)
+		(end -2.23 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "47f35b91-dbf4-4582-9e1b-d834836144b5")
+	)
+	(fp_line
+		(start -2.23 1.75)
+		(end -2.23 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "debd4246-09d7-4a3c-a712-dd8bb013e8e6")
+	)
+	(pad "3" thru_hole oval
+		(at 1.27 0)
+		(size 0.9 1.6)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ceca9c01-ee17-4934-9c50-8cc3be0fda3b")
+	)
+	(pad "2" thru_hole oval
+		(at 0 0)
+		(size 0.9 1.6)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "db3ca47c-3008-4e10-8edf-d88fdab2c337")
+	)
+	(pad "1" thru_hole rect
+		(at -1.27 0)
+		(size 0.9 1.6)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8fc3d944-163c-4373-a10c-b54070acf573")
+	)
+	(model "${GS_LIB}/GS.3dshapes/LM35DZ_NOPB.step"
+		(offset
+			(xyz 0 0.0151 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+	(embedded_fonts no)
+)

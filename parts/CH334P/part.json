@@ -1461,5 +1461,29 @@
   "type": "Hub",
   "Quiescent Supply Current": "0.4mA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "usb_hub",
+  "mount": "smd",
+  "data_rate": 480000000.0,
+  "ports": 4,
+  "bus": [
+   "usb"
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "supply": [
+   3.15,
+   5.25
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.19 4.2: V5 4.5-5.25 V with internal LDO, or V5=VDD33 3.15-3.5 V without it (3.5-4.5 V not covered)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "QFN-16(3x3)"
 }

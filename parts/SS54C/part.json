@@ -496,5 +496,31 @@
   "Current - Rectified": "5A",
   "Reverse Leakage Current (Ir)": "150uA@40V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "schottky",
+  "vr": 40.0,
+  "if": 5.0,
+  "vf": [
+   {
+    "value": 0.68,
+    "if": 5.0
+   }
+  ],
+  "ifsm": 120.0,
+  "ir": 0.00015,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   125.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMC"
 }

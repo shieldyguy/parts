@@ -525,5 +525,36 @@
   "Output Voltage": "3.3V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   null,
+   6
+  ],
+  "iout": 0.6,
+  "temp": [
+   -40,
+   85
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.25,
+    "iout": 0.6
+   }
+  ],
+  "iq": 5.5e-05,
+  "psrr": 65,
+  "enable": true
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-25-5"
 }

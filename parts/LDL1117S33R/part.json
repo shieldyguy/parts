@@ -445,5 +445,37 @@
   "Voltage Dropout": "600mV@(1.2A)",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   2.5,
+   18
+  ],
+  "iout": 1.2,
+  "temp": [
+   -40,
+   125
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.6,
+    "iout": 1.2
+   }
+  ],
+  "iq": 0.00025,
+  "psrr": 87,
+  "accuracy": 2,
+  "enable": false
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-223-4"
 }

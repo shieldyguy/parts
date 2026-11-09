@@ -2258,5 +2258,29 @@
   "RDS(on)": "160m\u03a9",
   "Control Input Logic": "Active High"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "high_side_switch",
+  "vin": [
+   3.4,
+   40
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 4,
+  "current": 1,
+  "rds_on": 0.16,
+  "current_limit": true,
+  "automotive": true
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HTSSOP-28-EP"
 }

@@ -933,5 +933,25 @@
  },
  "notes": [
   "2026-11-05: model seated on its two 2.3 x 1.5 mm locating posts, z 0 (was -1, the body's flat underside on the board and the posts 1.0 mm into it). HOOYA's PJ-603 drawing (LCSC datasheet C309272, p.4, rev A) measures the 12.7 body height and the 4.5 +-0.3 pin length from the posts' bottom, and its P.C.B LAYOUT TOP VIEW has only the four terminal slots 2#-5#, no post holes: the posts are standoffs, the body stands 1.0 mm off the board."
- ]
+ ],
+ "params": {
+  "kind": "connector",
+  "style": "audio",
+  "series": "6.35mm trs",
+  "orientation": "right_angle",
+  "gender": "female",
+  "current": 0.5,
+  "voltage": 30,
+  "temp": [
+   -20,
+   70
+  ],
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "Plugin"
 }

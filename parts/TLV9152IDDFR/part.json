@@ -919,5 +919,33 @@
   "Ib - Input Bias Current": "10pA",
   "Dual Supply": "-8V~-1.35V\u30011.35V~8V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 2,
+  "supply": [
+   2.7,
+   16
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "gbw": 4500000.0,
+  "slew": 21000000.0,
+  "vos": 0.00075,
+  "ib": 1e-11,
+  "iq": 0.00056,
+  "noise": 1.08e-08,
+  "rail_to_rail": "in_out",
+  "input": "cmos",
+  "output_current": 0.075
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TSOT-23-8"
 }

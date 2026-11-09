@@ -7,7 +7,7 @@
  "jlcpcb_part_number": "C1788492",
  "jlcpcb_basic_part": false,
  "package": "SW-TH_MT-0-103-A101-M200-RS",
- "ref_des": "U",
+ "ref_des": "SW",
  "component_type": "Integrated Circuits",
  "category": "Toggle Switches",
  "value": "",
@@ -15,12 +15,12 @@
  "symbol": {
   "pins": [
    {
-    "number": "2",
-    "name": "2",
-    "x": -40.0,
-    "y": 5.0,
-    "length": 19.0,
-    "orientation": "left",
+    "number": "1",
+    "name": "1",
+    "x": -10.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "down",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -28,12 +28,12 @@
     "owner_part_id": 1
    },
    {
-    "number": "1",
-    "name": "1",
-    "x": 30.0,
-    "y": 10.0,
-    "length": 19.0,
-    "orientation": "right",
+    "number": "2",
+    "name": "2",
+    "x": 0.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "up",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -43,10 +43,10 @@
    {
     "number": "3",
     "name": "3",
-    "x": 30.0,
-    "y": 0.0,
-    "length": 19.0,
-    "orientation": "right",
+    "x": 10.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "down",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -57,17 +57,95 @@
   "rectangles": [],
   "lines": [],
   "arcs": [],
-  "circles": [],
+  "circles": [
+   {
+    "cx": 0.0,
+    "cy": -6.0,
+    "radius": 2.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "cx": -10.0,
+    "cy": 5.0,
+    "radius": 2.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "cx": 10.0,
+    "cy": 5.0,
+    "radius": 2.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
   "polylines": [
    {
     "points": [
      [
-      -15.0,
-      5.0
+      0.0,
+      -8.0
      ],
      [
-      5.0,
+      0.0,
+      -10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      7.0
+     ],
+     [
+      -10.0,
       10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      10.0,
+      7.0
+     ],
+     [
+      10.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -1.0,
+      -4.0
+     ],
+     [
+      7.0,
+      6.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -9.0,
+      -1.0
+     ],
+     [
+      8.0,
+      -1.0
      ]
     ],
     "line_width": 10.0,
@@ -313,5 +391,43 @@
  },
  "ratings": {
   "current": "5A"
+ },
+ "params": {
+  "kind": "switch",
+  "style": "toggle",
+  "circuit": "spdt",
+  "current": 5,
+  "voltage": 125,
+  "actuation_force": 150,
+  "orientation": "top",
+  "mount": "tht",
+  "temp": [
+   -30,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-library",
+  "from": "datasheet SM00217ZNR p.2 (102: POS.1 ON, POS.2 NONE, POS.3 ON = SPDT ON-ON, two positions; -30 to +85 \u00b0C), p.3 items 1, 3, 5.1 (150\u00b150 gf typ)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "\u63d2\u4ef6,13x8mm",
+ "symbol_from": "MT-0-103-A101-M200-RS",
+ "panel": {
+  "feature": "lever",
+  "at": [
+   0,
+   0
+  ],
+  "from": "YF MT-0-102-A101-M200-RS drawing SM00217ZNR (datasheet.pdf p.2), side and bottom views: the M6 bushing's axis and the lever's pivot over pin 2; pins 1 and 3 4.7 either side",
+  "moved_by": [
+   0.0,
+   0.0
+  ],
+  "pad": [
+   "1",
+   -4.7,
+   0.0
+  ]
  }
 }

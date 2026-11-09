@@ -1445,5 +1445,29 @@
   "RDS(on)": "80m\u03a9",
   "Control Input Logic": "Active High"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "high_side_switch",
+  "vin": [
+   3.5,
+   40
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 1,
+  "current": 4,
+  "rds_on": 0.08,
+  "current_limit": true,
+  "reverse_blocking": false
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.22",
+  "date": "2026-11-08"
+ },
+ "jlc_package": "WQFN-16-EP(3.5x4)"
 }

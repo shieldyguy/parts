@@ -801,5 +801,27 @@
   "Maximum Continuous Current": "2.6A",
   "Features": "Overvoltage protection\u3001Under-voltage lockout\u3001Integrated charge pump\u3001Reverse current blocking\u3001Load dump protection"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "ideal_diode",
+  "vin": [
+   3,
+   65
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "reverse_blocking": true,
+  "automotive": true,
+  "external_fet": true
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SON-12(3x3)"
 }

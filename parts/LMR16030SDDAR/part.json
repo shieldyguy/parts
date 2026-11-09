@@ -803,5 +803,37 @@
   "Output Voltage": "800mV~50V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   4.3,
+   60
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   0.8,
+   50
+  ],
+  "adjustable": true,
+  "iout": 3,
+  "fsw": [
+   200000.0,
+   2500000.0
+  ],
+  "synchronous": false,
+  "iq": 4e-05
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SO-8-EP"
 }

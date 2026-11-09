@@ -780,5 +780,27 @@
  "ratings": {},
  "notes": [
   "2026-11-05: 3D model is EasyEDA's for Worldsemi WS2812B-2020 (LCSC C965555, model caa88715b11f4aa189b02e52bbb84e4f), the same maker's 2.0x2.0x0.84 package before the V6 revision; EasyEDA has no model for this part's own LCSC C52917434. Pads 1-4 sit at the same corners on both footprints; the body is symmetric and carries no pin-1 mark of its own."
- ]
+ ],
+ "params": {
+  "kind": "led",
+  "mount": "smd",
+  "temp": [
+   -40.0,
+   85.0
+  ],
+  "color": [
+   "rgb"
+  ],
+  "addressable": true,
+  "supply": [
+   3.3,
+   5.3
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD2020-4P"
 }

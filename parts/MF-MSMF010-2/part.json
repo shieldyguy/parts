@@ -457,5 +457,26 @@
   "Width": "3.2mm",
   "Resistance - Post Trip (R1) (Max)": "15\u03a9"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "fuse",
+  "current": 0.1,
+  "trip_current": 0.3,
+  "voltage": 60,
+  "breaking_capacity": 40,
+  "resettable": true,
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "trip_time": 1.5,
+  "automotive": true
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs (Time to Trip(Max)); automotive: datasheet p.1, compliant with AEC-Q200 Rev-C",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "1812"
 }

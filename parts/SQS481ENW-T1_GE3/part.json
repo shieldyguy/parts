@@ -777,5 +777,36 @@
  },
  "ratings": {
   "power": "62.5W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 150,
+  "id": 4.7,
+  "rds_on": [
+   {
+    "value": 1.095,
+    "vgs": 10
+   }
+  ],
+  "vgs_max": 20,
+  "qg": 8e-09,
+  "ciss": 3.05e-10,
+  "power": 62.5,
+  "temp": [
+   -55,
+   175
+  ],
+  "vgs_th": [
+   2.5,
+   3.5
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2: vgs_th -2.5/-3.5 V min/max; ciss 305 pF typ and qg 8 nC typ at -10 V (385 pF and 11 nC were the max)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "PowerPAK1212-8"
 }

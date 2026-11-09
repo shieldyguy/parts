@@ -817,5 +817,29 @@
   "Interface": "-",
   "0V Battery Charge": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "battery_charger",
+  "mount": "smd",
+  "chemistry": [
+   "li_ion"
+  ],
+  "cells": 1,
+  "vin": [
+   4,
+   8
+  ],
+  "charge_current": 1,
+  "vfloat": 4.2,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "ESOP-8"
 }

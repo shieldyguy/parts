@@ -590,5 +590,41 @@
  },
  "ratings": {
   "power": "1.25W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 20,
+  "id": 4.3,
+  "rds_on": [
+   {
+    "value": 0.03,
+    "vgs": 4
+   },
+   {
+    "value": 0.046,
+    "vgs": 2.5
+   }
+  ],
+  "vgs_th": [
+   0.45,
+   1.0
+  ],
+  "vgs_max": 12,
+  "qg": 6.2e-09,
+  "ciss": 5.5e-10,
+  "power": 1.25,
+  "temp": [
+   -55,
+   150
+  ],
+  "channels": 2
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-6L"
 }

@@ -391,5 +391,28 @@
  },
  "ratings": {
   "power": "400mW"
- }
+ },
+ "params": {
+  "kind": "diode",
+  "type": "switching",
+  "vr": 75.0,
+  "if": 0.15,
+  "vf": [
+   {
+    "value": 1.0,
+    "if": 0.05
+   }
+  ],
+  "ifsm": 1.0,
+  "ir": 1e-06,
+  "trr": 4e-09,
+  "configuration": "single",
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123"
 }

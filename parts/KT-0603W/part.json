@@ -2,7 +2,7 @@
  "lcsc_id": "C2290",
  "manufacturer": "KENTO",
  "mpn": "KT-0603W",
- "description": "Light Emitting Diodes (LED). 0603",
+ "description": "Light Emitting Diodes (LED). KT-0603W 0603 white LED, very cold bluish white (CIE x 0.232 y 0.200, CCT 40000K~100000K+), 2.6V~3.1V@5mA, 145~360mcd@5mA, 30mA max",
  "datasheet_url": "",
  "jlcpcb_part_number": "C2290",
  "jlcpcb_basic_part": true,
@@ -484,5 +484,30 @@
  },
  "ratings": {
   "power": "100mW"
- }
+ },
+ "params": {
+  "kind": "led",
+  "mount": "smd",
+  "temp": [
+   -40.0,
+   85.0
+  ],
+  "color": [
+   "white"
+  ],
+  "vf": [
+   {
+    "value": 3.1,
+    "if": 0.005
+   }
+  ],
+  "if": 0.03,
+  "intensity": 360.0
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs+datasheet; datasheet p.3: intensity 145-360 mcd at 5 mA, filed the max (no typ)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "0603"
 }

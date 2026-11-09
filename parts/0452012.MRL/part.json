@@ -444,5 +444,25 @@
  "ratings": {
   "voltage": "75V",
   "current": "12A"
- }
+ },
+ "params": {
+  "kind": "fuse",
+  "current": 12,
+  "voltage": 75,
+  "breaking_capacity": 50,
+  "resettable": false,
+  "speed": "slow",
+  "mount": "smd",
+  "temp": [
+   -55,
+   125
+  ],
+  "i2t": 260.46
+ },
+ "params_filed": {
+  "by": "opus-gaps-C",
+  "from": "specs (Melting I2t)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "2410"
 }

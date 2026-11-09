@@ -1352,5 +1352,26 @@
   "Input Current(on)": "-",
   "Voltage - Forward(Vf)": "1.7V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "bjt",
+  "mount": "smd",
+  "polarity": "npn",
+  "vceo": 50,
+  "ic": 0.5,
+  "vce_sat": 1.6,
+  "darlington": true,
+  "resistors": true,
+  "channels": 7,
+  "temp": [
+   -20,
+   70
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-16"
 }

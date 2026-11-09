@@ -4119,5 +4119,27 @@
   "Interface Type": "GPIO\u3001SPI\u3001UART\u3001I2C\u3001DMA",
   "Wireless Standard": "Bluetooth 5.3"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "wireless_module",
+  "radio": [
+   "ble"
+  ],
+  "chip": "stm32wb15ccy",
+  "supply": [
+   1.71,
+   3.6
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "LGA-77(6.5x10)"
 }

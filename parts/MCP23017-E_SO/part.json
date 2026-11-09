@@ -2251,5 +2251,29 @@
  "ratings": {},
  "notes": [
   "2026-11-05: model replaced by KiCad's stock SOIC-28W_7.5x17.9mm_P1.27mm.step (KiCad 10, Package_SO.3dshapes): EasyEDA's drew 8 of the 28 leads. Same package as the footprint and Microchip's 28-lead SOIC 7.50 mm (SO): pitch 1.27, lead span 10.30, body 7.50 x 17.90. Seated z 0 (the stock model's own seating plane), centred on the pads (pad centroid 0,0), turned 270 (model line rotate z 270) so its pin 1 sits on pad 1 (bottom left, -8.255, 5.0575)."
- ]
+ ],
+ "params": {
+  "kind": "interface",
+  "function": "io_expander",
+  "mount": "smd",
+  "supply": [
+   1.8,
+   5.5
+  ],
+  "data_rate": 1700000.0,
+  "ports": 16,
+  "bus": [
+   "i2c"
+  ],
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-28-300mil"
 }

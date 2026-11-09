@@ -571,5 +571,44 @@
  },
  "ratings": {
   "power": "1W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 30,
+  "id": 2.5,
+  "rds_on": [
+   {
+    "value": 0.05,
+    "vgs": 10
+   },
+   {
+    "value": 0.058,
+    "vgs": 4.5
+   },
+   {
+    "value": 0.09,
+    "vgs": 2.5
+   }
+  ],
+  "vgs_th": [
+   0.65,
+   1.5
+  ],
+  "vgs_max": 12,
+  "qg": 5e-09,
+  "ciss": 3.9e-10,
+  "power": 1,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

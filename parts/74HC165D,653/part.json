@@ -1356,5 +1356,29 @@
  },
  "ratings": {
   "power": "500mW"
- }
+ },
+ "params": {
+  "kind": "logic",
+  "function": "shift_register",
+  "family": "74hc",
+  "supply": [
+   2,
+   6
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "push_pull",
+  "schmitt": false,
+  "delay": 2.8e-08,
+  "channels": 1
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-16"
 }

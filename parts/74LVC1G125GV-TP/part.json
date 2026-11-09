@@ -518,5 +518,29 @@
   "Current - Output Low(IOL)": "24mA",
   "output type": "Tri-State"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "buffer",
+  "family": "74lvc",
+  "supply": [
+   1.65,
+   5.5
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "tristate",
+  "schmitt": false,
+  "delay": 2.6e-09,
+  "channels": 1
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

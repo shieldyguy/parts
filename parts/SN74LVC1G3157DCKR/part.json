@@ -582,5 +582,26 @@
   "Turn-on time": "24ns",
   "Turn-off time": "13ns"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "analog_switch",
+  "configuration": "spdt",
+  "supply": [
+   1.65,
+   5.5
+  ],
+  "ron": 6,
+  "bandwidth": 300000000.0,
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SC-70-6(SOT-363)"
 }

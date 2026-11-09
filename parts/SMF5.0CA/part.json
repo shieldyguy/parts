@@ -432,5 +432,26 @@
   "Reverse Stand-Off Voltage (Vrwm)": "5V",
   "Reverse Leakage Current (Ir)": "400uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 5.0,
+  "vbr": 6.4,
+  "clamp": 9.2,
+  "ipp": 21.7,
+  "ppp": 200.0,
+  "channels": 1,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOD-123FL"
 }

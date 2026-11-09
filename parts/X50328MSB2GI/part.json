@@ -479,5 +479,25 @@
   "Frequency Stability": "\u00b120ppm",
   "Frequency": "8MHz"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "crystal",
+  "frequency": 8000000.0,
+  "tolerance": 10,
+  "stability": 20,
+  "load_capacitance": 2e-11,
+  "esr": 80,
+  "oscillator": false,
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD5032-2P"
 }

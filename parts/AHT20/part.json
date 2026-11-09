@@ -553,5 +553,32 @@
   "Resolution": "20bit",
   "Humidity Tolerance": "\u00b12%RH"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "temperature",
+   "humidity"
+  ],
+  "output": [
+   "i2c"
+  ],
+  "supply": [
+   2.2,
+   5.5
+  ],
+  "mount": "smd",
+  "accuracy": "\u00b10.3 \u00b0C, \u00b12 %RH",
+  "temp": [
+   -40,
+   120
+  ],
+  "iq": 2e-07
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2-3: temp -40..120 C operating range (table 3); iq 0.2 uA sleep, the max (only figure; 570 uA is measuring)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SMD"
 }

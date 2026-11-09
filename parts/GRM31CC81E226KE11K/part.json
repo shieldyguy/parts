@@ -493,5 +493,24 @@
   "voltage": "25V",
   "tolerance": "\u00b110%",
   "tempco": "X6S"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 2.2e-05,
+  "voltage": 25,
+  "tolerance": 10,
+  "dielectric": "X6S",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   105.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07",
+  "temp": "from the dielectric code"
+ },
+ "jlc_package": "1206"
 }

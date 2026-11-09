@@ -880,5 +880,29 @@
   "Current - Rectified": "3A",
   "Reverse Leakage Current (Ir)": "5uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "bridge_rectifier",
+  "vr": 1000.0,
+  "if": 3.0,
+  "vf": [
+   {
+    "value": 1.1,
+    "if": 3.0
+   }
+  ],
+  "ifsm": 100.0,
+  "phases": 1,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "UMSB"
 }

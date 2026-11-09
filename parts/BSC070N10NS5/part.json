@@ -866,5 +866,40 @@
  },
  "ratings": {
   "power": "83W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 100,
+  "id": 80,
+  "rds_on": [
+   {
+    "value": 0.007,
+    "vgs": 10
+   },
+   {
+    "value": 0.0102,
+    "vgs": 6
+   }
+  ],
+  "vgs_th": [
+   2.2,
+   3.8
+  ],
+  "vgs_max": 20,
+  "qg": 3e-08,
+  "ciss": 2.1e-09,
+  "power": 83,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs+datasheet; qg 30nC typ, datasheet electrical table (Qg VGS 0-10V; 38nC is max)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "TDSON-8(5x6)"
 }

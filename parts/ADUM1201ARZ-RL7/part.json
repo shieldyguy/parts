@@ -852,5 +852,27 @@
   "Number of Reverse Channels": "1",
   "CMTI(kV/us)": "25kV/us"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "isolator",
+  "mount": "smd",
+  "supply": [
+   2.7,
+   5.5
+  ],
+  "data_rate": 1000000.0,
+  "isolation": 2500,
+  "ports": 2,
+  "temp": [
+   -40,
+   105
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

@@ -439,5 +439,27 @@
   "Interface": "I2C",
   "Display Color": "Blue"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "display",
+  "technology": "oled",
+  "size": 2.42,
+  "resolution": "128x64",
+  "controller": "ssd1309",
+  "interface": [
+   "i2c"
+  ],
+  "color": "blue",
+  "temp": [
+   -40,
+   70
+  ],
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "-"
 }

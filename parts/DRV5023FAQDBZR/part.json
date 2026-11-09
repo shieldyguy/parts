@@ -377,5 +377,31 @@
   "Operation Points": "3.5mT",
   "Operating Current": "2.7mA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "magnetic_field"
+  ],
+  "output": [
+   "digital_switch"
+  ],
+  "supply": [
+   2.5,
+   38
+  ],
+  "mount": "smd",
+  "iq": 0.0027,
+  "hall_function": "unipolar",
+  "temp": [
+   -40,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

@@ -852,5 +852,29 @@
   "Operating Current": "2mA",
   "Interface": "I2C"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "memory",
+  "type": "eeprom",
+  "size": 262144,
+  "interface": [
+   "i2c"
+  ],
+  "clock": 1000000.0,
+  "supply": [
+   1.7,
+   5.5
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

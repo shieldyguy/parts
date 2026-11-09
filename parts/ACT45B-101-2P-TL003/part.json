@@ -514,5 +514,26 @@
  },
  "ratings": {
   "current": "150mA"
- }
+ },
+ "params": {
+  "kind": "common_mode_choke",
+  "impedance": 5800,
+  "inductance": 0.0001,
+  "current": 0.15,
+  "dcr": 2,
+  "voltage": 50,
+  "channels": 2,
+  "automotive": true,
+  "mount": "smd",
+  "temp": [
+   -40,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs+datasheet p.2 (impedance typ at 10 MHz, the only frequency given)",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD-4P,4.5x3.2mm"
 }

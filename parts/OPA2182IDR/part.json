@@ -1004,5 +1004,32 @@
   "Ib - Input Bias Current": "50pA",
   "Dual Supply": "-18V~-2.25V\u30012.25V~18V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 2,
+  "supply": [
+   4.5,
+   36
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "gbw": 5000000.0,
+  "slew": 10000000.0,
+  "vos": 4e-06,
+  "ib": 5e-11,
+  "iq": 0.00085,
+  "noise": 5.7e-09,
+  "rail_to_rail": "out",
+  "output_current": 0.065
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

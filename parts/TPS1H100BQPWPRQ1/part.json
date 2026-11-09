@@ -1313,5 +1313,29 @@
   "RDS(on)": "80m\u03a9",
   "Control Input Logic": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "high_side_switch",
+  "vin": [
+   3.5,
+   40
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 1,
+  "current": 4,
+  "rds_on": 0.1,
+  "current_limit": true,
+  "automotive": true
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "HTSSOP-14"
 }

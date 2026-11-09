@@ -1039,5 +1039,40 @@
  },
  "ratings": {
   "power": "3.1W"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "p",
+  "vds": 40,
+  "id": 10,
+  "rds_on": [
+   {
+    "value": 0.015,
+    "vgs": 10
+   },
+   {
+    "value": 0.02,
+    "vgs": 4.5
+   }
+  ],
+  "vgs_th": [
+   1.7,
+   2.5
+  ],
+  "vgs_max": 20,
+  "qg": 4.2e-08,
+  "ciss": 2.5e-09,
+  "power": 3.1,
+  "temp": [
+   -55,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

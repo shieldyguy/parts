@@ -478,5 +478,26 @@
   "Reverse Stand-Off Voltage (Vrwm)": "18V",
   "Reverse Leakage Current (Ir)": "5uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "uni",
+  "vrwm": 18.0,
+  "clamp": 29.2,
+  "ipp": 20.55,
+  "ppp": 600.0,
+  "channels": 1,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ],
+  "vbr": 20.0
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2 electrical table: vbr 20.0 V min (22.1 is the max)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "DO-214AA(SMB)"
 }

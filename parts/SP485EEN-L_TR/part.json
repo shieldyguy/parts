@@ -770,5 +770,26 @@
   "Quiescent Supply Current": "900uA",
   "Number of Receivers": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "rs485",
+  "mount": "smd",
+  "supply": [
+   4.75,
+   5.25
+  ],
+  "data_rate": 10000000.0,
+  "duplex": "half",
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

@@ -1095,5 +1095,30 @@
  },
  "ratings": {
   "voltage": "2.7V~23V"
- }
+ },
+ "params": {
+  "kind": "power_switch",
+  "function": "efuse",
+  "vin": [
+   2.7,
+   23.0
+  ],
+  "current": 5.5,
+  "rds_on": 0.0283,
+  "current_limit": true,
+  "reverse_blocking": true,
+  "mount": "smd",
+  "temp": [
+   -40.0,
+   125.0
+  ],
+  "channels": 1,
+  "external_fet": false
+ },
+ "params_filed": {
+  "by": "opus-gaps-A",
+  "from": "datasheet p.1",
+  "date": "2026-11-08"
+ },
+ "jlc_package": "QFN-10(2x2)"
 }

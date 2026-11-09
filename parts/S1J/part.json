@@ -389,5 +389,31 @@
   "Current - Rectified": "1A",
   "Reverse Leakage Current (Ir)": "5uA@600V"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "rectifier",
+  "vr": 600.0,
+  "if": 1.0,
+  "vf": [
+   {
+    "value": 1.1,
+    "if": 1.0
+   }
+  ],
+  "ifsm": 30.0,
+  "ir": 5e-06,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMA(DO-214AC)"
 }

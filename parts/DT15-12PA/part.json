@@ -486,5 +486,18 @@
  "ratings": {},
  "notes": [
   "2026-11-05: the two 3.2 mm mounting holes are non-plated (np_thru_hole), as in the sheet's own DT15-12PA.kicad_mod it was adopted from and in the library footprint since; part adopt had filed them as plated pads, so a redraw made them plated (as DT15-08PA files them: npth)."
- ]
+ ],
+ "params": {
+  "kind": "connector",
+  "style": "wire_to_board",
+  "positions": 12,
+  "gender": "male",
+  "series": "deutsch dt",
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "part number",
+  "date": "2026-11-07"
+ }
 }

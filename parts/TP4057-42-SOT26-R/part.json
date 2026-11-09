@@ -590,5 +590,29 @@
   "Interface": "-",
   "0V Battery Charge": "Not supported"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "battery_charger",
+  "mount": "smd",
+  "chemistry": [
+   "li_ion"
+  ],
+  "cells": 1,
+  "vin": [
+   4,
+   9
+  ],
+  "charge_current": 0.5,
+  "vfloat": 4.2,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-6"
 }

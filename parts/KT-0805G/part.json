@@ -492,5 +492,31 @@
  },
  "ratings": {
   "power": "100mW"
- }
+ },
+ "params": {
+  "kind": "led",
+  "mount": "smd",
+  "temp": [
+   -40.0,
+   85.0
+  ],
+  "color": [
+   "green"
+  ],
+  "vf": [
+   {
+    "value": 3.1,
+    "if": 0.005
+   }
+  ],
+  "if": 0.03,
+  "intensity": 430.0,
+  "wavelength": 528.0
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs+datasheet; datasheet p.3: intensity 175-430 mcd at 5 mA, filed the max (no typ); dominant wavelength 513-528 nm, filed the max (no typ)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "0805"
 }

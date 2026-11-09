@@ -595,5 +595,28 @@
   "Reverse Stand-Off Voltage (Vrwm)": "5V",
   "Reverse Leakage Current (Ir)": "100nA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "tvs",
+  "direction": "bi",
+  "vrwm": 5.0,
+  "vbr": 5.6,
+  "clamp": 12.0,
+  "ipp": 8.0,
+  "ppp": 95.0,
+  "cj": 2e-11,
+  "channels": 2,
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   125.0
+  ],
+  "esd": 30000.0
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23"
 }

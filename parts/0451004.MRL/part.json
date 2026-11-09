@@ -446,5 +446,25 @@
  "ratings": {
   "voltage": "125V",
   "current": "4A"
- }
+ },
+ "params": {
+  "kind": "fuse",
+  "current": 4,
+  "voltage": 125,
+  "breaking_capacity": 50,
+  "resettable": false,
+  "speed": "fast",
+  "mount": "smd",
+  "temp": [
+   -55,
+   125
+  ],
+  "i2t": 3.152
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs+series (Littelfuse 451 is very fast-acting); datasheet p.2: nominal melting i2t 3.152 A2s for 4 A (JLC 0.0551 wrong)",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "2410"
 }

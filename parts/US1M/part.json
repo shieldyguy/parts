@@ -415,5 +415,32 @@
   "Pd - Power Dissipation": "-",
   "Reverse Leakage Current (Ir)": "5uA@1kV"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "diode",
+  "type": "fast_recovery",
+  "vr": 1000.0,
+  "if": 1.0,
+  "vf": [
+   {
+    "value": 1.65,
+    "if": 1.0
+   }
+  ],
+  "ifsm": 30.0,
+  "ir": 5e-06,
+  "trr": 7.5e-08,
+  "configuration": "single",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   150.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-C",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMA"
 }

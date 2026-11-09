@@ -1965,5 +1965,25 @@
   "Current - Output Low(IOL)": "-",
   "Interface": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "level_shifter",
+  "mount": "smd",
+  "supply": [
+   2.7,
+   5.5
+  ],
+  "ports": 8,
+  "temp": [
+   -40,
+   85
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TSSOP-24"
 }

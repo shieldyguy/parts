@@ -911,5 +911,30 @@
   "Resolution (Bits)": "16",
   "Interface": "I2C"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "adc",
+  "bits": 16,
+  "rate": 860,
+  "inputs": 4,
+  "interface": [
+   "i2c"
+  ],
+  "supply": [
+   2,
+   5.5
+  ],
+  "reference": "internal",
+  "temp": [
+   -40,
+   125
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "VSSOP-10"
 }

@@ -769,5 +769,36 @@
   "Output Voltage": "-12V~-1.5V",
   "Energy Efficiency": "98%"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "charge_pump",
+  "vin": [
+   1.5,
+   12
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   -12,
+   -1.5
+  ],
+  "adjustable": false,
+  "fsw": [
+   10000.0,
+   10000.0
+  ],
+  "iq": 8e-05,
+  "polarity": "negative"
+ },
+ "params_filed": {
+  "by": "opus-fix",
+  "from": "specs+datasheet; polarity: datasheet: output = -VIN",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOIC-8"
 }

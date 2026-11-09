@@ -2493,5 +2493,32 @@
   "Receive  Current": "112mA",
   "Wireless Standard": "Bluetooth4.2"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "wireless_module",
+  "radio": [
+   "wifi",
+   "ble",
+   "bt_classic"
+  ],
+  "chip": "esp32-d0wd-v3",
+  "flash": 4194304,
+  "antenna": "pcb",
+  "supply": [
+   3,
+   3.6
+  ],
+  "gpio": 26,
+  "temp": [
+   -40,
+   85
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs+datasheet p.1",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,25.5x18mm"
 }

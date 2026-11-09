@@ -493,5 +493,25 @@
  "ratings": {
   "voltage": "50V",
   "tolerance": "\u00b120%"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 4.7e-05,
+  "voltage": 50,
+  "tolerance": 20,
+  "dielectric": "aluminum",
+  "ripple_current": 0.05,
+  "lifetime": 2000,
+  "mount": "smd",
+  "temp": [
+   -40,
+   105
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs (ripple at 120 Hz)",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,D6.3xL5.4mm"
 }

@@ -1517,5 +1517,26 @@
   "Output Current": "200mA",
   "Features": "Adjustable duty cycle oscillation\u3001Reset function"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "timer",
+  "family": "ne555",
+  "supply": [
+   4.5,
+   16
+  ],
+  "mount": "smd",
+  "temp": [
+   0,
+   70
+  ],
+  "channels": 2
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-14"
 }

@@ -492,5 +492,25 @@
  "ratings": {
   "voltage": "16V",
   "tolerance": "\u00b120%"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 0.00022,
+  "voltage": 16,
+  "tolerance": 20,
+  "dielectric": "aluminum",
+  "ripple_current": 0.12,
+  "lifetime": 2000,
+  "mount": "smd",
+  "temp": [
+   -55,
+   105
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs (ripple at 120 Hz)",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,D6.3xL7.7mm"
 }

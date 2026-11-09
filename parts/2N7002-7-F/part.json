@@ -566,5 +566,35 @@
  },
  "ratings": {
   "power": "370mW"
- }
+ },
+ "params": {
+  "kind": "mosfet",
+  "mount": "smd",
+  "channel": "n",
+  "vds": 60,
+  "id": 0.21,
+  "rds_on": [
+   {
+    "value": 7.5,
+    "vgs": 5
+   }
+  ],
+  "qg": 2.23e-10,
+  "ciss": 2.2e-11,
+  "power": 0.37,
+  "temp": [
+   -55,
+   150
+  ],
+  "vgs_th": [
+   1.0,
+   2.5
+  ]
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; datasheet p.2: vgs_th 1.0-2.5 V min/max, ciss 22 pF typ (50 was the max), qg 223 pC typ at 4.5 V",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SOT-23"
 }

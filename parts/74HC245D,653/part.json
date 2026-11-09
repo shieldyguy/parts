@@ -1648,5 +1648,29 @@
   "Current - Output Low(IOL)": "7.8mA",
   "output type": "Tri-State"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "logic",
+  "function": "transceiver",
+  "family": "74hc",
+  "supply": [
+   2,
+   6
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "output": "tristate",
+  "schmitt": false,
+  "delay": 9e-09,
+  "channels": 8
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-20-300mil"
 }

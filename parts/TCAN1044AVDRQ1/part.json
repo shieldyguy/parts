@@ -840,5 +840,26 @@
   "Current - Supply": "70mA",
   "Quiescent Supply Current": "1.5uA"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "interface",
+  "function": "can",
+  "mount": "smd",
+  "supply": [
+   4.5,
+   5.5
+  ],
+  "data_rate": 5000000.0,
+  "automotive": true,
+  "temp": [
+   -40,
+   150
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

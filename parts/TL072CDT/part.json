@@ -942,5 +942,32 @@
   "Ib - Input Bias Current": "20pA",
   "Dual Supply": "-"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "opamp",
+  "mount": "smd",
+  "channels": 2,
+  "supply": [
+   6,
+   36
+  ],
+  "temp": [
+   0,
+   70
+  ],
+  "gbw": 4000000.0,
+  "slew": 16000000.0,
+  "vos": 0.01,
+  "ib": 2e-11,
+  "iq": 0.0014,
+  "noise": 1.5e-08,
+  "input": "jfet",
+  "output_current": 0.04
+ },
+ "params_filed": {
+  "by": "opus-fill",
+  "from": "specs; ST datasheet p.3-5: TL072C vos 10 mV max at 25 C (3 was the typ); gbw 4 MHz, slew 16 V/us, ib 20 pA, icc 1.4 mA, en 15 nV, ios 40 mA typ; supply 6-36 V, 0..70 C p.3",
+  "date": "2026-11-09"
+ },
+ "jlc_package": "SO-8"
 }

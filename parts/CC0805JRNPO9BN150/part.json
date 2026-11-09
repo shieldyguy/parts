@@ -463,5 +463,24 @@
   "voltage": "50V",
   "tolerance": "\u00b15%",
   "tempco": "NP0"
- }
+ },
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 1.5e-11,
+  "voltage": 50,
+  "tolerance": 5,
+  "dielectric": "C0G",
+  "mount": "smd",
+  "temp": [
+   -55.0,
+   125.0
+  ]
+ },
+ "params_filed": {
+  "by": "opus-batch-B",
+  "from": "specs",
+  "date": "2026-11-07",
+  "temp": "from the dielectric code"
+ },
+ "jlc_package": "0805"
 }

@@ -583,5 +583,34 @@
   "Output Voltage": "5V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   3.8,
+   32
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "integrated_switch": true,
+  "vout": 5,
+  "adjustable": false,
+  "iout": 2,
+  "fsw": [
+   1100000.0,
+   1100000.0
+  ],
+  "synchronous": true,
+  "iq": 2.2e-05
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "TSOT-23-6"
 }

@@ -523,5 +523,37 @@
   "Output Voltage": "28V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "boost",
+  "vin": [
+   1.8,
+   6
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   null,
+   28
+  ],
+  "adjustable": true,
+  "switch_current": 0.4,
+  "fsw": [
+   null,
+   1000000.0
+  ],
+  "synchronous": false,
+  "iq": 2.8e-05
+ },
+ "params_filed": {
+  "by": "opus-batch-D",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOT-23-5"
 }

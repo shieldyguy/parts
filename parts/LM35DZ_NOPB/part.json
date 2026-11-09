@@ -1,0 +1,407 @@
+{
+ "lcsc_id": "C12165",
+ "manufacturer": "Texas Instruments",
+ "mpn": "LM35DZ/NOPB",
+ "description": "Temperature Sensors. LM35DZ",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C12165",
+ "jlcpcb_basic_part": false,
+ "package": "TO-92-3_L4.9-W3.7-P1.27-L",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Temperature Sensors",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "+VS",
+    "x": -50.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "VOUT",
+    "x": 50.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "GND",
+    "x": 0.0,
+    "y": 25.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -40.0,
+    "y": -25.0,
+    "width": 80.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "TO-92-3_L4.9-W3.7-P1.27-L",
+  "pads": [
+   {
+    "number": "3",
+    "x": 5.0,
+    "y": 0.0,
+    "width": 3.5433,
+    "height": 6.2992,
+    "shape": "oval",
+    "hole_diameter": 2.756,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 3.5433,
+    "height": 6.2992,
+    "shape": "oval",
+    "hole_diameter": 2.756,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -5.0,
+    "y": 0.0,
+    "width": 3.5433,
+    "height": 6.2992,
+    "shape": "rect",
+    "hole_diameter": 2.756,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 7.7948999999998705,
+    "y1": 5.9050000000002,
+    "x2": -7.7948999999998705,
+    "y2": 5.9050000000002,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [
+   {
+    "start_x": 7.800000000000182,
+    "start_y": 5.9099999999998545,
+    "end_x": -7.800000000000182,
+    "end_y": 5.9099999999998545,
+    "radius": 9.7796,
+    "large_arc": true,
+    "sweep": false,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "cx": -9.7800000000002,
+    "cy": 5.9050000000002,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -7.5,
+      5.5
+     ],
+     [
+      7.5,
+      5.5
+     ],
+     [
+      7.5,
+      6.5
+     ],
+     [
+      -7.5,
+      6.5
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -9.015699999999924,
+      -4.566899999999805
+     ],
+     [
+      -8.015699999999924,
+      -4.566899999999805
+     ],
+     [
+      8.984300000000076,
+      -4.566899999999805
+     ],
+     [
+      8.484300000000076,
+      -5.566899999999805
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -7.7948999999998705,
+      5.9050000000002
+     ],
+     [
+      7.7948999999998705,
+      5.9050000000002
+     ],
+     [
+      8.618550000000141,
+      4.557299999999941
+     ],
+     [
+      9.222200000000157,
+      3.1296000000002095
+     ],
+     [
+      9.670900000000074,
+      1.5648999999998523
+     ],
+     [
+      9.779599999999846,
+      0.0001999999999497959
+     ],
+     [
+      9.779599999999846,
+      -0.4648000000001957
+     ],
+     [
+      -0.4983999999999469,
+      -9.756600000000162
+     ],
+     [
+      -9.766900000000078,
+      -0.012499999999818101
+     ],
+     [
+      -9.709299999999985,
+      0.816899999999805
+     ],
+     [
+      -9.616799999999785,
+      1.5963999999999032
+     ],
+     [
+      -9.445362500000101,
+      2.3544999999999163
+     ],
+     [
+      -9.21394999999984,
+      3.1125999999999294
+     ],
+     [
+      -8.918437499999982,
+      3.8791000000001077
+     ],
+     [
+      -8.585924999999861,
+      4.54950000000008
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.925200000000132,
+      0.8661000000001877
+     ],
+     [
+      -5.925200000000132,
+      -0.8661000000001877
+     ],
+     [
+      -4.074799999999868,
+      -0.8661000000001877
+     ],
+     [
+      -4.074799999999868,
+      0.8661000000001877
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.9252000000001317,
+      0.8661000000001877
+     ],
+     [
+      -0.9252000000001317,
+      -0.8661000000001877
+     ],
+     [
+      0.9252000000001317,
+      -0.8661000000001877
+     ],
+     [
+      0.9252000000001317,
+      0.8661000000001877
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      4.074799999999868,
+      0.8661000000001877
+     ],
+     [
+      4.074799999999868,
+      -0.8661000000001877
+     ],
+     [
+      5.925200000000132,
+      -0.8661000000001877
+     ],
+     [
+      5.925200000000132,
+      0.8661000000001877
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/86c9a28785b84e52859c2af3e4e264a5",
+  "step_file_path": "model/LM35DZ_NOPB.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": -6.245086352251926e-17,
+   "y": 0.015055300000034078,
+   "z": 1.0000000000509601e-05
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.525005300000034
+  },
+  "width": 4.477703044576,
+  "height": 3.6800926398000002,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C12165",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-",
+  "Standby Current": "-",
+  "Detection Temperature Range": "0\u2103~+100\u2103",
+  "Voltage - Supply": "4V~30V",
+  "Tolerance": "\u00b11.5\u2103",
+  "Features": "Factory temperature calibration",
+  "Temperature Conversion Time": "-",
+  "Interface": "-",
+  "Temperature Resolution": "-"
+ },
+ "ratings": {
+  "tolerance": "\u00b11.5\u2103"
+ },
+ "jlc_package": "TO-92",
+ "params": {
+  "kind": "sensor",
+  "measures": [
+   "temperature"
+  ],
+  "output": [
+   "analog"
+  ],
+  "supply": [
+   4,
+   30
+  ],
+  "iq": 5.6e-05,
+  "accuracy": "\u00b11.5 \u00b0C at 25 \u00b0C, \u00b12 \u00b0C over 0 to 100 \u00b0C (LM35D)",
+  "mount": "tht",
+  "temp": [
+   0,
+   100
+  ]
+ },
+ "params_filed": {
+  "by": "opus-library",
+  "from": "datasheet SNIS159H p.4 \u00a76.3, p.8 \u00a76.7 (iq typ, LM35D)",
+  "date": "2026-11-09"
+ }
+}

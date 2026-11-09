@@ -773,5 +773,40 @@
   "Output Voltage": "1.25V~40V",
   "Number of Outputs": "1"
  },
- "ratings": {}
+ "ratings": {},
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   3,
+   40
+  ],
+  "temp": [
+   0,
+   70
+  ],
+  "integrated_switch": true,
+  "vout_range": [
+   1.25,
+   40
+  ],
+  "adjustable": true,
+  "switch_current": 1.5,
+  "fsw": [
+   null,
+   100000.0
+  ],
+  "synchronous": false,
+  "also": [
+   "boost",
+   "inverting"
+  ]
+ },
+ "params_filed": {
+  "by": "opus-review",
+  "from": "specs+datasheet",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SOIC-8"
 }

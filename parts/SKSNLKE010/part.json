@@ -679,5 +679,26 @@
  },
  "notes": [
   "2026-11-05: the board notch the switch hangs through, on Edge.Cuts, from Alps' SKSNLKE010 land pattern (tech.alpsalpine.com/prod/c/html/tact/surfacemount/sksn/sksnlke010.html, LCSC C2925579 copy p.3): 5.1 (+0.1/0) wide, 1.65 deep from the board edge, R0.5 inner corners. Alps dimensions the pads from the board edge (small 0.45-1.25, large 2.05-3.1); fitted to these pads the edge is y 1.71 (small pads say 1.70, large 1.725), so the notch runs y 0.06-1.71, x +-2.55. The notch is open at the board edge: the board's own Edge.Cuts must run along y 1.71 (marked on Dwgs.User) and meet the notch's sides at (+-2.55, 1.71). Replaces EasyEDA's board_outline lines (drawn on Dwgs.User, inner edge at y 0, edge at 1.65)."
- ]
+ ],
+ "params": {
+  "kind": "switch",
+  "style": "tactile",
+  "circuit": "spst_no",
+  "actuation_force": 459,
+  "current": 0.05,
+  "voltage": 16,
+  "orientation": "side",
+  "mount": "smd",
+  "temp": [
+   -40,
+   85
+  ],
+  "illuminated": false
+ },
+ "params_filed": {
+  "by": "opus-batch-E",
+  "from": "specs",
+  "date": "2026-11-07"
+ },
+ "jlc_package": "SMD,6.2x3mm"
 }
