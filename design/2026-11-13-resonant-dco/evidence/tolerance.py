@@ -106,7 +106,7 @@ def main():
     rep('   other end moves by twice the shift; bp swings about its shifted centre.')
     rows2 = []
     for level in (0.8, -0.8, -0.65):
-        rep('   level %+.1f V%s' % (level, '  (lp put on the BOTTOM of its swing)' if level < 0 else '  (lp put on the TOP of its swing)'))
+        rep('   level %+.2f V%s' % (level, '  (lp put on the BOTTOM of its swing)' if level < 0 else '  (lp put on the TOP of its swing)'))
         rep('   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)')
         jobs = []
         for name, key in (('integrator 1', 'vos1'), ('integrator 2', 'vos2')):
@@ -120,6 +120,17 @@ def main():
                 r.get('lp_min', float('nan')), r.get('lp_max', float('nan')),
                 r.get('bp_min', float('nan')), r.get('bp_max', float('nan'))))
         rows2 += rr
+    rep('')
+    rep('3. Both integrators at the 4 mV limit together, level -0.65 V (A4, all else nominal)')
+    rep('   integrator 1, 2  VOS mV | locked  THD %   lp swing V       bp swing V')
+    rows3 = pmap(job, [('%+.0f, %+.0f' % (1e3 * v1, 1e3 * v2), 69, dict(vos1=v1, vos2=v2), -0.65)
+                       for v1 in (-4e-3, 4e-3) for v2 in (-4e-3, 4e-3)])
+    for r in rows3:
+        r['level'] = -0.65
+        rep('   %-22s | %s   %6.3f   %.3f..%.3f   %.3f..%.3f' % (
+            r['tag'], 'yes' if r['locked'] else 'no ', min(r['thd'], 99.999),
+            r.get('lp_min', float('nan')), r.get('lp_max', float('nan')),
+            r.get('bp_min', float('nan')), r.get('bp_max', float('nan'))))
     mv = lambda r: abs(list(r['params'].values())[0]) * 1e3
     good = lambda r: r['locked'] and r['thd'] < 1.0
     worst = lambda rr: max(r['thd'] if r['thd'] == r['thd'] else 99.0 for r in rr)
@@ -134,8 +145,16 @@ def main():
     rep('NOT MET at level -0.8 V and the 4 mV limit: worst THD %.2f %% (integrator 2 at -4 mV: bp runs into the lower rail)' % worst(low))
     rep('   Lower than about 0.6 V the opposite corner goes: +4 mV on integrator 1 brings the centre to within 0.3 V of the')
     rep('   reset level, the wave is then smaller than the thresholds the servo sets from the level asked for, and it cannot measure.')
+    bad3 = [r for r in rows3 if not good(r)]
+    if bad3:
+        say = lambda r: ('THD %.2f %%' % r['thd']) if r['thd'] < 100 else 'the servo loses the wave altogether'
+        rep('NOT MET with both integrators at the 4 mV limit together, at -0.65 V: %d of the 4 corners fail' % len(bad3))
+        for r in bad3:
+            rep('   %s mV: %s' % (r['tag'], say(r)))
+    else:
+        rep.check(True, 'level -0.65 V: holds with both integrators at the 4 mV limit together, all four corners (worst THD %.3f %%)' % worst(rows3))
     rep('NOT MET at level +0.8 V beyond +-1 mV: worst THD %.2f %% (lp runs into the lower rail). Do not use the level above the centre.' % worst(top))
-    save('tolerance.json', dict(units=rows, offsets=rows2))
+    save('tolerance.json', dict(units=rows, offsets=rows2, corners=rows3))
     return rep.close()
 
 

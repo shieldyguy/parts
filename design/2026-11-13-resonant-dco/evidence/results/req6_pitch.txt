@@ -1,0 +1,28 @@
+Requirement 6: pitch within 1 cent for every MIDI note
+1. Timer arithmetic, 128 notes, timer clock 170000000 Hz:
+   worst rounding +0.0580 cents (note 127); crystal and aging +-0.0779 cents
+PASS  every note within 1 cent: worst case 0.1359 cents
+PASS  every period is a whole number of timer ticks (no fractional divider anywhere)
+
+2. Simulated output period, analog pair tuned right and then mistuned by 4 DAC codes (1 %):
+note   f equal Hz   f timer Hz    f out Hz    | pair off by | out vs timer   out vs equal temperament
+   0      8.1758      8.1758      8.1758   |   +0.06 %   | +0.00001 cents   +0.00076 cents
+   0      8.1758      8.1758      8.1758   |   -0.92 %   | +0.00004 cents   +0.00079 cents
+   0      8.1758      8.1758      8.1758   |   +1.04 %   | -0.00001 cents   +0.00074 cents
+  36     65.4064     65.4068     65.4068   |   +0.02 %   | +0.00004 cents   +0.00961 cents
+  36     65.4064     65.4068     65.4068   |   -0.95 %   | +0.00002 cents   +0.00959 cents
+  36     65.4064     65.4068     65.4068   |   +1.00 %   | -0.00002 cents   +0.00956 cents
+  69    440.0000    439.9996    439.9996   |   +0.01 %   | +0.00003 cents   -0.00160 cents
+  69    440.0000    439.9996    439.9996   |   -0.96 %   | -0.00001 cents   -0.00164 cents
+  69    440.0000    439.9996    439.9996   |   +0.99 %   | +0.00001 cents   -0.00162 cents
+ 108   4186.0090   4186.0580   4186.0579   |   -0.05 %   | -0.00004 cents   +0.02020 cents
+ 108   4186.0090   4186.0580   4186.0580   |   -1.01 %   | +0.00001 cents   +0.02024 cents
+ 108   4186.0090   4186.0580   4186.0579   |   +0.93 %   | -0.00001 cents   +0.02022 cents
+ 127  12543.8540  12544.2739  12544.2737   |   +0.11 %   | -0.00003 cents   +0.05793 cents
+ 127  12543.8540  12544.2739  12544.2740   |   -0.84 %   | +0.00001 cents   +0.05797 cents
+ 127  12543.8540  12544.2739  12544.2738   |   +1.07 %   | -0.00001 cents   +0.05795 cents
+
+PASS  the output period is the timer period to within 0.00004 cents, mistuned or not
+PASS  simulated pitch plus crystal tolerance within 1 cent: 0.1359 cents worst
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(105 s)

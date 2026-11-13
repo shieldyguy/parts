@@ -1,0 +1,39 @@
+Requirement 3: the MCU controls the frequency and the resonance
+Frequency DAC code -> resonant frequency (ringing free, 27 C)
+  code    volts     Hz        octaves from the first   codes per octave
+   500   0.2500       8.165       0.000              
+   760   0.3800      15.523       0.927              280.5
+  1020   0.5100      29.518       1.854              280.4
+  1280   0.6400      56.134       2.781              280.4
+  1540   0.7700     106.752       3.709              280.4
+  1800   0.9000     203.010       4.636              280.4
+  2060   1.0300     386.042       5.563              280.4
+  2320   1.1600     733.997       6.490              280.5
+  2580   1.2900    1395.212       7.417              280.6
+  2840   1.4200    2650.748       8.343              280.8
+  3100   1.5500    5031.288       9.267              281.2
+  3360   1.6800    9532.126      10.189              282.0
+  3600   1.8000   17139.944      11.036              283.5
+  3695   1.8475   21592.107      11.369              285.2
+PASS  range 8.17 Hz to 21592 Hz covers note 0 (8.18 Hz) to note 127 (12544 Hz)
+PASS  frequency rises with code throughout
+  one DAC code moves the frequency 0.247 % (4.3 cents): the step the servo can trim to
+
+Resonance DAC code -> 1/Q at 440 Hz (ringing free)
+  code    Iq uA      1/Q          Q
+  3640     0.000    -0.0044   sustains or grows
+  3600     0.000    -0.0044   sustains or grows
+  3590     0.417    -0.0014   sustains or grows
+  3585     0.625    +0.0000   sustains or grows
+  3580     0.833    +0.0015   653.9
+  3560     1.667    +0.0075   134.0
+  3520     3.333    +0.0193   51.7
+  3440     6.667    +0.0431   23.2
+  3280    13.333    +0.0909   11.0
+  2960    26.667    +0.1865   5.4
+  2320    53.333    +0.3780   2.6
+  1040   106.667    +0.7139   1.4
+PASS  1/Q from -0.004 (the ring grows) to 0.71, through zero
+  1/Q moves 0.0299 % per DAC code
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(28 s)

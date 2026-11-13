@@ -17,7 +17,15 @@ is built around a socket for it (`sim/expo.inc`) holding a labelled stand-in
 temperature behaviour). Every number below that involves the frequency
 control voltage was got with the stand-in. See "What I could not show".
 
-RESULTS_TABLE
+| | requirement | what the simulation shows |
+| --- | --- | --- |
+| 1 | synced sine, THD under 1 % with the sync counted | THD at lock, every harmonic counted: 0.14 % to 0.18 % on 13 notes across the keyboard (0.09 % to 0.17 % at the 0.65 V level); all 128 notes: 0.14 % to 0.21 %, every one locked; 0 °C and 50 °C: worst 0.23 %. 12 units with every part at a random point in its tolerance, three notes each: 36 of 36 locked, worst 0.23 %; **Not met with an LM13700 at its datasheet offset limit and full level**: see "Which way up". |
+| 2 | the MCU resets the integrators and sets the level | capacitors within 0.03 mV of the DAC's level at the end of the pulse (sine); within 4.9 mV in the hardest case (pair ringing at 3.3 times the top note); settled 120 ns into a 1 µs pulse. Opening the switch then leaves −3 mV of charge injection, the same every period |
+| 3 | the MCU controls frequency and resonance | 8.17 Hz to 21.6 kHz, 280 DAC codes an octave; 1/Q from −0.004 (the ring grows) through zero to 0.71 |
+| 4 | eight voices, one microcontroller | eight voice timers, pin map checked against the datasheet, firmware compiles; all eight simulated together on eight notes: worst voice 0.22 % THD, the other seven at −101 dB or lower in any one voice's output |
+| 5 | zero aliasing | nothing between the harmonics down to the simulator's floor: −135 dB for the top note's sine, −116 dB for a resonant wave. The same search finds a phase-accumulator control's aliases at −37 dB and −23 dB |
+| 6 | pitch within 1 cent, every MIDI note | worst case 0.136 cents (0.058 rounding at note 127 + 0.078 crystal and aging); the simulated output's period equals the timer's to 0.00004 cents, with the pair tuned or 1 % off |
+| | one LiPo cell, 3.0 V to 4.2 V | boost converter at 59 % of its switch-current limit at 3.0 V (arithmetic, not simulated); the voice holds 0.19 % THD or better at every corner of the rails |
 
 ## The idea
 
@@ -107,24 +115,35 @@ under them and 1.4 V over.
 
 - lp is pinned to its reset level at one end, so the other end moves by twice
   the shift. Pinned at the top, +2 mV of offset on integrator 1 puts the
-  bottom on the rail (OFFSET_TOP). Pinned at the bottom, the free end is the
+  bottom on the rail (0.54 % THD, and 12 % at +4 mV). Pinned at the bottom, the free end is the
   top, where the room is, and integrator 1 can have the whole ±4 mV.
 - bp swings about its own shifted centre. −4 mV on integrator 2 moves it 0.2 V
-  down, and at full level bp then touches the lower rail: OFFSET_BP.
+  down, and at full level bp then touches the lower rail: 1.55 % THD.
 
-So, with lp reset to the bottom (`evidence/tolerance.py`):
+So, with lp reset to the bottom (`evidence/tolerance.py`, at A4):
 
-| LM13700 input offset, either integrator | level 0.8 V | level 0.5 V |
+| LM13700 input offset | level 0.8 V | level 0.65 V |
 | --- | --- | --- |
 | typical, 0.4 mV | holds | holds |
-| ±2 mV | holds (OFFSET_2) | holds |
-| ±4 mV, the datasheet limit | **does not hold: OFFSET_4** | holds (OFFSET_45) |
+| ±2 mV, either integrator | holds (0.22 % THD at worst) | holds |
+| ±4 mV, the datasheet limit, one integrator | **does not hold: up to 1.55 % THD** | holds (0.24 % at worst) |
+| ±4 mV on both integrators at once | does not hold | **does not hold: 3 of the 4 corners fail** |
 
-Requirement 1 is met at full level for offsets to ±2 mV, five times typical,
-and at the datasheet limit only with the level kept to 0.5 V. The cure for
-the last cell is to raise the centre to about 1.3 V, so there is room on both
-sides, and run the followers from 5 V so the top of the wave stays out of
-their input crossover. I found this late and have not made that change.
+Requirement 1 is met at 0.8 V for offsets to ±2 mV, five times typical. With
+one integrator at the datasheet limit it is met only if the level is kept to
+0.65 V, 1.8 dB less. That is one constant in the firmware (`LEVEL_LIMIT` in
+`mcu/rdco_g474.c`); I left it at 0.8 V because the rest of the evidence was
+run there, and `req1_sine_065.txt` shows the keyboard at 0.65 V. With both
+integrators at the limit together it is not met at either level: in one
+corner bp is on the lower rail, and in two the wave is small and so far off
+centre that the servo, which sets its thresholds from the level asked for,
+does not lock.
+
+The cure for the rail is to raise the centre to about 1.3 V, so there is room
+on both sides, and run the followers from 5 V so the top of the wave stays out
+of their input crossover. The cure for the servo is to have it find where bp
+really swings before it sets its thresholds; it has the comparators for that.
+I found this late and have made neither change.
 
 **Control voltages.** Three DAC pins, each through a TMUX1308 onto eight
 33 nF C0G hold capacitors (frequency, resonance, level for each voice). The
@@ -192,10 +211,51 @@ and where it came from.
 
 ## Evidence
 
-Every line can be rerun. `sh run_all.sh` does all of it (about 40 minutes on
-four cores) and leaves the reports in `evidence/results/`.
+Every line can be rerun. `sh run_all.sh` does all of it (an hour and three
+quarters on four cores) and leaves the reports in `evidence/results/`. The
+reports there are from the code as it stands.
 
-EVIDENCE_TABLE
+| what | run | report |
+| --- | --- | --- |
+| the brief's DCO, as given | `ngspice -b example/dco.cir` | 0.40 V to 1.535 V, period 2.2727 ms |
+| the idealized resonant DCO | `ngspice -b ideal/rdco.cir` | ±1 V sine, period 2.2727 ms |
+| how wrong the pair may be | `python3 ideal/budget.py` | THD = 0.74 × detune, 0.94 × 1/Q |
+| the models match their datasheets | `python3 evidence/models_check.py` | `models_check.txt`: 11 checks |
+| **1** sine under 1 % | `python3 evidence/req1_sine.py` (`--all`, `--temps 0,50`, `--levels -0.65`) | `req1_sine.txt`, `req1_sine_all.txt`, `req1_sine_temperature.txt`, `req1_sine_065.txt` |
+| **1** with real parts' tolerances | `python3 evidence/tolerance.py` | `tolerance.txt` |
+| **2** reset and level | `python3 evidence/req2_reset.py` | `req2_reset.txt` |
+| **3** frequency and resonance | `python3 evidence/req3_control.py` | `req3_control.txt` |
+| **4** eight voices | `python3 evidence/req4_voices.py`, `python3 mcu/pins.py --check`, `sh mcu/build.sh` | `req4_voices.txt` |
+| **5** zero aliasing | `python3 evidence/req5_alias.py` | `req5_alias.txt` |
+| **6** pitch | `python3 evidence/req6_pitch.py`, `python3 mcu/notes.py --check` | `req6_pitch.txt` |
+| the cell, 3.0 V to 4.2 V | `python3 evidence/power.py` | `power.txt` |
+| control-voltage refresh | `python3 evidence/cv_refresh.py` | `cv_refresh.txt` |
+| switch leakage, low notes | `python3 evidence/leakage.py` | `leakage.txt` |
+| every part is in the library | `python3 bom.py --check` | 308 parts, 43 kinds |
+
+How requirement 1 is tested, since everything rests on it: each note starts
+with its frequency code 6 % off and its resonance code far enough off to leave
+1.8 % of 1/Q. The servo (the C that goes on the STM32, compiled for the PC) is
+closed around the SPICE circuit and sees only capture-register values. When
+it reports lock, distortion is measured from the analog waveform over whole
+periods of the timer, every harmonic from the 2nd to the 1023rd, no bandwidth
+limit, so the reset's own glitch is counted.
+
+![THD at lock](figures/thd_notes.png)
+
+![the sine and what the servo is for](figures/sine_lock.png)
+
+Zero aliasing rests on an argument, and the measurement checks it: the sound
+is never sampled, and every period is a whole number of timer ticks, so the
+wave repeats exactly and has harmonics and nothing else. `req5_alias.py`
+searches between the harmonics over 32 periods, then does the same with the
+resets timed by a phase accumulator on a 1 MHz clock, the way a sampled
+oscillator times them. That control's aliases stand 79 dB and 93 dB above the
+floor of the search.
+
+![aliasing search](figures/alias.png)
+
+![resonant waves](figures/resonant.png)
 
 ## Listen
 
@@ -204,7 +264,15 @@ transistor-level simulation, recorded the way a sound card would: 20 kHz
 low-pass, 48 kHz, 24 bit. The low-pass is the recording's, not the
 instrument's.
 
-AUDIO_TABLE
+| file | what it is |
+| --- | --- |
+| `1_sine_A4.wav` | one voice, A4, the plain sine |
+| `2_notes_and_levels.wav` | one voice, ten notes over five octaves, each shaped with the reset level alone: there is no VCA |
+| `3_resonant_sweep.wav` | A2 with the pair ringing from the pitch up to 24 times it and back, 1/Q 0.06 |
+| `4_resonance_amount.wav` | A2 ringing at 7.3 times the pitch while 1/Q goes from 0.5 to 0.01 and back |
+| `5_eight_voices.wav` | eight voices coming in one at a time. Eight single-voice simulations summed; the eight-voice netlist was run for 55 ms and has the other seven at −101 dB or lower in each voice's output |
+| `6a_glide_timer.wav` | a bright resonant wave gliding from 1 kHz to 6.6 kHz, resets from the voice timer |
+| `6b_glide_aliased_control.wav` | **a control, not the design**: the same glide with the resets timed by a 48 kHz phase accumulator. The tones that move against the glide are aliases |
 
 ## What I could not show
 
@@ -231,14 +299,15 @@ AUDIO_TABLE
   crossover 1.4 V under its supply (1.9 V on 3.3 V). The wave tops out at
   1.82 V on a nominal part, but a part at the offset limit swings to 2.29 V,
   through that crossover.
-- **Requirement 1 at the LM13700's worst-case offset and full level.** It is
-  not met there: see "Which way up" above. Shown to hold to ±2 mV at 0.8 V,
-  and to ±4 mV at 0.5 V.
+- **Requirement 1 at the LM13700's worst-case offset.** Not met at full
+  level with one integrator at the ±4 mV limit, and not met at either level
+  tried with both there together: see "Which way up" above. Shown to hold to
+  ±2 mV at 0.8 V, and to ±4 mV on one integrator at 0.65 V.
 - **The same loudness from every voice.** The offset that moves lp's centre
   also changes the wave's size, by up to ±29 % at the LM13700's limit. The
   servo's bp timing already measures the real size, so the firmware could
   correct the level per voice; it does not yet.
-- **Switch leakage at the lowest notes.** LEAKAGE_LINE
+- **Switch leakage at the lowest notes.** At the bottom of the keyboard the integrators run on about 90 nA of signal, and a leak out of an integrator capacitor pushes the wave off centre and, past a point, into the rails. `evidence/leakage.py`: every note holds with 10 nA; with 100 nA notes 0 to 24 fail; at the 74LVC1G3157 sheet's limit of 0.2 µA notes 0 to 36 fail and note 48 (131 Hz) holds. The sheet gives that leakage only as a test limit (0.1 µA "typical"); real CMOS switches at room temperature leak picoamps. Which it is needs a bench. If it is not picoamps, the TMUX1308 is specified tighter (25 nA max at 25 C) and would do as the reset switch with a 2 µs pulse.
 - **The boost converter.** No model of the AP3012 in the library, so the
   supply is datasheet arithmetic (`evidence/power.py`), with its ripple put
   on the rails by hand. Its start-up, its behaviour at light load and the
@@ -249,13 +318,13 @@ AUDIO_TABLE
   comments go. Not written at all: MIDI parsing, voice allocation, the
   power-up pass that fills the calibration table.
 - **Zero.** Aliasing cannot be measured down to zero. The search finds
-  nothing down to the simulator's own floor (ALIAS_FLOOR) and
+  nothing down to the simulator's own floor (−135 dB for the sine, −116 dB for a resonant wave) and
   finds a deliberate control's aliases easily; below that floor the claim
   rests on the argument (nothing is sampled, every period is a whole number
   of ticks), not on the measurement.
 - **The control-voltage refresh inside a voice.** `evidence/cv_refresh.py`
   simulates one hold capacitor being refreshed and works out the lines that
-  ripple would put beside a note (REFRESH_LINE). That is below
+  ripple would put beside a note (−111 dBc typical, −104 dBc at the multiplexer's 25 C maximum leakage, at 25 kHz either side of the note; for the top octave one of those lands in the audio band). That is below
   what the full simulation can resolve, so it is calculated, not shown.
 - **Eight voices for longer than 50 ms**, or on a board: the shared supply
   and reference impedances are as modelled, layout is not.
@@ -277,21 +346,26 @@ AUDIO_TABLE
 - The 74LVC1G3157's sheet gives off-state leakage only as a test limit
   (±0.1 µA "typical"). This design's lowest notes need to know the real
   figure.
-- ngspice, three traps that would each have given wrong answers quietly or
-  none at all. All are handled in `tools/rdco.py` and every run is checked:
-  1. It can step clean over a 1 µs reset pulse. A missed reset looks like a
-     circuit fault. Every run is checked for its resets and repeated if one
-     is missing.
-  2. SOLVER_LINE
+- ngspice, three traps. Each would have given wrong answers quietly, or none.
+  All are handled in `tools/rdco.py`, every run is checked, and every report
+  ends with a count of how often each happened:
+  1. It can step clean over a 1 µs reset pulse, with a PULSE source or a PWL
+     one. A missed reset looks exactly like a circuit fault (it cost me a
+     "failed to lock" before I saw it). Every run is checked for its resets
+     and repeated with a shorter longest step if one is missing.
+  2. At the very short steps around a reset edge, microfarad capacitors beside picosiemens junctions use up double precision. If a step then lands a few picoseconds short of an edge the run dies with "timestep too small". gmin is raised to 1e-11 S (10 pA per volt), a stalled run is repeated with other solver settings and a slightly different time grid, and if a particular pair of DAC codes will not simulate at all the test steps the frequency code by one and says so. In the run reported here: 411 retries in all (235 of them in `tolerance.txt`), 0 repeats for a skipped reset, 3 code pairs stepped past.
   3. An ideal voltage source straight onto a capacitor (a DAC onto an op amp
      input, a supply onto a junction) fails its convergence test on rounding
-     noise at short steps. The decks put the real source impedance there.
+     noise at short steps. The decks put the real source impedance there, and
+     the behavioural models are built from currents into resistors.
 
 ## Rerun
 
-    sh run_all.sh            everything (ngspice, python3 + numpy, gcc)
-    sh run_all.sh quick      without the temperature and tolerance runs
-    python3 audio/render.py  the sound files (about half an hour)
+    sh run_all.sh            everything: an hour and three quarters on four
+                             cores (ngspice 42, python3 + numpy, gcc)
+    sh run_all.sh quick      without the all-notes, temperature and tolerance
+                             runs: under an hour, most of it the eight voices
+    python3 audio/render.py  the sound files: about a quarter of an hour
 
 Optional: `arm-none-eabi-gcc` and `sh mcu/fetch_headers.sh` for the firmware
 compile check; matplotlib for `evidence/figures.py`.

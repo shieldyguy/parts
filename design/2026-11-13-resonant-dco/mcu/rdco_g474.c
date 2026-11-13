@@ -31,6 +31,15 @@
 
 #define NVOICE          8
 #define DAC_CENTRE      2048        /* VREF+/2: the level the wave swings about */
+/* lp's reset level, V from the centre. Negative: lp is put on the bottom of
+ * its swing (README, "Which way up"). LEVEL_FULL is what the evidence was run
+ * at. LEVEL_SAFE is the largest level at which the sine still holds 1 % with
+ * either integrator's LM13700 at its datasheet offset limit
+ * (evidence/tolerance.py). rdco_note_on() clamps to LEVEL_LIMIT: set it to
+ * LEVEL_SAFE to trade 1.8 dB of output for that cover. */
+#define LEVEL_FULL      (-0.80f)
+#define LEVEL_SAFE      (-0.65f)
+#define LEVEL_LIMIT     LEVEL_FULL
 #define VREFP           2.048f      /* VREFBUF */
 #define RELEASE_EXTRA   4u          /* ticks: reset switch opening + comparator delay */
 #define SLOT_TICKS      850u        /* 5 us of 170 MHz */
@@ -384,6 +393,8 @@ void rdco_note_on(int v, int note, float level)
 {
     voice_t *vc = &voice[v];
     voice_load(v, note);
+    if (level < LEVEL_LIMIT)
+        level = LEVEL_LIMIT;
     vc->level = level;
     vc->sounding = 1;
     if (cal_f[v][note]) {
@@ -441,7 +452,7 @@ void rdco_init(void)
     for (v = 0; v < NVOICE; v++) {
         voice[v].ratio = 1.0f;
         voice[v].damp = 0.0f;
-        voice[v].level = -0.8f;                 /* below the centre: see the README */
+        voice[v].level = LEVEL_LIMIT;           /* below the centre: see the README */
         /* starting guesses; the servo learns the converter's real slope */
         servo_init(&voice[v].servo, DAC_CENTRE, 3585, 0.0025f, -0.00031f);
         voice_timer_init(v);
@@ -453,7 +464,7 @@ void rdco_init(void)
 int main(void)
 {
     rdco_init();
-    rdco_note_on(0, 69, -0.8f);
+    rdco_note_on(0, 69, LEVEL_LIMIT);
     pin_write(PIN_MUTE, 0);
     for (;;)
         rdco_service();
