@@ -1,32 +1,51 @@
+placer:  pin-blocks; 92 of 92 part(s) kept from layout.json
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
 kicad:   kicad-cli sch erc failed: ['Failed to load schematic']
 kicad:   kicad-cli sch export netlist failed: ['Failed to load schematic']
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
-vocab:   face: R37.1 at (43, -79) is on REF and points down; a part's rail pin points at its rail, up
-vocab:   face: R44 at (73, -254) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
-vocab:   face: R45.2 at (40, -230) is on GND and points up; a part's rail pin points at its rail, down
-vocab:   face: C16 at (72, -58) sits across GND and VCC with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
-vocab:   room: Q3 stands in the three grids in front of U6A.1 at (54, -237)
-vocab:   room: R26 stands in the three grids in front of U6A.2 at (46, -236)
-vocab:   room: R4 stands in the three grids in front of RV1.2 at (36, -81)
-vocab:   room: R43 stands in the three grids in front of U4B.7 at (123, -140)
-vocab:   room: R46 stands in the three grids in front of RV4.2 at (18, -197)
-vocab:   room: U6A stands in the three grids in front of Q3.1 at (56, -237)
-vocab:   clear: C15.2 at (75, -205) carries a junction on its tip; 1 grid of VCA_OUT between a pin and any join
-vocab:   clear: R16.1 at (84, -137) carries a junction on its tip; 1 grid of BP between a pin and any join
-vocab:   clear: R26.1 at (40, -236) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
-vocab:   clear: R3.1 at (36, -90) carries a junction on its tip; 1 grid of CUTOFF_CV between a pin and any join
-vocab:   clear: R34.2 at (65, -199) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
-vocab:   clear: R4.1 at (36, -84) carries a junction on its tip; 1 grid of POT_W between a pin and any join
+vocab:   face: R37.1 at (43, -87) is on REF and points down; a part's rail pin points at its rail, up
+vocab:   face: R38.2 at (27, -87) is on GND and points left; a part's rail pin points at its rail, down
+vocab:   face: R44 at (73, -262) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
+vocab:   face: R45.2 at (40, -238) is on GND and points up; a part's rail pin points at its rail, down
+vocab:   room: Q3 stands in the three grids in front of U6A.1 at (54, -245)
+vocab:   room: R26 stands in the three grids in front of U6A.2 at (46, -244)
+vocab:   room: R38 stands in the three grids in front of RV1.1 at (34, -87)
+vocab:   room: R4 stands in the three grids in front of RV1.2 at (36, -89)
+vocab:   room: R43 stands in the three grids in front of U4B.7 at (123, -148)
+vocab:   room: R46 stands in the three grids in front of RV4.2 at (18, -205)
+vocab:   room: U6A stands in the three grids in front of Q3.1 at (56, -245)
+vocab:   clear: C15.2 at (75, -213) carries a junction on its tip; 1 grid of VCA_OUT between a pin and any join
+vocab:   clear: R16.1 at (84, -145) carries a junction on its tip; 1 grid of BP between a pin and any join
+vocab:   clear: R26.1 at (40, -244) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
+vocab:   clear: R3.1 at (36, -98) carries a junction on its tip; 1 grid of CUTOFF_CV between a pin and any join
+vocab:   clear: R34.2 at (65, -207) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
+vocab:   clear: R4.1 at (36, -92) carries a junction on its tip; 1 grid of POT_W between a pin and any join
 vocab:   template: R13 reads series-between from RV2.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 vocab:   template: R31 reads series-between from RV3.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 circuit: U3A pins not on any net: 15
 circuit: U3B pins not on any net: 2
 circuit: U5B pins not on any net: 2
 circuit: U5D pins not on any net: 8
+circuit: block VREF at (0, 0) grids
+circuit: block EXPO at (0, 0) grids
+circuit: block SVF at (0, 0) grids
+circuit: block VCA at (0, 0) grids
+circuit: block POWER at (0, 0) grids
+circuit: block IO at (0, 0) grids
+placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
+placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
+placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
+placer:  C8.1: no room for a VCC port near the pin
+placer:  C14.2: no room for a VCA_DC flag at its band spot
+placer:  C14.2: no room for a VCA_DC flag at its band spot
+placer:  C14.2: flagged on the second pass
+placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
+placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
+placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
+placer:  C8.1: no room for a VCC port near the pin
+placer:  C14.2: no room for a VCA_DC flag at its band spot
+placer:  C14.2: no room for a VCA_DC flag at its band spot
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
-placer:  redrawn: VCA_DIRT wire 105: the port of R31.2 moved or is gone
-placer:  redrawn: VCA_DIRT wire 174: joins wire 105, not kept
-placer:  redrawn: VCA_DIRT wire 179: joins wire 174, not kept
-score:   flags 31  joins 0  snakes 0  crossings 10  wire 838.7 grids  sheet 121 x 251.6 grids
+overlap: wire SVF_P1 crosses PORT66
+score:   flags 29  joins 0  snakes 0  crossings 11  wire 842.2 grids  sheet 125.4 x 260.6 grids

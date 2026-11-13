@@ -6,27 +6,33 @@
 # somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 # builder writing its own pass.
 
-tile block-EXPO 9fe36e5e
-  beautiful: 
-  move first: 
-  looked by: 
+tile block-EXPO 850fd387
+  beautiful: no: the R4–R5 / R35 / REF node is a pile of junctions, and R37 loops to get to pin 3.
+  move first: R35 / REF / R37 — make it one junction on the R4–R5 node, with R35 straight down to pin 6 and R37 on its own wire reaching pin 3 with at most one bend.
+  looked by: drafter, by sch_review, round 2
+  note: ruled: RV1 pin 4 going right then down to a ground off to the side — a ground pin runs straight over to the ground bus, which drops to the one symbol on the baseline.
 tile block-IO 3429922b
-  beautiful: 
-  move first: 
-  looked by: 
-tile block-POWER cec385b9
-  beautiful: 
-  move first: 
-  looked by: 
-tile block-SVF 2bec1a31
-  beautiful: 
-  move first: 
-  looked by: 
-tile block-VCA fff3fd52
-  beautiful: 
-  move first: 
-  looked by: 
-tile block-VREF f0985d02
-  beautiful: 
-  move first: 
-  looked by: 
+  beautiful: no: VCA_OUT is out of the flag column.
+  move first: VCA_OUT — line its left edge up with the other flags.
+  looked by: drafter, by sch_review, round 2
+  note: ruled: J2's pin-1 ground crossing the six flag wires — a crossing is free, and the ground bus in the first column running down to the baseline is how we draw.
+tile block-POWER cbcd7c37
+  beautiful: yes
+  move first: nothing: ruled by pin-blocks.md: Q4's gate-to-ground wire crossing J1 pin 1's wire at y≈619. A crossing is free.; C16 above R48 on its own VCC symbol. If C16 is `bypass C bulk` or has no bypass line, the row above is where it belongs. If it's meant to decouple a pin, the fix is a `bypass` line in the netlist, not a drawing change.; U7's R pin going to its own REF symbol. Power nets are drawn as symbols.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: Q4's gate-to-ground wire crossing J1 pin 1's wire at y≈619. A crossing is free.; C16 above R48 on its own VCC symbol. If C16 is `bypass C bulk` or has no bypass line, the row above is where it belongs. If it's meant to decouple a pin, the fix is a `bypass` line in the netlist, not a drawing change.; U7's R pin going to its own REF symbol. Power nets are drawn as symbols.
+tile block-SVF 3eac44cc
+  beautiful: no: it's dense, and the BP and LP flags are crowded.
+  move first: BP / LP flags — give them room off the RV2 group.
+  looked by: drafter, by sch_review, round 2
+  note: ruled: RV2 pin 4's long run left to ground — it runs over to the bus. ruled: R41 standing off to the left — that's where the count puts it.; R40 climbing over and back down around C5 — R40 and C5 in parallel need a U, and anything needing a U takes the slot past everything else.; the long R15 / R19 drops under U3C and U3D — they're straight runs, and a long run isn't a finding.; the long vertical from R13 to U3A's + input — straight runs win.
+tile block-VCA bfb66f06
+  beautiful: no: R45's ground climbs before it comes down, and the VRS symbols point the wrong way.
+  move first: R45 — run its ground straight over to the ground bus, with no climb.
+  looked by: drafter, by sch_review, round 2
+  note: ruled: RV3 pin 4 going left to ground and pin 1 going right to VRS — each is one run over to its bus.; R46's long top wire across to U5B — length isn't a finding.
+tile block-VREF 40ffb59b
+  beautiful: yes: it's simple and well spaced, and U1A's follower loop reads clearly.
+  move first: C2 — it floats beside U1C with its own VCC. Hang it off U1C's pin-8 VCC wire with a junction, the way the other blocks do.
+  looked by: drafter, by sch_review, round 2
+  note: also: VREF at U1A's output is drawn as a down-pointing triangle, which reads like a ground. Make it point up or use a flag.

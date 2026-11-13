@@ -90,7 +90,7 @@ write _v.raw v(vca_dc) v(inp) v(inn) v(lp)
     bench.run(body, name='v', pots={'RV1': 0.5, 'RV2': 0.0, 'RV3': dirt, 'RV4': null}, **kw)
     d = vb.readraw('_v.raw'); return vb.harmonics(d['time'], d['v(vca_dc)']), d
 def step(null, **kw):
-    return vca(amp=0, vcv=3.3, null=null, ncyc=2, **kw)[0]['dc'] - vca(amp=0, vcv=0, null=null, ncyc=2, **kw)[0]['dc']
+    return vca(amp=0, vcv=3.3, null=null, ncyc=2, **kw)[1]['v(vca_dc)'].mean() - vca(amp=0, vcv=0, null=null, ncyc=2, **kw)[1]['v(vca_dc)'].mean()   # a flat line: its mean, not a harmonic fit
 def find_null(**kw):
     lo, hi = 0.05, 0.95; flo = step(lo, **kw)
     for _ in range(14):

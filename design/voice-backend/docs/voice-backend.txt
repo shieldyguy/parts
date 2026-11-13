@@ -231,6 +231,8 @@ part U7 CJ431 label=CJ431                 # REF, 2.5 V: every frequency and leve
 part C17 CL10A106KP8NNNC 10uF
 net BAT J1.1 Q4.3
 net VCELL Q4.2 R48.1 R49.1
+bypass C16 bulk
+bypass C17 U7.2
 block POWER J1 Q4 R48 C16 R49 U7 C17
 # ---- IO
 part J2 PZ254V-11-07P label=IO kind=connector   # 1 GND, 2 AUDIO_IN, 3 CUTOFF_CV, 4 VCA_CV, 5 VCA_OUT, 6 LP_OUT, 7 BP_OUT
