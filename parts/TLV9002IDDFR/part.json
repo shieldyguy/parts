@@ -11,7 +11,7 @@
  "component_type": "Integrated Circuits",
  "category": "Operational Amplifier",
  "value": "",
- "part_count": 2,
+ "part_count": 3,
  "symbol": {
   "pins": [
    {
@@ -57,27 +57,27 @@
     "number": "8",
     "name": "V+",
     "x": 0.0,
-    "y": -40.0,
-    "length": 20.0,
+    "y": -30.0,
+    "length": 10.0,
     "orientation": "up",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
     "show_number": true,
-    "owner_part_id": 1
+    "owner_part_id": 3
    },
    {
     "number": "4",
     "name": "V-",
     "x": 0.0,
-    "y": 40.0,
-    "length": 20.0,
+    "y": 30.0,
+    "length": 10.0,
     "orientation": "down",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
     "show_number": true,
-    "owner_part_id": 1
+    "owner_part_id": 3
    },
    {
     "number": "5",
@@ -119,7 +119,16 @@
     "owner_part_id": 2
    }
   ],
-  "rectangles": [],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -20.0,
+    "width": 20.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 3
+   }
+  ],
   "lines": [],
   "arcs": [],
   "circles": [],
@@ -183,34 +192,6 @@
      [
       -13.0,
       13.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      0.0,
-      -20.0
-     ],
-     [
-      0.0,
-      -10.0
-     ]
-    ],
-    "line_width": 10.0,
-    "owner_part_id": 1
-   },
-   {
-    "points": [
-     [
-      0.0,
-      10.0
-     ],
-     [
-      0.0,
-      20.0
      ]
     ],
     "line_width": 10.0,
@@ -888,26 +869,30 @@
    {
     "suffix": "B",
     "owner": 2
+   },
+   {
+    "suffix": "C",
+    "owner": 3
    }
   ]
  },
  "specs": {
-  "Operating Temperature": "-40\u2103~+125\u2103",
+  "Operating Temperature": "-40℃~+125℃",
   "Vos - Input Offset Voltage": "400uV",
   "Input Offset Current(Ios)": "2pA",
   "Output Current": "40mA",
-  "Input Offset Voltage Drift(Vos TC)": "600nV/\u2103",
+  "Input Offset Voltage Drift(Vos TC)": "600nV/℃",
   "Slew Rate": "2V/us",
   "Gain Bandwidth Product": "1MHz",
   "Single supply": "1.8V~5.5V",
   "Common Mode Rejection Ratio(CMRR)": "77dB",
   "Rail to Rail": "Rail-to-Rail Input, Rail-to-Rail Output",
   "Number of Channels": "2",
-  "Input Voltage Noise Density": "27nV/\u221aHz@1kHz",
+  "Input Voltage Noise Density": "27nV/√Hz@1kHz",
   "Quiescent Current": "60uA",
   "Features": "EMI filtering/RF suppression",
   "Ib - Input Bias Current": "5pA",
-  "Dual Supply": "-2.75V~-900mV\u3001900mV~2.75V"
+  "Dual Supply": "-2.75V~-900mV、900mV~2.75V"
  },
  "ratings": {},
  "params": {
