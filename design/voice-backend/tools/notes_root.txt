@@ -1,0 +1,47 @@
+Interfaces
+J2  (all signals referenced to GND)
+ 1  GND
+ 2  AUDIO_IN     AC coupled, 2 V p-p nominal, 4.4k input
+ 3  CUTOFF_CV    0 to 3.3 V, 0.31 V/oct, adds to the CUTOFF pot
+ 4  VCA_CV       0 to 3.3 V linear, 0 V = off
+ 5  VCA_OUT      AC coupled, 0.6 V p-p clean, up to 4.4 V p-p with DIRT
+ 6  LP_OUT       )
+ 7  BP_OUT       )  2.5 V DC (VREF) + signal, 1k source
+ 8  HP_OUT       )
+J1  cell: pin 1 +, pin 2 -. Check your pack's JST-PH polarity.
+J3  VCA source: jumper 1-2 = LP, 2-3 = BP.
+J4  test: GND, VREF, VB, +5V.     JP1/JP2: fitted, except for step 2.
+
+Panel:  RV1 CUTOFF   RV7 RES   RV9 DIRT
+===
+Calibration (after 5 minutes warm-up)
+1  Rails: +5V 4.85-5.15 V, -5V below -4.75 V, VREF = +5V/2.
+2  RV4 COMP NULL: pull JP1 and JP2. Set VB - VREF (J4) to 0.0 mV.
+    Refit both jumpers.
+3  RV5, RV6: RES fully CCW, no input. Set LP_OUT (RV5), then
+    BP_OUT (RV6), to VREF within 2 mV. Repeat once.
+4  RV3 TUNE: RES fully CW (self-oscillating), CUTOFF pot centred,
+    CUTOFF_CV = 0. Set 632 Hz at LP_OUT.
+5  RV2 SCALE: step CUTOFF_CV by 1.000 V. Trim until the frequency
+    ratio is 9.19 (3.2 octaves). Repeat 4 and 5.
+6  RV8 VCA NULL: no audio (RES CCW). Switch VCA_CV 0 / 3.3 V and
+    trim until the DC at U7 pin 1 (VCA_DC) does not move.
+===
+Performance (SPICE, transistor-level LM13700; see sim/README.md)
+Cutoff range      16.7 Hz to 23.8 kHz (pot, or 0 to 3.3 V of CV)
+Expo tracking     within 6 cents of a straight line over 10.5 octaves
+Self-oscillation  whole range; LP sine 0.17-0.25 % THD, 0.46-0.51 V pk at 27 C
+                  (0.93 % with both OTA offsets at the 4 mV limit, untrimmed)
+Temperature       drift at 27 C: about 60 ppm/K per octave from the pivot
+                  (2300 ppm/K per octave uncompensated); 0 to 50 C: within 4 %
+                  at 5 octaves from the pivot, 0.4 % at the pivot
+VCA THD           0.03 % at 1 V p-p in (20 Hz to 10 kHz, 0 to 50 C);
+                  0.09 % with a typical 0.5 mV diode/pair mismatch
+DIRT              0.03 % to 13 % THD, soft (tanh), +17 dB of drive
+Feedthrough       VCA: nulled by RV8 to under 1 mV for a full-scale CV step;
+                  off at CV = 0: -106 dB.  SVF: 8 mV DC over the whole sweep
+Supply            +5 V rail 2.1 mA typical, 3.5 mA worst case
+                  cell: 5.0 mA typical; 8.3 mA worst (20 kHz, VCA open, 3.0 V)
+Cell voltage      no effect: everything runs from regulated +5 V / -5 V
+
+Not built or measured. Numbers are simulation of the drawn netlist.
