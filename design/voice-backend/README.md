@@ -6,16 +6,18 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built; the drawing is a draft, not signed.** The
-design is the circuit file `docs/voice-backend.txt`. It was made by `sch paste` of the four
-library blocks, then revalued and extended with `sch add`, so the library's drawings carry
-over (`build/sch/`, tiles in `doc/09`-`12`). Still open: the drafter has not looked at any
-tile (`sch_review` is not available in the session that made this), C16 has no slot, a few
-added parts sit awkwardly (R45, R44/C10, the CUTOFF pot network), and KiCad's ERC has not
-run (the sheet needs the house KiCad build).
+**Status: designed and simulated, not built; the drawing is partly signed.** The design is
+the circuit file `docs/voice-backend.txt`. It was made by `sch paste` of the four library
+blocks, then revalued and extended with `sch add`, so the library's drawings carry over
+(`build/sch/`, tiles in `doc/09`-`14`). The house drafter has looked at every tile through
+the tool's own review (`build/sch/review.txt`): POWER and IO are signed, VREF is rated
+beautiful with one open nit, and EXPO, SVF and VCA are still open on small items (a
+resistor column, a flag over a wire, the DIRT pot's wiper loop). KiCad's ERC has not run:
+the sheet needs the house KiCad build.
 
 To paste, three library blocks (vref, expo, svf) had to be rebuilt and pulled locally
-against the TLV9002's new supply unit; that change is not in the tools repository.
+against the TLV9002's new supply unit; that change is not in the tools repository. The
+tile PNGs were rendered through a stand-in for `rsvg-convert` (headless Chromium).
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing
 has been measured on hardware.

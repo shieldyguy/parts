@@ -74,36 +74,36 @@ Control feedthrough, RES down, no input: sweeping the cutoff 20 Hz to 20 kHz mov
 
 ## 6. VCA (LP replaced by a 1.2 V p-p source)
 
-RV4 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: 95 % of travel.
+RV4 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: 30 % of travel.
 
 | condition | output | THD | 2nd | 3rd |
 |---|---|---|---|---|
-| 1.2 V p-p in, 1 kHz, CV 3.3 V, DIRT down | 217.7 mV p-p | 0.458 % | 0.455 % | 0.053 % |
-| 20 Hz | 221.2 mV p-p | 0.437 % | 0.435 % | 0.040 % |
-| 10 kHz | 215.5 mV p-p | 0.439 % | 0.436 % | 0.048 % |
-| CV 1.0 V | 64.3 mV p-p | 0.463 % | 0.459 % | 0.054 % |
-| CV 0.2 V | 10.7 mV p-p | 0.491 % | 0.487 % | 0.061 % |
-| CV 0 V | 0.8 mV p-p | 0.092 % | 0.016 % | 0.090 % |
-| 0 C | 235.4 mV p-p | 0.552 % | 0.548 % | 0.064 % |
-| 50 C | 203.1 mV p-p | 0.396 % | 0.393 % | 0.047 % |
-| cell 3.0 V | 217.6 mV p-p | 0.458 % | 0.455 % | 0.053 % |
-| cell 4.2 V | 217.9 mV p-p | 0.458 % | 0.455 % | 0.053 % |
+| 1.2 V p-p in, 1 kHz, CV 3.3 V, DIRT down | 220.5 mV p-p | 0.057 % | 0.016 % | 0.055 % |
+| 20 Hz | 224.1 mV p-p | 0.046 % | 0.019 % | 0.041 % |
+| 10 kHz | 218.2 mV p-p | 0.052 % | 0.015 % | 0.050 % |
+| CV 1.0 V | 65.1 mV p-p | 0.059 % | 0.016 % | 0.056 % |
+| CV 0.2 V | 10.9 mV p-p | 0.065 % | 0.016 % | 0.063 % |
+| CV 0 V | 0.8 mV p-p | 0.092 % | 0.015 % | 0.090 % |
+| 0 C | 239.0 mV p-p | 0.069 % | 0.019 % | 0.067 % |
+| 50 C | 205.3 mV p-p | 0.050 % | 0.013 % | 0.048 % |
+| cell 3.0 V | 220.3 mV p-p | 0.057 % | 0.016 % | 0.055 % |
+| cell 4.2 V | 220.6 mV p-p | 0.057 % | 0.016 % | 0.055 % |
 | RV4 left at mid travel (no null) | 220.4 mV p-p | 0.088 % | 0.068 % | 0.055 % |
 
 | case | DC step for VCA_CV 0 to 3.3 V | THD |
 |---|---|---|
-| nominal, nulled | -157.80 mV | 0.458 % |
-| U5B offset 2 mV, re-nulled | +3.11 mV | 0.061 % |
-| U5B offset 4 mV (max), re-nulled | +1.06 mV | 0.058 % |
-| nominal, RV4 1 % of travel off | -166.09 mV | 0.482 % |
+| nominal, nulled | -0.00 mV | 0.057 % |
+| U5B offset 2 mV, re-nulled | +0.00 mV | 0.057 % |
+| U5B offset 4 mV (max), re-nulled | +0.01 mV | 0.057 % |
+| nominal, RV4 1 % of travel off | -1.54 mV | 0.056 % |
 
 DIRT, 1.2 V p-p in, 1 kHz, CV 3.3 V:
 
 | DIRT pot | at the OTA | output | THD |
 |---|---|---|---|
-| 0 % | 4 mV pk | 0.22 V p-p | 0.46 % |
-| 10 % | 16 mV pk | 0.79 V p-p | 1.75 % |
-| 25 % | 32 mV pk | 1.52 V p-p | 4.00 % |
-| 50 % | 57 mV pk | 2.33 V p-p | 8.51 % |
-| 75 % | 80 mV pk | 2.77 V p-p | 13.07 % |
-| 100 % | 101 mV pk | 3.02 V p-p | 17.02 % |
+| 0 % | 4 mV pk | 0.22 V p-p | 0.06 % |
+| 10 % | 16 mV pk | 0.80 V p-p | 0.74 % |
+| 25 % | 32 mV pk | 1.53 V p-p | 2.86 % |
+| 50 % | 57 mV pk | 2.34 V p-p | 7.74 % |
+| 75 % | 80 mV pk | 2.78 V p-p | 12.60 % |
+| 100 % | 101 mV pk | 3.02 V p-p | 16.74 % |

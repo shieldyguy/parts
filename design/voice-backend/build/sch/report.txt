@@ -2,24 +2,21 @@ placer:  pin-blocks; 92 of 92 part(s) kept from layout.json
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
 kicad:   kicad-cli sch erc failed: ['Failed to load schematic']
 kicad:   kicad-cli sch export netlist failed: ['Failed to load schematic']
+claims: PORT4 overlaps PORT90
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
-vocab:   face: R37.1 at (43, -87) is on REF and points down; a part's rail pin points at its rail, up
-vocab:   face: R38.2 at (27, -87) is on GND and points left; a part's rail pin points at its rail, down
-vocab:   face: R44 at (73, -262) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
-vocab:   face: R45.2 at (40, -238) is on GND and points up; a part's rail pin points at its rail, down
-vocab:   room: Q3 stands in the three grids in front of U6A.1 at (54, -245)
-vocab:   room: R26 stands in the three grids in front of U6A.2 at (46, -244)
-vocab:   room: R38 stands in the three grids in front of RV1.1 at (34, -87)
-vocab:   room: R4 stands in the three grids in front of RV1.2 at (36, -89)
-vocab:   room: R43 stands in the three grids in front of U4B.7 at (123, -148)
-vocab:   room: R46 stands in the three grids in front of RV4.2 at (18, -205)
-vocab:   room: U6A stands in the three grids in front of Q3.1 at (56, -245)
-vocab:   clear: C15.2 at (75, -213) carries a junction on its tip; 1 grid of VCA_OUT between a pin and any join
-vocab:   clear: R16.1 at (84, -145) carries a junction on its tip; 1 grid of BP between a pin and any join
-vocab:   clear: R26.1 at (40, -244) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
-vocab:   clear: R3.1 at (36, -98) carries a junction on its tip; 1 grid of CUTOFF_CV between a pin and any join
-vocab:   clear: R34.2 at (65, -207) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
-vocab:   clear: R4.1 at (36, -92) carries a junction on its tip; 1 grid of POT_W between a pin and any join
+vocab:   face: R38.2 at (27, -89) is on GND and points left; a part's rail pin points at its rail, down
+vocab:   face: R44 at (73, -264) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
+vocab:   room: Q3 stands in the three grids in front of U6A.1 at (54, -247)
+vocab:   room: R26 stands in the three grids in front of U6A.2 at (46, -246)
+vocab:   room: R38 stands in the three grids in front of RV1.1 at (34, -89)
+vocab:   room: R4 stands in the three grids in front of RV1.2 at (36, -91)
+vocab:   room: R43 stands in the three grids in front of U4B.7 at (123, -150)
+vocab:   room: R46 stands in the three grids in front of RV4.2 at (18, -207)
+vocab:   room: U6A stands in the three grids in front of Q3.1 at (56, -247)
+vocab:   clear: R16.1 at (84, -147) carries a junction on its tip; 1 grid of BP between a pin and any join
+vocab:   clear: R26.1 at (40, -246) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
+vocab:   clear: R34.2 at (65, -209) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
+vocab:   clear: R4.1 at (36, -94) carries a junction on its tip; 1 grid of POT_W between a pin and any join
 vocab:   template: R13 reads series-between from RV2.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 vocab:   template: R31 reads series-between from RV3.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 circuit: U3A pins not on any net: 15
@@ -47,5 +44,7 @@ placer:  C14.2: no room for a VCA_DC flag at its band spot
 placer:  C14.2: no room for a VCA_DC flag at its band spot
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
-overlap: wire SVF_P1 crosses PORT66
-score:   flags 29  joins 0  snakes 0  crossings 11  wire 842.2 grids  sheet 125.4 x 260.6 grids
+placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT220 (GND of C1.2) (GND), owner PORT220 (GND of C1.2), tip C1)
+placer:  redrawn: VREF wire 177: the port of U1A.2 moved or is gone
+overlap: text 'VREF' (PORT90) sits on PORT4
+score:   flags 29  joins 0  snakes 0  crossings 11  wire 807.7 grids  sheet 125.4 x 261.6 grids
