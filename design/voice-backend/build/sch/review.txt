@@ -16,11 +16,15 @@ tile block-IO 3429922b
   move first: nothing: ruled by pin-blocks.md: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths.
   looked by: drafter, by sch_review, round 3
   note: ruled: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths.
-tile block-POWERIN 92b841fd
+tile block-POWERIN 4a27f102
   beautiful: 
   move first: 
   looked by: 
-tile block-RAIL c93b3025
+tile block-RAIL b5650e4b
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-REF2V5 1663b77f
   beautiful: 
   move first: 
   looked by: 
@@ -39,7 +43,3 @@ tile block-VREF c36e2dd8
   move first: the feedback wire from U1A pin 1 to pin 2 rises far above the op amp, near y=655, and boxes in the U1A label. It should hug just above the triangle, and the label should move outside the loop. (stale: faeda7b8)
   looked by: drafter, by sch_review, round 4
   note: also: C2 and U1C have their VCC flags at different heights (~78 vs ~108). Line them up. (stale: faeda7b8)
-tile block-VREF2 f38589b3
-  beautiful: 
-  move first: 
-  looked by: 

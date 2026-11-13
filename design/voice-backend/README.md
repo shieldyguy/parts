@@ -14,13 +14,13 @@ were not sound (a hand-placed tile, and one re-asked until it passed); that hand
 power tile is gone. Power is now three small library blocks pasted in, each drawn by the
 placer with no hand moves: `powerin-lipo-pfet` (cell connector and reverse-polarity FET),
 `rail-rc` (the 10 ohm / 10 uF rail filter) and `vref-cj431-2v5` (the 2.5 V shunt
-reference). The last two needed a placer change, kept as `docs/tools-placer.patch`: a
-"rail made on the sheet" may be a whole tile and may hold a three-pin part tied as two
-terminals. `sch regress` over the library: 141 of 143 drawings identical, the two that
-moved are the new blocks. Still to do in the drawing: the cell connector and its FET are
-two islands joined by a BAT flag (the placer has no way yet to lay a pass element on a
-connector's row), and EXPO, SVF and VCA carry the small items listed in
-`build/sch/review.txt`.
+reference). `sch regress` over the library against tools main: 140 of 143 drawings
+identical, the three that moved are these blocks. All three needed placer work, kept as `docs/tools-placer.patch` and pushed as the
+`claude/voice-backend-library-local` branch of tools: a made rail that is a whole tile is
+drawn as a row (supply at the left, the part lying, the rail's symbol over its capacitor),
+and a connector's pass FET lies on the connector's row with its gate down to ground
+(`doc/17_power_blocks.png`). Still to do in the drawing: EXPO, SVF and VCA carry the small
+items listed in `build/sch/review.txt`, and the refdes numbers have gaps from re-pasting.
 
 KiCad's ERC runs on the house KiCad build (10.99.0, release
 build-cc03ecfd7dfe): the netlist agrees with the circuit file on all 52 nets, and 10 findings
@@ -40,7 +40,7 @@ Four of the library's blocks, revalued for a cell instead of a 3.3 V rail:
 
 | Block | From | What changed |
 |---|---|---|
-| POWERIN, RAIL, VREF2 | `powerin-lipo-pfet`, `rail-rc`, `vref-cj431-2v5` (new, unsigned) | reverse-battery FET; 10 ohm / 10 uF rail; CJ431 makes REF 2.5 V |
+| POWERIN, RAIL, REF2V5 | `powerin-lipo-pfet`, `rail-rc`, `vref-cj431-2v5` (new, unsigned) | reverse-battery FET; 10 ohm / 10 uF rail; CJ431 makes REF 2.5 V |
 | VREF | `vref-tlv9002-3v3` | VREF = 2/3 REF, buffered; VRS is a filtered copy of VREF for the audio stages |
 | EXPO | `expo-2t-3v3` | the NPN + PNP pair as is; CUTOFF pot and CUTOFF_CV sum about VREF from REF |
 | SVF | `svf-lm13700-3v3` | silicon clamp diodes in place of Schottky; 680 Ω in series with each integrator capacitor |
