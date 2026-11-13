@@ -130961,8 +130961,8 @@
 		)
 		(symbol "RS6011SP6003_0_1"
 			(rectangle
-				(start -3.81 6.35)
-				(end 3.81 -3.81)
+				(start -3.81 1.27)
+				(end 3.81 -1.27)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -130973,24 +130973,8 @@
 			)
 			(polyline
 				(pts
-					(xy -2.54 3.81)
-					(xy 2.54 3.81)
-					(xy 2.54 1.27)
-					(xy -2.54 1.27)
-					(xy -2.54 3.81)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0 4.064)
-					(xy 0 5.334)
+					(xy -3.81 0)
+					(xy -7.62 0)
 				)
 				(stroke
 					(width 0.254)
@@ -131002,9 +130986,61 @@
 			)
 			(polyline
 				(pts
-					(xy 0 3.81)
-					(xy -0.508 5.08)
-					(xy 0.508 5.08)
+					(xy 3.81 0)
+					(xy 7.62 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54)
+					(xy 0 1.27)
+					(xy 0.254 2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27)
+					(xy -0.254 2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -7.62 -2.54)
+					(xy 7.62 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -7.62 -5.08)
+					(xy -5.08 -5.08)
 				)
 				(stroke
 					(width 0.254)
@@ -131017,7 +131053,7 @@
 		)
 		(symbol "RS6011SP6003_1_1"
 			(pin passive line
-				(at 5.08 2.54 180)
+				(at 10.16 0 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -131035,7 +131071,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 7.62 270)
+				(at 0 5.08 270)
 				(length 2.54)
 				(name ""
 					(effects
@@ -131053,7 +131089,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 2.54 0)
+				(at -10.16 0 0)
 				(length 2.54)
 				(name ""
 					(effects
@@ -131071,8 +131107,8 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 0 180)
-				(length 1.27)
+				(at 10.16 -2.54 180)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -131089,8 +131125,8 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 0 0)
-				(length 1.27)
+				(at -10.16 -2.54 0)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -131107,8 +131143,8 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 1.27)
+				(at -10.16 -5.08 0)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -220668,13 +220704,21 @@
 			)
 		)
 		(symbol "RS30111A602N_0_1"
+			(rectangle
+				(start -3.81 1.27)
+				(end 3.81 -1.27)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(polyline
 				(pts
-					(xy -2.54 1.016)
-					(xy 2.54 1.016)
-					(xy 2.54 -1.524)
-					(xy -2.54 -1.524)
-					(xy -2.54 1.016)
+					(xy -3.81 0)
+					(xy -7.62 0)
 				)
 				(stroke
 					(width 0.254)
@@ -220686,8 +220730,8 @@
 			)
 			(polyline
 				(pts
-					(xy 0 1.524)
-					(xy 0 2.794)
+					(xy 3.81 0)
+					(xy 7.62 0)
 				)
 				(stroke
 					(width 0.254)
@@ -220699,9 +220743,9 @@
 			)
 			(polyline
 				(pts
-					(xy 0 1.016)
-					(xy -0.508 2.286)
-					(xy 0.508 2.286)
+					(xy 0 2.54)
+					(xy 0 1.27)
+					(xy 0.254 2.286)
 				)
 				(stroke
 					(width 0.254)
@@ -220713,8 +220757,21 @@
 			)
 			(polyline
 				(pts
-					(xy -2.54 -2.54)
-					(xy 2.54 -2.54)
+					(xy 0 1.27)
+					(xy -0.254 2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -7.62 -2.54)
+					(xy 7.62 -2.54)
 				)
 				(stroke
 					(width 0.254)
@@ -220727,7 +220784,7 @@
 		)
 		(symbol "RS30111A602N_1_1"
 			(pin passive line
-				(at 5.08 0 180)
+				(at 10.16 0 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -220745,7 +220802,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 3.81 270)
+				(at 0 5.08 270)
 				(length 2.54)
 				(name ""
 					(effects
@@ -220763,7 +220820,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 0 0)
+				(at -10.16 0 0)
 				(length 2.54)
 				(name ""
 					(effects
@@ -220781,7 +220838,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
+				(at 10.16 -2.54 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -220799,7 +220856,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 -2.54 180)
+				(at -10.16 -2.54 0)
 				(length 2.54)
 				(name ""
 					(effects
@@ -220897,8 +220954,19 @@
 		)
 		(symbol "RS45112A400G_0_1"
 			(rectangle
-				(start -3.81 3.81)
-				(end 3.81 -6.35)
+				(start -3.81 1.27)
+				(end 3.81 -1.27)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -3.81 -6.35)
+				(end 3.81 -8.89)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -220909,34 +220977,8 @@
 			)
 			(polyline
 				(pts
-					(xy -2.54 0)
-					(xy -2.032 1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -2.032 1.016)
-					(xy -1.524 -1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -1.524 -1.016)
-					(xy -0.762 1.016)
+					(xy -3.81 0)
+					(xy -7.62 0)
 				)
 				(stroke
 					(width 0.254)
@@ -220948,73 +220990,8 @@
 			)
 			(polyline
 				(pts
-					(xy -0.762 1.016)
-					(xy -0.254 -1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.254 -1.016)
-					(xy 0.254 1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.254 1.016)
-					(xy 1.016 -1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.016 -1.016)
-					(xy 1.524 1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.524 1.016)
-					(xy 2.286 -1.016)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 2.286 -1.016)
-					(xy 2.54 0)
+					(xy 3.81 0)
+					(xy 7.62 0)
 				)
 				(stroke
 					(width 0.254)
@@ -221027,7 +221004,8 @@
 			(polyline
 				(pts
 					(xy 0 2.54)
-					(xy 0 1.524)
+					(xy 0 1.27)
+					(xy 0.254 2.286)
 				)
 				(stroke
 					(width 0.254)
@@ -221039,9 +221017,8 @@
 			)
 			(polyline
 				(pts
-					(xy -0.508 2.54)
-					(xy 0 1.524)
-					(xy 0.508 2.54)
+					(xy 0 1.27)
+					(xy -0.254 2.286)
 				)
 				(stroke
 					(width 0.254)
@@ -221053,9 +221030,8 @@
 			)
 			(polyline
 				(pts
-					(xy -0.508 -5.08)
-					(xy 0 -4.064)
-					(xy 0.508 -5.08)
+					(xy -3.81 -7.62)
+					(xy -7.62 -7.62)
 				)
 				(stroke
 					(width 0.254)
@@ -221067,8 +221043,8 @@
 			)
 			(polyline
 				(pts
-					(xy 0 -5.08)
-					(xy 0 -4.064)
+					(xy 3.81 -7.62)
+					(xy 7.62 -7.62)
 				)
 				(stroke
 					(width 0.254)
@@ -221080,8 +221056,9 @@
 			)
 			(polyline
 				(pts
-					(xy 2.286 -1.524)
-					(xy 2.54 -2.54)
+					(xy 0 -10.16)
+					(xy 0 -8.89)
+					(xy 0.254 -9.906)
 				)
 				(stroke
 					(width 0.254)
@@ -221093,8 +221070,8 @@
 			)
 			(polyline
 				(pts
-					(xy 1.524 -3.556)
-					(xy 2.286 -1.524)
+					(xy 0 -8.89)
+					(xy -0.254 -9.906)
 				)
 				(stroke
 					(width 0.254)
@@ -221106,86 +221083,8 @@
 			)
 			(polyline
 				(pts
-					(xy 1.016 -1.524)
-					(xy 1.524 -3.556)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.254 -3.556)
-					(xy 1.016 -1.524)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.254 -1.524)
-					(xy 0.254 -3.556)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.762 -3.556)
-					(xy -0.254 -1.524)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -1.524 -1.524)
-					(xy -0.762 -3.556)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -2.032 -3.556)
-					(xy -1.524 -1.524)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -2.54 -2.54)
-					(xy -2.032 -3.556)
+					(xy -7.62 -2.54)
+					(xy 7.62 -2.54)
 				)
 				(stroke
 					(width 0.254)
@@ -221198,7 +221097,7 @@
 		)
 		(symbol "RS45112A400G_1_1"
 			(pin passive line
-				(at -5.08 0 0)
+				(at -10.16 0 0)
 				(length 2.54)
 				(name ""
 					(effects
@@ -221216,7 +221115,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 0 180)
+				(at 10.16 0 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -221252,7 +221151,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -7.62 90)
+				(at 0 -12.7 90)
 				(length 2.54)
 				(name ""
 					(effects
@@ -221270,7 +221169,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 -2.54 180)
+				(at 10.16 -7.62 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -221288,7 +221187,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
+				(at -10.16 -7.62 0)
 				(length 2.54)
 				(name ""
 					(effects
@@ -221306,8 +221205,8 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 -5.08 180)
-				(length 1.27)
+				(at 10.16 -2.54 180)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -221324,8 +221223,8 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -5.08 0)
-				(length 1.27)
+				(at -10.16 -2.54 0)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
