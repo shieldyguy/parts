@@ -1,7 +1,15 @@
-placer:  pin-blocks; 92 of 92 part(s) kept from layout.json
+placer:  pin-blocks; 94 of 94 part(s) kept from layout.json
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
-kicad:   kicad-cli sch erc failed: ['Failed to load schematic']
-kicad:   kicad-cli sch export netlist failed: ['Failed to load schematic']
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR03 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U3 Pin 9 [Passive, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR06 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR16 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U3 Pin 8 [Passive, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
+kicad:   ERC 9 findings, netlist agrees with the circuit on 52 nets
 claims: PORT4 overlaps PORT90
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 vocab:   face: R38.2 at (27, -89) is on GND and points left; a part's rail pin points at its rail, down
@@ -23,6 +31,8 @@ circuit: U3A pins not on any net: 15
 circuit: U3B pins not on any net: 2
 circuit: U5B pins not on any net: 2
 circuit: U5D pins not on any net: 8
+circuit: U5A pins not on any net: 16, 12, 15
+circuit: U5C pins not on any net: 9
 circuit: block VREF at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
 circuit: block SVF at (0, 0) grids
@@ -44,7 +54,6 @@ placer:  C14.2: no room for a VCA_DC flag at its band spot
 placer:  C14.2: no room for a VCA_DC flag at its band spot
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
-placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT220 (GND of C1.2) (GND), owner PORT220 (GND of C1.2), tip C1)
-placer:  redrawn: VREF wire 177: the port of U1A.2 moved or is gone
+placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT226 (GND of C1.2) (GND), owner PORT226 (GND of C1.2), tip C1)
 overlap: text 'VREF' (PORT90) sits on PORT4
-score:   flags 29  joins 0  snakes 0  crossings 11  wire 807.7 grids  sheet 125.4 x 261.6 grids
+score:   flags 29  joins 0  snakes 0  crossings 11  wire 810.7 grids  sheet 125.4 x 262.7 grids

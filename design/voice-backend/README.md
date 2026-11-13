@@ -12,8 +12,10 @@ blocks, then revalued and extended with `sch add`, so the library's drawings car
 (`build/sch/`, tiles in `doc/09`-`14`). The house drafter has looked at every tile through
 the tool's own review (`build/sch/review.txt`): POWER and IO are signed, VREF is rated
 beautiful with one open nit, and EXPO, SVF and VCA are still open on small items (a
-resistor column, a flag over a wire, the DIRT pot's wiper loop). KiCad's ERC has not run:
-the sheet needs the house KiCad build.
+resistor column, a flag over a wire, the DIRT pot's wiper loop). KiCad's ERC runs on the house KiCad build (10.99.0, release
+build-cc03ecfd7dfe): the netlist agrees with the circuit file on all 52 nets, and 9 findings
+remain, all of kinds the signed library blocks carry too (five rails with no power-output
+pin, four off-grid ends at the LM13700's buffer pins).
 
 To paste, three library blocks (vref, expo, svf) had to be rebuilt and pulled locally
 against the TLV9002's new supply unit; that change is not in the tools repository. The
@@ -97,7 +99,7 @@ The output cannot exceed ABC current × R42, so the level CV still bounds the lo
 
 ## Before building
 
-- Clear `sch build`'s findings and its review gate, then run ERC in KiCad 10.
+- Close the three open tiles in `build/sch/review.txt`.
 - TI's data sheet recommends 9.5 V minimum for the LM13700. This design relies on the part
   working at 3.0 V. The SPICE model is the transistor-level one filed with the part, built
   on generic transistors; low-rail headroom is where a real part is most likely to differ.
