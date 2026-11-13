@@ -75,7 +75,10 @@ PASS  level -0.65 V: holds across the whole +-4 mV on either integrator (worst T
 NOT MET at level -0.8 V and the 4 mV limit: worst THD 1.55 % (integrator 2 at -4 mV: bp runs into the lower rail)
    Lower than about 0.6 V the opposite corner goes: +4 mV on integrator 1 brings the centre to within 0.3 V of the
    reset level, the wave is then smaller than the thresholds the servo sets from the level asked for, and it cannot measure.
-NOT MET with both integrators at the 4 mV limit together, at -0.65 V: 3 of the 4 corners fail (-4, -4; +4, -4; +4, +4), worst THD 75816.59 %
+NOT MET with both integrators at the 4 mV limit together, at -0.65 V: 3 of the 4 corners fail
+   -4, -4 mV: THD 3.40 %
+   +4, -4 mV: the servo loses the wave altogether
+   +4, +4 mV: the servo loses the wave altogether
 NOT MET at level +0.8 V beyond +-1 mV: worst THD 12.47 % (lp runs into the lower rail). Do not use the level above the centre.
 ngspice: 235 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 2 code pairs would not simulate at all and were stepped past
-(886 s)
+(858 s)

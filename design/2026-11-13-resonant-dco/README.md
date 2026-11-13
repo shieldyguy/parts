@@ -19,7 +19,7 @@ control voltage was got with the stand-in. See "What I could not show".
 
 | | requirement | what the simulation shows |
 | --- | --- | --- |
-| 1 | synced sine, THD under 1 % with the sync counted | THD at lock, every harmonic counted: 0.14 % to 0.18 % on 13 notes across the keyboard (0.09 % to 0.17 % at the 0.65 V level); all 128 notes: 0.14 % to 0.21 %, every one locked; 0 °C and 50 °C: worst 0.23 %. 12 units with every part at a random point in its tolerance, three notes each: 36 of 36 locked, worst 0.23 %; **Not met with an LM13700 at its datasheet offset limit and full level**: see "Which way up". |
+| 1 | synced sine, THD under 1 % with the sync counted | THD at lock, every harmonic counted: 0.14 % to 0.18 % on 13 notes across the keyboard (0.09 % to 0.17 % at the 0.65 V level); all 128 notes: 0.14 % to 0.21 %, every one locked; 0 °C and 50 °C: worst 0.23 %. 12 units with every part at a random point in its tolerance, three notes each: 36 of 36 locked, worst 0.23 %. **Not met with an LM13700 at its datasheet offset limit and full level**: see "Which way up". |
 | 2 | the MCU resets the integrators and sets the level | capacitors within 0.03 mV of the DAC's level at the end of the pulse (sine); within 4.9 mV in the hardest case (pair ringing at 3.3 times the top note); settled 120 ns into a 1 µs pulse. Opening the switch then leaves −3 mV of charge injection, the same every period |
 | 3 | the MCU controls frequency and resonance | 8.17 Hz to 21.6 kHz, 280 DAC codes an octave; 1/Q from −0.004 (the ring grows) through zero to 0.71 |
 | 4 | eight voices, one microcontroller | eight voice timers, pin map checked against the datasheet, firmware compiles; all eight simulated together on eight notes: worst voice 0.22 % THD, the other seven at −101 dB or lower in any one voice's output |
@@ -127,14 +127,14 @@ So, with lp reset to the bottom (`evidence/tolerance.py`, at A4):
 | typical, 0.4 mV | holds | holds |
 | ±2 mV, either integrator | holds (0.22 % THD at worst) | holds |
 | ±4 mV, the datasheet limit, one integrator | **does not hold: up to 1.55 % THD** | holds (0.24 % at worst) |
-| ±4 mV on both integrators at once | does not hold | **does not hold: 3 of the 4 corners fail** |
+| ±4 mV on both integrators at once | not run: one alone already fails | **does not hold: 3 of the 4 corners fail** |
 
 Requirement 1 is met at 0.8 V for offsets to ±2 mV, five times typical. With
 one integrator at the datasheet limit it is met only if the level is kept to
 0.65 V, 1.8 dB less. That is one constant in the firmware (`LEVEL_LIMIT` in
 `mcu/rdco_g474.c`); I left it at 0.8 V because the rest of the evidence was
 run there, and `req1_sine_065.txt` shows the keyboard at 0.65 V. With both
-integrators at the limit together it is not met at either level: in one
+integrators at the limit together it is not met even at 0.65 V: in one
 corner bp is on the lower rail, and in two the wave is small and so far off
 centre that the servo, which sets its thresholds from the level asked for,
 does not lock.
@@ -300,14 +300,14 @@ instrument's.
   1.82 V on a nominal part, but a part at the offset limit swings to 2.29 V,
   through that crossover.
 - **Requirement 1 at the LM13700's worst-case offset.** Not met at full
-  level with one integrator at the ±4 mV limit, and not met at either level
-  tried with both there together: see "Which way up" above. Shown to hold to
+  level with one integrator at the ±4 mV limit, and not met at 0.65 V with
+  both there together (three corners of four): see "Which way up" above. Shown to hold to
   ±2 mV at 0.8 V, and to ±4 mV on one integrator at 0.65 V.
 - **The same loudness from every voice.** The offset that moves lp's centre
   also changes the wave's size, by up to ±29 % at the LM13700's limit. The
   servo's bp timing already measures the real size, so the firmware could
   correct the level per voice; it does not yet.
-- **Switch leakage at the lowest notes.** At the bottom of the keyboard the integrators run on about 90 nA of signal, and a leak out of an integrator capacitor pushes the wave off centre and, past a point, into the rails. `evidence/leakage.py`: every note holds with 10 nA; with 100 nA notes 0 to 24 fail; at the 74LVC1G3157 sheet's limit of 0.2 µA notes 0 to 36 fail and note 48 (131 Hz) holds. The sheet gives that leakage only as a test limit (0.1 µA "typical"); real CMOS switches at room temperature leak picoamps. Which it is needs a bench. If it is not picoamps, the TMUX1308 is specified tighter (25 nA max at 25 C) and would do as the reset switch with a 2 µs pulse.
+- **Switch leakage at the lowest notes.** At the bottom of the keyboard the integrators run on about 90 nA of signal, and a leak out of an integrator capacitor pushes the wave off centre and, past a point, into the rails. `evidence/leakage.py`: every note holds with 10 nA; with 100 nA notes 0 to 24 fail; at the 74LVC1G3157 sheet's limit of 0.2 µA notes 0 to 36 fail and note 48 (131 Hz) holds. The sheet gives that leakage only as a test limit (0.1 µA "typical"); real CMOS switches at room temperature leak picoamps. Which it is needs a bench. If it is not picoamps, the TMUX1308 is specified tighter (25 nA max at 25 °C) and would do as the reset switch with a 2 µs pulse.
 - **The boost converter.** No model of the AP3012 in the library, so the
   supply is datasheet arithmetic (`evidence/power.py`), with its ripple put
   on the rails by hand. Its start-up, its behaviour at light load and the
@@ -324,7 +324,7 @@ instrument's.
   of ticks), not on the measurement.
 - **The control-voltage refresh inside a voice.** `evidence/cv_refresh.py`
   simulates one hold capacitor being refreshed and works out the lines that
-  ripple would put beside a note (−111 dBc typical, −104 dBc at the multiplexer's 25 C maximum leakage, at 25 kHz either side of the note; for the top octave one of those lands in the audio band). That is below
+  ripple would put beside a note (−111 dBc typical, −104 dBc at the multiplexer's 25 °C maximum leakage, at 25 kHz either side of the note; for the top octave one of those lands in the audio band). That is below
   what the full simulation can resolve, so it is calculated, not shown.
 - **Eight voices for longer than 50 ms**, or on a board: the shared supply
   and reference impedances are as modelled, layout is not.
