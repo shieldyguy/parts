@@ -1,142 +1,105 @@
-# Voice back end: voltage-controlled state-variable filter and VCA on one LiPo cell
+# Voice back end: state-variable filter and VCA on one LiPo cell
 
 The analog back end of a single synthesizer voice. A 3.0–4.2 V cell goes in; audio goes
-through a 20 Hz–20 kHz state-variable filter (LP / BP / HP, self-oscillating) and a VCA
-with a DIRT control. **There is no boost converter and no charge pump**: one linear
-regulator makes 2.8 V and the LM13700s run from that.
+through a 20 Hz–20 kHz state-variable filter (LP and BP out, self-oscillating) and a VCA
+with a DIRT control. There is no boost converter and no regulator: the LM13700s and op
+amps run straight from the cell, and everything that sets a frequency or a level hangs
+from a 2.5 V reference.
 
-**Status: designed and simulated, not built.** Every number below comes from SPICE runs of
-the netlist KiCad extracts from these schematics, regulator included (`sim/results.md`).
-Nothing has been measured on hardware, and there is no PCB layout.
+**Status: designed and simulated, not built, and not yet drawn.** The design is the
+circuit file `docs/voice-backend.txt`, in the house format. It parses with `sch`'s own
+reader (95 parts, 53 nets), but `sch build --for kicad` has not been run on it: `sch`
+needs packages from the `lcsc2altium` repository, which this session could not reach.
+So there is no KiCad schematic for this version yet, and no review-gate or ERC result.
+The earlier hand-generated KiCad sheets described a different, larger circuit and have
+been removed (they are in the branch history).
 
-Open `voice-backend.kicad_pro` in KiCad 9, or read `voice-backend.pdf` (6 pages).
-`doc/` holds the figures made along the way and a screenshot of every sheet.
+Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing
+has been measured on hardware.
 
-| Sheet | What is on it |
-|---|---|
-| Voice back end (top) | block diagram, I/O header J2, interfaces, calibration procedure, performance summary |
-| Power | reverse-battery FET, 2.5 V reference, op-amp + P-FET regulator to VCC = 2.8 V |
-| Bias | VREF (VCC/2) buffer, the servo that sets the linearizing-diode currents |
-| Cutoff CV | CV summing, temperature-compensating multiplier (U2B), exponential converter (Q1) |
-| SVF | two LM13700 integrators (U1), limiter, resonance, HP summer |
-| VCA | LM13700 half (U2A) with DIRT, linear CV-to-current, output amplifier |
+## What it is built from
 
-## Specs and where they stand
+Four of the library's blocks, revalued for a cell instead of a 3.3 V rail:
 
-| Asked for | Result (simulated) | Figure |
+| Block | From | What changed |
 |---|---|---|
-| SVF covers 20 Hz–20 kHz | 15 Hz–24 kHz from the CUTOFF pot; CUTOFF_CV adds 0.33 V/oct on top | `doc/04_tracking_thd.png` |
-| Analog circuit ≤ 10 mA | 2.9 mA at 3.0 V, 4.3 mA at 3.6 V, 5.7 mA at 4.2 V; worst case 6.0 mA | |
-| Self-oscillates over the full range, sine ≤ 1 % THD | 0.19–0.34 % at the LP output, 15 Hz–14 kHz, 0–50 °C; 0.29 % with both OTA offsets at the 4 mV data-sheet limit | `doc/03_self_oscillation.png` |
-| Exponential cutoff, 1st-order temperature compensation, common parts only | within 4 cents of a straight line over 9.8 octaves; drift at 27 °C under 1000 ppm/K anywhere in the range, against 12 500 ppm/K uncompensated at the ends | `doc/05_temperature.png` |
-| VCA ≤ 0.1 % THD, optional dirt | 0.02 % nominal, 0.06 % with a typical 0.5 mV device mismatch; DIRT pot takes it to 5 % (14 % with the input 6 dB hot) | `doc/06_vca_dirt.png` |
-| Control feedthrough minimized | VCA: trimmed to under 0.1 mV for a full-scale CV step, −82 dB when off; SVF: 7 mV DC over the whole sweep | |
-| Holds over 4.2–3.0 V | cutoff moves 0.08 %; THD, level and VCA gain do not move | `doc/02_regulator.png` |
+| POWER | `vref-tlv9002-3v3` | reverse-battery FET; CJ431 makes REF 2.5 V; VREF = 2/3 REF, buffered; VRS is a filtered copy of VREF for the audio stages |
+| EXPO | `expo-2t-3v3` | the NPN + PNP pair as is; CUTOFF pot and CUTOFF_CV sum about VREF from REF |
+| SVF | `svf-lm13700-3v3` | silicon clamp diodes in place of Schottky; 680 Ω in series with each integrator capacitor |
+| VCA | `vca-lm13700-3v3` | DIRT pot in the input divider's foot; NULL trimmer on the − input |
 
-The VCA figure has a condition attached. Its second harmonic is set by how well the
-LM13700's linearizing diodes match its input pair, and no external trim reaches that
-(RV8 nulls feedthrough, not distortion). The data sheet says 0.1 % needs under 60 mV p-p
-across the inputs; this design runs at about 15 mV p-p. So: meets 0.1 % on typical parts
-(0.06 % at 0.5 mV mismatch), not on a worst-case one (0.2 % at 2 mV, 0.46 % at 4 mV).
+6 ICs (2 × LM13700, 3 × TLV9002, CJ431), 4 transistors, 2 diodes, 3 pots, 1 trimmer,
+47 resistors, 16 capacitors. Every part is in `parts/`.
 
-## What changed when the boost converter went
+## Specs and where they stand (simulated)
 
-The first version boosted the cell to 5.65 V and added a −5 V charge pump, because TI's
-data sheet recommends 9.5 V minimum for the LM13700. On the owner's word that the part
-runs from 2.2 V, the supply is now a single 2.8 V linear rail. That removed two switching
-converters and their ripple, and cut the cell current by about half at 3.0 V. It cost
-headroom, and most of the redesign was about that:
+| Asked for | Result | Figure |
+|---|---|---|
+| SVF covers 20 Hz–20 kHz | CUTOFF pot spans 9 Hz–32 kHz; 20 Hz at 11 % of travel, 20 kHz at 95 % | |
+| Analog circuit ≤ 10 mA | 1.4 mA at 3.0 V, 2.7 mA at 3.6 V, 4.0 mA at 4.2 V; 4.3 mA worst case | |
+| Self-oscillates over the range, sine ≤ 1 % THD | LP 0.11–0.26 % at 27 °C, 0.35 % worst over 0–50 °C; 0.57 % with both OTA offsets at the 4 mV data-sheet limit | `doc/07_rebuild_self_oscillation.png` |
+| Exponential cutoff, 1st-order temperature compensation, common parts | 0.34 V per octave; compensation is the matched-pair cancellation only (see below) | |
+| VCA ≤ 0.1 % THD, optional dirt | 0.06 % nulled, 0.09 % with the NULL trimmer left at centre; DIRT takes it to 17 % | `doc/08_rebuild_vca_dirt.png` |
+| Control feedthrough minimized | VCA: nulled to under 0.2 mV for a full CV step; SVF: LP moves 10 mV DC over the whole sweep | |
+| Holds over 4.2–3.0 V | cutoff moves 1.3 %; sine level, THD and VCA gain do not move | |
 
-- **Two DC levels.** On 2.8 V the OTA's output works from about 0.8 to 2.0 V, so signals are
-  centred on VREF = VCC/2 = 1.40 V. Its input stage needs more: about 1.5 V at room
-  temperature and 1.6 V at 0 °C. So the input nodes are held at 1.68 V by sizing the Rb
-  resistors against the linearizing-diode current (`doc/01_headroom_2v8.png`).
-- **Small signals.** The filter runs at 0.3 V p-p instead of 1 V p-p. The limiter diodes
-  sit behind a ×2 stage (U10B) so a silicon diode's 0.3 V knee limits a 0.15 V sine.
-- **Integrator 2 is driven differentially** (U10A makes −BP), so its input nodes do not
-  move with the signal and stay inside the window.
-- **The limiter is AC coupled** (C34, with R78 across the diodes), because BP sits at
-  1.40 V and the input node at 1.68 V.
-- **The diode-bias reference for the tempco multiplier** is a third of a VBE plus a
-  constant (R15/R16/R17), because a whole VBE does not fit under the rail.
-- **The VCA's Rb resistors return to a VREF-level node**, not ground, so the input nodes
-  stay inside the window as DIRT starves the diodes.
+Things that do not meet a spec, or meet it with a condition:
 
-## How it works, briefly
+- **Temperature.** Q2's Vbe cancels Q3's, so the centre of the range holds: 419 Hz moves
+  ±2 % over 0–50 °C. The kT/q scale is not compensated, so the ends move: 19 Hz becomes
+  14 Hz at 0 °C and 23 Hz at 50 °C; 17 kHz becomes 24 kHz and 13 kHz. That is the
+  trade made for dropping the compensating multiplier.
+- **BP is not a 1 % sine.** It is 0.2–0.5 % nominal and reaches 1.1 % with worst-case
+  OTA offsets. LP is the sine output.
+- **Nothing trims the cutoff centre.** The pot's extra octave at each end is the
+  allowance for the expo pair's lot-to-lot spread.
+- **The sine level follows the clamp diodes:** 0.40–0.75 V peak across the range at
+  27 °C, 0.30–0.90 V over 0–50 °C.
 
-**Rail.** A CJ431 makes 2.5 V; U8B and the P-FET Q9 regulate VCC to 2.80 V. Dropout is a
-few millivolts, so VCC holds down to a 2.85 V cell. Everything hangs from VCC and VREF.
+## How it works
 
-**Integrators.** Each LM13700 half is used with its linearizing diodes, and the diodes are
-fed from a current source (not the usual resistor). That makes the stage a translinear
-current multiplier: gain = IABC / ID, with no kT/q in it. The cutoff has no temperature
-term of its own, and an offset shows up as a fixed DC shift instead of one that moves with
-the cutoff.
+**Rails.** Q1 blocks a reversed cell. R1/C1 feed VCC. The CJ431 runs from the cell through
+470 Ω and holds REF at 2.5 V down to a 3.0 V cell. It is most of the cell current at full
+charge.
 
-**Temperature compensation.** The expo pair needs a base drive proportional to absolute
-temperature. The CV current goes through the fourth OTA half, again as IABC / ID, but here
-ID is derived from a VBE (Q4A), so it falls 0.33 %/K, which to first order is 1/T. The
-multiplier's gain therefore rises 0.33 %/K and cancels kT/q. No tempco resistor, no
-thermistor. It is exact at one temperature (27 °C by choice of R17) and second-order
-either side.
+**Expo.** U2B sums the pot and CUTOFF_CV about VREF and R11/R12 scale that to 18 mV per
+octave on Q2's base. Q2 is an emitter follower running at a fixed 14 µA; Q3's base sits
+on its emitter. Q3's collector current is Q2's current times exp of the base drive, and
+it feeds both filter OTAs' ABC pins.
 
-**Self-oscillation.** With the RES pot fully clockwise the damping is zero and R45 adds
-positive feedback, more than any parasitic loss in the loop. D2/D3 add damping back above
-about 0.13 V. Two integrators filter what the limiter injects, so the LP sine stays near
-0.2–0.3 % THD.
+**SVF.** The data sheet's state-variable loop, with each OTA output going into an op-amp
+integrator. The OTA outputs sit at VREF, so the low rail costs no swing. RES turns the
+damping down. R27 feeds a little BP back through a clamp (R25, D1/D2), more than the
+RES pot's foot (R26) leaves as damping, so with RES fully up the loop oscillates and the
+clamp sets the level. R45/R46 cancel the op amps' phase lag, which would otherwise damp
+the loop at 20 kHz.
 
-**VCA and dirt.** Same linearized stage. The DIRT pot lowers the diode current: the
-predistortion fades and the transfer bends from linear to tanh while the gain rises. The
-output can never exceed IABC × R86, so the level CV still bounds the loudness. On this
-rail the dirt range is modest: about 5 % THD at nominal level, 14 % driven 6 dB harder.
+**VCA.** One LM13700 half without its linearizing diodes, fed 4 mV, into a
+transimpedance stage. U6A and Q4 turn VCA_CV into ABC current, referenced to REF. DIRT
+raises the input divider's foot, up to 100 mV at the OTA, which drives it into its tanh.
+The output cannot exceed ABC current × R42, so the level CV still bounds the loudness.
 
-## Things to know before building
+## Why three changes to the library blocks
 
-- **Not verified on hardware.** The LM13700 model is the transistor-level one filed with
-  the part (`parts/LM13700MX_NOPB/spice`), built on generic transistors. Headroom on a
-  2.8 V rail is where a real part is most likely to differ from it. Check the input-node
-  voltage (1.68 V) and the output swing first; R46/R47 and R52/R53 move the input level.
-- **TI's data sheet does not cover this supply.** It recommends 9.5 V minimum. This design
-  relies on the part working at 2.8 V.
-- **Temperature.** Simulated 0–50 °C. The sine amplitude follows the diode knee: about
-  0.22 V peak at 0 °C, 0.17 V at 27 °C, 0.11 V at 50 °C.
-- **Pivot drift depends on 1 % resistors.** R29/R39 must match the CV-summing resistors in
-  parallel; each 1 % of mismatch adds roughly 300 ppm/K at the pivot.
-- **The 2.5 V reference** is fed straight from the cell through 430 Ω: 1.2 mA at 3.0 V
-  (the CJ431 needs 1 mA worst case), 4 mA at 4.2 V. It is most of the cell current at full
-  charge. A series reference would save it; there is none in the library.
-- **Integrator nodes** (U1 pins 5 and 12, C31, C32) carry down to 50 nA. Keep them short,
-  guard them, and keep flux off them.
-- **The VCA trim (RV8) covers about ±2 mV of offset.** A part worse than that needs R84
-  changed.
-- **The limiter takes about a second to settle** after power-up (C34 with R78); the sine
-  carries a little second harmonic until then.
-- **Unused Darlington buffers** in U1 and U2 are left open (marked no-connect).
+- **Silicon clamp diodes.** With BAT54s the sine level went from 0.41 V at 0 °C to
+  0.17 V at 50 °C, and nearly died at 20 Hz / 50 °C (16 mV): a Schottky's knee moves
+  about 60 mV in 25 K. With 1N4148WS the level holds within ±20 %. The loop signal is
+  larger as a result, so the 1:11 input dividers became 1:23 or 1:48.
+- **VRS.** Audio return currents into VREF frequency-modulated the expo and put second
+  harmonic on the sine at 20 kHz. R47/C16 give the audio stages their own copy.
+- **R45/R46.** The op amps' phase lag adds damping that grows with frequency; without
+  the lead resistors the loop would not hold its oscillation up to 20 kHz.
 
-## Calibration
+## Before building
 
-On the top sheet. Six steps, a DMM and a frequency counter; about ten minutes.
-
-## About the symbols
-
-The stock `kicad/GS.kicad_sym` draws every unit of a multi-unit part on top of each other
-(the dual op-amp's two halves, the LM13700's five units), so those parts cannot be placed
-from it. `tools/gslib.py` rebuilds each symbol from the part's own `part.json`, splitting
-units the way its `units` block says, and keeps the stock Value / Footprint / LCSC / MPN.
-The result is the project-local `GS.kicad_sym` beside the sheets. Footprints come from the
-main library through `${GS_LIB}`. The stock library itself is untouched; fixing its export
-would be the better long-term answer.
-
-Every part is from `parts/` (`bom.csv`, all with LCSC ids). The `parts find` tool was not
-available in this session, so the search was done over the same `part.json` records
-directly (`tools/common.py` picks resistors and capacitors by value).
+- Run `sch build --for kicad` on the circuit file and clear its review gate.
+- TI's data sheet recommends 9.5 V minimum for the LM13700. This design relies on the part
+  working at 3.0 V. The SPICE model is the transistor-level one filed with the part, built
+  on generic transistors; low-rail headroom is where a real part is most likely to differ.
+- Integrator nodes (U3 pins 12 and 5, C5, C6) carry tens of nanoamps at 20 Hz. Keep them
+  short and guarded.
+- NULL (RV4): step VCA_CV 0 to 3.3 V with no audio and trim for no DC step at VCA_OUT.
 
 ## Regenerating
 
-    python3 tools/build.py        # schematics, GS.kicad_sym, lib tables
-    python3 tools/bom.py          # bom.csv, checks every MPN and footprint exists in the library
-    python3 sim/verify.py         # ~15 min; rewrites sim/results.md and doc/ figures from the drawn netlist
-    tools/shots.sh                # screenshots of every sheet into doc/
-
-The schematics are generated by the scripts in `tools/` (one per sheet). They open and
-edit normally in KiCad, but hand edits are lost if `build.py` is run again.
+    python3 sim/verify.py     # about 15 min; rewrites sim/results.md and the figures in doc/

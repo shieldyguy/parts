@@ -1,21 +1,6 @@
-"""Simulation harness: deck from the drawn netlist + ngspice + harmonic analysis."""
-import os, re, subprocess, sys, numpy as np
+"""ngspice raw-file reader and harmonic analysis."""
+import os, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-import net2spice
-
-NET = os.path.join(HERE, 'voice-backend.net')
-if not os.path.exists(NET) or os.environ.get('VB_REEXPORT'):
-    net2spice.export_netlist(NET)
-
-
-def run(body, name='run', **kw):
-    """body: sources + .control block. Returns stdout. kw goes to net2spice.deck (pots, trims, mismatch, ...)."""
-    d, comps, nets = net2spice.deck(NET, **kw)
-    fn = os.path.join(HERE, f'_{name}.cir')
-    open(fn, 'w').write(d + body + '\n.end\n')
-    r = subprocess.run(['ngspice', '-b', fn], capture_output=True, text=True, cwd=HERE)
-    return r.stdout + r.stderr
 
 
 def readraw(fn):
