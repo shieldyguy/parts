@@ -6,12 +6,16 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built; the drawing is a first draft.** The design is
-the circuit file `docs/voice-backend.txt`, in the house format. `sch build --for kicad`
-draws it (`build/sch/`, tiles in `doc/09`–`12`), but the draft has not passed: one FAIL
-(R9 has no slot), R47/C16 overlap their ports, the bypass capacitors have no `bypass`
-lines, and the review questions are unanswered. KiCad's ERC has not run on it: the sheet
-is KiCad 10 format and the session had KiCad 9.
+**Status: designed and simulated, not built; the drawing is a draft, not signed.** The
+design is the circuit file `docs/voice-backend.txt`. It was made by `sch paste` of the four
+library blocks, then revalued and extended with `sch add`, so the library's drawings carry
+over (`build/sch/`, tiles in `doc/09`-`12`). Still open: the drafter has not looked at any
+tile (`sch_review` is not available in the session that made this), C16 has no slot, a few
+added parts sit awkwardly (R45, R44/C10, the CUTOFF pot network), and KiCad's ERC has not
+run (the sheet needs the house KiCad build).
+
+To paste, three library blocks (vref, expo, svf) had to be rebuilt and pulled locally
+against the TLV9002's new supply unit; that change is not in the tools repository.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing
 has been measured on hardware.
@@ -27,7 +31,7 @@ Four of the library's blocks, revalued for a cell instead of a 3.3 V rail:
 | SVF | `svf-lm13700-3v3` | silicon clamp diodes in place of Schottky; 680 Ω in series with each integrator capacitor |
 | VCA | `vca-lm13700-3v3` | DIRT pot in the input divider's foot; NULL trimmer on the − input |
 
-6 ICs (2 × LM13700, 3 × TLV9002, CJ431), 4 transistors, 2 diodes, 3 pots, 1 trimmer,
+6 ICs (2 × LM13700, 3 × TLV9002, CJ431; the reference and the expo summer share one TLV9002), 4 transistors, 2 diodes, 3 pots, 1 trimmer,
 47 resistors, 16 capacitors. Every part is in `parts/`.
 
 ## Specs and where they stand (simulated)

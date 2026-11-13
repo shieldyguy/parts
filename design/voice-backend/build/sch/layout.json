@@ -2,12 +2,12 @@
  "circuit": "/home/user/parts/design/voice-backend/docs/voice-backend.txt",
  "target": "kicad",
  "sheet_offset": [
-  -182.88,
-  335.28000000000003
+  -111.76,
+  320.04
  ],
  "kicad_frame": [
-  43.18,
-  33.019999999999996,
+  81.28,
+  35.56,
   [
    "A0",
    1189.0,
@@ -15,704 +15,1254 @@
   ]
  ],
  "placements": {
-  "J1": {
-   "x": 339.09,
-   "y": -403.86,
+  "U1A": {
+   "x": 38.1,
+   "y": -38.1,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
-  },
-  "Q1": {
-   "x": 345.44,
-   "y": -350.52,
-   "angle": 3.141592653589793,
-   "hflip": true,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     7.66,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -7.66,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
   "R2": {
-   "x": 365.76,
-   "y": -332.74,
-   "angle": 1.5707963267948966,
+   "x": 7.62,
+   "y": -53.34,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": 1
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
   "R1": {
-   "x": 347.98,
-   "y": -327.66,
-   "angle": 1.5707963267948966,
+   "x": 7.62,
+   "y": -33.02,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": -1
-  },
-  "U1": {
-   "x": 262.89,
-   "y": -360.68,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C2": {
-   "x": 259.08,
-   "y": -327.66,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U2A": {
-   "x": 297.18,
-   "y": -416.56,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R4": {
-   "x": 269.24,
-   "y": -429.26,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R3": {
-   "x": 269.24,
-   "y": -406.4,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "C3": {
-   "x": 256.54,
-   "y": -429.26,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "U2C": {
-   "x": 297.18,
-   "y": -360.68,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
   "C1": {
-   "x": 297.18,
-   "y": -330.2,
-   "angle": -1.5707963267948966,
+   "x": 20.32,
+   "y": -53.34,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": 1
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
-  "C4": {
-   "x": 309.88,
-   "y": -330.2,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "Q2": {
-   "x": 132.08,
-   "y": -607.06,
+  "U1C": {
+   "x": -10.16,
+   "y": -109.22,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     3.44,
+     1.04,
+     0,
+     [
+      "left"
+     ]
+    ],
+    "Value": [
+     3.44,
+     -1.04,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "R12": {
-   "x": 124.46,
-   "y": -619.76,
-   "angle": -1.5707963267948966,
+  "C2": {
+   "x": 55.88,
+   "y": -12.7,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": -1
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
-  "R11": {
-   "x": 114.3,
-   "y": -607.06,
+  "Q1": {
+   "x": 35.56,
+   "y": -238.76,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
-  },
-  "R13": {
-   "x": 134.62,
-   "y": -627.38,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "Q3": {
-   "x": 157.48,
-   "y": -617.22,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R14": {
-   "x": 160.02,
-   "y": -637.54,
-   "angle": 1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U2B": {
-   "x": 83.82,
-   "y": -629.92,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 3
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     5.14,
+     1.04,
+     0,
+     [
+      "left"
+     ]
+    ],
+    "Value": [
+     5.14,
+     -1.04,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
   "R7": {
-   "x": 55.88,
-   "y": -619.76,
+   "x": 25.4,
+   "y": -248.92,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "R6": {
+   "x": 2.54,
+   "y": -238.76,
    "angle": 0.0,
    "hflip": false,
-   "text_side": -1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
   "R8": {
-   "x": 55.88,
-   "y": -607.06,
+   "x": 38.1,
+   "y": -259.08,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "Q2": {
+   "x": 50.8,
+   "y": -246.38,
+   "angle": 3.141592653589793,
+   "hflip": true,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     5.14,
+     1.04,
+     0,
+     [
+      "left"
+     ]
+    ],
+    "Value": [
+     5.14,
+     -1.04,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    180.0,
+    true
+   ]
+  },
+  "R9": {
+   "x": 53.34,
+   "y": -226.06,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "U1B": {
+   "x": 43.18,
+   "y": -203.2,
    "angle": 0.0,
    "hflip": false,
-   "text_side": -1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     7.66,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -7.66,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "R10": {
-   "x": 83.82,
-   "y": -607.06,
+  "R3": {
+   "x": 15.24,
+   "y": -193.04,
    "angle": 0.0,
+   "hflip": false,
+   "text_side": -1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R4": {
+   "x": 15.24,
+   "y": -177.8,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": -1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R5": {
+   "x": 43.18,
+   "y": -177.8,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R35": {
+   "x": 33.02,
+   "y": -193.04,
+   "angle": 4.71238898038469,
    "hflip": false,
    "text_side": 1
   },
-  "R44": {
-   "x": 45.72,
-   "y": -619.76,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R9": {
-   "x": 73.66,
-   "y": -655.32,
-   "angle": 0.0,
+  "R36": {
+   "x": 10.16,
+   "y": -208.28,
+   "angle": 4.71238898038469,
    "hflip": false,
    "text_side": 1
   },
   "RV1": {
-   "x": 22.606,
-   "y": -626.11,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R5": {
-   "x": 7.62,
-   "y": -617.22,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R6": {
-   "x": 33.02,
-   "y": -637.54,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U3A": {
-   "x": 81.28,
-   "y": -86.36,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R17": {
-   "x": 63.5,
-   "y": -99.06,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R16": {
-   "x": 48.26,
-   "y": -99.06,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R15": {
-   "x": 33.02,
-   "y": -81.28,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C7": {
-   "x": 20.32,
-   "y": -81.28,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U3B": {
-   "x": 223.52,
-   "y": -93.98,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R23": {
-   "x": 208.28,
-   "y": -106.68,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R22": {
-   "x": 198.12,
-   "y": -106.68,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R21": {
-   "x": 187.96,
-   "y": -88.9,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "RV2": {
-   "x": 25.146,
-   "y": -275.59,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R26": {
-   "x": 7.62,
-   "y": -287.02,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R18": {
-   "x": 25.4,
-   "y": -256.54,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U4A": {
-   "x": 127.0,
-   "y": -88.9,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R29": {
-   "x": 149.86,
-   "y": -101.6,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C16": {
-   "x": 129.54,
-   "y": -60.96,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R47": {
-   "x": 149.86,
-   "y": -60.96,
+   "x": 10.414,
+   "y": -166.37,
    "angle": 3.141592653589793,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U4B": {
-   "x": 269.24,
-   "y": -96.52,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R28": {
-   "x": 292.1,
-   "y": -109.22,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U3C": {
-   "x": 68.58,
-   "y": -154.94,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R20": {
-   "x": 68.58,
-   "y": -180.34,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U3D": {
-   "x": 99.06,
-   "y": -154.94,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R24": {
-   "x": 99.06,
-   "y": -180.34,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U3E": {
-   "x": 2.54,
-   "y": -193.04,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C8": {
-   "x": 2.54,
-   "y": -162.56,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C9": {
-   "x": 15.24,
-   "y": -162.56,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U4C": {
-   "x": 38.1,
-   "y": -162.56,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R19": {
-   "x": 76.2,
-   "y": -127.0,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C5": {
-   "x": 121.92,
-   "y": -48.26,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R45": {
-   "x": 137.16,
-   "y": -48.26,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R27": {
-   "x": 76.2,
-   "y": -20.32,
-   "angle": 3.141592653589793,
-   "hflip": false,
-   "text_side": 1
-  },
-  "D1": {
-   "x": 83.82,
-   "y": -27.94,
-   "angle": 1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "D2": {
-   "x": 96.52,
-   "y": -27.94,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R25": {
-   "x": 114.3,
-   "y": -20.32,
-   "angle": 3.141592653589793,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C6": {
-   "x": 264.16,
-   "y": -7.62,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R46": {
-   "x": 279.4,
-   "y": -7.62,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U5A": {
-   "x": 50.8,
-   "y": -528.32,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U5B": {
-   "x": 106.68,
-   "y": -342.9,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R38": {
-   "x": 91.44,
-   "y": -355.6,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R36": {
-   "x": 63.5,
-   "y": -347.98,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C11": {
-   "x": 50.8,
-   "y": -347.98,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R39": {
-   "x": 38.1,
-   "y": -337.82,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "RV3": {
-   "x": 157.226,
-   "y": -524.51,
-   "angle": 0.0,
    "hflip": false,
    "text_side": 1
   },
   "R37": {
-   "x": 137.16,
-   "y": -525.78,
+   "x": 27.94,
+   "y": -160.02,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R38": {
+   "x": -5.08,
+   "y": -160.02,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U3A": {
+   "x": 71.12,
+   "y": -308.61,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     -1.2382,
+     -8.93,
+     0,
+     []
+    ],
+    "Value": [
+     -1.2382,
+     -10.85,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "Q4": {
-   "x": 114.3,
-   "y": -474.98,
-   "angle": 3.141592653589793,
-   "hflip": true,
-   "text_side": 1
-  },
-  "R35": {
-   "x": 116.84,
-   "y": -454.66,
-   "angle": -1.5707963267948966,
+  "R12": {
+   "x": 50.8,
+   "y": -322.58,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": 1
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
-  "RV4": {
-   "x": 10.16,
-   "y": -345.44,
+  "R11": {
+   "x": 40.64,
+   "y": -322.58,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "R10": {
+   "x": 15.24,
+   "y": -307.34,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "U6A": {
-   "x": 96.52,
-   "y": -474.98,
+  "C6": {
+   "x": 2.54,
+   "y": -307.34,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     4.612,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -4.612,
+     0,
+     []
+    ],
+    "Voltage": [
+     0.0,
+     -6.692,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "R31": {
-   "x": 78.74,
-   "y": -500.38,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R30": {
-   "x": 78.74,
-   "y": -464.82,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "C10": {
-   "x": 66.04,
-   "y": -500.38,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "R33": {
-   "x": 55.88,
-   "y": -472.44,
+  "U3B": {
+   "x": 182.88,
+   "y": -316.23,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     -1.2383,
+     -8.93,
+     0,
+     []
+    ],
+    "Value": [
+     -1.2383,
+     -10.85,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "R34": {
-   "x": 48.26,
-   "y": -500.38,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": -1
-  },
-  "U6B": {
-   "x": 137.16,
-   "y": -373.38,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 3
-  },
-  "R42": {
-   "x": 137.16,
-   "y": -358.14,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C12": {
-   "x": 135.89,
-   "y": -342.9,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "C13": {
-   "x": 157.48,
-   "y": -373.38,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R43": {
+  "R18": {
    "x": 165.1,
-   "y": -396.24,
-   "angle": -1.5707963267948966,
+   "y": -327.66,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": 1
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
-  "U5C": {
-   "x": 195.58,
-   "y": -528.32,
+  "R17": {
+   "x": 152.4,
+   "y": -327.66,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": -1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "R16": {
+   "x": 137.16,
+   "y": -312.42,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "R40": {
-   "x": 195.58,
-   "y": -553.72,
-   "angle": -1.5707963267948966,
-   "hflip": false,
-   "text_side": 1
-  },
-  "U5D": {
-   "x": 226.06,
-   "y": -528.32,
+  "RV2": {
+   "x": -18.034,
+   "y": -356.87,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
   },
   "R41": {
-   "x": 226.06,
-   "y": -553.72,
-   "angle": -1.5707963267948966,
+   "x": -40.64,
+   "y": -363.22,
+   "angle": 4.71238898038469,
    "hflip": false,
    "text_side": 1
   },
-  "U5E": {
-   "x": 71.12,
-   "y": -563.88,
+  "R13": {
+   "x": 17.78,
+   "y": -350.52,
+   "angle": 3.141592653589793,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    180.0,
+    false
+   ]
+  },
+  "U4A": {
+   "x": 106.68,
+   "y": -312.42,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     7.66,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -7.66,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R42": {
+   "x": 116.84,
+   "y": -322.58,
+   "angle": 4.712389,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U4B": {
+   "x": 220.98,
+   "y": -320.04,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     7.66,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -7.66,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R43": {
+   "x": 241.3,
+   "y": -320.04,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
   },
-  "C14": {
-   "x": 71.12,
-   "y": -533.4,
-   "angle": -1.5707963267948966,
+  "U3C": {
+   "x": 15.24,
+   "y": -401.32,
+   "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     -2.54,
+     5.74,
+     0,
+     []
+    ],
+    "Value": [
+     -2.54,
+     3.82,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
   },
-  "C15": {
-   "x": 83.82,
-   "y": -533.4,
-   "angle": -1.5707963267948966,
+  "R15": {
+   "x": 15.24,
+   "y": -426.72,
+   "angle": 4.71238898038469,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
   },
-  "U6C": {
+  "U3D": {
+   "x": 57.15,
+   "y": -401.32,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     -2.54,
+     5.74,
+     0,
+     []
+    ],
+    "Value": [
+     -2.54,
+     3.82,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R19": {
+   "x": 60.96,
+   "y": -426.72,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "U3E": {
+   "x": 91.44,
+   "y": -401.32,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     3.44,
+     1.04,
+     0,
+     [
+      "left"
+     ]
+    ],
+    "Value": [
+     3.44,
+     -1.04,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "C7": {
+   "x": 101.6,
+   "y": -378.46,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "U4C": {
+   "x": 129.54,
+   "y": -406.4,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     3.44,
+     1.04,
+     0,
+     [
+      "left"
+     ]
+    ],
+    "Value": [
+     3.44,
+     -1.04,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "C8": {
+   "x": 116.84,
+   "y": -378.46,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "R14": {
+   "x": 20.32,
+   "y": -368.3,
+   "angle": 3.141592653589793,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    180.0,
+    false
+   ]
+  },
+  "C4": {
    "x": 106.68,
-   "y": -535.94,
+   "y": -287.02,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     4.612,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -4.612,
+     0,
+     []
+    ],
+    "Voltage": [
+     0.0,
+     -6.692,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R39": {
+   "x": 119.38,
+   "y": -292.1,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R22": {
+   "x": 208.28,
+   "y": -358.14,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.596,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -3.596,
+     0,
+     []
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "D1": {
+   "x": 177.8,
+   "y": -368.3,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     2.678,
+     1.04,
+     90,
+     [
+      "right"
+     ]
+    ]
+   },
+   "absorbed": [
+    90.0,
+    false
+   ]
+  },
+  "D2": {
+   "x": 187.96,
+   "y": -368.3,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     2.678,
+     1.04,
+     90,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    270.0,
+    false
+   ]
+  },
+  "R20": {
+   "x": 165.1,
+   "y": -358.14,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C5": {
+   "x": 220.98,
+   "y": -304.8,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     4.612,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -4.612,
+     0,
+     []
+    ],
+    "Voltage": [
+     3.465,
+     -4.612,
+     0,
+     [
+      "left"
+     ]
+    ]
+   },
+   "absorbed": [
+    0.0,
+    false
+   ]
+  },
+  "R40": {
+   "x": 231.14,
+   "y": -299.72,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U5B": {
+   "x": 48.26,
+   "y": -469.9,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
   },
   "R32": {
-   "x": 91.44,
-   "y": -434.34,
+   "x": 20.32,
+   "y": -482.6,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "R30": {
+   "x": 10.16,
+   "y": -474.98,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C11": {
+   "x": -2.54,
+   "y": -474.98,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R46": {
+   "x": -33.02,
+   "y": -459.74,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "RV3": {
+   "x": 37.846,
+   "y": -504.19,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R31": {
+   "x": 33.02,
+   "y": -482.6,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "Q3": {
+   "x": 63.5,
+   "y": -566.42,
+   "angle": 3.141592653589793,
+   "hflip": true,
+   "text_side": 1
+  },
+  "R27": {
+   "x": 66.04,
+   "y": -546.1,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "RV4": {
+   "x": -40.64,
+   "y": -464.82,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U6A": {
+   "x": 45.72,
+   "y": -566.42,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R24": {
+   "x": 5.08,
+   "y": -579.12,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "R23": {
+   "x": 5.08,
+   "y": -556.26,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "C9": {
+   "x": -7.62,
+   "y": -579.12,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "R26": {
+   "x": 25.4,
+   "y": -563.88,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R45": {
+   "x": 20.32,
+   "y": -553.72,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U6B": {
+   "x": 78.74,
+   "y": -485.14,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 3
+  },
+  "R34": {
+   "x": 78.74,
+   "y": -469.9,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C14": {
+   "x": 64.77,
+   "y": -459.74,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C15": {
+   "x": 104.14,
+   "y": -485.14,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R50": {
+   "x": 109.22,
+   "y": -492.76,
+   "angle": 4.71238898038469,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C10": {
+   "x": 111.76,
+   "y": -624.84,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R44": {
+   "x": 104.14,
+   "y": -614.68,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U5D": {
+   "x": 78.74,
+   "y": -604.52,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R33": {
+   "x": 63.5,
+   "y": -622.3,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "U5E": {
+   "x": -10.16,
+   "y": -622.3,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C12": {
+   "x": 5.08,
+   "y": -617.22,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "U6C": {
+   "x": 25.4,
+   "y": -622.3,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C13": {
+   "x": 40.64,
+   "y": -617.22,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R25": {
+   "x": 40.64,
+   "y": -525.78,
    "angle": 3.141592653589793,
    "hflip": false,
    "text_side": 1
   },
+  "J1": {
+   "x": 105.41,
+   "y": -83.82,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "Q4": {
+   "x": 149.86,
+   "y": -30.48,
+   "angle": 3.141592653589793,
+   "hflip": true,
+   "text_side": 1
+  },
+  "R49": {
+   "x": 170.18,
+   "y": -12.7,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R48": {
+   "x": 152.4,
+   "y": -7.62,
+   "angle": 1.5707963267948966,
+   "hflip": false,
+   "text_side": -1
+  },
+  "U7": {
+   "x": 107.95,
+   "y": -40.64,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C17": {
+   "x": 104.14,
+   "y": -7.62,
+   "angle": -1.5707963267948966,
+   "hflip": false,
+   "text_side": 1
+  },
+  "C16": {
+   "x": 96.52,
+   "y": -111.76,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
   "J2": {
-   "x": 213.36,
-   "y": -607.06,
+   "x": 223.52,
+   "y": -10.16,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
   }
  },
  "blocks": {
-  "POWER": [
-   "J1",
-   "Q1",
+  "VREF": [
+   "U1A",
+   "U1C",
    "R1",
-   "C1",
    "R2",
-   "U1",
-   "C2",
-   "R3",
-   "R4",
-   "C3",
-   "U2A",
-   "U2C",
-   "C4"
+   "C1",
+   "C2"
   ],
   "EXPO": [
-   "U2B",
-   "R44",
+   "U1B",
+   "R3",
+   "R4",
    "R5",
-   "RV1",
    "R6",
    "R7",
+   "Q1",
    "R8",
-   "R9",
-   "R10",
-   "R11",
-   "R12",
    "Q2",
-   "R13",
-   "Q3",
-   "R14"
+   "R9",
+   "R35",
+   "R36",
+   "RV1",
+   "R37",
+   "R38"
   ],
   "SVF": [
    "U3A",
@@ -723,66 +1273,72 @@
    "U4A",
    "U4B",
    "U4C",
+   "C4",
    "C5",
    "C6",
-   "R45",
-   "R46",
-   "C7",
+   "R10",
+   "R11",
+   "R12",
+   "R13",
+   "R14",
    "R15",
    "R16",
    "R17",
    "R18",
    "R19",
    "R20",
-   "R21",
    "R22",
-   "R23",
-   "R24",
-   "R25",
-   "RV2",
-   "R26",
-   "R27",
    "D1",
    "D2",
+   "C7",
    "C8",
-   "C9",
-   "R28",
-   "R29",
-   "R47",
-   "C16"
+   "R39",
+   "R40",
+   "RV2",
+   "R41",
+   "R42",
+   "R43"
   ],
   "VCA": [
-   "U5A",
    "U5B",
-   "U5C",
    "U5D",
    "U5E",
    "U6A",
    "U6B",
    "U6C",
-   "Q4",
+   "Q3",
+   "R23",
+   "R24",
+   "C9",
+   "R25",
+   "R26",
+   "R27",
+   "C10",
+   "C11",
    "R30",
    "R31",
-   "C10",
    "R32",
    "R33",
    "R34",
-   "R35",
-   "C11",
-   "R36",
-   "R37",
-   "RV3",
-   "R38",
-   "RV4",
-   "R39",
-   "R40",
-   "R41",
-   "R42",
    "C12",
    "C13",
-   "R43",
+   "R44",
+   "R45",
+   "RV3",
+   "RV4",
+   "R46",
    "C14",
-   "C15"
+   "C15",
+   "R50"
+  ],
+  "POWER": [
+   "J1",
+   "Q4",
+   "R48",
+   "C16",
+   "R49",
+   "U7",
+   "C17"
   ],
   "IO": [
    "J2"
@@ -791,46 +1347,16 @@
  "pinned_ports": [
   {
    "pin": [
-    "J1",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 350.52,
-   "y": -416.56,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J1",
+    "U1A",
     "1"
    ],
-   "net": "BAT",
-   "kind": "net",
-   "x": 355.6,
-   "y": -401.32,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "Q1",
-    "1"
-   ],
-   "net": "GND",
+   "net": "VREF",
    "kind": "gnd",
-   "x": 335.28,
-   "y": -363.22,
+   "x": 55.88,
+   "y": -38.1,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 3,
+   "dy": 0,
    "island": false,
    "drawn": true
   },
@@ -839,43 +1365,88 @@
     "R2",
     "2"
    ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 365.76,
-   "y": -325.12,
+   "net": "GND",
+   "kind": "gnd",
+   "x": 7.62,
+   "y": -60.96,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
     "R1",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 7.62,
+   "y": -25.4,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": 1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C1",
     "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 20.32,
+   "y": -60.96,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C2",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 55.88,
+   "y": -20.32,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U1C",
+    "8"
    ],
    "net": "VCC",
    "kind": "vcc",
-   "x": 347.98,
-   "y": -320.04,
+   "x": -10.16,
+   "y": -91.44,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 4,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "Q1",
-    "3"
+    "U1C",
+    "4"
    ],
-   "net": "BAT",
-   "kind": "net",
-   "x": 347.98,
-   "y": -363.22,
-   "angle": -1.570796,
-   "dx": null,
-   "dy": null,
+   "net": "GND",
+   "kind": "gnd",
+   "x": -10.16,
+   "y": -119.38,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -884,88 +1455,13 @@
     "C2",
     "1"
    ],
-   "net": "REF",
+   "net": "VCC",
    "kind": "vcc",
-   "x": 259.08,
-   "y": -320.04,
+   "x": 55.88,
+   "y": -5.08,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C2",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 259.08,
-   "y": -335.28,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U1",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 251.46,
-   "y": -358.14,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U1",
-    "3"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 266.7,
-   "y": -373.38,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U2A",
-    "2"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 281.94,
-   "y": -436.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R4",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 269.24,
-   "y": -436.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 1,
    "island": false,
    "drawn": true
   },
@@ -974,163 +1470,103 @@
     "R3",
     "1"
    ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 269.24,
-   "y": -398.78,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "net": "CUTOFF_CV",
+   "kind": "net",
+   "x": 2.54,
+   "y": -193.04,
+   "angle": 3.141593,
+   "dx": -3,
+   "dy": 0,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "C3",
-    "2"
+    "R4",
+    "1"
    ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 256.54,
-   "y": -436.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "net": "POT_W",
+   "kind": "net",
+   "x": 2.54,
+   "y": -177.8,
+   "angle": 3.141593,
+   "dx": -3,
+   "dy": 0,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "U2A",
+    "R9",
     "1"
    ],
    "net": "VREF",
    "kind": "gnd",
-   "x": 312.42,
-   "y": -421.64,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "x": 53.34,
+   "y": -213.36,
+   "angle": 3.141592653589793,
+   "dx": 0,
+   "dy": 3,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "C1",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 297.18,
-   "y": -322.58,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C1",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 297.18,
-   "y": -337.82,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C4",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 309.88,
-   "y": -322.58,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C4",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 309.88,
-   "y": -337.82,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U2C",
-    "8"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 297.18,
-   "y": -350.52,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U2C",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 297.18,
-   "y": -370.84,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U1",
-    "2"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 266.7,
-   "y": -347.98,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R12",
+    "R7",
     "2"
    ],
    "net": "VREF",
    "kind": "gnd",
-   "x": 124.46,
-   "y": -627.38,
+   "x": 25.4,
+   "y": -256.54,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "Q1",
+    "3"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 38.1,
+   "y": -231.14,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": 1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U1B",
+    "5"
+   ],
+   "net": "VREF",
+   "kind": "gnd",
+   "x": 27.94,
+   "y": -210.82,
+   "angle": 0.0,
+   "dx": -2,
+   "dy": -2,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R8",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 38.1,
+   "y": -266.7,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1139,238 +1575,43 @@
     "Q2",
     "3"
    ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 134.62,
-   "y": -599.44,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R13",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 134.62,
-   "y": -635.0,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "Q3",
-    "3"
-   ],
    "net": "ABC",
    "kind": "net",
-   "x": 160.02,
-   "y": -604.52,
-   "angle": 1.570796,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R14",
-    "1"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 160.02,
-   "y": -645.16,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U2B",
-    "5"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 68.58,
-   "y": -637.54,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R44",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 45.72,
-   "y": -612.14,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R9",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 86.36,
-   "y": -660.4,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "RV1",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 12.7,
-   "y": -645.16,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R5",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 7.62,
-   "y": -609.6,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "x": 53.34,
+   "y": -259.08,
+   "angle": -1.570796,
+   "dx": 0,
+   "dy": -3,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
     "R6",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 33.02,
-   "y": -645.16,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R9",
     "1"
    ],
-   "net": "CUTOFF_CV",
+   "net": "EXPO_SUM",
    "kind": "net",
-   "x": 43.18,
-   "y": -655.32,
+   "x": -10.16,
+   "y": -238.76,
    "angle": 3.141593,
-   "dx": null,
-   "dy": null,
+   "dx": -3,
+   "dy": 0,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R17",
+    "R5",
     "2"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 63.5,
-   "y": -106.68,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R16",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 48.26,
-   "y": -106.68,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U3A",
-    "14"
-   ],
-   "net": "P1",
+   "net": "EXPO_SUM",
    "kind": "net",
    "x": 58.42,
-   "y": -91.44,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C7",
-    "1"
-   ],
-   "net": "AUDIO_IN",
-   "kind": "net",
-   "x": 12.7,
-   "y": -81.28,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U3A",
-    "12"
-   ],
-   "net": "O1",
-   "kind": "net",
-   "x": 99.06,
-   "y": -91.44,
+   "y": -177.8,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 4,
+   "dy": 0,
    "island": false,
    "drawn": true
   },
@@ -1381,56 +1622,56 @@
    ],
    "net": "ABC",
    "kind": "net",
-   "x": 86.36,
-   "y": -71.12,
+   "x": 76.2,
+   "y": -292.1,
    "angle": 1.570796,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 4,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R23",
-    "2"
+    "C6",
+    "1"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 208.28,
-   "y": -114.3,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R22",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 198.12,
-   "y": -114.3,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U3B",
-    "5"
-   ],
-   "net": "O2",
+   "net": "AUDIO_IN",
    "kind": "net",
-   "x": 241.3,
-   "y": -99.06,
+   "x": -10.16,
+   "y": -307.34,
+   "angle": 3.141593,
+   "dx": -3,
+   "dy": 0,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U4A",
+    "1"
+   ],
+   "net": "BP",
+   "kind": "net",
+   "x": 121.92,
+   "y": -287.02,
+   "angle": 1.570796,
+   "dx": 2,
+   "dy": 10,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U4B",
+    "7"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 236.22,
+   "y": -304.8,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 2,
+   "dy": 6,
    "island": false,
    "drawn": true
   },
@@ -1441,71 +1682,101 @@
    ],
    "net": "ABC",
    "kind": "net",
-   "x": 228.6,
-   "y": -78.74,
+   "x": 187.96,
+   "y": -299.72,
    "angle": 1.570796,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 3,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "RV2",
-    "4"
+    "C7",
+    "2"
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 15.24,
-   "y": -294.64,
+   "x": 101.6,
+   "y": -386.08,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R26",
+    "U3E",
+    "11"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 91.44,
+   "y": -391.16,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": 1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R12",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 7.62,
-   "y": -294.64,
+   "x": 50.8,
+   "y": -330.2,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "RV2",
-    "1"
+    "R11",
+    "2"
    ],
-   "net": "BP",
-   "kind": "net",
-   "x": 35.56,
-   "y": -276.86,
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 40.64,
+   "y": -330.2,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
     "R18",
-    "1"
+    "2"
    ],
-   "net": "P1",
-   "kind": "net",
-   "x": 25.4,
-   "y": -246.38,
-   "angle": 1.570796,
-   "dx": null,
-   "dy": null,
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 165.1,
+   "y": -335.28,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R17",
+    "2"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 152.4,
+   "y": -335.28,
+   "angle": 0.0,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1516,101 +1787,11 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 111.76,
-   "y": -96.52,
+   "x": 91.44,
+   "y": -320.04,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R29",
-    "2"
-   ],
-   "net": "BP_OUT",
-   "kind": "net",
-   "x": 160.02,
-   "y": -101.6,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U4A",
-    "1"
-   ],
-   "net": "BP",
-   "kind": "net",
-   "x": 160.02,
-   "y": -83.82,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C16",
-    "1"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 124.46,
-   "y": -55.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C16",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 134.62,
-   "y": -55.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R47",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 144.78,
-   "y": -55.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R47",
-    "1"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 154.94,
-   "y": -55.88,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": -2,
+   "dy": -2,
    "island": false,
    "drawn": true
   },
@@ -1621,26 +1802,11 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 254.0,
-   "y": -104.14,
+   "x": 205.74,
+   "y": -327.66,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R28",
-    "2"
-   ],
-   "net": "LP_OUT",
-   "kind": "net",
-   "x": 302.26,
-   "y": -109.22,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": -2,
+   "dy": -2,
    "island": false,
    "drawn": true
   },
@@ -1651,26 +1817,26 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 53.34,
-   "y": -160.02,
+   "x": 0.0,
+   "y": -406.4,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": -2,
+   "dy": -2,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R20",
+    "R15",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 68.58,
-   "y": -187.96,
+   "x": 15.24,
+   "y": -434.34,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1681,86 +1847,26 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 83.82,
-   "y": -160.02,
+   "x": 45.72,
+   "y": -406.4,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": -2,
+   "dy": -2,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R24",
+    "R19",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 99.06,
-   "y": -187.96,
+   "x": 60.96,
+   "y": -434.34,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C8",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 2.54,
-   "y": -154.94,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C8",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 2.54,
-   "y": -170.18,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C9",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 15.24,
-   "y": -154.94,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C9",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 15.24,
-   "y": -170.18,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1771,26 +1877,26 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 2.54,
-   "y": -203.2,
+   "x": 91.44,
+   "y": -411.48,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "U3E",
-    "11"
+    "C8",
+    "2"
    ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 2.54,
-   "y": -182.88,
+   "net": "GND",
+   "kind": "gnd",
+   "x": 116.84,
+   "y": -386.08,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1801,11 +1907,11 @@
    ],
    "net": "VCC",
    "kind": "vcc",
-   "x": 38.1,
-   "y": -152.4,
+   "x": 129.54,
+   "y": -388.62,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 4,
    "island": false,
    "drawn": true
   },
@@ -1816,11 +1922,11 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 38.1,
-   "y": -172.72,
+   "x": 129.54,
+   "y": -416.56,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1831,11 +1937,11 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 83.82,
-   "y": -35.56,
+   "x": 177.8,
+   "y": -375.92,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
@@ -1846,473 +1952,98 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 96.52,
-   "y": -35.56,
+   "x": 187.96,
+   "y": -375.92,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": -1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "U5A",
-    "14"
+    "C7",
+    "1"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 35.56,
-   "y": -541.02,
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 101.6,
+   "y": -370.84,
    "angle": 0.0,
-   "dx": null,
-   "dy": null,
+   "dx": 0,
+   "dy": 1,
    "island": false,
    "drawn": true
   },
   {
    "pin": [
-    "R38",
+    "R13",
+    "2"
+   ],
+   "net": "RES_W",
+   "kind": "net",
+   "x": 5.08,
+   "y": -350.52,
+   "angle": 3.141593,
+   "dx": -3,
+   "dy": 0,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R22",
+    "2"
+   ],
+   "net": "SVF_N1",
+   "kind": "net",
+   "x": 220.98,
+   "y": -358.14,
+   "angle": 0.0,
+   "dx": 3,
+   "dy": 0,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U3A",
+    "13"
+   ],
+   "net": "SVF_N1",
+   "kind": "net",
+   "x": 54.61,
+   "y": -306.07,
+   "angle": 3.141593,
+   "dx": -2,
+   "dy": 0,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R14",
+    "2"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 7.62,
+   "y": -368.3,
+   "angle": 3.141593,
+   "dx": -3,
+   "dy": 0,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R32",
     "2"
    ],
    "net": "VRS",
-   "kind": "gnd",
-   "x": 91.44,
-   "y": -363.22,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5B",
-    "3"
-   ],
-   "net": "INP",
-   "kind": "net",
-   "x": 78.74,
-   "y": -353.06,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5B",
-    "1"
-   ],
-   "net": "IABC_V",
-   "kind": "net",
-   "x": 111.76,
-   "y": -327.66,
-   "angle": 1.570796,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "RV3",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 147.32,
-   "y": -535.94,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R37",
-    "1"
-   ],
-   "net": "INP",
-   "kind": "net",
-   "x": 127.0,
-   "y": -525.78,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "RV3",
-    "1"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 167.64,
-   "y": -535.94,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "Q4",
-    "3"
-   ],
-   "net": "IABC_V",
-   "kind": "net",
-   "x": 116.84,
-   "y": -487.68,
-   "angle": -1.570796,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R35",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 116.84,
-   "y": -447.04,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "RV4",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 0.0,
-   "y": -342.9,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "RV4",
-    "3"
-   ],
-   "net": "GND",
    "kind": "gnd",
    "x": 20.32,
-   "y": -353.06,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R31",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 78.74,
-   "y": -508.0,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R30",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 78.74,
-   "y": -457.2,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C10",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 66.04,
-   "y": -508.0,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R34",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 48.26,
-   "y": -508.0,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R33",
-    "1"
-   ],
-   "net": "VCA_CV",
-   "kind": "net",
-   "x": 45.72,
-   "y": -472.44,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U6B",
-    "5"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 121.92,
-   "y": -381.0,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R43",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 165.1,
-   "y": -403.86,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C13",
-    "2"
-   ],
-   "net": "VCA_OUT",
-   "kind": "net",
-   "x": 177.8,
-   "y": -373.38,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5C",
-    "10"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 180.34,
-   "y": -533.4,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R40",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 195.58,
-   "y": -561.34,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5D",
-    "7"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 210.82,
-   "y": -533.4,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R41",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 226.06,
-   "y": -561.34,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C14",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 71.12,
-   "y": -525.78,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C14",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 71.12,
-   "y": -541.02,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C15",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 83.82,
-   "y": -525.78,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "C15",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 83.82,
-   "y": -541.02,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5E",
-    "6"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 71.12,
-   "y": -574.04,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U5E",
-    "11"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 71.12,
-   "y": -553.72,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U6C",
-    "8"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 106.68,
-   "y": -525.78,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "U6C",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 106.68,
-   "y": -546.1,
+   "y": -490.22,
    "angle": 0.0,
    "dx": null,
    "dy": null,
@@ -2326,9 +2057,549 @@
    ],
    "net": "LP",
    "kind": "net",
-   "x": 38.1,
-   "y": -347.98,
+   "x": -10.16,
+   "y": -474.98,
    "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U5B",
+    "1"
+   ],
+   "net": "VCA_ABC",
+   "kind": "net",
+   "x": 53.34,
+   "y": -454.66,
+   "angle": 1.570796,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "Q3",
+    "3"
+   ],
+   "net": "VCA_ABC",
+   "kind": "net",
+   "x": 66.04,
+   "y": -579.12,
+   "angle": -1.570796,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R27",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 66.04,
+   "y": -538.48,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R24",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 5.08,
+   "y": -586.74,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R23",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 5.08,
+   "y": -548.64,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C9",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -7.62,
+   "y": -586.74,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R26",
+    "1"
+   ],
+   "net": "VCA_CV",
+   "kind": "net",
+   "x": 17.78,
+   "y": -563.88,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U6B",
+    "7"
+   ],
+   "net": "VCA_DC",
+   "kind": "net",
+   "x": 93.98,
+   "y": -469.9,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U6B",
+    "5"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 63.5,
+   "y": -492.76,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R33",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 63.5,
+   "y": -629.92,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C12",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 5.08,
+   "y": -624.84,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U5E",
+    "11"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": -10.16,
+   "y": -604.52,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U5E",
+    "6"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -10.16,
+   "y": -632.46,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C13",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 40.64,
+   "y": -624.84,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U6C",
+    "8"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 25.4,
+   "y": -604.52,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U6C",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 25.4,
+   "y": -632.46,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C10",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 111.76,
+   "y": -632.46,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "RV2",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -27.94,
+   "y": -375.92,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "RV2",
+    "1"
+   ],
+   "net": "BP",
+   "kind": "net",
+   "x": -5.08,
+   "y": -363.22,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R43",
+    "2"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 254.0,
+   "y": -320.04,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "RV3",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 27.94,
+   "y": -515.62,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "RV3",
+    "1"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 48.26,
+   "y": -515.62,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C15",
+    "2"
+   ],
+   "net": "VCA_OUT",
+   "kind": "net",
+   "x": 116.84,
+   "y": -485.14,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J1",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 116.84,
+   "y": -96.52,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J1",
+    "1"
+   ],
+   "net": "BAT",
+   "kind": "net",
+   "x": 121.92,
+   "y": -81.28,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "Q4",
+    "1"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 139.7,
+   "y": -43.18,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R49",
+    "2"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 170.18,
+   "y": -5.08,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R48",
+    "2"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 152.4,
+   "y": 0.0,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "Q4",
+    "3"
+   ],
+   "net": "BAT",
+   "kind": "net",
+   "x": 152.4,
+   "y": -43.18,
+   "angle": -1.570796,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C17",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 104.14,
+   "y": 0.0,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C17",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 104.14,
+   "y": -15.24,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U7",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 96.52,
+   "y": -38.1,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U7",
+    "3"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 111.76,
+   "y": -53.34,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C16",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 109.22,
+   "y": -116.84,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "C16",
+    "1"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 83.82,
+   "y": -106.68,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "U7",
+    "2"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 111.76,
+   "y": -27.94,
+   "angle": 0.0,
    "dx": null,
    "dy": null,
    "island": false,
@@ -2341,8 +2612,8 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 203.2,
-   "y": -624.84,
+   "x": 213.36,
+   "y": -27.94,
    "angle": 0.0,
    "dx": null,
    "dy": null,
@@ -2356,8 +2627,8 @@
    ],
    "net": "BP_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -614.68,
+   "x": 208.28,
+   "y": -17.78,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2371,8 +2642,8 @@
    ],
    "net": "LP_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -612.14,
+   "x": 208.28,
+   "y": -15.24,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2386,8 +2657,8 @@
    ],
    "net": "VCA_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -609.6,
+   "x": 208.28,
+   "y": -12.7,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2401,8 +2672,8 @@
    ],
    "net": "VCA_CV",
    "kind": "net",
-   "x": 198.12,
-   "y": -607.06,
+   "x": 208.28,
+   "y": -10.16,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2416,8 +2687,8 @@
    ],
    "net": "CUTOFF_CV",
    "kind": "net",
-   "x": 198.12,
-   "y": -604.52,
+   "x": 208.28,
+   "y": -7.62,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2431,8 +2702,8 @@
    ],
    "net": "AUDIO_IN",
    "kind": "net",
-   "x": 198.12,
-   "y": -601.98,
+   "x": 208.28,
+   "y": -5.08,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2442,407 +2713,179 @@
  ],
  "wires": [
   {
-   "net": "VCELL",
+   "net": "VREF_MID",
    "points": [
     [
-     347.98,
-     -345.44
+     7.62,
+     -48.26
     ],
     [
-     347.98,
-     -340.36
+     7.62,
+     -45.72
     ],
     [
-     347.98,
-     -332.74
+     7.62,
+     -40.64
+    ],
+    [
+     7.62,
+     -38.1
     ]
    ],
    "end1": [
     "pin",
-    "Q1",
-    "2"
+    "R2",
+    "1"
    ],
    "end2": [
     "pin",
     "R1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "MID",
-   "points": [
-    [
-     287.02,
-     -419.1
-    ],
-    [
-     269.24,
-     -419.1
-    ],
-    [
-     269.24,
-     -424.18
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2A",
-    "3"
-   ],
-   "end2": [
-    "pin",
-    "R4",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VB2",
-   "points": [
-    [
-     129.54,
-     -607.06
-    ],
-    [
-     124.46,
-     -607.06
-    ],
-    [
-     124.46,
-     -614.68
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q2",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "R12",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "EB",
-   "points": [
-    [
-     134.62,
-     -612.14
-    ],
-    [
-     134.62,
-     -617.22
-    ],
-    [
-     134.62,
-     -622.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q2",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R13",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "E3",
-   "points": [
-    [
-     160.02,
-     -622.3
-    ],
-    [
-     160.02,
-     -632.46
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q3",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R14",
     "2"
    ],
    "drawn": true
   },
   {
-   "net": "SN",
+   "net": "EXPO_E3",
    "points": [
     [
-     73.66,
-     -627.38
+     53.34,
+     -231.14
     ],
     [
-     63.5,
-     -627.38
-    ],
-    [
-     45.72,
-     -627.38
-    ],
-    [
-     45.72,
-     -624.84
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2B",
-    "6"
-   ],
-   "end2": [
-    "pin",
-    "R44",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "POT_T",
-   "points": [
-    [
-     17.78,
-     -627.38
-    ],
-    [
-     7.62,
-     -627.38
-    ],
-    [
-     7.62,
-     -622.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV1",
-    "3"
-   ],
-   "end2": [
-    "pin",
-    "R5",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "POT_B",
-   "points": [
-    [
-     27.94,
-     -627.38
-    ],
-    [
-     33.02,
-     -627.38
-    ],
-    [
-     33.02,
-     -632.46
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV1",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "R6",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "SUM",
-   "points": [
-    [
-     93.98,
-     -629.92
-    ],
-    [
-     96.52,
-     -629.92
-    ],
-    [
-     96.52,
-     -607.06
-    ],
-    [
-     109.22,
-     -607.06
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2B",
-    "7"
-   ],
-   "end2": [
-    "pin",
-    "R11",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "POT",
-   "points": [
-    [
-     50.8,
-     -619.76
-    ],
-    [
-     50.8,
-     -629.92
-    ],
-    [
-     30.48,
-     -629.92
-    ],
-    [
-     30.48,
-     -621.03
-    ],
-    [
-     22.86,
-     -621.03
-    ],
-    [
-     22.86,
-     -622.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R7",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "RV1",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "CUTOFF_CV",
-   "points": [
-    [
-     68.58,
-     -655.32
-    ],
-    [
-     48.26,
-     -655.32
-    ],
-    [
-     48.26,
-     -607.06
-    ],
-    [
-     50.8,
-     -607.06
+     53.34,
+     -241.3
     ]
    ],
    "end1": [
     "pin",
     "R9",
-    "1"
+    "2"
    ],
    "end2": [
+    "pin",
+    "Q2",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "EXPO_EB",
+   "points": [
+    [
+     38.1,
+     -254.0
+    ],
+    [
+     38.1,
+     -246.38
+    ],
+    [
+     38.1,
+     -243.84
+    ]
+   ],
+   "end1": [
     "pin",
     "R8",
     "1"
    ],
-   "drawn": true
-  },
-  {
-   "net": "P1",
-   "points": [
-    [
-     71.12,
-     -91.44
-    ],
-    [
-     68.58,
-     -91.44
-    ],
-    [
-     63.5,
-     -91.44
-    ],
-    [
-     63.5,
-     -93.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3A",
-    "14"
-   ],
    "end2": [
     "pin",
-    "R17",
-    "1"
+    "Q1",
+    "2"
    ],
    "drawn": true
   },
   {
-   "net": "N1",
+   "net": "EXPO_VB2",
    "points": [
     [
-     71.12,
-     -81.28
-    ],
-    [
-     66.04,
-     -81.28
-    ],
-    [
-     48.26,
-     -81.28
-    ],
-    [
-     48.26,
-     -93.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3A",
-    "13"
-   ],
-   "end2": [
-    "pin",
-    "R16",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "INC",
-   "points": [
-    [
-     27.94,
-     -81.28
+     7.62,
+     -238.76
     ],
     [
      25.4,
-     -81.28
+     -238.76
+    ],
+    [
+     33.02,
+     -238.76
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R6",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "Q1",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "EXPO_SN",
+   "points": [
+    [
+     38.1,
+     -177.8
+    ],
+    [
+     30.48,
+     -177.8
+    ],
+    [
+     20.32,
+     -177.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R5",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "R4",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_INC",
+   "points": [
+    [
+     10.16,
+     -307.34
+    ],
+    [
+     7.62,
+     -307.34
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R10",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "C6",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_NC1",
+   "points": [
+    [
+     15.24,
+     -421.64
+    ],
+    [
+     15.24,
+     -411.226
     ]
    ],
    "end1": [
@@ -2852,116 +2895,184 @@
    ],
    "end2": [
     "pin",
-    "C7",
+    "U3C",
+    "9"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_O2",
+   "points": [
+    [
+     215.9,
+     -304.8
+    ],
+    [
+     208.28,
+     -304.8
+    ],
+    [
+     208.28,
+     -316.23
+    ],
+    [
+     208.28,
+     -317.5
+    ],
+    [
+     210.82,
+     -317.5
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C5",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "U4B",
+    "6"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_O1",
+   "points": [
+    [
+     101.6,
+     -287.02
+    ],
+    [
+     93.98,
+     -287.02
+    ],
+    [
+     93.98,
+     -308.61
+    ],
+    [
+     93.98,
+     -309.88
+    ],
+    [
+     96.52,
+     -309.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C4",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "U4A",
     "2"
    ],
    "drawn": true
   },
   {
-   "net": "P2",
+   "net": "SVF_P1",
    "points": [
     [
-     213.36,
-     -99.06
+     22.86,
+     -350.52
     ],
     [
-     208.28,
-     -99.06
+     25.4,
+     -350.52
     ],
     [
-     208.28,
-     -101.6
+     58.42,
+     -350.52
+    ],
+    [
+     58.42,
+     -317.5
+    ],
+    [
+     58.42,
+     -313.69
+    ],
+    [
+     59.69,
+     -313.69
     ]
    ],
    "end1": [
     "pin",
-    "U3B",
-    "3"
+    "R13",
+    "1"
    ],
    "end2": [
     "pin",
-    "R23",
-    "1"
+    "U3A",
+    "14"
    ],
    "drawn": true
   },
   {
-   "net": "N2",
+   "net": "SVF_P2",
    "points": [
     [
-     213.36,
-     -88.9
+     165.1,
+     -322.58
     ],
     [
-     198.12,
-     -88.9
+     165.1,
+     -321.31
     ],
     [
-     198.12,
-     -101.6
+     171.45,
+     -321.31
     ]
    ],
    "end1": [
+    "pin",
+    "R18",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "U3B",
+    "3"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_N2",
+   "points": [
+    [
+     142.24,
+     -312.42
+    ],
+    [
+     152.4,
+     -312.42
+    ],
+    [
+     170.18,
+     -312.42
+    ],
+    [
+     170.18,
+     -313.69
+    ],
+    [
+     171.45,
+     -313.69
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R16",
+    "2"
+   ],
+   "end2": [
     "pin",
     "U3B",
     "4"
-   ],
-   "end2": [
-    "pin",
-    "R22",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "RES_B",
-   "points": [
-    [
-     20.32,
-     -276.86
-    ],
-    [
-     7.62,
-     -276.86
-    ],
-    [
-     7.62,
-     -281.94
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV2",
-    "3"
-   ],
-   "end2": [
-    "pin",
-    "R26",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "RES_W",
-   "points": [
-    [
-     25.4,
-     -271.78
-    ],
-    [
-     25.4,
-     -261.62
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV2",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R18",
-    "2"
    ],
    "drawn": true
   },
@@ -2969,413 +3080,53 @@
    "net": "BP",
    "points": [
     [
-     137.16,
-     -88.9
-    ],
-    [
-     142.24,
-     -88.9
-    ],
-    [
-     142.24,
-     -101.6
-    ],
-    [
-     144.78,
-     -101.6
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4A",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "R29",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP",
-   "points": [
-    [
-     279.4,
-     -96.52
-    ],
-    [
-     284.48,
-     -96.52
-    ],
-    [
-     284.48,
-     -109.22
-    ],
-    [
-     287.02,
-     -109.22
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4B",
-    "7"
-   ],
-   "end2": [
-    "pin",
-    "R28",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "NC1",
-   "points": [
-    [
-     68.58,
-     -165.1
-    ],
-    [
-     68.58,
-     -175.26
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3C",
-    "9"
-   ],
-   "end2": [
-    "pin",
-    "R20",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "NC2",
-   "points": [
-    [
-     99.06,
-     -165.1
-    ],
-    [
-     99.06,
-     -175.26
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3D",
-    "8"
-   ],
-   "end2": [
-    "pin",
-    "R24",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "O1",
-   "points": [
-    [
      116.84,
-     -86.36
+     -312.42
     ],
     [
-     114.3,
-     -86.36
+     119.38,
+     -312.42
     ],
     [
-     114.3,
-     -48.26
-    ],
-    [
-     116.84,
-     -48.26
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4A",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "C5",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "X1",
-   "points": [
-    [
-     127.0,
-     -48.26
+     124.46,
+     -312.42
     ],
     [
      132.08,
-     -48.26
+     -312.42
     ]
    ],
    "end1": [
     "pin",
-    "C5",
-    "2"
+    "U4A",
+    "1"
    ],
    "end2": [
     "pin",
-    "R45",
+    "R16",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "W",
+   "net": "VCA_INP",
    "points": [
     [
-     81.28,
-     -20.32
+     38.1,
+     -474.98
     ],
     [
-     83.82,
-     -20.32
+     33.02,
+     -474.98
     ],
     [
-     96.52,
-     -20.32
-    ],
-    [
-     109.22,
-     -20.32
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R27",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "R25",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "O2",
-   "points": [
-    [
-     259.08,
-     -93.98
-    ],
-    [
-     256.54,
-     -93.98
-    ],
-    [
-     256.54,
-     -7.62
-    ],
-    [
-     259.08,
-     -7.62
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4B",
-    "6"
-   ],
-   "end2": [
-    "pin",
-    "C6",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "X2",
-   "points": [
-    [
-     269.24,
-     -7.62
-    ],
-    [
-     274.32,
-     -7.62
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C6",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R46",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "INN",
-   "points": [
-    [
-     96.52,
-     -337.82
-    ],
-    [
-     91.44,
-     -337.82
-    ],
-    [
-     91.44,
-     -350.52
+     33.02,
+     -477.52
     ]
    ],
    "end1": [
     "pin",
     "U5B",
-    "4"
-   ],
-   "end2": [
-    "pin",
-    "R38",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "INP",
-   "points": [
-    [
-     96.52,
-     -347.98
-    ],
-    [
-     81.28,
-     -347.98
-    ],
-    [
-     68.58,
-     -347.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5B",
-    "3"
-   ],
-   "end2": [
-    "pin",
-    "R36",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VINC",
-   "points": [
-    [
-     58.42,
-     -347.98
-    ],
-    [
-     55.88,
-     -347.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R36",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "C11",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "DIRT",
-   "points": [
-    [
-     152.4,
-     -525.78
-    ],
-    [
-     149.86,
-     -525.78
-    ],
-    [
-     142.24,
-     -525.78
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV3",
-    "3"
-   ],
-   "end2": [
-    "pin",
-    "R37",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VE",
-   "points": [
-    [
-     116.84,
-     -469.9
-    ],
-    [
-     116.84,
-     -464.82
-    ],
-    [
-     116.84,
-     -459.74
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q4",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R35",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VR",
-   "points": [
-    [
-     86.36,
-     -477.52
-    ],
-    [
-     78.74,
-     -477.52
-    ],
-    [
-     78.74,
-     -495.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U6A",
     "3"
    ],
    "end2": [
@@ -3386,19 +3137,99 @@
    "drawn": true
   },
   {
-   "net": "VSUM",
+   "net": "VCA_INN",
    "points": [
     [
-     86.36,
-     -472.44
+     38.1,
+     -464.82
     ],
     [
-     83.82,
-     -472.44
+     20.32,
+     -464.82
     ],
     [
-     60.96,
-     -472.44
+     20.32,
+     -477.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U5B",
+    "4"
+   ],
+   "end2": [
+    "pin",
+    "R32",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_INC",
+   "points": [
+    [
+     5.08,
+     -474.98
+    ],
+    [
+     2.54,
+     -474.98
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R30",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "C11",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_E",
+   "points": [
+    [
+     66.04,
+     -561.34
+    ],
+    [
+     66.04,
+     -556.26
+    ],
+    [
+     66.04,
+     -551.18
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q3",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "R27",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_SUM",
+   "points": [
+    [
+     35.56,
+     -563.88
+    ],
+    [
+     33.02,
+     -563.88
+    ],
+    [
+     30.48,
+     -563.88
     ]
    ],
    "end1": [
@@ -3408,165 +3239,89 @@
    ],
    "end2": [
     "pin",
-    "R33",
+    "R26",
     "2"
    ],
    "drawn": true
   },
   {
-   "net": "VCA_CV",
+   "net": "VCA_VR",
    "points": [
     [
-     50.8,
-     -472.44
+     35.56,
+     -568.96
     ],
     [
-     48.26,
-     -472.44
+     5.08,
+     -568.96
     ],
     [
-     48.26,
-     -495.3
+     5.08,
+     -574.04
     ]
    ],
    "end1": [
     "pin",
-    "R33",
-    "1"
+    "U6A",
+    "3"
    ],
    "end2": [
     "pin",
-    "R34",
+    "R24",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "VCA_DC",
+   "net": "VCA_BIN",
    "points": [
     [
-     147.32,
-     -373.38
+     68.58,
+     -604.52
     ],
     [
-     149.86,
-     -373.38
+     63.5,
+     -604.52
     ],
     [
-     152.4,
-     -373.38
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U6B",
-    "7"
-   ],
-   "end2": [
-    "pin",
-    "C13",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCA_OUT",
-   "points": [
-    [
-     162.56,
-     -373.38
-    ],
-    [
-     165.1,
-     -373.38
-    ],
-    [
-     165.1,
-     -391.16
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C13",
-    "2"
-   ],
-   "end2": [
-    "pin",
-    "R43",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "NC3",
-   "points": [
-    [
-     195.58,
-     -538.48
-    ],
-    [
-     195.58,
-     -548.64
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5C",
-    "9"
-   ],
-   "end2": [
-    "pin",
-    "R40",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "NC4",
-   "points": [
-    [
-     226.06,
-     -538.48
-    ],
-    [
-     226.06,
-     -548.64
+     63.5,
+     -617.22
     ]
    ],
    "end1": [
     "pin",
     "U5D",
-    "8"
+    "7"
    ],
    "end2": [
     "pin",
-    "R41",
+    "R33",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "IOUT",
+   "net": "VCA_IOUT",
    "points": [
     [
-     116.84,
-     -342.9
+     58.42,
+     -469.9
     ],
     [
-     124.46,
-     -342.9
+     60.96,
+     -469.9
     ],
     [
-     124.46,
-     -358.14
+     66.04,
+     -469.9
     ],
     [
-     124.46,
-     -370.84
+     66.04,
+     -482.6
     ],
     [
-     127.0,
-     -370.84
+     68.58,
+     -482.6
     ]
    ],
    "end1": [
@@ -3582,15 +3337,15 @@
    "drawn": true
   },
   {
-   "net": "QB",
+   "net": "VCA_QB",
    "points": [
     [
-     106.68,
-     -474.98
+     55.88,
+     -566.42
     ],
     [
-     111.76,
-     -474.98
+     60.96,
+     -566.42
     ]
    ],
    "end1": [
@@ -3600,450 +3355,596 @@
    ],
    "end2": [
     "pin",
-    "Q4",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "NULL",
-   "points": [
-    [
-     33.02,
-     -337.82
-    ],
-    [
-     10.16,
-     -337.82
-    ],
-    [
-     10.16,
-     -340.36
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R39",
-    "1"
-   ],
-   "end2": [
-    "pin",
-    "RV4",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCELL",
-   "points": [
-    [
-     347.98,
-     -340.36
-    ],
-    [
-     365.76,
-     -340.36
-    ],
-    [
-     365.76,
-     -337.82
-    ]
-   ],
-   "end1": [
-    "wire",
-    0,
-    2
-   ],
-   "end2": [
-    "pin",
-    "R2",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "MID",
-   "points": [
-    [
-     269.24,
-     -419.1
-    ],
-    [
-     269.24,
-     -411.48
-    ]
-   ],
-   "end1": [
-    "wire",
-    1,
-    2
-   ],
-   "end2": [
-    "pin",
-    "R3",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "MID",
-   "points": [
-    [
-     269.24,
-     -419.1
-    ],
-    [
-     256.54,
-     -419.1
-    ],
-    [
-     256.54,
-     -424.18
-    ]
-   ],
-   "end1": [
-    "wire",
-    1,
-    2
-   ],
-   "end2": [
-    "pin",
-    "C3",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VB2",
-   "points": [
-    [
-     124.46,
-     -607.06
-    ],
-    [
-     119.38,
-     -607.06
-    ]
-   ],
-   "end1": [
-    "wire",
-    2,
-    2
-   ],
-   "end2": [
-    "pin",
-    "R11",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "EB",
-   "points": [
-    [
-     134.62,
-     -617.22
-    ],
-    [
-     154.94,
-     -617.22
-    ]
-   ],
-   "end1": [
-    "wire",
-    3,
-    2
-   ],
-   "end2": [
-    "pin",
     "Q3",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "SUM",
-   "points": [
-    [
-     88.9,
-     -607.06
-    ],
-    [
-     96.52,
-     -607.06
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R10",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    8,
-    3
-   ],
-   "drawn": true
-  },
-  {
-   "net": "SN",
+   "net": "SVF_NC2",
    "points": [
     [
      60.96,
-     -607.06
+     -421.64
     ],
     [
-     63.5,
-     -607.06
-    ],
-    [
-     63.5,
-     -619.76
-    ],
-    [
-     63.5,
-     -627.38
+     60.96,
+     -411.226
     ]
    ],
    "end1": [
-    "pin",
-    "R8",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    5,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "N1",
-   "points": [
-    [
-     48.26,
-     -81.28
-    ],
-    [
-     38.1,
-     -81.28
-    ]
-   ],
-   "end1": [
-    "wire",
-    12,
-    3
-   ],
-   "end2": [
-    "pin",
-    "R15",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "N2",
-   "points": [
-    [
-     198.12,
-     -88.9
-    ],
-    [
-     193.04,
-     -88.9
-    ]
-   ],
-   "end1": [
-    "wire",
-    15,
-    2
-   ],
-   "end2": [
-    "pin",
-    "R21",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "P1",
-   "points": [
-    [
-     68.58,
-     -91.44
-    ],
-    [
-     68.58,
-     -127.0
-    ],
-    [
-     71.12,
-     -127.0
-    ]
-   ],
-   "end1": [
-    "wire",
-    11,
-    2
-   ],
-   "end2": [
     "pin",
     "R19",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "U3D",
+    "8"
+   ]
+  },
+  {
+   "net": "CUTOFF_CV",
+   "points": [
+    [
+     10.16,
+     -203.2
+    ],
+    [
+     10.16,
+     -193.04
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R36",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "R3",
+    "1"
+   ]
+  },
+  {
+   "net": "POT_W",
+   "points": [
+    [
+     10.16,
+     -170.18
+    ],
+    [
+     10.16,
+     -177.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV1",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "R4",
+    "1"
+   ]
+  },
+  {
+   "net": "POT_T",
+   "points": [
+    [
+     27.94,
+     -154.94
+    ],
+    [
+     17.78,
+     -154.94
+    ],
+    [
+     17.78,
+     -165.1
+    ],
+    [
+     15.24,
+     -165.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R37",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "RV1",
+    "3"
+   ]
+  },
+  {
+   "net": "POT_B",
+   "points": [
+    [
+     -5.08,
+     -154.94
+    ],
+    [
+     2.54,
+     -154.94
+    ],
+    [
+     2.54,
+     -165.1
+    ],
+    [
+     5.08,
+     -165.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R38",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "RV1",
+    "1"
+   ]
+  },
+  {
+   "net": "SVF_X1",
+   "points": [
+    [
+     119.38,
+     -287.02
+    ],
+    [
+     111.76,
+     -287.02
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R39",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "C4",
+    "2"
+   ]
+  },
+  {
+   "net": "SVF_X2",
+   "points": [
+    [
+     231.14,
+     -294.64
+    ],
+    [
+     228.6,
+     -294.64
+    ],
+    [
+     228.6,
+     -304.8
+    ],
+    [
+     226.06,
+     -304.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R40",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "C5",
+    "2"
+   ]
+  },
+  {
+   "net": "SVF_RESB",
+   "points": [
+    [
+     -40.64,
+     -358.14
+    ],
+    [
+     -22.86,
+     -358.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R41",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "RV2",
+    "3"
+   ]
+  },
+  {
+   "net": "VCA_CV",
+   "points": [
+    [
+     20.32,
+     -558.8
+    ],
+    [
+     20.32,
+     -563.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R45",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "R26",
+    "1"
+   ]
+  },
+  {
+   "net": "VCA_NULL",
+   "points": [
+    [
+     -33.02,
+     -464.82
+    ],
+    [
+     -35.56,
+     -464.82
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R46",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "RV4",
+    "2"
+   ]
+  },
+  {
+   "net": "VCA_DC",
+   "points": [
+    [
+     68.58,
+     -459.74
+    ],
+    [
+     83.82,
+     -459.74
+    ],
+    [
+     83.82,
+     -469.9
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C14",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "R34",
+    "2"
+   ]
+  },
+  {
+   "net": "VCELL",
+   "points": [
+    [
+     152.4,
+     -25.4
+    ],
+    [
+     152.4,
+     -20.32
+    ],
+    [
+     152.4,
+     -12.7
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q4",
+    "2"
+   ],
+   "end2": [
+    "pin",
+    "R48",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "LP",
+   "net": "SVF_W",
    "points": [
     [
-     81.28,
-     -127.0
+     170.18,
+     -358.14
     ],
     [
-     317.5,
-     -127.0
+     177.8,
+     -358.14
     ],
     [
-     317.5,
-     -96.52
-    ],
-    [
-     287.02,
-     -96.52
-    ],
-    [
-     284.48,
-     -96.52
+     177.8,
+     -363.22
     ]
    ],
    "end1": [
     "pin",
-    "R19",
+    "R20",
     "2"
-   ],
-   "end2": [
-    "wire",
-    19,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "N1",
-   "points": [
-    [
-     66.04,
-     -81.28
-    ],
-    [
-     66.04,
-     -20.32
-    ],
-    [
-     71.12,
-     -20.32
-    ]
-   ],
-   "end1": [
-    "wire",
-    12,
-    2
-   ],
-   "end2": [
-    "pin",
-    "R27",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "W",
-   "points": [
-    [
-     83.82,
-     -20.32
-    ],
-    [
-     83.82,
-     -22.86
-    ]
-   ],
-   "end1": [
-    "wire",
-    24,
-    2
    ],
    "end2": [
     "pin",
     "D1",
     "2"
-   ],
-   "drawn": true
+   ]
   },
   {
-   "net": "W",
+   "net": "BP",
    "points": [
     [
-     96.52,
-     -20.32
+     160.02,
+     -358.14
     ],
     [
-     96.52,
-     -22.86
+     132.08,
+     -358.14
+    ],
+    [
+     132.08,
+     -312.42
     ]
    ],
    "end1": [
-    "wire",
-    24,
-    3
+    "pin",
+    "R20",
+    "1"
    ],
    "end2": [
     "pin",
-    "D2",
+    "R16",
     "1"
+   ]
+  },
+  {
+   "net": "VCA_OUT",
+   "points": [
+    [
+     109.22,
+     -487.68
+    ],
+    [
+     109.22,
+     -485.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R50",
+    "1"
+   ],
+   "end2": [
+    "pin",
+    "C15",
+    "2"
+   ]
+  },
+  {
+   "net": "VREF_MID",
+   "points": [
+    [
+     27.94,
+     -40.64
+    ],
+    [
+     20.32,
+     -40.64
+    ],
+    [
+     7.62,
+     -40.64
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1A",
+    "3"
+   ],
+   "end2": [
+    "wire",
+    0,
+    3
    ],
    "drawn": true
   },
   {
-   "net": "INN",
+   "net": "EXPO_EB",
    "points": [
     [
-     91.44,
-     -337.82
+     48.26,
+     -246.38
     ],
     [
-     43.18,
-     -337.82
+     38.1,
+     -246.38
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q2",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    2,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "EXPO_SN",
+   "points": [
+    [
+     30.48,
+     -177.8
+    ],
+    [
+     30.48,
+     -193.04
+    ],
+    [
+     30.48,
+     -198.12
+    ],
+    [
+     30.48,
+     -200.66
+    ],
+    [
+     33.02,
+     -200.66
     ]
    ],
    "end1": [
     "wire",
-    27,
+    4,
     2
    ],
    "end2": [
     "pin",
-    "R39",
-    "2"
+    "U1B",
+    "6"
    ],
    "drawn": true
   },
   {
-   "net": "VR",
+   "net": "EXPO_VB2",
    "points": [
     [
-     78.74,
-     -477.52
+     25.4,
+     -243.84
     ],
     [
-     78.74,
-     -469.9
+     25.4,
+     -238.76
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R7",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    3,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_P1",
+   "points": [
+    [
+     50.8,
+     -317.5
+    ],
+    [
+     58.42,
+     -317.5
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R12",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    9,
+    4
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_N2",
+   "points": [
+    [
+     152.4,
+     -322.58
+    ],
+    [
+     152.4,
+     -312.42
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R17",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    11,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_P1",
+   "points": [
+    [
+     25.4,
+     -368.3
+    ],
+    [
+     25.4,
+     -350.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R14",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    9,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_INP",
+   "points": [
+    [
+     33.02,
+     -474.98
+    ],
+    [
+     15.24,
+     -474.98
     ]
    ],
    "end1": [
     "wire",
-    32,
+    13,
     2
    ],
    "end2": [
@@ -4054,47 +3955,274 @@
    "drawn": true
   },
   {
-   "net": "VR",
+   "net": "VCA_VR",
    "points": [
     [
-     78.74,
-     -477.52
+     5.08,
+     -568.96
     ],
     [
-     66.04,
-     -477.52
-    ],
-    [
-     66.04,
-     -495.3
+     5.08,
+     -561.34
     ]
    ],
    "end1": [
     "wire",
-    32,
+    18,
     2
    ],
    "end2": [
     "pin",
-    "C10",
+    "R23",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_VR",
+   "points": [
+    [
+     5.08,
+     -568.96
+    ],
+    [
+     -7.62,
+     -568.96
+    ],
+    [
+     -7.62,
+     -574.04
+    ]
+   ],
+   "end1": [
+    "wire",
+    18,
+    2
+   ],
+   "end2": [
+    "pin",
+    "C9",
     "1"
    ],
    "drawn": true
   },
   {
-   "net": "VSUM",
+   "net": "VCA_SUM",
    "points": [
     [
-     83.82,
-     -472.44
+     33.02,
+     -563.88
     ],
     [
-     83.82,
-     -434.34
+     33.02,
+     -525.78
     ],
     [
-     86.36,
-     -434.34
+     35.56,
+     -525.78
+    ]
+   ],
+   "end1": [
+    "wire",
+    17,
+    2
+   ],
+   "end2": [
+    "pin",
+    "R25",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_E",
+   "points": [
+    [
+     45.72,
+     -525.78
+    ],
+    [
+     78.74,
+     -525.78
+    ],
+    [
+     78.74,
+     -556.26
+    ],
+    [
+     66.04,
+     -556.26
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R25",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    16,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_IOUT",
+   "points": [
+    [
+     73.66,
+     -469.9
+    ],
+    [
+     66.04,
+     -469.9
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R34",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    20,
+    3
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_O2",
+   "points": [
+    [
+     194.31,
+     -317.5
+    ],
+    [
+     208.28,
+     -317.5
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3B",
+    "5"
+   ],
+   "end2": [
+    "wire",
+    7,
+    4
+   ]
+  },
+  {
+   "net": "SVF_O1",
+   "points": [
+    [
+     82.55,
+     -309.88
+    ],
+    [
+     93.98,
+     -309.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3A",
+    "12"
+   ],
+   "end2": [
+    "wire",
+    8,
+    4
+   ]
+  },
+  {
+   "net": "BP",
+   "points": [
+    [
+     119.38,
+     -297.18
+    ],
+    [
+     119.38,
+     -312.42
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R39",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    12,
+    2
+   ]
+  },
+  {
+   "net": "VCA_IOUT",
+   "points": [
+    [
+     60.96,
+     -459.74
+    ],
+    [
+     60.96,
+     -469.9
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C14",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    20,
+    2
+   ]
+  },
+  {
+   "net": "VCA_INN",
+   "points": [
+    [
+     -33.02,
+     -454.66
+    ],
+    [
+     20.32,
+     -454.66
+    ],
+    [
+     20.32,
+     -464.82
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R46",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    14,
+    2
+   ]
+  },
+  {
+   "net": "VCELL",
+   "points": [
+    [
+     152.4,
+     -20.32
+    ],
+    [
+     170.18,
+     -20.32
+    ],
+    [
+     170.18,
+     -17.78
     ]
    ],
    "end1": [
@@ -4104,109 +4232,52 @@
    ],
    "end2": [
     "pin",
-    "R32",
-    "2"
+    "R49",
+    "1"
    ],
    "drawn": true
   },
   {
-   "net": "VE",
+   "net": "SVF_W",
    "points": [
     [
-     96.52,
-     -434.34
+     203.2,
+     -358.14
     ],
     [
-     129.54,
-     -434.34
+     187.96,
+     -358.14
     ],
     [
-     129.54,
-     -464.82
-    ],
+     177.8,
+     -358.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R22",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    34,
+    2
+   ]
+  },
+  {
+   "net": "BP",
+   "points": [
     [
      116.84,
-     -464.82
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R32",
-    "1"
-   ],
-   "end2": [
-    "wire",
-    31,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "DIRT",
-   "points": [
-    [
-     157.48,
-     -520.7
+     -317.5
     ],
     [
-     157.48,
-     -519.43
+     119.38,
+     -317.5
     ],
     [
-     149.86,
-     -519.43
-    ],
-    [
-     149.86,
-     -525.78
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV3",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    30,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "IOUT",
-   "points": [
-    [
-     132.08,
-     -342.9
-    ],
-    [
-     124.46,
-     -342.9
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C12",
-    "1"
-   ],
-   "end2": [
-    "wire",
-    39,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "IOUT",
-   "points": [
-    [
-     132.08,
-     -358.14
-    ],
-    [
-     124.46,
-     -358.14
+     119.38,
+     -312.42
     ]
    ],
    "end1": [
@@ -4216,77 +4287,438 @@
    ],
    "end2": [
     "wire",
-    39,
-    3
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCA_DC",
-   "points": [
-    [
-     139.7,
-     -342.9
-    ],
-    [
-     149.86,
-     -342.9
-    ],
-    [
-     149.86,
-     -358.14
-    ],
-    [
-     149.86,
-     -373.38
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C12",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    35,
+    12,
     2
-   ],
-   "drawn": true
+   ]
   },
   {
-   "net": "SN",
+   "net": "VREF_MID",
    "points": [
     [
-     78.74,
-     -607.06
+     20.32,
+     -48.26
     ],
     [
-     63.5,
-     -607.06
+     20.32,
+     -40.64
     ]
    ],
    "end1": [
     "pin",
-    "R10",
+    "C1",
     "1"
    ],
    "end2": [
     "wire",
-    48,
+    37,
     2
    ],
    "drawn": true
   },
   {
-   "net": "SN",
+   "net": "EXPO_SN",
    "points": [
     [
-     60.96,
-     -619.76
+     20.32,
+     -193.04
     ],
     [
-     63.5,
-     -619.76
+     30.48,
+     -193.04
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R3",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    39,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "EXPO_SN",
+   "points": [
+    [
+     33.02,
+     -198.12
+    ],
+    [
+     30.48,
+     -198.12
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R35",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    39,
+    3
+   ]
+  },
+  {
+   "net": "SVF_W",
+   "points": [
+    [
+     187.96,
+     -363.22
+    ],
+    [
+     187.96,
+     -358.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "D2",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    56,
+    2
+   ]
+  },
+  {
+   "net": "VREF",
+   "points": [
+    [
+     48.26,
+     -38.1
+    ],
+    [
+     50.8,
+     -38.1
+    ],
+    [
+     55.88,
+     -38.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1A",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "U1A",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     55.88,
+     -7.62
+    ],
+    [
+     55.88,
+     -5.08
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C2",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "C2",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     7.62,
+     -58.42
+    ],
+    [
+     7.62,
+     -60.96
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R2",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R2",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     20.32,
+     -58.42
+    ],
+    [
+     20.32,
+     -60.96
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C1",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C1",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     55.88,
+     -17.78
+    ],
+    [
+     55.88,
+     -20.32
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C2",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C2",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     7.62,
+     -27.94
+    ],
+    [
+     7.62,
+     -25.4
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R1",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R1",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     -10.16,
+     -101.6
+    ],
+    [
+     -10.16,
+     -91.44
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1C",
+    "8"
+   ],
+   "end2": [
+    "port",
+    "U1C",
+    "8"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     -10.16,
+     -116.84
+    ],
+    [
+     -10.16,
+     -119.38
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1C",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "U1C",
+    "4"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "EXPO_SUM",
+   "points": [
+    [
+     48.26,
+     -177.8
+    ],
+    [
+     55.88,
+     -177.8
+    ],
+    [
+     58.42,
+     -177.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R5",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R5",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "CUTOFF_CV",
+   "points": [
+    [
+     10.16,
+     -193.04
+    ],
+    [
+     2.54,
+     -193.04
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R3",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R3",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "POT_W",
+   "points": [
+    [
+     10.16,
+     -177.8
+    ],
+    [
+     2.54,
+     -177.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R4",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R4",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     38.1,
+     -233.68
+    ],
+    [
+     38.1,
+     -231.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q1",
+    "3"
+   ],
+   "end2": [
+    "port",
+    "Q1",
+    "3"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VREF",
+   "points": [
+    [
+     33.02,
+     -205.74
+    ],
+    [
+     27.94,
+     -205.74
+    ],
+    [
+     27.94,
+     -210.82
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1B",
+    "5"
+   ],
+   "end2": [
+    "port",
+    "U1B",
+    "5"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VREF",
+   "points": [
+    [
+     25.4,
+     -254.0
+    ],
+    [
+     25.4,
+     -256.54
     ]
    ],
    "end1": [
@@ -4295,296 +4727,8 @@
     "2"
    ],
    "end2": [
-    "wire",
-    48,
-    3
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP",
-   "points": [
-    [
-     284.48,
-     -7.62
-    ],
-    [
-     320.04,
-     -7.62
-    ],
-    [
-     320.04,
-     -96.52
-    ],
-    [
-     317.5,
-     -96.52
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R46",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    52,
-    3
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCA_DC",
-   "points": [
-    [
-     142.24,
-     -358.14
-    ],
-    [
-     149.86,
-     -358.14
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R42",
-    "2"
-   ],
-   "end2": [
-    "wire",
-    64,
-    3
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     345.44,
-     -406.4
-    ],
-    [
-     350.52,
-     -406.4
-    ],
-    [
-     350.52,
-     -416.56
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J1",
-    "2"
-   ],
-   "end2": [
     "port",
-    "J1",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BAT",
-   "points": [
-    [
-     345.44,
-     -401.32
-    ],
-    [
-     355.6,
-     -401.32
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J1",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "J1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     340.36,
-     -350.52
-    ],
-    [
-     335.28,
-     -350.52
-    ],
-    [
-     335.28,
-     -363.22
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q1",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "Q1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     365.76,
-     -327.66
-    ],
-    [
-     365.76,
-     -325.12
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R2",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R2",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     347.98,
-     -322.58
-    ],
-    [
-     347.98,
-     -320.04
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R1",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R1",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     259.08,
-     -322.58
-    ],
-    [
-     259.08,
-     -320.04
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C2",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C2",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     259.08,
-     -332.74
-    ],
-    [
-     259.08,
-     -335.28
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C2",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C2",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     256.54,
-     -360.68
-    ],
-    [
-     251.46,
-     -360.68
-    ],
-    [
-     251.46,
-     -358.14
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U1",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "U1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VREF",
-   "points": [
-    [
-     287.02,
-     -414.02
-    ],
-    [
-     281.94,
-     -414.02
-    ],
-    [
-     281.94,
-     -436.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2A",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "U2A",
+    "R7",
     "2"
    ],
    "drawn": true
@@ -4593,70 +4737,22 @@
    "net": "GND",
    "points": [
     [
-     269.24,
-     -434.34
+     38.1,
+     -264.16
     ],
     [
-     269.24,
-     -436.88
+     38.1,
+     -266.7
     ]
    ],
    "end1": [
     "pin",
-    "R4",
+    "R8",
     "2"
    ],
    "end2": [
     "port",
-    "R4",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     269.24,
-     -401.32
-    ],
-    [
-     269.24,
-     -398.78
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R3",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R3",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     256.54,
-     -434.34
-    ],
-    [
-     256.54,
-     -436.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C3",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C3",
+    "R8",
     "2"
    ],
    "drawn": true
@@ -4665,395 +4761,23 @@
    "net": "VREF",
    "points": [
     [
-     307.34,
-     -416.56
+     53.34,
+     -220.98
     ],
     [
-     312.42,
-     -416.56
-    ],
-    [
-     312.42,
-     -421.64
+     53.34,
+     -213.36
     ]
    ],
    "end1": [
     "pin",
-    "U2A",
+    "R9",
     "1"
    ],
    "end2": [
     "port",
-    "U2A",
+    "R9",
     "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     297.18,
-     -325.12
-    ],
-    [
-     297.18,
-     -322.58
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C1",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     297.18,
-     -335.28
-    ],
-    [
-     297.18,
-     -337.82
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C1",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C1",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     309.88,
-     -325.12
-    ],
-    [
-     309.88,
-     -322.58
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C4",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C4",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     309.88,
-     -335.28
-    ],
-    [
-     309.88,
-     -337.82
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C4",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C4",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BAT",
-   "points": [
-    [
-     347.98,
-     -355.6
-    ],
-    [
-     347.98,
-     -363.22
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q1",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "Q1",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     297.18,
-     -353.06
-    ],
-    [
-     297.18,
-     -350.52
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2C",
-    "8"
-   ],
-   "end2": [
-    "port",
-    "U2C",
-    "8"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     266.7,
-     -370.84
-    ],
-    [
-     266.7,
-     -373.38
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U1",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "U1",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     297.18,
-     -368.3
-    ],
-    [
-     297.18,
-     -370.84
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2C",
-    "4"
-   ],
-   "end2": [
-    "port",
-    "U2C",
-    "4"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     266.7,
-     -350.52
-    ],
-    [
-     266.7,
-     -347.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U1",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "U1",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VREF",
-   "points": [
-    [
-     124.46,
-     -624.84
-    ],
-    [
-     124.46,
-     -627.38
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R12",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R12",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VREF",
-   "points": [
-    [
-     73.66,
-     -632.46
-    ],
-    [
-     68.58,
-     -632.46
-    ],
-    [
-     68.58,
-     -637.54
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U2B",
-    "5"
-   ],
-   "end2": [
-    "port",
-    "U2B",
-    "5"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     45.72,
-     -614.68
-    ],
-    [
-     45.72,
-     -612.14
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R44",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R44",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     17.78,
-     -629.92
-    ],
-    [
-     12.7,
-     -629.92
-    ],
-    [
-     12.7,
-     -645.16
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV1",
-    "4"
-   ],
-   "end2": [
-    "port",
-    "RV1",
-    "4"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     7.62,
-     -612.14
-    ],
-    [
-     7.62,
-     -609.6
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R5",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R5",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     33.02,
-     -642.62
-    ],
-    [
-     33.02,
-     -645.16
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R6",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R6",
-    "2"
    ],
    "drawn": true
   },
@@ -5061,36 +4785,12 @@
    "net": "ABC",
    "points": [
     [
-     160.02,
-     -612.14
+     53.34,
+     -251.46
     ],
     [
-     160.02,
-     -604.52
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q3",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "Q3",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     134.62,
-     -601.98
-    ],
-    [
-     134.62,
-     -599.44
+     53.34,
+     -259.08
     ]
    ],
    "end1": [
@@ -5106,174 +4806,26 @@
    "drawn": true
   },
   {
-   "net": "GND",
+   "net": "EXPO_SUM",
    "points": [
     [
-     78.74,
-     -655.32
+     -2.54,
+     -238.76
     ],
     [
-     86.36,
-     -655.32
-    ],
-    [
-     86.36,
-     -660.4
+     -10.16,
+     -238.76
     ]
    ],
    "end1": [
     "pin",
-    "R9",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R9",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     134.62,
-     -632.46
-    ],
-    [
-     134.62,
-     -635.0
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R13",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R13",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VREF",
-   "points": [
-    [
-     160.02,
-     -642.62
-    ],
-    [
-     160.02,
-     -645.16
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R14",
+    "R6",
     "1"
    ],
    "end2": [
     "port",
-    "R14",
+    "R6",
     "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "CUTOFF_CV",
-   "points": [
-    [
-     43.18,
-     -655.32
-    ],
-    [
-     48.26,
-     -655.32
-    ]
-   ],
-   "end1": [
-    "port",
-    "R9",
-    "1"
-   ],
-   "end2": [
-    "wire",
-    10,
-    2
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     63.5,
-     -104.14
-    ],
-    [
-     63.5,
-     -106.68
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R17",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R17",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     48.26,
-     -104.14
-    ],
-    [
-     48.26,
-     -106.68
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R16",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R16",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "P1",
-   "points": [
-    [
-     63.5,
-     -91.44
-    ],
-    [
-     58.42,
-     -91.44
-    ]
-   ],
-   "end1": [
-    "wire",
-    11,
-    3
-   ],
-   "end2": [
-    "port",
-    "U3A",
-    "14"
    ],
    "drawn": true
   },
@@ -5281,12 +4833,64 @@
    "net": "AUDIO_IN",
    "points": [
     [
-     15.24,
-     -81.28
+     -2.54,
+     -307.34
     ],
     [
-     12.7,
-     -81.28
+     -10.16,
+     -307.34
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C6",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "C6",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "ABC",
+   "points": [
+    [
+     76.2,
+     -302.26
+    ],
+    [
+     76.2,
+     -292.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3A",
+    "16"
+   ],
+   "end2": [
+    "port",
+    "U3A",
+    "16"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     101.6,
+     -373.38
+    ],
+    [
+     101.6,
+     -372.11
+    ],
+    [
+     101.6,
+     -370.84
     ]
    ],
    "end1": [
@@ -5298,235 +4902,47 @@
     "port",
     "C7",
     "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "O1",
-   "points": [
-    [
-     91.44,
-     -86.36
-    ],
-    [
-     96.52,
-     -86.36
-    ],
-    [
-     96.52,
-     -91.44
-    ],
-    [
-     99.06,
-     -91.44
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3A",
-    "12"
-   ],
-   "end2": [
-    "port",
-    "U3A",
-    "12"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     208.28,
-     -111.76
-    ],
-    [
-     208.28,
-     -114.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R23",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R23",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     198.12,
-     -111.76
-    ],
-    [
-     198.12,
-     -114.3
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R22",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R22",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "O2",
-   "points": [
-    [
-     233.68,
-     -93.98
-    ],
-    [
-     238.76,
-     -93.98
-    ],
-    [
-     238.76,
-     -99.06
-    ],
-    [
-     241.3,
-     -99.06
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3B",
-    "5"
-   ],
-   "end2": [
-    "port",
-    "U3B",
-    "5"
    ],
    "drawn": true
   },
   {
    "net": "GND",
-   "points": [
-    [
-     20.32,
-     -279.4
-    ],
-    [
-     15.24,
-     -279.4
-    ],
-    [
-     15.24,
-     -294.64
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV2",
-    "4"
-   ],
-   "end2": [
-    "port",
-    "RV2",
-    "4"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     7.62,
-     -292.1
-    ],
-    [
-     7.62,
-     -294.64
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R26",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R26",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BP",
-   "points": [
-    [
-     30.48,
-     -276.86
-    ],
-    [
-     35.56,
-     -276.86
-    ]
-   ],
-   "end1": [
-    "pin",
-    "RV2",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "RV2",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "P1",
-   "points": [
-    [
-     25.4,
-     -251.46
-    ],
-    [
-     25.4,
-     -246.38
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R18",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R18",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
    "points": [
     [
      116.84,
-     -91.44
+     -383.54
     ],
     [
-     111.76,
-     -91.44
+     116.84,
+     -386.08
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C8",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C8",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     96.52,
+     -314.96
     ],
     [
-     111.76,
-     -96.52
+     91.44,
+     -314.96
+    ],
+    [
+     91.44,
+     -320.04
     ]
    ],
    "end1": [
@@ -5542,223 +4958,19 @@
    "drawn": true
   },
   {
-   "net": "BP_OUT",
-   "points": [
-    [
-     154.94,
-     -101.6
-    ],
-    [
-     160.02,
-     -101.6
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R29",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R29",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BP",
-   "points": [
-    [
-     142.24,
-     -88.9
-    ],
-    [
-     157.48,
-     -88.9
-    ],
-    [
-     157.48,
-     -83.82
-    ],
-    [
-     160.02,
-     -83.82
-    ]
-   ],
-   "end1": [
-    "wire",
-    18,
-    2
-   ],
-   "end2": [
-    "port",
-    "U4A",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
    "net": "VRS",
    "points": [
     [
-     124.46,
-     -60.96
+     5.08,
+     -401.32
     ],
     [
-     124.46,
-     -55.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C16",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C16",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     134.62,
-     -60.96
+     0.0,
+     -401.32
     ],
     [
-     134.62,
-     -55.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C16",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C16",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     144.78,
-     -60.96
-    ],
-    [
-     144.78,
-     -55.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R47",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R47",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VREF",
-   "points": [
-    [
-     154.94,
-     -60.96
-    ],
-    [
-     154.94,
-     -55.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R47",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R47",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     259.08,
-     -99.06
-    ],
-    [
-     254.0,
-     -99.06
-    ],
-    [
-     254.0,
-     -104.14
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4B",
-    "5"
-   ],
-   "end2": [
-    "port",
-    "U4B",
-    "5"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP_OUT",
-   "points": [
-    [
-     297.18,
-     -109.22
-    ],
-    [
-     302.26,
-     -109.22
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R28",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R28",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     58.42,
-     -154.94
-    ],
-    [
-     53.34,
-     -154.94
-    ],
-    [
-     53.34,
-     -160.02
+     0.0,
+     -406.4
     ]
    ],
    "end1": [
@@ -5777,363 +4989,27 @@
    "net": "VRS",
    "points": [
     [
-     88.9,
-     -154.94
+     210.82,
+     -322.58
     ],
     [
-     83.82,
-     -154.94
+     205.74,
+     -322.58
     ],
     [
-     83.82,
-     -160.02
+     205.74,
+     -327.66
     ]
    ],
    "end1": [
     "pin",
-    "U3D",
-    "7"
+    "U4B",
+    "5"
    ],
    "end2": [
     "port",
-    "U3D",
-    "7"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     2.54,
-     -157.48
-    ],
-    [
-     2.54,
-     -154.94
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C8",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C8",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     2.54,
-     -167.64
-    ],
-    [
-     2.54,
-     -170.18
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C8",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C8",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     15.24,
-     -157.48
-    ],
-    [
-     15.24,
-     -154.94
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C9",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C9",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     15.24,
-     -167.64
-    ],
-    [
-     15.24,
-     -170.18
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C9",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C9",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     83.82,
-     -33.02
-    ],
-    [
-     83.82,
-     -35.56
-    ]
-   ],
-   "end1": [
-    "pin",
-    "D1",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "D1",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     96.52,
-     -33.02
-    ],
-    [
-     96.52,
-     -35.56
-    ]
-   ],
-   "end1": [
-    "pin",
-    "D2",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "D2",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "ABC",
-   "points": [
-    [
-     86.36,
-     -78.74
-    ],
-    [
-     86.36,
-     -71.12
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3A",
-    "16"
-   ],
-   "end2": [
-    "port",
-    "U3A",
-    "16"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "ABC",
-   "points": [
-    [
-     228.6,
-     -86.36
-    ],
-    [
-     228.6,
-     -78.74
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3B",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "U3B",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     2.54,
-     -185.42
-    ],
-    [
-     2.54,
-     -182.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3E",
-    "11"
-   ],
-   "end2": [
-    "port",
-    "U3E",
-    "11"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     38.1,
-     -154.94
-    ],
-    [
-     38.1,
-     -152.4
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4C",
-    "8"
-   ],
-   "end2": [
-    "port",
-    "U4C",
-    "8"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     2.54,
-     -200.66
-    ],
-    [
-     2.54,
-     -203.2
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3E",
-    "6"
-   ],
-   "end2": [
-    "port",
-    "U3E",
-    "6"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     38.1,
-     -170.18
-    ],
-    [
-     38.1,
-     -172.72
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U4C",
-    "4"
-   ],
-   "end2": [
-    "port",
-    "U4C",
-    "4"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     68.58,
-     -185.42
-    ],
-    [
-     68.58,
-     -187.96
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R20",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R20",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     99.06,
-     -185.42
-    ],
-    [
-     99.06,
-     -187.96
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R24",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R24",
-    "2"
+    "U4B",
+    "5"
    ],
    "drawn": true
   },
@@ -6142,30 +5018,22 @@
    "points": [
     [
      40.64,
-     -523.24
+     -327.66
     ],
     [
-     35.56,
-     -523.24
-    ],
-    [
-     35.56,
-     -533.4
-    ],
-    [
-     35.56,
-     -541.02
+     40.64,
+     -330.2
     ]
    ],
    "end1": [
     "pin",
-    "U5A",
-    "13"
+    "R11",
+    "2"
    ],
    "end2": [
     "port",
-    "U5A",
-    "14"
+    "R11",
+    "2"
    ],
    "drawn": true
   },
@@ -6173,51 +5041,147 @@
    "net": "VRS",
    "points": [
     [
-     91.44,
-     -360.68
+     50.8,
+     -327.66
     ],
     [
-     91.44,
-     -363.22
+     50.8,
+     -330.2
     ]
    ],
    "end1": [
     "pin",
-    "R38",
+    "R12",
     "2"
    ],
    "end2": [
     "port",
-    "R38",
+    "R12",
     "2"
    ],
    "drawn": true
   },
   {
-   "net": "INP",
+   "net": "VRS",
    "points": [
     [
-     81.28,
-     -347.98
+     152.4,
+     -332.74
     ],
     [
-     81.28,
-     -353.06
-    ],
-    [
-     78.74,
-     -353.06
+     152.4,
+     -335.28
     ]
    ],
    "end1": [
-    "wire",
-    28,
-    2
+    "pin",
+    "R17",
+    "2"
    ],
    "end2": [
     "port",
-    "U5B",
-    "3"
+    "R17",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     165.1,
+     -332.74
+    ],
+    [
+     165.1,
+     -335.28
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R18",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R18",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     177.8,
+     -373.38
+    ],
+    [
+     177.8,
+     -375.92
+    ]
+   ],
+   "end1": [
+    "pin",
+    "D1",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "D1",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     187.96,
+     -373.38
+    ],
+    [
+     187.96,
+     -375.92
+    ]
+   ],
+   "end1": [
+    "pin",
+    "D2",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "D2",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     50.8,
+     -401.32
+    ],
+    [
+     45.72,
+     -401.32
+    ],
+    [
+     45.72,
+     -406.4
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3D",
+    "7"
+   ],
+   "end2": [
+    "port",
+    "U3D",
+    "7"
    ],
    "drawn": true
   },
@@ -6225,50 +5189,94 @@
    "net": "GND",
    "points": [
     [
-     152.4,
-     -528.32
+     101.6,
+     -383.54
     ],
     [
-     147.32,
-     -528.32
-    ],
-    [
-     147.32,
-     -535.94
+     101.6,
+     -386.08
     ]
    ],
    "end1": [
     "pin",
-    "RV3",
-    "4"
+    "C7",
+    "2"
    ],
    "end2": [
     "port",
-    "RV3",
-    "4"
+    "C7",
+    "2"
    ],
    "drawn": true
   },
   {
-   "net": "INP",
+   "net": "VCC",
    "points": [
     [
-     132.08,
-     -525.78
+     91.44,
+     -393.7
     ],
     [
-     127.0,
-     -525.78
+     91.44,
+     -391.16
     ]
    ],
    "end1": [
     "pin",
-    "R37",
+    "U3E",
+    "11"
+   ],
+   "end2": [
+    "port",
+    "U3E",
+    "11"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     91.44,
+     -408.94
+    ],
+    [
+     91.44,
+     -411.48
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3E",
+    "6"
+   ],
+   "end2": [
+    "port",
+    "U3E",
+    "6"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "ABC",
+   "points": [
+    [
+     187.96,
+     -309.88
+    ],
+    [
+     187.96,
+     -299.72
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3B",
     "1"
    ],
    "end2": [
     "port",
-    "R37",
+    "U3B",
     "1"
    ],
    "drawn": true
@@ -6277,27 +5285,247 @@
    "net": "VRS",
    "points": [
     [
-     162.56,
-     -525.78
+     15.24,
+     -431.8
     ],
     [
-     167.64,
-     -525.78
-    ],
-    [
-     167.64,
-     -535.94
+     15.24,
+     -434.34
     ]
    ],
    "end1": [
     "pin",
-    "RV3",
+    "R15",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R15",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     60.96,
+     -431.8
+    ],
+    [
+     60.96,
+     -434.34
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R19",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R19",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     129.54,
+     -398.78
+    ],
+    [
+     129.54,
+     -388.62
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U4C",
+    "8"
+   ],
+   "end2": [
+    "port",
+    "U4C",
+    "8"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     129.54,
+     -414.02
+    ],
+    [
+     129.54,
+     -416.56
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U4C",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "U4C",
+    "4"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "RES_W",
+   "points": [
+    [
+     12.7,
+     -350.52
+    ],
+    [
+     7.62,
+     -350.52
+    ],
+    [
+     6.35,
+     -350.52
+    ],
+    [
+     5.08,
+     -350.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R13",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R13",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_N1",
+   "points": [
+    [
+     213.36,
+     -358.14
+    ],
+    [
+     220.98,
+     -358.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R22",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R22",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "LP",
+   "points": [
+    [
+     15.24,
+     -368.3
+    ],
+    [
+     7.62,
+     -368.3
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R14",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R14",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     20.32,
+     -487.68
+    ],
+    [
+     20.32,
+     -490.22
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R32",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R32",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "LP",
+   "points": [
+    [
+     -7.62,
+     -474.98
+    ],
+    [
+     -10.16,
+     -474.98
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C11",
     "1"
    ],
    "end2": [
     "port",
-    "RV3",
+    "C11",
     "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     5.08,
+     -584.2
+    ],
+    [
+     5.08,
+     -586.74
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R24",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R24",
+    "2"
    ],
    "drawn": true
   },
@@ -6306,25 +5534,21 @@
    "points": [
     [
      5.08,
-     -345.44
+     -551.18
     ],
     [
-     0.0,
-     -345.44
-    ],
-    [
-     0.0,
-     -342.9
+     5.08,
+     -548.64
     ]
    ],
    "end1": [
     "pin",
-    "RV4",
+    "R23",
     "1"
    ],
    "end2": [
     "port",
-    "RV4",
+    "R23",
     "1"
    ],
    "drawn": true
@@ -6333,122 +5557,22 @@
    "net": "GND",
    "points": [
     [
-     15.24,
-     -345.44
+     -7.62,
+     -584.2
     ],
     [
-     20.32,
-     -345.44
-    ],
-    [
-     20.32,
-     -353.06
+     -7.62,
+     -586.74
     ]
    ],
    "end1": [
     "pin",
-    "RV4",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "RV4",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     78.74,
-     -505.46
-    ],
-    [
-     78.74,
-     -508.0
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R31",
+    "C9",
     "2"
    ],
    "end2": [
     "port",
-    "R31",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "REF",
-   "points": [
-    [
-     78.74,
-     -459.74
-    ],
-    [
-     78.74,
-     -457.2
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R30",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R30",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     66.04,
-     -505.46
-    ],
-    [
-     66.04,
-     -508.0
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C10",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C10",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     48.26,
-     -505.46
-    ],
-    [
-     48.26,
-     -508.0
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R34",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "R34",
+    "C9",
     "2"
    ],
    "drawn": true
@@ -6457,22 +5581,22 @@
    "net": "VCA_CV",
    "points": [
     [
-     48.26,
-     -472.44
+     20.32,
+     -563.88
     ],
     [
-     45.72,
-     -472.44
+     17.78,
+     -563.88
     ]
    ],
    "end1": [
-    "wire",
-    34,
-    2
+    "pin",
+    "R26",
+    "1"
    ],
    "end2": [
     "port",
-    "R33",
+    "R26",
     "1"
    ],
    "drawn": true
@@ -6481,16 +5605,16 @@
    "net": "VRS",
    "points": [
     [
-     127.0,
-     -375.92
+     68.58,
+     -487.68
     ],
     [
-     121.92,
-     -375.92
+     63.5,
+     -487.68
     ],
     [
-     121.92,
-     -381.0
+     63.5,
+     -492.76
     ]
    ],
    "end1": [
@@ -6509,42 +5633,94 @@
    "net": "GND",
    "points": [
     [
-     165.1,
-     -401.32
+     63.5,
+     -627.38
     ],
     [
-     165.1,
-     -403.86
+     63.5,
+     -629.92
     ]
    ],
    "end1": [
     "pin",
-    "R43",
+    "R33",
     "2"
    ],
    "end2": [
     "port",
-    "R43",
+    "R33",
     "2"
    ],
    "drawn": true
   },
   {
-   "net": "VCA_OUT",
+   "net": "GND",
    "points": [
     [
-     165.1,
-     -373.38
+     5.08,
+     -622.3
     ],
     [
-     177.8,
-     -373.38
+     5.08,
+     -624.84
     ]
    ],
    "end1": [
-    "wire",
-    36,
-    2
+    "pin",
+    "C12",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C12",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     -10.16,
+     -614.68
+    ],
+    [
+     -10.16,
+     -609.6
+    ],
+    [
+     -10.16,
+     -604.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U5E",
+    "11"
+   ],
+   "end2": [
+    "port",
+    "U5E",
+    "11"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     40.64,
+     -622.3
+    ],
+    [
+     40.64,
+     -624.84
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C13",
+    "2"
    ],
    "end2": [
     "port",
@@ -6554,263 +5730,19 @@
    "drawn": true
   },
   {
-   "net": "VRS",
-   "points": [
-    [
-     185.42,
-     -528.32
-    ],
-    [
-     180.34,
-     -528.32
-    ],
-    [
-     180.34,
-     -533.4
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5C",
-    "10"
-   ],
-   "end2": [
-    "port",
-    "U5C",
-    "10"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VRS",
-   "points": [
-    [
-     215.9,
-     -528.32
-    ],
-    [
-     210.82,
-     -528.32
-    ],
-    [
-     210.82,
-     -533.4
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5D",
-    "7"
-   ],
-   "end2": [
-    "port",
-    "U5D",
-    "7"
-   ],
-   "drawn": true
-  },
-  {
    "net": "VCC",
    "points": [
     [
-     71.12,
-     -528.32
+     25.4,
+     -614.68
     ],
     [
-     71.12,
-     -525.78
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C14",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C14",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     71.12,
-     -538.48
+     25.4,
+     -609.6
     ],
     [
-     71.12,
-     -541.02
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C14",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C14",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     83.82,
-     -528.32
-    ],
-    [
-     83.82,
-     -525.78
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C15",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C15",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "GND",
-   "points": [
-    [
-     83.82,
-     -538.48
-    ],
-    [
-     83.82,
-     -541.02
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C15",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "C15",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP",
-   "points": [
-    [
-     45.72,
-     -347.98
-    ],
-    [
-     38.1,
-     -347.98
-    ]
-   ],
-   "end1": [
-    "pin",
-    "C11",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "C11",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "IABC_V",
-   "points": [
-    [
-     116.84,
-     -480.06
-    ],
-    [
-     116.84,
-     -487.68
-    ]
-   ],
-   "end1": [
-    "pin",
-    "Q4",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "Q4",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "IABC_V",
-   "points": [
-    [
-     111.76,
-     -335.28
-    ],
-    [
-     111.76,
-     -327.66
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5B",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "U5B",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     71.12,
-     -556.26
-    ],
-    [
-     71.12,
-     -553.72
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U5E",
-    "11"
-   ],
-   "end2": [
-    "port",
-    "U5E",
-    "11"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCC",
-   "points": [
-    [
-     106.68,
-     -528.32
-    ],
-    [
-     106.68,
-     -525.78
+     25.4,
+     -604.52
     ]
    ],
    "end1": [
@@ -6829,47 +5761,103 @@
    "net": "GND",
    "points": [
     [
-     71.12,
+     111.76,
+     -629.92
+    ],
+    [
+     111.76,
+     -632.46
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C10",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C10",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_ABC",
+   "points": [
+    [
+     66.04,
      -571.5
     ],
     [
-     71.12,
-     -574.04
+     66.04,
+     -579.12
     ]
    ],
    "end1": [
     "pin",
-    "U5E",
-    "6"
+    "Q3",
+    "3"
    ],
    "end2": [
     "port",
-    "U5E",
-    "6"
+    "Q3",
+    "3"
    ],
    "drawn": true
   },
   {
-   "net": "GND",
+   "net": "VCA_ABC",
    "points": [
     [
-     106.68,
-     -543.56
+     53.34,
+     -462.28
     ],
     [
-     106.68,
-     -546.1
+     53.34,
+     -454.66
     ]
    ],
    "end1": [
     "pin",
-    "U6C",
-    "4"
+    "U5B",
+    "1"
    ],
    "end2": [
     "port",
-    "U6C",
-    "4"
+    "U5B",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_DC",
+   "points": [
+    [
+     88.9,
+     -485.14
+    ],
+    [
+     91.44,
+     -485.14
+    ],
+    [
+     91.44,
+     -469.9
+    ],
+    [
+     93.98,
+     -469.9
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U6B",
+    "7"
+   ],
+   "end2": [
+    "port",
+    "U6B",
+    "7"
    ],
    "drawn": true
   },
@@ -6877,12 +5865,146 @@
    "net": "REF",
    "points": [
     [
-     116.84,
-     -449.58
+     66.04,
+     -541.02
     ],
     [
-     116.84,
-     -447.04
+     66.04,
+     -538.48
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R27",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R27",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     -10.16,
+     -629.92
+    ],
+    [
+     -10.16,
+     -632.46
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U5E",
+    "6"
+   ],
+   "end2": [
+    "port",
+    "U5E",
+    "6"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     25.4,
+     -629.92
+    ],
+    [
+     25.4,
+     -632.46
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U6C",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "U6C",
+    "4"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_N1",
+   "points": [
+    [
+     59.69,
+     -306.07
+    ],
+    [
+     55.88,
+     -306.07
+    ],
+    [
+     54.61,
+     -306.07
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3A",
+    "13"
+   ],
+   "end2": [
+    "port",
+    "U3A",
+    "13"
+   ]
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     111.76,
+     -619.76
+    ],
+    [
+     111.76,
+     -613.41
+    ],
+    [
+     119.38,
+     -613.41
+    ],
+    [
+     119.38,
+     -614.68
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C10",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "C10",
+    "1"
+   ]
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     33.02,
+     -187.96
+    ],
+    [
+     33.02,
+     -186.69
+    ],
+    [
+     33.02,
+     -185.42
     ]
    ],
    "end1": [
@@ -6894,43 +6016,149 @@
     "port",
     "R35",
     "1"
-   ],
-   "drawn": true
+   ]
   },
   {
-   "net": "VRS",
+   "net": "GND",
    "points": [
     [
-     195.58,
-     -558.8
+     10.16,
+     -213.36
     ],
     [
-     195.58,
-     -561.34
+     10.16,
+     -215.9
     ]
    ],
    "end1": [
     "pin",
-    "R40",
+    "R36",
     "2"
    ],
    "end2": [
     "port",
-    "R40",
+    "R36",
+    "2"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     15.24,
+     -162.56
+    ],
+    [
+     22.86,
+     -162.56
+    ],
+    [
+     22.86,
+     -167.64
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV1",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "RV1",
+    "4"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     -5.08,
+     -165.1
+    ],
+    [
+     -5.08,
+     -167.64
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R38",
     "2"
    ],
-   "drawn": true
+   "end2": [
+    "port",
+    "R38",
+    "2"
+   ]
+  },
+  {
+   "net": "LP",
+   "points": [
+    [
+     231.14,
+     -320.04
+    ],
+    [
+     233.68,
+     -320.04
+    ],
+    [
+     233.68,
+     -304.8
+    ],
+    [
+     236.22,
+     -304.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U4B",
+    "7"
+   ],
+   "end2": [
+    "port",
+    "U4B",
+    "7"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     -22.86,
+     -360.68
+    ],
+    [
+     -27.94,
+     -360.68
+    ],
+    [
+     -27.94,
+     -375.92
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV2",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "RV2",
+    "4"
+   ]
   },
   {
    "net": "VRS",
    "points": [
     [
-     226.06,
-     -558.8
+     -40.64,
+     -368.3
     ],
     [
-     226.06,
-     -561.34
+     -40.64,
+     -370.84
     ]
    ],
    "end1": [
@@ -6941,6 +6169,577 @@
    "end2": [
     "port",
     "R41",
+    "2"
+   ]
+  },
+  {
+   "net": "VREF",
+   "points": [
+    [
+     104.14,
+     -619.76
+    ],
+    [
+     104.14,
+     -622.3
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R44",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R44",
+    "1"
+   ]
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     104.14,
+     -609.6
+    ],
+    [
+     104.14,
+     -603.25
+    ],
+    [
+     111.76,
+     -603.25
+    ],
+    [
+     111.76,
+     -604.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R44",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R44",
+    "2"
+   ]
+  },
+  {
+   "net": "VRS",
+   "points": [
+    [
+     43.18,
+     -505.46
+    ],
+    [
+     48.26,
+     -505.46
+    ],
+    [
+     48.26,
+     -515.62
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV3",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "RV3",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BP",
+   "points": [
+    [
+     -12.7,
+     -358.14
+    ],
+    [
+     -7.62,
+     -358.14
+    ],
+    [
+     -7.62,
+     -363.22
+    ],
+    [
+     -5.08,
+     -363.22
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV2",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "RV2",
+    "1"
+   ]
+  },
+  {
+   "net": "VCA_OUT",
+   "points": [
+    [
+     109.22,
+     -485.14
+    ],
+    [
+     116.84,
+     -485.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C15",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C15",
+    "2"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     33.02,
+     -508.0
+    ],
+    [
+     27.94,
+     -508.0
+    ],
+    [
+     27.94,
+     -515.62
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV3",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "RV3",
+    "4"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     -40.64,
+     -469.9
+    ],
+    [
+     -40.64,
+     -472.44
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV4",
+    "3"
+   ],
+   "end2": [
+    "port",
+    "RV4",
+    "3"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     20.32,
+     -548.64
+    ],
+    [
+     20.32,
+     -542.29
+    ],
+    [
+     27.94,
+     -542.29
+    ],
+    [
+     27.94,
+     -543.56
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R45",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R45",
+    "2"
+   ]
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     -40.64,
+     -459.74
+    ],
+    [
+     -40.64,
+     -457.2
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV4",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "RV4",
+    "1"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     111.76,
+     -86.36
+    ],
+    [
+     116.84,
+     -86.36
+    ],
+    [
+     116.84,
+     -96.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J1",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "J1",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BAT",
+   "points": [
+    [
+     111.76,
+     -81.28
+    ],
+    [
+     121.92,
+     -81.28
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J1",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "J1",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     144.78,
+     -30.48
+    ],
+    [
+     139.7,
+     -30.48
+    ],
+    [
+     139.7,
+     -43.18
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q4",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "Q4",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     170.18,
+     -7.62
+    ],
+    [
+     170.18,
+     -5.08
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R49",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R49",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     152.4,
+     -2.54
+    ],
+    [
+     152.4,
+     0.0
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R48",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R48",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     104.14,
+     -2.54
+    ],
+    [
+     104.14,
+     0.0
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C17",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "C17",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     104.14,
+     -12.7
+    ],
+    [
+     104.14,
+     -15.24
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C17",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C17",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     101.6,
+     -40.64
+    ],
+    [
+     96.52,
+     -40.64
+    ],
+    [
+     96.52,
+     -38.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U7",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "U7",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BAT",
+   "points": [
+    [
+     152.4,
+     -35.56
+    ],
+    [
+     152.4,
+     -43.18
+    ]
+   ],
+   "end1": [
+    "pin",
+    "Q4",
+    "3"
+   ],
+   "end2": [
+    "port",
+    "Q4",
+    "3"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     91.44,
+     -111.76
+    ],
+    [
+     83.82,
+     -111.76
+    ],
+    [
+     83.82,
+     -106.68
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C16",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "C16",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     111.76,
+     -50.8
+    ],
+    [
+     111.76,
+     -53.34
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U7",
+    "3"
+   ],
+   "end2": [
+    "port",
+    "U7",
+    "3"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     101.6,
+     -111.76
+    ],
+    [
+     109.22,
+     -111.76
+    ],
+    [
+     109.22,
+     -116.84
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C16",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "C16",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "REF",
+   "points": [
+    [
+     111.76,
+     -30.48
+    ],
+    [
+     111.76,
+     -27.94
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U7",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "U7",
     "2"
    ],
    "drawn": true
@@ -6949,16 +6748,16 @@
    "net": "GND",
    "points": [
     [
-     208.28,
-     -599.44
+     218.44,
+     -2.54
     ],
     [
-     203.2,
-     -599.44
+     213.36,
+     -2.54
     ],
     [
-     203.2,
-     -624.84
+     213.36,
+     -27.94
     ]
    ],
    "end1": [
@@ -6977,12 +6776,12 @@
    "net": "BP_OUT",
    "points": [
     [
-     208.28,
-     -614.68
+     218.44,
+     -17.78
     ],
     [
-     198.12,
-     -614.68
+     208.28,
+     -17.78
     ]
    ],
    "end1": [
@@ -7001,12 +6800,12 @@
    "net": "LP_OUT",
    "points": [
     [
-     208.28,
-     -612.14
+     218.44,
+     -15.24
     ],
     [
-     198.12,
-     -612.14
+     208.28,
+     -15.24
     ]
    ],
    "end1": [
@@ -7025,12 +6824,12 @@
    "net": "VCA_OUT",
    "points": [
     [
-     208.28,
-     -609.6
+     218.44,
+     -12.7
     ],
     [
-     198.12,
-     -609.6
+     208.28,
+     -12.7
     ]
    ],
    "end1": [
@@ -7049,12 +6848,12 @@
    "net": "VCA_CV",
    "points": [
     [
-     208.28,
-     -607.06
+     218.44,
+     -10.16
     ],
     [
-     198.12,
-     -607.06
+     208.28,
+     -10.16
     ]
    ],
    "end1": [
@@ -7073,12 +6872,12 @@
    "net": "CUTOFF_CV",
    "points": [
     [
-     208.28,
-     -604.52
+     218.44,
+     -7.62
     ],
     [
-     198.12,
-     -604.52
+     208.28,
+     -7.62
     ]
    ],
    "end1": [
@@ -7097,12 +6896,12 @@
    "net": "AUDIO_IN",
    "points": [
     [
-     208.28,
-     -601.98
+     218.44,
+     -5.08
     ],
     [
-     198.12,
-     -601.98
+     208.28,
+     -5.08
     ]
    ],
    "end1": [
@@ -7118,222 +6917,702 @@
    "drawn": true
   },
   {
-   "net": "BP",
+   "net": "LP_OUT",
    "points": [
     [
-     142.24,
-     -48.26
+     246.38,
+     -320.04
     ],
     [
-     175.26,
-     -48.26
-    ],
-    [
-     175.26,
-     -88.9
-    ],
-    [
-     157.48,
-     -88.9
+     254.0,
+     -320.04
     ]
    ],
    "end1": [
     "pin",
-    "R45",
+    "R43",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R43",
+    "2"
+   ]
+  },
+  {
+   "net": "GND",
+   "points": [
+    [
+     109.22,
+     -497.84
+    ],
+    [
+     109.22,
+     -500.38
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R50",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R50",
+    "2"
+   ]
+  },
+  {
+   "net": "VREF",
+   "points": [
+    [
+     27.94,
+     -35.56
+    ],
+    [
+     25.4,
+     -35.56
+    ],
+    [
+     25.4,
+     -17.78
+    ],
+    [
+     50.8,
+     -17.78
+    ],
+    [
+     50.8,
+     -38.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U1A",
     "2"
    ],
    "end2": [
     "wire",
-    117,
+    62,
     2
    ],
    "drawn": true
   },
   {
-   "net": "O1",
+   "net": "EXPO_SUM",
    "points": [
     [
-     96.52,
-     -86.36
+     55.88,
+     -177.8
+    ],
+    [
+     55.88,
+     -203.2
+    ],
+    [
+     53.34,
+     -203.2
+    ]
+   ],
+   "end1": [
+    "wire",
+    70,
+    2
+   ],
+   "end2": [
+    "pin",
+    "U1B",
+    "7"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     116.84,
+     -373.38
     ],
     [
      116.84,
-     -86.36
-    ]
-   ],
-   "end1": [
-    "wire",
-    107,
-    2
-   ],
-   "end2": [
-    "pin",
-    "U4A",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "O2",
-   "points": [
-    [
-     238.76,
-     -93.98
+     -372.11
     ],
     [
-     259.08,
-     -93.98
+     101.6,
+     -372.11
     ]
    ],
    "end1": [
-    "wire",
-    110,
-    2
+    "pin",
+    "C8",
+    "1"
    ],
    "end2": [
-    "pin",
-    "U4B",
-    "6"
+    "wire",
+    82,
+    2
    ],
    "drawn": true
   },
   {
-   "net": "VRS",
+   "net": "VCC",
    "points": [
+    [
+     -10.16,
+     -609.6
+    ],
+    [
+     5.08,
+     -609.6
+    ],
+    [
+     5.08,
+     -612.14
+    ]
+   ],
+   "end1": [
+    "wire",
+    114,
+    2
+   ],
+   "end2": [
+    "pin",
+    "C12",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCC",
+   "points": [
+    [
+     25.4,
+     -609.6
+    ],
     [
      40.64,
-     -533.4
+     -609.6
     ],
     [
-     35.56,
-     -533.4
+     40.64,
+     -612.14
+    ]
+   ],
+   "end1": [
+    "wire",
+    116,
+    2
+   ],
+   "end2": [
+    "pin",
+    "C13",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_DC",
+   "points": [
+    [
+     83.82,
+     -469.9
+    ],
+    [
+     91.44,
+     -469.9
     ]
    ],
    "end1": [
     "pin",
-    "U5A",
-    "14"
+    "R34",
+    "2"
    ],
    "end2": [
     "wire",
-    140,
+    120,
     3
    ],
    "drawn": true
   },
   {
-   "net": "BP",
+   "net": "SVF_N1",
    "points": [
     [
-     119.38,
-     -20.32
+     20.32,
+     -307.34
     ],
     [
-     177.8,
-     -20.32
+     20.32,
+     -309.88
     ],
     [
-     177.8,
-     -88.9
+     40.64,
+     -309.88
     ],
     [
-     175.26,
-     -88.9
+     55.88,
+     -309.88
+    ],
+    [
+     55.88,
+     -306.07
     ]
    ],
    "end1": [
     "pin",
-    "R25",
-    "1"
+    "R10",
+    "2"
    ],
    "end2": [
     "wire",
-    179,
-    3
-   ],
-   "drawn": true
+    124,
+    2
+   ]
   },
   {
-   "net": "BP",
+   "net": "REF",
    "points": [
     [
-     177.8,
-     -88.9
+     27.94,
+     -165.1
     ],
     [
-     182.88,
-     -88.9
+     27.94,
+     -186.69
+    ],
+    [
+     33.02,
+     -186.69
     ]
    ],
    "end1": [
-    "wire",
-    183,
-    3
-   ],
-   "end2": [
     "pin",
-    "R21",
+    "R37",
     "1"
    ],
-   "drawn": true
+   "end2": [
+    "wire",
+    126,
+    2
+   ]
   },
   {
    "net": "LP",
    "points": [
     [
-     287.02,
-     -91.44
+     231.14,
+     -304.8
     ],
     [
-     287.02,
-     -96.52
+     233.68,
+     -304.8
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R40",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    130,
+    3
+   ]
+  },
+  {
+   "net": "VCA_DC",
+   "points": [
+    [
+     99.06,
+     -485.14
+    ],
+    [
+     91.44,
+     -485.14
+    ]
+   ],
+   "end1": [
+    "pin",
+    "C15",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    120,
+    2
+   ]
+  },
+  {
+   "net": "RES_W",
+   "points": [
+    [
+     -17.78,
+     -353.06
+    ],
+    [
+     -17.78,
+     -347.98
+    ],
+    [
+     6.35,
+     -347.98
+    ],
+    [
+     6.35,
+     -350.52
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV2",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    102,
+    3
+   ]
+  },
+  {
+   "net": "LP",
+   "points": [
+    [
+     236.22,
+     -320.04
+    ],
+    [
+     233.68,
+     -320.04
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R43",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    130,
+    2
+   ]
+  },
+  {
+   "net": "SVF_N1",
+   "points": [
+    [
+     40.64,
+     -317.5
+    ],
+    [
+     40.64,
+     -309.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R11",
+    "1"
+   ],
+   "end2": [
+    "wire",
+    170,
+    3
+   ]
+  },
+  {
+   "net": "VCA_DIRT",
+   "points": [
+    [
+     33.02,
+     -505.46
+    ],
+    [
+     31.75,
+     -505.46
+    ],
+    [
+     31.75,
+     -499.11
+    ],
+    [
+     33.02,
+     -499.11
+    ],
+    [
+     38.1,
+     -499.11
+    ],
+    [
+     38.1,
+     -500.38
+    ]
+   ],
+   "end1": [
+    "pin",
+    "RV3",
+    "3"
+   ],
+   "end2": [
+    "pin",
+    "RV3",
+    "2"
+   ]
+  },
+  {
+   "net": "VCA_DIRT",
+   "points": [
+    [
+     33.02,
+     -487.68
+    ],
+    [
+     33.02,
+     -499.11
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R31",
+    "2"
+   ],
+   "end2": [
+    "wire",
+    177,
+    4
+   ]
+  },
+  {
+   "net": "BP",
+   "points": [
+    [
+     124.46,
+     -307.34
+    ],
+    [
+     124.46,
+     -312.42
     ]
    ],
    "end1": [
     "port",
-    "U4B",
-    "7"
+    "U4A",
+    "1"
    ],
    "end2": [
     "wire",
-    52,
-    4
+    12,
+    3
+   ]
+  },
+  {
+   "net": "BP_OUT",
+   "points": [
+    [
+     116.84,
+     -327.66
+    ],
+    [
+     116.84,
+     -335.28
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R42",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R42",
+    "2"
    ]
   }
  ],
  "flags": [],
+ "adopted": {
+  "R2": {
+   "sheet": "/home/user/tools/library/blocks/vref-tlv9002-3v3/kicad/vref-tlv9002-3v3.kicad_sch",
+   "ref": "R2"
+  },
+  "R1": {
+   "sheet": "/home/user/tools/library/blocks/vref-tlv9002-3v3/kicad/vref-tlv9002-3v3.kicad_sch",
+   "ref": "R1"
+  },
+  "C1": {
+   "sheet": "/home/user/tools/library/blocks/vref-tlv9002-3v3/kicad/vref-tlv9002-3v3.kicad_sch",
+   "ref": "C1"
+  },
+  "C2": {
+   "sheet": "/home/user/tools/library/blocks/vref-tlv9002-3v3/kicad/vref-tlv9002-3v3.kicad_sch",
+   "ref": "C2"
+  },
+  "U1C": {
+   "sheet": "/home/user/tools/library/blocks/vref-tlv9002-3v3/kicad/vref-tlv9002-3v3.kicad_sch",
+   "ref": "U1C"
+  },
+  "Q1": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "Q2"
+  },
+  "R7": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R13"
+  },
+  "R6": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R12"
+  },
+  "R8": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R18"
+  },
+  "Q2": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "Q3"
+  },
+  "R9": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R5"
+  },
+  "R3": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R7"
+  },
+  "R4": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R8"
+  },
+  "R5": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "R14"
+  },
+  "C3": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "C1"
+  },
+  "U2C": {
+   "sheet": "/home/user/tools/library/blocks/expo-2t-3v3/kicad/expo-2t-3v3.kicad_sch",
+   "ref": "U1C"
+  },
+  "U3A": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U1A"
+  },
+  "R12": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R3"
+  },
+  "R11": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R2"
+  },
+  "R10": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R1"
+  },
+  "C6": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "C3"
+  },
+  "U3B": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U1B"
+  },
+  "R18": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R9"
+  },
+  "R17": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R8"
+  },
+  "R16": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R7"
+  },
+  "C4": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "C1"
+  },
+  "U4B": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U2B"
+  },
+  "C5": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "C2"
+  },
+  "U3C": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U1C"
+  },
+  "R15": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R6"
+  },
+  "U3D": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U1D"
+  },
+  "R19": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R10"
+  },
+  "U3E": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U1E"
+  },
+  "C7": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "C4"
+  },
+  "C8": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "C5"
+  },
+  "R13": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R4"
+  },
+  "R14": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R5"
+  },
+  "R22": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R13"
+  },
+  "D1": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "D1"
+  },
+  "D2": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "D2"
+  },
+  "R21": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R12"
+  },
+  "R20": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "R11"
+  },
+  "U4C": {
+   "sheet": "/home/user/tools/library/blocks/svf-lm13700-3v3/kicad/svf-lm13700-3v3.kicad_sch",
+   "ref": "U2C"
+  }
+ },
  "ports": [
   {
    "pin": [
-    "J1",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 350.52,
-   "y": -416.56,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "J1",
+    "U1A",
     "1"
    ],
-   "net": "BAT",
-   "kind": "net",
-   "x": 355.6,
-   "y": -401.32,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "Q1",
-    "1"
-   ],
-   "net": "GND",
+   "net": "VREF",
    "kind": "gnd",
-   "x": 335.28,
-   "y": -363.22,
+   "x": 55.88,
+   "y": -38.1,
    "angle": 0.0
   },
   {
@@ -7341,98 +7620,76 @@
     "R2",
     "2"
    ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 365.76,
-   "y": -325.12,
+   "net": "GND",
+   "kind": "gnd",
+   "x": 7.62,
+   "y": -60.96,
    "angle": 0.0
   },
   {
    "pin": [
     "R1",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 7.62,
+   "y": -25.4,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C1",
     "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 20.32,
+   "y": -60.96,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C2",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 55.88,
+   "y": -20.32,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U1C",
+    "8"
    ],
    "net": "VCC",
    "kind": "vcc",
-   "x": 347.98,
-   "y": -320.04,
+   "x": -10.16,
+   "y": -91.44,
    "angle": 0.0
   },
   {
    "pin": [
-    "Q1",
-    "3"
+    "U1C",
+    "4"
    ],
-   "net": "BAT",
-   "kind": "net",
-   "x": 347.98,
-   "y": -363.22,
-   "angle": -1.570796
+   "net": "GND",
+   "kind": "gnd",
+   "x": -10.16,
+   "y": -119.38,
+   "angle": 0.0
   },
   {
    "pin": [
     "C2",
     "1"
    ],
-   "net": "REF",
+   "net": "VCC",
    "kind": "vcc",
-   "x": 259.08,
-   "y": -320.04,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C2",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 259.08,
-   "y": -335.28,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U1",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 251.46,
-   "y": -358.14,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U1",
-    "3"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 266.7,
-   "y": -373.38,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U2A",
-    "2"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 281.94,
-   "y": -436.88,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R4",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 269.24,
-   "y": -436.88,
+   "x": 55.88,
+   "y": -5.08,
    "angle": 0.0
   },
   {
@@ -7440,120 +7697,76 @@
     "R3",
     "1"
    ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 269.24,
-   "y": -398.78,
-   "angle": 0.0
+   "net": "CUTOFF_CV",
+   "kind": "net",
+   "x": 2.54,
+   "y": -193.04,
+   "angle": 3.141593
   },
   {
    "pin": [
-    "C3",
-    "2"
+    "R4",
+    "1"
    ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 256.54,
-   "y": -436.88,
-   "angle": 0.0
+   "net": "POT_W",
+   "kind": "net",
+   "x": 2.54,
+   "y": -177.8,
+   "angle": 3.141593
   },
   {
    "pin": [
-    "U2A",
+    "R9",
     "1"
    ],
    "net": "VREF",
    "kind": "gnd",
-   "x": 312.42,
-   "y": -421.64,
-   "angle": 0.0
+   "x": 53.34,
+   "y": -213.36,
+   "angle": 3.141593
   },
   {
    "pin": [
-    "C1",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 297.18,
-   "y": -322.58,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C1",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 297.18,
-   "y": -337.82,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C4",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 309.88,
-   "y": -322.58,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C4",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 309.88,
-   "y": -337.82,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U2C",
-    "8"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 297.18,
-   "y": -350.52,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U2C",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 297.18,
-   "y": -370.84,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U1",
-    "2"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 266.7,
-   "y": -347.98,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R12",
+    "R7",
     "2"
    ],
    "net": "VREF",
    "kind": "gnd",
-   "x": 124.46,
-   "y": -627.38,
+   "x": 25.4,
+   "y": -256.54,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "Q1",
+    "3"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 38.1,
+   "y": -231.14,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U1B",
+    "5"
+   ],
+   "net": "VREF",
+   "kind": "gnd",
+   "x": 27.94,
+   "y": -210.82,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R8",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 38.1,
+   "y": -266.7,
    "angle": 0.0
   },
   {
@@ -7561,175 +7774,32 @@
     "Q2",
     "3"
    ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 134.62,
-   "y": -599.44,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R13",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 134.62,
-   "y": -635.0,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "Q3",
-    "3"
-   ],
    "net": "ABC",
    "kind": "net",
-   "x": 160.02,
-   "y": -604.52,
-   "angle": 1.570796
-  },
-  {
-   "pin": [
-    "R14",
-    "1"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 160.02,
-   "y": -645.16,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U2B",
-    "5"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 68.58,
-   "y": -637.54,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R44",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 45.72,
-   "y": -612.14,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R9",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 86.36,
-   "y": -660.4,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "RV1",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 12.7,
-   "y": -645.16,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R5",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 7.62,
-   "y": -609.6,
-   "angle": 0.0
+   "x": 53.34,
+   "y": -259.08,
+   "angle": -1.570796
   },
   {
    "pin": [
     "R6",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 33.02,
-   "y": -645.16,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R9",
     "1"
    ],
-   "net": "CUTOFF_CV",
+   "net": "EXPO_SUM",
    "kind": "net",
-   "x": 43.18,
-   "y": -655.32,
+   "x": -10.16,
+   "y": -238.76,
    "angle": 3.141593
   },
   {
    "pin": [
-    "R17",
+    "R5",
     "2"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 63.5,
-   "y": -106.68,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R16",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 48.26,
-   "y": -106.68,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U3A",
-    "14"
-   ],
-   "net": "P1",
+   "net": "EXPO_SUM",
    "kind": "net",
    "x": 58.42,
-   "y": -91.44,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "C7",
-    "1"
-   ],
-   "net": "AUDIO_IN",
-   "kind": "net",
-   "x": 12.7,
-   "y": -81.28,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "U3A",
-    "12"
-   ],
-   "net": "O1",
-   "kind": "net",
-   "x": 99.06,
-   "y": -91.44,
+   "y": -177.8,
    "angle": 0.0
   },
   {
@@ -7739,41 +7809,30 @@
    ],
    "net": "ABC",
    "kind": "net",
-   "x": 86.36,
-   "y": -71.12,
+   "x": 76.2,
+   "y": -292.1,
    "angle": 1.570796
   },
   {
    "pin": [
-    "R23",
-    "2"
+    "C6",
+    "1"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 208.28,
-   "y": -114.3,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R22",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 198.12,
-   "y": -114.3,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U3B",
-    "5"
-   ],
-   "net": "O2",
+   "net": "AUDIO_IN",
    "kind": "net",
-   "x": 241.3,
-   "y": -99.06,
+   "x": -10.16,
+   "y": -307.34,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "U4B",
+    "7"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 236.22,
+   "y": -304.8,
    "angle": 0.0
   },
   {
@@ -7783,53 +7842,75 @@
    ],
    "net": "ABC",
    "kind": "net",
-   "x": 228.6,
-   "y": -78.74,
+   "x": 187.96,
+   "y": -299.72,
    "angle": 1.570796
   },
   {
    "pin": [
-    "RV2",
-    "4"
+    "C7",
+    "2"
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 15.24,
-   "y": -294.64,
+   "x": 101.6,
+   "y": -386.08,
    "angle": 0.0
   },
   {
    "pin": [
-    "R26",
+    "U3E",
+    "11"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 91.44,
+   "y": -391.16,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R12",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 7.62,
-   "y": -294.64,
+   "x": 50.8,
+   "y": -330.2,
    "angle": 0.0
   },
   {
    "pin": [
-    "RV2",
-    "1"
+    "R11",
+    "2"
    ],
-   "net": "BP",
-   "kind": "net",
-   "x": 35.56,
-   "y": -276.86,
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 40.64,
+   "y": -330.2,
    "angle": 0.0
   },
   {
    "pin": [
     "R18",
-    "1"
+    "2"
    ],
-   "net": "P1",
-   "kind": "net",
-   "x": 25.4,
-   "y": -246.38,
-   "angle": 1.570796
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 165.1,
+   "y": -335.28,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R17",
+    "2"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 152.4,
+   "y": -335.28,
+   "angle": 0.0
   },
   {
    "pin": [
@@ -7838,74 +7919,8 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 111.76,
-   "y": -96.52,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R29",
-    "2"
-   ],
-   "net": "BP_OUT",
-   "kind": "net",
-   "x": 160.02,
-   "y": -101.6,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U4A",
-    "1"
-   ],
-   "net": "BP",
-   "kind": "net",
-   "x": 160.02,
-   "y": -83.82,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C16",
-    "1"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 124.46,
-   "y": -55.88,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C16",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 134.62,
-   "y": -55.88,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R47",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 144.78,
-   "y": -55.88,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R47",
-    "1"
-   ],
-   "net": "VREF",
-   "kind": "gnd",
-   "x": 154.94,
-   "y": -55.88,
+   "x": 91.44,
+   "y": -320.04,
    "angle": 0.0
   },
   {
@@ -7915,19 +7930,8 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 254.0,
-   "y": -104.14,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R28",
-    "2"
-   ],
-   "net": "LP_OUT",
-   "kind": "net",
-   "x": 302.26,
-   "y": -109.22,
+   "x": 205.74,
+   "y": -327.66,
    "angle": 0.0
   },
   {
@@ -7937,19 +7941,19 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 53.34,
-   "y": -160.02,
+   "x": 0.0,
+   "y": -406.4,
    "angle": 0.0
   },
   {
    "pin": [
-    "R20",
+    "R15",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 68.58,
-   "y": -187.96,
+   "x": 15.24,
+   "y": -434.34,
    "angle": 0.0
   },
   {
@@ -7959,63 +7963,19 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 83.82,
-   "y": -160.02,
+   "x": 45.72,
+   "y": -406.4,
    "angle": 0.0
   },
   {
    "pin": [
-    "R24",
+    "R19",
     "2"
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 99.06,
-   "y": -187.96,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C8",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 2.54,
-   "y": -154.94,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C8",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 2.54,
-   "y": -170.18,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C9",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 15.24,
-   "y": -154.94,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C9",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 15.24,
-   "y": -170.18,
+   "x": 60.96,
+   "y": -434.34,
    "angle": 0.0
   },
   {
@@ -8025,19 +7985,19 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 2.54,
-   "y": -203.2,
+   "x": 91.44,
+   "y": -411.48,
    "angle": 0.0
   },
   {
    "pin": [
-    "U3E",
-    "11"
+    "C8",
+    "2"
    ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 2.54,
-   "y": -182.88,
+   "net": "GND",
+   "kind": "gnd",
+   "x": 116.84,
+   "y": -386.08,
    "angle": 0.0
   },
   {
@@ -8047,8 +8007,8 @@
    ],
    "net": "VCC",
    "kind": "vcc",
-   "x": 38.1,
-   "y": -152.4,
+   "x": 129.54,
+   "y": -388.62,
    "angle": 0.0
   },
   {
@@ -8058,8 +8018,8 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 38.1,
-   "y": -172.72,
+   "x": 129.54,
+   "y": -416.56,
    "angle": 0.0
   },
   {
@@ -8069,8 +8029,8 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 83.82,
-   "y": -35.56,
+   "x": 177.8,
+   "y": -375.92,
    "angle": 0.0
   },
   {
@@ -8080,349 +8040,74 @@
    ],
    "net": "VRS",
    "kind": "gnd",
-   "x": 96.52,
-   "y": -35.56,
+   "x": 187.96,
+   "y": -375.92,
    "angle": 0.0
   },
   {
    "pin": [
-    "U5A",
-    "14"
+    "C7",
+    "1"
    ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 35.56,
-   "y": -541.02,
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 101.6,
+   "y": -370.84,
    "angle": 0.0
   },
   {
    "pin": [
-    "R38",
+    "R13",
+    "2"
+   ],
+   "net": "RES_W",
+   "kind": "net",
+   "x": 5.08,
+   "y": -350.52,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R22",
+    "2"
+   ],
+   "net": "SVF_N1",
+   "kind": "net",
+   "x": 220.98,
+   "y": -358.14,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U3A",
+    "13"
+   ],
+   "net": "SVF_N1",
+   "kind": "net",
+   "x": 54.61,
+   "y": -306.07,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R14",
+    "2"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 7.62,
+   "y": -368.3,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R32",
     "2"
    ],
    "net": "VRS",
-   "kind": "gnd",
-   "x": 91.44,
-   "y": -363.22,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U5B",
-    "3"
-   ],
-   "net": "INP",
-   "kind": "net",
-   "x": 78.74,
-   "y": -353.06,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "U5B",
-    "1"
-   ],
-   "net": "IABC_V",
-   "kind": "net",
-   "x": 111.76,
-   "y": -327.66,
-   "angle": 1.570796
-  },
-  {
-   "pin": [
-    "RV3",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 147.32,
-   "y": -535.94,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R37",
-    "1"
-   ],
-   "net": "INP",
-   "kind": "net",
-   "x": 127.0,
-   "y": -525.78,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "RV3",
-    "1"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 167.64,
-   "y": -535.94,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "Q4",
-    "3"
-   ],
-   "net": "IABC_V",
-   "kind": "net",
-   "x": 116.84,
-   "y": -487.68,
-   "angle": -1.570796
-  },
-  {
-   "pin": [
-    "R35",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 116.84,
-   "y": -447.04,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "RV4",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 0.0,
-   "y": -342.9,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "RV4",
-    "3"
-   ],
-   "net": "GND",
    "kind": "gnd",
    "x": 20.32,
-   "y": -353.06,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R31",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 78.74,
-   "y": -508.0,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R30",
-    "1"
-   ],
-   "net": "REF",
-   "kind": "vcc",
-   "x": 78.74,
-   "y": -457.2,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C10",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 66.04,
-   "y": -508.0,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R34",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 48.26,
-   "y": -508.0,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R33",
-    "1"
-   ],
-   "net": "VCA_CV",
-   "kind": "net",
-   "x": 45.72,
-   "y": -472.44,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "U6B",
-    "5"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 121.92,
-   "y": -381.0,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R43",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 165.1,
-   "y": -403.86,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C13",
-    "2"
-   ],
-   "net": "VCA_OUT",
-   "kind": "net",
-   "x": 177.8,
-   "y": -373.38,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U5C",
-    "10"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 180.34,
-   "y": -533.4,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R40",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 195.58,
-   "y": -561.34,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U5D",
-    "7"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 210.82,
-   "y": -533.4,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "R41",
-    "2"
-   ],
-   "net": "VRS",
-   "kind": "gnd",
-   "x": 226.06,
-   "y": -561.34,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C14",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 71.12,
-   "y": -525.78,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C14",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 71.12,
-   "y": -541.02,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C15",
-    "1"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 83.82,
-   "y": -525.78,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "C15",
-    "2"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 83.82,
-   "y": -541.02,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U5E",
-    "6"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 71.12,
-   "y": -574.04,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U5E",
-    "11"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 71.12,
-   "y": -553.72,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U6C",
-    "8"
-   ],
-   "net": "VCC",
-   "kind": "vcc",
-   "x": 106.68,
-   "y": -525.78,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "U6C",
-    "4"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 106.68,
-   "y": -546.1,
+   "y": -490.22,
    "angle": 0.0
   },
   {
@@ -8432,9 +8117,405 @@
    ],
    "net": "LP",
    "kind": "net",
-   "x": 38.1,
-   "y": -347.98,
+   "x": -10.16,
+   "y": -474.98,
    "angle": 3.141593
+  },
+  {
+   "pin": [
+    "U5B",
+    "1"
+   ],
+   "net": "VCA_ABC",
+   "kind": "net",
+   "x": 53.34,
+   "y": -454.66,
+   "angle": 1.570796
+  },
+  {
+   "pin": [
+    "Q3",
+    "3"
+   ],
+   "net": "VCA_ABC",
+   "kind": "net",
+   "x": 66.04,
+   "y": -579.12,
+   "angle": -1.570796
+  },
+  {
+   "pin": [
+    "R27",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 66.04,
+   "y": -538.48,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R24",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 5.08,
+   "y": -586.74,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R23",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 5.08,
+   "y": -548.64,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C9",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -7.62,
+   "y": -586.74,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R26",
+    "1"
+   ],
+   "net": "VCA_CV",
+   "kind": "net",
+   "x": 17.78,
+   "y": -563.88,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "U6B",
+    "7"
+   ],
+   "net": "VCA_DC",
+   "kind": "net",
+   "x": 93.98,
+   "y": -469.9,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U6B",
+    "5"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 63.5,
+   "y": -492.76,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R33",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 63.5,
+   "y": -629.92,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C12",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 5.08,
+   "y": -624.84,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U5E",
+    "11"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": -10.16,
+   "y": -604.52,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U5E",
+    "6"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -10.16,
+   "y": -632.46,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C13",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 40.64,
+   "y": -624.84,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U6C",
+    "8"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 25.4,
+   "y": -604.52,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U6C",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 25.4,
+   "y": -632.46,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C10",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 111.76,
+   "y": -632.46,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV2",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -27.94,
+   "y": -375.92,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV2",
+    "1"
+   ],
+   "net": "BP",
+   "kind": "net",
+   "x": -5.08,
+   "y": -363.22,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R43",
+    "2"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 254.0,
+   "y": -320.04,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV3",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 27.94,
+   "y": -515.62,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV3",
+    "1"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 48.26,
+   "y": -515.62,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C15",
+    "2"
+   ],
+   "net": "VCA_OUT",
+   "kind": "net",
+   "x": 116.84,
+   "y": -485.14,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "J1",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 116.84,
+   "y": -96.52,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "J1",
+    "1"
+   ],
+   "net": "BAT",
+   "kind": "net",
+   "x": 121.92,
+   "y": -81.28,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "Q4",
+    "1"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 139.7,
+   "y": -43.18,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R49",
+    "2"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 170.18,
+   "y": -5.08,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R48",
+    "2"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 152.4,
+   "y": 0.0,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "Q4",
+    "3"
+   ],
+   "net": "BAT",
+   "kind": "net",
+   "x": 152.4,
+   "y": -43.18,
+   "angle": -1.570796
+  },
+  {
+   "pin": [
+    "C17",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 104.14,
+   "y": 0.0,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C17",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 104.14,
+   "y": -15.24,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U7",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 96.52,
+   "y": -38.1,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U7",
+    "3"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 111.76,
+   "y": -53.34,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C16",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 109.22,
+   "y": -116.84,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C16",
+    "1"
+   ],
+   "net": "VCC",
+   "kind": "vcc",
+   "x": 83.82,
+   "y": -106.68,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U7",
+    "2"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": 111.76,
+   "y": -27.94,
+   "angle": 0.0
   },
   {
    "pin": [
@@ -8443,8 +8524,8 @@
    ],
    "net": "GND",
    "kind": "gnd",
-   "x": 203.2,
-   "y": -624.84,
+   "x": 213.36,
+   "y": -27.94,
    "angle": 0.0
   },
   {
@@ -8454,8 +8535,8 @@
    ],
    "net": "BP_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -614.68,
+   "x": 208.28,
+   "y": -17.78,
    "angle": 3.141593
   },
   {
@@ -8465,8 +8546,8 @@
    ],
    "net": "LP_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -612.14,
+   "x": 208.28,
+   "y": -15.24,
    "angle": 3.141593
   },
   {
@@ -8476,8 +8557,8 @@
    ],
    "net": "VCA_OUT",
    "kind": "net",
-   "x": 198.12,
-   "y": -609.6,
+   "x": 208.28,
+   "y": -12.7,
    "angle": 3.141593
   },
   {
@@ -8487,8 +8568,8 @@
    ],
    "net": "VCA_CV",
    "kind": "net",
-   "x": 198.12,
-   "y": -607.06,
+   "x": 208.28,
+   "y": -10.16,
    "angle": 3.141593
   },
   {
@@ -8498,8 +8579,8 @@
    ],
    "net": "CUTOFF_CV",
    "kind": "net",
-   "x": 198.12,
-   "y": -604.52,
+   "x": 208.28,
+   "y": -7.62,
    "angle": 3.141593
   },
   {
@@ -8509,55 +8590,205 @@
    ],
    "net": "AUDIO_IN",
    "kind": "net",
-   "x": 198.12,
-   "y": -601.98,
+   "x": 208.28,
+   "y": -5.08,
    "angle": 3.141593
   },
   {
    "pin": [
-    "U4B",
-    "7"
+    "R35",
+    "1"
    ],
-   "net": "LP",
+   "net": "REF",
+   "kind": "vcc",
+   "x": 33.02,
+   "y": -185.42,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R36",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 10.16,
+   "y": -215.9,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV1",
+    "4"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 22.86,
+   "y": -167.64,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R38",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -5.08,
+   "y": -167.64,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R41",
+    "2"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": -40.64,
+   "y": -370.84,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "C10",
+    "1"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 119.38,
+   "y": -614.68,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R44",
+    "2"
+   ],
+   "net": "VRS",
+   "kind": "gnd",
+   "x": 111.76,
+   "y": -604.52,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R44",
+    "1"
+   ],
+   "net": "VREF",
+   "kind": "gnd",
+   "x": 104.14,
+   "y": -622.3,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R45",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 27.94,
+   "y": -543.56,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV4",
+    "1"
+   ],
+   "net": "REF",
+   "kind": "vcc",
+   "x": -40.64,
+   "y": -457.2,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "RV4",
+    "3"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": -40.64,
+   "y": -472.44,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R50",
+    "2"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 109.22,
+   "y": -500.38,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "U4A",
+    "1"
+   ],
+   "net": "BP",
    "kind": "net",
-   "x": 287.02,
-   "y": -91.44,
+   "x": 124.46,
+   "y": -307.34,
    "angle": 1.570796
+  },
+  {
+   "pin": [
+    "R42",
+    "2"
+   ],
+   "net": "BP_OUT",
+   "kind": "net",
+   "x": 116.84,
+   "y": -335.28,
+   "angle": -1.570796
   }
  ],
  "drawn": {
-  "POWER": {
-   "by": "pin-blocks",
-   "how": "build",
-   "when": "2026-11-13T17:30:38",
+  "VREF": {
+   "by": "paste:vref-tlv9002-3v3",
+   "how": "paste",
+   "when": "2026-11-13T18:10:38",
    "sch": "dfabdda8",
    "moves": 0
   },
   "EXPO": {
-   "by": "pin-blocks",
-   "how": "build",
-   "when": "2026-11-13T17:30:38",
+   "by": "paste:expo-2t-3v3",
+   "how": "paste",
+   "when": "2026-11-13T18:10:39",
    "sch": "dfabdda8",
-   "moves": 0
+   "moves": 5
   },
   "SVF": {
-   "by": "pin-blocks",
-   "how": "build",
-   "when": "2026-11-13T17:30:38",
+   "by": "paste:svf-lm13700-3v3",
+   "how": "paste",
+   "when": "2026-11-13T18:10:39",
    "sch": "dfabdda8",
-   "moves": 0
+   "moves": 12
   },
   "VCA": {
+   "by": "paste:vca-lm13700-3v3",
+   "how": "paste",
+   "when": "2026-11-13T18:10:39",
+   "sch": "dfabdda8",
+   "moves": 4
+  },
+  "POWER": {
    "by": "pin-blocks",
    "how": "build",
-   "when": "2026-11-13T17:30:38",
+   "when": "2026-11-13T18:19:29",
    "sch": "dfabdda8",
    "moves": 0
   },
   "IO": {
    "by": "pin-blocks",
    "how": "build",
-   "when": "2026-11-13T17:30:38",
+   "when": "2026-11-13T18:19:29",
    "sch": "dfabdda8",
    "moves": 0
   }
@@ -8565,11 +8796,11 @@
  "draw_lines": [],
  "synced": {
   "sheets": {
-   "sch/voice-backend.kicad_sch": "07fae7dc01b28027",
-   "voice-backend.kicad_sch": "07fae7dc01b28027"
+   "sch/voice-backend.kicad_sch": "263f102472399886",
+   "voice-backend.kicad_sch": "263f102472399886"
   },
-  "circuit": "16bd11a5c5ce8cc6",
-  "netlist": "0f24634f68eec325",
-  "when": "2026-11-13T17:30:41"
+  "circuit": "cf2b87f3bbb32e4c",
+  "netlist": "b44fe9281e34842c",
+  "when": "2026-11-13T18:24:23"
  }
 }
