@@ -29,7 +29,11 @@ if [ "$1" != quick ]; then
     run python3 evidence/req1_sine.py --temps 0,50 --name req1_sine_temperature
     run python3 evidence/tolerance.py
 fi
-python3 -c "import matplotlib" 2>/dev/null && run python3 evidence/figures.py
+if python3 -c "import matplotlib" 2>/dev/null; then
+    run python3 evidence/figures.py
+    run python3 evidence/walkthrough.py
+    run python3 tools/walkthrough_doc.py
+fi
 echo
 [ $fail = 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED: see above and evidence/results/"
 exit $fail

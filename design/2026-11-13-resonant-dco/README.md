@@ -10,6 +10,9 @@ the timer's pitch.
 Nothing was built. Everything below is ngspice 42 on the netlists in this
 folder.
 
+**[WALKTHROUGH.md](WALKTHROUGH.md) shows the work step by step, with a figure
+for each step** (`walkthrough.html` is the same with the sound files playable).
+
 **One thing is missing: the exponential converter.** It is Chris's, I asked
 for it at the start, and it had not arrived when this was written. The design
 is built around a socket for it (`sim/expo.inc`) holding a labelled stand-in
@@ -368,7 +371,8 @@ instrument's.
     python3 audio/render.py  the sound files: about a quarter of an hour
 
 Optional: `arm-none-eabi-gcc` and `sh mcu/fetch_headers.sh` for the firmware
-compile check; matplotlib for `evidence/figures.py`.
+compile check; matplotlib for the figures (`evidence/figures.py`,
+`evidence/walkthrough.py`) and the walkthrough built from them.
 
 When the converter arrives: put it in `sim/expo.inc` as `.subckt EXPO cv abc1
 abc2 vp vn` (control voltage in; two bias currents out, sourced into the

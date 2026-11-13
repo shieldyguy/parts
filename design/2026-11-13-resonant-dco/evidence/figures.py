@@ -13,11 +13,18 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 FIG = os.path.join(ROOT, 'figures')
-INK, ORANGE, BLUE, GREY = '#1b1f24', '#c2410c', '#1d4ed8', '#8b949e'
+# one palette for every figure: blue = lp, orange = bp, aqua = a third series,
+# red only for limits and failures
+INK, INK2, GREY = '#0b0b0b', '#52514e', '#898781'
+BLUE, ORANGE, AQUA, RED = '#2a78d6', '#eb6834', '#1baf7a', '#d03b3b'
+SURFACE, GRID, AXIS = '#fcfcfb', '#e1e0d9', '#c3c2b7'
 plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'axes.edgecolor': GREY, 'axes.labelcolor': INK, 'xtick.color': INK, 'ytick.color': INK,
-                     'figure.dpi': 150, 'savefig.bbox': 'tight', 'axes.grid': True, 'grid.color': '#e5e7eb',
-                     'grid.linewidth': 0.6})
+                     'axes.edgecolor': AXIS, 'axes.labelcolor': INK, 'xtick.color': INK, 'ytick.color': INK,
+                     'figure.dpi': 150, 'savefig.bbox': 'tight', 'axes.grid': True, 'grid.color': GRID,
+                     'grid.linewidth': 0.6, 'figure.facecolor': SURFACE, 'axes.facecolor': SURFACE,
+                     'savefig.facecolor': SURFACE, 'text.color': INK, 'axes.titlesize': 10,
+                     'axes.titleweight': 'bold', 'axes.titlelocation': 'left', 'legend.frameon': False,
+                     'lines.linewidth': 1.6})
 
 
 def load(name):
@@ -38,14 +45,14 @@ def waveforms():
         m = (d['time'] > 5 * T) & (d['time'] < 7.5 * T)
         t = (d['time'][m] - 5 * T) * 1e3
         a.plot(t, d['v(lp)'][m], color=BLUE, lw=1.4, label='lp')
-        a.plot(t, d['v(bp)'][m], color=GREY, lw=1.0, label='bp')
+        a.plot(t, d['v(bp)'][m], color=ORANGE, lw=1.2, label='bp')
         r = bench.referee(d)
         for k in (1, 2):
-            a.axvline(k * T * 1e3, color=ORANGE, lw=0.8, ls=':')
+            a.axvline(k * T * 1e3, color=GREY, lw=0.8, ls=':')
         a.set_title('%s: THD %.2f %%' % (title, r['thd']), fontsize=10)
         a.set_xlabel('ms')
     ax[0].set_ylabel('V')
-    ax[0].legend(loc='lower left', fontsize=8, frameon=False)
+    fig.legend(*ax[0].get_legend_handles_labels(), loc='upper right', fontsize=8, ncol=2, bbox_to_anchor=(0.9, 1.07))
     fig.suptitle('A4 from the simulated voice. Dotted: the timer\'s resets.', fontsize=10, y=1.04)
     fig.savefig(os.path.join(FIG, 'sine_lock.png'))
     plt.close(fig)
@@ -62,7 +69,7 @@ def resonant():
         m = (d['time'] > 3 * T) & (d['time'] < 5.2 * T)
         a.plot((d['time'][m] - 3 * T) * 1e3, d['v(lp)'][m], color=BLUE, lw=1.2)
         for k in (1, 2):
-            a.axvline(k * T * 1e3, color=ORANGE, lw=0.8, ls=':')
+            a.axvline(k * T * 1e3, color=GREY, lw=0.8, ls=':')
         a.set_title(title, fontsize=10)
         a.set_xlabel('ms')
     ax[0].set_ylabel('lp, V')
@@ -75,13 +82,15 @@ def thd_notes():
     rows = load('req1_sine_all.json') or load('req1_sine.json')
     if not rows:
         return
+    rows = rows + (load('req1_sine_temperature.json') or [])
     fig, ax = plt.subplots(figsize=(7.5, 2.8))
-    for temp, color in zip(sorted(set(r['temp'] for r in rows)), (BLUE, ORANGE, GREY)):
+    for temp, color in zip(sorted(set(r['temp'] for r in rows), key=lambda t: (t != 27, t)), (BLUE, ORANGE, AQUA)):
         rr = sorted([r for r in rows if r['temp'] == temp], key=lambda r: r['note'])
         ax.plot([r['note'] for r in rr], [r['thd'] for r in rr], 'o-', color=color, ms=3, lw=1, label='%.0f °C' % temp)
-    ax.axhline(1.0, color=ORANGE, lw=1, ls='--')
-    ax.text(1, 1.03, 'requirement: 1 %', color=ORANGE, fontsize=8, va='bottom')
+    ax.axhline(1.0, color=RED, lw=1, ls='--')
+    ax.text(1, 1.03, 'requirement: 1 %', color=INK2, fontsize=8, va='bottom')
     ax.set_ylim(0, 1.2)
+    ax.legend(fontsize=8, ncol=3, loc='center right')
     ax.set_xlabel('MIDI note')
     ax.set_ylabel('THD at lock, %')
     ax.set_title('Distortion of the synced sine after the servo locks, all harmonics counted', fontsize=10)
@@ -102,6 +111,8 @@ def alias():
     ax.set_xticks(range(4))
     ax.set_xticklabels(names, fontsize=8)
     ax.set_ylim(-160, 0)
+    ax.set_axisbelow(True)
+    ax.grid(axis='x', visible=False)
     ax.set_ylabel('largest line between\nharmonics, dB re fundamental')
     ax.set_title('Aliasing search: the design (blue) and a phase-accumulator control (orange)', fontsize=10)
     fig.savefig(os.path.join(FIG, 'alias.png'))
