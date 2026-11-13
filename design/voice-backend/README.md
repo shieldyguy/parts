@@ -6,13 +6,18 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built; the drawing is partly signed.** The design is
+**Status: designed and simulated, not built; the drawing is unsigned.** The design is
 the circuit file `docs/voice-backend.txt`. It was made by `sch paste` of the four library
 blocks, then revalued and extended with `sch add`, so the library's drawings carry over
-(`build/sch/`, tiles in `doc/09`-`14`). The house drafter has looked at every tile through
-the tool's own review (`build/sch/review.txt`): POWER and IO are signed, VREF is rated
-beautiful with one open nit, and EXPO, SVF and VCA are still open on small items (a
-resistor column, a flag over a wire, the DIRT pot's wiper loop). KiCad's ERC runs on the house KiCad build (10.99.0, release
+(`build/sch/`, tiles in `doc/09`-`14`). **No tile should be counted as signed.** `build/sch/review.txt` shows POWER and IO as
+signed, but neither signature is sound. The POWER tile is not the placer's drawing: its
+parts were put by hand with `sch edit` after the placer left them scattered, and the
+drafter's objections to it were overruled by the text-only ruled check. The IO tile was
+shown unchanged three times (same hash) and got no, no, then yes. The review also ran
+outside its normal setup: the fallback drafter prompt, tiles rendered by a Chromium
+stand-in for `rsvg-convert`, and the review function called directly rather than through
+the sch MCP server. EXPO, SVF, VCA and VREF are open in the record.
+KiCad's ERC runs on the house KiCad build (10.99.0, release
 build-cc03ecfd7dfe): the netlist agrees with the circuit file on all 52 nets, and 9 findings
 remain, all of kinds the signed library blocks carry too (five rails with no power-output
 pin, four off-grid ends at the LM13700's buffer pins).
