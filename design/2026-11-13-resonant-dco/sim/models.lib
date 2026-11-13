@@ -1,0 +1,112 @@
+* models.lib -- behavioural models written for this design from the datasheets
+* in Chris's parts library (parts/<MPN>/datasheet.pdf). Each line that carries
+* a number says where it came from. These are NOT the makers' SPICE models; the
+* library holds none for these parts. The LM13700 is the exception: it has a
+* transistor-level model in the library and voice.inc includes that file itself.
+
+* ---------------------------------------------------------------------------
+* TLV9064 (one of four amplifiers). TI SBOS839G, section 8.10, VS = 5 V, 25 C.
+*   GBP 10 MHz, phase margin 55 deg, slew 6.5 V/us, AOL 130 dB typ (modelled
+*   as 100 dB, the sheet's figure at 1.8 V; the solver stalls on more), ZO 100 ohm,
+*   VOS +-0.3 mV typ (+-1.6 max), IB +-0.5 pA typ, CID 2 pF, CIC 4 pF,
+*   output swings to within 20 mV of the rails into 10k.
+* Left out: noise, PSRR, CMRR, supply current, the input stage's crossover
+* 1.4 V below V+ (the design keeps inputs under 1.9 V on a 3.3 V supply).
+.subckt TLV9064 inp inn out vp vn vos=0 ib=0.5p
+Cid  inp inn 2p
+Cicp inp vn 4p
+Cicn inn vn 4p
+Ibp  inp vn {ib}
+Ibn  inn vn {ib}
+* Every stage is a current into a resistor, never a voltage source: ngspice
+* tests voltage-source currents against abstol, and with a capacitor on the
+* source that test fails on rounding noise whenever the step is very short.
+* transconductance stage, slew limited: Cc sets GBP, Imax = SR*Cc
+.param gm=1
+.param cc={gm/(2*3.14159265*10e6)}
+.param imax={6.5e6*cc}
+B1 vn n1 I = {imax}*tanh({gm}*(v(inp)-v(inn)+{vos})/{imax})
+R1 n1 vn {1e5/gm}
+C1 n1 vn {cc}
+* keep the gain node inside the rails (overload recovery 0.2 us)
+D1 n1 vp DCL
+D2 vn n1 DCL
+.model DCL D(Is=1e-12 N=0.2 Rs=10)
+* second pole: 35 deg of lag at 10 MHz
+G2 vn n3 n1 vn 1m
+R2 n3 vn 1k
+C2 n3 vn {1/(2*3.14159265*14.3e6*1k)}
+* output: 100 ohm open loop, 20 mV from each rail
+* (a rounded corner 1 mV wide at each limit, not a sharp one: the solver
+* cannot take a kink, and 0.2 V inside the rail the rounding is 1 uV)
+B4 vn n4 I = 0.5m*(v(n3,vn) + 0.02 + sqrt((v(n3,vn)-0.02)*(v(n3,vn)-0.02) + 1e-6))
+R4 n4 vn 1k
+B3 vn out I = (0.5*(v(n4,vn) + v(vp,vn)-0.02 - sqrt((v(n4,vn)-v(vp,vn)+0.02)*(v(n4,vn)-v(vp,vn)+0.02) + 1e-6)) - v(out,vn))/100
+.ends
+
+* ---------------------------------------------------------------------------
+* 74LVC1G3157 single-pole double-throw analog switch. Nexperia, Tables 7-12,
+* VCC = 3 V to 3.6 V, 25 C typical.
+*   RON 7.8 ohm peak (20 max at 85 C), CS(OFF) 6 pF, CS(ON) 18 pF,
+*   ten 4.0 ns, tdis 3.6 ns, break-before-make 0.5 ns min,
+*   Qinj 5.0 pC at 3.3 V (into 0.1 nF), IS(OFF) +-0.1 uA "typ", +-0.2 uA max.
+* S high joins Z to Y1, S low joins Z to Y0.
+* qinj's sign is not on the sheet; negative here (charge leaves the pin as the
+* switch opens). ilk is the off-state leakage out of Y1, a parameter: the
+* sheet's "typical" is a test limit, not a measurement. See README.
+.subckt SW3157 y1 y0 z s vcc gnd ron=7.8 qinj=5p ilk=0
+Cs  s gnd 2.5p
+* control, sliced at VCC/2, then delayed about 4 ns
+B1 gnd c2 I = 0.5m*(1+tanh(40*(v(s,gnd)/v(vcc,gnd)-0.5)))
+R1 c2 gnd 1k
+C1 c2 gnd 4p
+* the two paths; thresholds apart, so one breaks before the other makes
+B2 z y1 I = v(z,y1)*( 1e-12 + (1/{ron})*0.5*(1+tanh(30*(v(c2,gnd)-0.62))) )
+B3 z y0 I = v(z,y0)*( 1e-12 + (1/{ron})*0.5*(1+tanh(30*(0.38-v(c2,gnd)))) )
+Cy1 y1 gnd 6p
+Cy0 y0 gnd 6p
+Cz  z  gnd 12p
+* charge injection: a gate swinging the supply, coupled to the Y1 side. Some of
+* it runs back through the switch while it is still closing, so the coupling is
+* 1.39 times qinj/VCC: with that the sheet's own test reads qinj (models_check.py).
+B4 gnd g I = v(c2,gnd)*v(vcc,gnd)/100
+Rg g gnd 100
+Cq g y1 {1.39*qinj/3.3}
+* off-state leakage out of Y1
+Ilk y1 gnd {ilk}
+.ends
+
+* ---------------------------------------------------------------------------
+* TMUX1308, one channel of the 8:1 multiplexer as a sample switch. TI
+* SCDS388, VDD = 3.3 V, 25 C.
+*   RON 120 ohm typ (330 max), tON(EN) 26 ns, tOFF(EN) 15 ns,
+*   QINJ -1 pC, IS(OFF) +-1 nA typ, +-25 nA max at 25 C, +-800 nA max at 85 C,
+*   CS(OFF) 2 pF, CD(OFF) 7 pF.
+* en high closes it (the part's EN pin is active low; the sense is the MCU's).
+.subckt MUXCH d s en vdd gnd ron=120 qinj=1p ilk=1n
+B1 gnd c2 I = 0.5m*(1+tanh(40*(v(en,gnd)/v(vdd,gnd)-0.5)))
+R1 c2 gnd 1k
+C1 c2 gnd 20p
+B2 d s I = v(d,s)*( 1e-13 + (1/{ron})*0.5*(1+tanh(30*(v(c2,gnd)-0.5))) )
+Cs s gnd 2p
+Cd d gnd 7p
+B4 gnd g I = v(c2,gnd)*v(vdd,gnd)/100
+Rg g gnd 100
+Cq g s {qinj/3.3}
+Ilk s gnd {ilk}
+.ends
+
+* ---------------------------------------------------------------------------
+* STM32G474 comparator. ST DS12288, Table 79.
+*   propagation delay 16.7 ns typ (31 max), offset -6/+2 mV typ (-9..+3),
+*   hysteresis programmable: 0, 9, 18, 27 ... mV typ.
+* out swings 0..1 (a logic value, not a pin voltage). The gain here (the
+* output goes rail to rail over about 7 mV of input) is far below a real
+* comparator's; it does not move the threshold, and the solver needs it soft.
+.subckt COMPG4 inp inn out vos=0 hys=9m
+B1 0 e I = 0.5m*(1+tanh(300*(v(inp)-v(inn)+{vos}+{hys}*(v(out)-0.5))))
+R1 e 0 1k
+C1 e 0 {16.7n/1k/0.69}
+B2 0 out I = 0.5m*(1+tanh(40*(v(e)-0.5)))
+R2 out 0 1k
+.ends

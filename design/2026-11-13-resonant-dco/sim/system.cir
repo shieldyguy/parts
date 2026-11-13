@@ -1,0 +1,196 @@
+* system.cir -- all eight voices and what they share: the references, the bp
+* reset level, the supplies and the output mixer. The control voltages are held
+* steady here (sim/hold.cir is the refresh); the resets are eight separate timers.
+.param avdd=3.3
+.param vpos=6.05
+.param vneg=-5.5
+.param vrefp=2.048    ; VREF+ from the STM32's reference buffer
+.param level2=1.024   ; bp reset level, V (DAC4 through the MCU's op amp 4)
+.param tc=27
+.param tstop=50m
+.param tstep=5u
+.param f1=130.8       ; voice 1 timer rate, Hz
+.param w1=1u
+.param cvf1=1.0
+.param cvq1=1.7925
+.param cvl1=1.824
+.param f2=174.6       ; voice 2 timer rate, Hz
+.param w2=1u
+.param cvf2=1.0
+.param cvq2=1.7925
+.param cvl2=1.824
+.param f3=233.1       ; voice 3 timer rate, Hz
+.param w3=1u
+.param cvf3=1.0
+.param cvq3=1.7925
+.param cvl3=1.824
+.param f4=311.1       ; voice 4 timer rate, Hz
+.param w4=1u
+.param cvf4=1.0
+.param cvq4=1.7925
+.param cvl4=1.824
+.param f5=415.3       ; voice 5 timer rate, Hz
+.param w5=1u
+.param cvf5=1.0
+.param cvq5=1.7925
+.param cvl5=1.824
+.param f6=554.4       ; voice 6 timer rate, Hz
+.param w6=1u
+.param cvf6=1.0
+.param cvq6=1.7925
+.param cvl6=1.824
+.param f7=740       ; voice 7 timer rate, Hz
+.param w7=1u
+.param cvf7=1.0
+.param cvq7=1.7925
+.param cvl7=1.824
+.param f8=987.8       ; voice 8 timer rate, Hz
+.param w8=1u
+.param cvf8=1.0
+.param cvq8=1.7925
+.param cvl8=1.824
+.include expo.inc
+.include channel.inc
+* ---- supplies, each through the resistor that filters it on the board. The
+* board has 47 uF there; 100 nF here, which leaves the rails softer than they
+* will be (and keeps microfarads out of the solver: see tools/rdco.py, Stalled)
+VP vps 0 {vpos}
+RVP vps vp 4.7
+CVP vp 0 100n
+VN vns 0 {vneg}
+RVN vns vn 4.7
+CVN vn 0 100n
+VA avs 0 {avdd}
+RVA avs avdd 1
+CVA avdd 0 100n
+* ---- references, both fractions of VREF+. U10 is one TLV9064.
+VRP vrefp 0 {vrefp}
+R30 vrefp vrh 10k
+R31 vrh 0 10k
+C30 vrh 0 100n
+XU10A vrh vref vref avdd 0 TLV9064       ; the centre, VREF+/2
+R32 vrefp vth 3.3k
+R33 vth 0 24k
+C31 vth 0 100n
+XU10B vth vtop vtop avdd 0 TLV9064       ; top of the resonance current sources, 1.80 V
+* ---- the bp reset level, shared: U10C buffers the MCU's op amp, R34/C32 make it stiff
+VL2 dl2 0 {level2}
+R35 dl2 l2i 1k
+C33 l2i 0 1n
+XU10C l2i l2o l2o avdd 0 TLV9064
+R34 l2o level2 22
+C32 level2 0 10u
+* ---- eight voices
+VCF1 dcf1 0 {cvf1}
+VCQ1 dcq1 0 {cvq1}
+VCL1 dcl1 0 {cvl1}
+RMF1 dcf1 cvf1 120
+RMQ1 dcq1 cvq1 120
+RML1 dcl1 cvl1 120
+CHF1 cvf1 0 33n
+CHQ1 cvq1 0 33n
+CHL1 cvl1 0 33n
+VRST1 reset1 0 PULSE(0 {avdd} 0 5n 5n {w1} {1/f1})
+X1 reset1 cvf1 cvq1 cvl1 level2 lp1 bp1 vref vtop vp vn avdd CHANNEL
+R40 lp1 mix 47k
+VCF2 dcf2 0 {cvf2}
+VCQ2 dcq2 0 {cvq2}
+VCL2 dcl2 0 {cvl2}
+RMF2 dcf2 cvf2 120
+RMQ2 dcq2 cvq2 120
+RML2 dcl2 cvl2 120
+CHF2 cvf2 0 33n
+CHQ2 cvq2 0 33n
+CHL2 cvl2 0 33n
+VRST2 reset2 0 PULSE(0 {avdd} 0 5n 5n {w2} {1/f2})
+X2 reset2 cvf2 cvq2 cvl2 level2 lp2 bp2 vref vtop vp vn avdd CHANNEL
+R41 lp2 mix 47k
+VCF3 dcf3 0 {cvf3}
+VCQ3 dcq3 0 {cvq3}
+VCL3 dcl3 0 {cvl3}
+RMF3 dcf3 cvf3 120
+RMQ3 dcq3 cvq3 120
+RML3 dcl3 cvl3 120
+CHF3 cvf3 0 33n
+CHQ3 cvq3 0 33n
+CHL3 cvl3 0 33n
+VRST3 reset3 0 PULSE(0 {avdd} 0 5n 5n {w3} {1/f3})
+X3 reset3 cvf3 cvq3 cvl3 level2 lp3 bp3 vref vtop vp vn avdd CHANNEL
+R42 lp3 mix 47k
+VCF4 dcf4 0 {cvf4}
+VCQ4 dcq4 0 {cvq4}
+VCL4 dcl4 0 {cvl4}
+RMF4 dcf4 cvf4 120
+RMQ4 dcq4 cvq4 120
+RML4 dcl4 cvl4 120
+CHF4 cvf4 0 33n
+CHQ4 cvq4 0 33n
+CHL4 cvl4 0 33n
+VRST4 reset4 0 PULSE(0 {avdd} 0 5n 5n {w4} {1/f4})
+X4 reset4 cvf4 cvq4 cvl4 level2 lp4 bp4 vref vtop vp vn avdd CHANNEL
+R43 lp4 mix 47k
+VCF5 dcf5 0 {cvf5}
+VCQ5 dcq5 0 {cvq5}
+VCL5 dcl5 0 {cvl5}
+RMF5 dcf5 cvf5 120
+RMQ5 dcq5 cvq5 120
+RML5 dcl5 cvl5 120
+CHF5 cvf5 0 33n
+CHQ5 cvq5 0 33n
+CHL5 cvl5 0 33n
+VRST5 reset5 0 PULSE(0 {avdd} 0 5n 5n {w5} {1/f5})
+X5 reset5 cvf5 cvq5 cvl5 level2 lp5 bp5 vref vtop vp vn avdd CHANNEL
+R44 lp5 mix 47k
+VCF6 dcf6 0 {cvf6}
+VCQ6 dcq6 0 {cvq6}
+VCL6 dcl6 0 {cvl6}
+RMF6 dcf6 cvf6 120
+RMQ6 dcq6 cvq6 120
+RML6 dcl6 cvl6 120
+CHF6 cvf6 0 33n
+CHQ6 cvq6 0 33n
+CHL6 cvl6 0 33n
+VRST6 reset6 0 PULSE(0 {avdd} 0 5n 5n {w6} {1/f6})
+X6 reset6 cvf6 cvq6 cvl6 level2 lp6 bp6 vref vtop vp vn avdd CHANNEL
+R45 lp6 mix 47k
+VCF7 dcf7 0 {cvf7}
+VCQ7 dcq7 0 {cvq7}
+VCL7 dcl7 0 {cvl7}
+RMF7 dcf7 cvf7 120
+RMQ7 dcq7 cvq7 120
+RML7 dcl7 cvl7 120
+CHF7 cvf7 0 33n
+CHQ7 cvq7 0 33n
+CHL7 cvl7 0 33n
+VRST7 reset7 0 PULSE(0 {avdd} 0 5n 5n {w7} {1/f7})
+X7 reset7 cvf7 cvq7 cvl7 level2 lp7 bp7 vref vtop vp vn avdd CHANNEL
+R46 lp7 mix 47k
+VCF8 dcf8 0 {cvf8}
+VCQ8 dcq8 0 {cvq8}
+VCL8 dcl8 0 {cvl8}
+RMF8 dcf8 cvf8 120
+RMQ8 dcq8 cvq8 120
+RML8 dcl8 cvl8 120
+CHF8 cvf8 0 33n
+CHQ8 cvq8 0 33n
+CHL8 cvl8 0 33n
+VRST8 reset8 0 PULSE(0 {avdd} 0 5n 5n {w8} {1/f8})
+X8 reset8 cvf8 cvq8 cvl8 level2 lp8 bp8 vref vtop vp vn avdd CHANNEL
+R47 lp8 mix 47k
+* ---- the mixer: U10D sums the eight lp outputs about the centre
+XU10D vref mix mo avdd 0 TLV9064
+R48 mo mix 6.2k
+C40 mo mix 100p
+* (C41 10 uF and R49 100k, the output coupling, are left out here: nothing is measured after them)
+.ic v(level2)={level2} v(vp)={vpos} v(vn)={vneg} v(avdd)={avdd} v(vrh)={vrefp/2} v(vth)={vrefp*24/27.3} v(l2i)={level2} v(x1.xv.c1)={level2} v(x1.xv.c2)={cvl1} v(x1.level)={cvl1} v(cvf1)={cvf1} v(cvq1)={cvq1} v(cvl1)={cvl1} v(x2.xv.c1)={level2} v(x2.xv.c2)={cvl2} v(x2.level)={cvl2} v(cvf2)={cvf2} v(cvq2)={cvq2} v(cvl2)={cvl2} v(x3.xv.c1)={level2} v(x3.xv.c2)={cvl3} v(x3.level)={cvl3} v(cvf3)={cvf3} v(cvq3)={cvq3} v(cvl3)={cvl3} v(x4.xv.c1)={level2} v(x4.xv.c2)={cvl4} v(x4.level)={cvl4} v(cvf4)={cvf4} v(cvq4)={cvq4} v(cvl4)={cvl4} v(x5.xv.c1)={level2} v(x5.xv.c2)={cvl5} v(x5.level)={cvl5} v(cvf5)={cvf5} v(cvq5)={cvq5} v(cvl5)={cvl5} v(x6.xv.c1)={level2} v(x6.xv.c2)={cvl6} v(x6.level)={cvl6} v(cvf6)={cvf6} v(cvq6)={cvq6} v(cvl6)={cvl6} v(x7.xv.c1)={level2} v(x7.xv.c2)={cvl7} v(x7.level)={cvl7} v(cvf7)={cvf7} v(cvq7)={cvq7} v(cvl7)={cvl7} v(x8.xv.c1)={level2} v(x8.xv.c2)={cvl8} v(x8.level)={cvl8} v(cvf8)={cvf8} v(cvq8)={cvq8} v(cvl8)={cvl8}
+* (gmin 1e-10 S: 100 pA per volt, against a smallest signal current of 1.4 uA at these notes)
+.options reltol=3e-5 abstol=1e-11 vntol=1e-7 method=gear maxord=2 itl4=200 gmin=1e-10 trtol=10
+.temp {tc}
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write system.raw v(mo) v(vref) v(level2) v(vtop) v(lp1) v(bp1) v(reset1) v(lp2) v(bp2) v(reset2) v(lp3) v(bp3) v(reset3) v(lp4) v(bp4) v(reset4) v(lp5) v(bp5) v(reset5) v(lp6) v(bp6) v(reset6) v(lp7) v(bp7) v(reset7) v(lp8) v(bp8) v(reset8) i(vp) i(vn) i(va)
+quit
+.endc
+.end

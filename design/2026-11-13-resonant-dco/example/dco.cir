@@ -1,0 +1,20 @@
+* dco.cir -- a plain, non-resonant DCO, idealized on purpose
+.param fevent=440   ; reset rate, Hz: the pitch. A timer sets it.
+.param level=0.4    ; reset level, V: where each cycle starts. A DAC sets it.
+.param rate=500n    ; ramp current, A into C1. A DAC sets it.
+.param twin=2u      ; how long the reset takes
+VLEVEL level 0 DC {level}
+IRATE  0 ramp DC {rate}
+C1     ramp 0 1n
+VRST   reset 0 PULSE(0 1 0 10n 10n {twin} {1/fevent})
+S1     level ramp reset 0 IDEAL
+.model IDEAL SW(Ron=1 Roff=1e12 Vt=0.5 Vh=0.05)
+.control
+set noaskquit
+tran 1u 10m 0 1u uic
+meas tran vtop max v(ramp) from=5m to=10m
+meas tran vbot min v(ramp) from=5m to=10m
+meas tran period trig v(reset) val=0.5 rise=3 targ v(reset) val=0.5 rise=4
+quit
+.endc
+.end

@@ -1,0 +1,53 @@
+* rdco.cir -- a resonant DCO, idealized on purpose: dco.cir with a second integrator
+*
+* Two integrators in a loop (a state-variable filter with no input):
+*     d(bp)/dt = w * ( -lp - damp*bp )        w = 2*pi*fres
+*     d(lp)/dt = w * (  bp )
+* The timer resets both, lp to `level` and bp to `level2`, fevent times a second.
+* Between resets the pair rings at fres and decays at damp = 1/Q.
+*
+*   what the MCU programs              here      what it does to the sound
+*   when the pair is reset (a timer)   fevent    the pitch, exactly
+*   what lp is reset to (a DAC)        level     the size of the wave
+*   what bp is reset to (a DAC)        level2    the phase it starts at
+*   how fast the pair turns (a DAC)    fres      the resonant frequency
+*   how fast it dies away (a DAC)      damp      the resonance, 1/Q
+*
+* ratio = 1 (fres = fevent), damp = 0: one turn takes one period, and the reset
+* finds the pair where it would put it. That is the sine.
+* (The pair stands still for twin while it is held, and the turn it has not
+* finished when the next reset comes is exactly that long, so the reset's jump
+* makes up for the wait. Raising fres to fit a whole turn into what is left of
+* the period is worse: budget.py measures both.)
+.param fevent=440    ; reset rate, Hz: the pitch. A timer sets it.
+.param level=1.0     ; lp reset level, V. A DAC sets it.
+.param level2=0      ; bp reset level, V. A DAC sets it.
+.param twin=2u       ; how long the reset takes
+.param ratio=1       ; resonant frequency / pitch
+.param fres={ratio*fevent}
+.param damp=0        ; 1/Q
+.param c=1n
+.param g={2*3.14159265358979*fres*c}
+VLEVEL  level  0 DC {level}
+VLEVEL2 level2 0 DC {level2}
+BBP 0 bp I = {g}*( -v(lp) - {damp}*v(bp) )
+CBP bp 0 {c}
+BLP 0 lp I = {g}*v(bp)
+CLP lp 0 {c}
+VRST reset 0 PULSE(0 1 0 10n 10n {twin} {1/fevent})
+S1 level  lp reset 0 IDEAL
+S2 level2 bp reset 0 IDEAL
+.model IDEAL SW(Ron=1 Roff=1e12 Vt=0.5 Vh=0.05)
+.ic v(lp)={level} v(bp)={level2}
+.options reltol=1e-6 method=gear
+.control
+set noaskquit
+tran 0.2u 20m 0 0.2u uic
+meas tran vtop max v(lp) from=10m to=20m
+meas tran vbot min v(lp) from=10m to=20m
+meas tran period trig v(reset) val=0.5 rise=5 targ v(reset) val=0.5 rise=6
+set nfreqs=40
+fourier 440 v(lp)
+quit
+.endc
+.end
