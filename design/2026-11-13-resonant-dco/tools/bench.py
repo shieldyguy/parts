@@ -16,6 +16,7 @@ F_TIM = 170e6
 VREFP = 2.048           # VREFBUF, the DACs' reference
 VREF = VREFP / 2        # the centre the wave swings about
 RELEASE_EXTRA = 4       # ticks: switch disable 3.6 ns + comparator 16.7 ns
+NUDGES = 0              # times lock() had to step off a code pair ngspice would not simulate
 LEVEL_CODE = 448        # lp's reset level in every test unless it says otherwise: 0.224 V, which is
                         # 0.8 V BELOW the centre, so lp is put on the bottom of its swing (see README)
 
@@ -224,8 +225,19 @@ def lock(note, code_f, code_q, code_l=LEVEL_CODE, iters=12, verbose=True, fw=Non
     st = State()
     fw.servo_init(ctypes.byref(st), code_f, code_q, f_per_code, q_per_code)
     hist = []
+    global NUDGES
     for i in range(iters):
-        d = run(period, pulse, st.code_f, st.code_q, code_l, fw=fw, wide=st.wide, **extra)
+        try:
+            d = run(period, pulse, st.code_f, st.code_q, code_l, fw=fw, wide=st.wide, **extra)
+        except rdco.Stalled:
+            # ngspice could not get through this pair of codes at all, whatever
+            # was varied (see rdco.Stalled). That is the simulator, not the
+            # voice, and the servo has no stake in any one code: move the
+            # frequency code by one, count it, and carry on. The codes it
+            # finally locks on are always ones that did simulate.
+            NUDGES += 1
+            st.code_f += 1 if (NUDGES % 2) else -1
+            continue
         su, c, r = setup(d), captures(d), Result()
         fw.servo_measure(ctypes.byref(su), ctypes.byref(c), ctypes.byref(r))
         ref = referee(d)

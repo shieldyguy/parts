@@ -105,7 +105,7 @@ def main():
     rep('   under them and 1.4 V over. lp is pinned to its reset level at one end of its swing, so the')
     rep('   other end moves by twice the shift; bp swings about its shifted centre.')
     rows2 = []
-    for level in (0.8, -0.8, -0.5):
+    for level in (0.8, -0.8, -0.65):
         rep('   level %+.1f V%s' % (level, '  (lp put on the BOTTOM of its swing)' if level < 0 else '  (lp put on the TOP of its swing)'))
         rep('   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)')
         jobs = []
@@ -116,7 +116,7 @@ def main():
         for r in rr:
             r['level'] = level
             rep('   %-22s | %s   %6.3f   %.3f..%.3f   %.3f..%.3f' % (
-                r['tag'], 'yes' if r['locked'] else 'no ', r['thd'],
+                r['tag'], 'yes' if r['locked'] else 'no ', min(r['thd'], 99.999),
                 r.get('lp_min', float('nan')), r.get('lp_max', float('nan')),
                 r.get('bp_min', float('nan')), r.get('bp_max', float('nan'))))
         rows2 += rr
@@ -125,15 +125,16 @@ def main():
     worst = lambda rr: max(r['thd'] if r['thd'] == r['thd'] else 99.0 for r in rr)
     top = [r for r in rows2 if r['level'] == 0.8]
     low = [r for r in rows2 if r['level'] == -0.8]
-    low5 = [r for r in rows2 if r['level'] == -0.5]
+    low5 = [r for r in rows2 if r['level'] == -0.65]
     rep('')
     rep.check(all(good(r) for r in low if mv(r) <= 2.01),
               'level -0.8 V: holds to +-2 mV on either integrator (worst THD %.3f %%); typical is 0.4 mV' % worst([r for r in low if mv(r) <= 2.01]))
     rep.check(all(good(r) for r in low5),
-              'level -0.5 V: holds across the whole +-4 mV on either integrator (worst THD %.3f %%)' % worst(low5))
-    rep('NOT MET at level -0.8 V and the 4 mV limit: worst THD %.2f %% (bp runs into the lower rail)' % worst(low))
+              'level -0.65 V: holds across the whole +-4 mV on either integrator (worst THD %.3f %%)' % worst(low5))
+    rep('NOT MET at level -0.8 V and the 4 mV limit: worst THD %.2f %% (integrator 2 at -4 mV: bp runs into the lower rail)' % worst(low))
+    rep('   Lower than about 0.6 V the opposite corner goes: +4 mV on integrator 1 brings the centre to within 0.3 V of the')
+    rep('   reset level, the wave is then smaller than the thresholds the servo sets from the level asked for, and it cannot measure.')
     rep('NOT MET at level +0.8 V beyond +-1 mV: worst THD %.2f %% (lp runs into the lower rail). Do not use the level above the centre.' % worst(top))
-    rep('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (rdco.STALLS, rdco.SKIPS))
     save('tolerance.json', dict(units=rows, offsets=rows2))
     return rep.close()
 

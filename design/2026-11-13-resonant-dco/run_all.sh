@@ -2,7 +2,7 @@
 # Rerun every piece of evidence. Needs: ngspice, python3 with numpy, gcc.
 # Optional: arm-none-eabi-gcc (firmware compile check), matplotlib (figures).
 # Results go to evidence/results/*.txt; each script exits non-zero if a check fails.
-# About an hour on four cores; `sh run_all.sh quick` (25 minutes) skips the three long ones.
+# About two hours on four cores; `sh run_all.sh quick` (about an hour) skips the three long ones.
 cd "$(dirname "$0")"
 fail=0
 run() { echo; echo "=== $*"; "$@" || fail=1; }

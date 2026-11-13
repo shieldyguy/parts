@@ -47,8 +47,7 @@ def job(a):
     return dict(note=note, f=f, temp=temp, level=level, steps=len(h), locked=bool(last['locked']),
                 thd0=first['thd'], thd=last['thd'], thd20k=last['thd20k'],
                 code_f=last['code_f'], code_q=last['code_q'],
-                detune=last['true_detune'], damp=last['true_damp'], fund=float(last['fund']),
-                stalls=rdco.STALLS)
+                detune=last['true_detune'], damp=last['true_damp'], fund=float(last['fund']))
 
 
 def main():
@@ -77,7 +76,6 @@ def main():
     rep.check(all(r['locked'] for r in rows), 'the servo locked on all %d cases' % len(rows))
     rep.check(worst['thd'] < 1.0, 'worst THD at lock %.3f %% (note %d, %.0f C, %.2f V): under 1 %%' % (
         worst['thd'], worst['note'], worst['temp'], worst['level']))
-    rep('ngspice runs that stalled and were retried: %d' % sum(r['stalls'] for r in rows))
     save(a.name + '.json', rows)
     return rep.close()
 

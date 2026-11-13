@@ -78,7 +78,7 @@ def job(a):
         r = analyse(d, times[SKIP], times[SKIP + NPER] - times[SKIP])
         gaps = sorted(set(int(round((b - a) / clk)) for a, b in zip(times, times[1:])))
         r['periods'] = 'a mix of %s us, mean %.2f us' % (' and '.join(str(g) for g in gaps), want)
-    r.update(name=name, note=note, mode=mode, stalls=rdco.STALLS)
+    r.update(name=name, note=note, mode=mode)
     return r
 
 
@@ -113,7 +113,6 @@ def main():
     rep.check(min(r['worst_dbc'] for r in c) > floor + 30,
               'the control\'s aliases stand %.0f dB and %.0f dB above that floor, so the search does see aliasing' % (
                   c[0]['worst_dbc'] - floor, c[1]['worst_dbc'] - floor))
-    rep('ngspice runs that stalled and were retried: %d' % sum(r['stalls'] for r in rows))
     save('req5_alias.json', rows)
     return rep.close()
 

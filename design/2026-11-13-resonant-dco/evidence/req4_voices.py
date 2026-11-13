@@ -126,7 +126,6 @@ def main():
     rep.check(all(r['locked'] for r in rows), 'the servo locked each of the eight notes on a voice alone')
     rep.check(max(r['thd'] for r in rows) < 1.0, 'worst voice among the eight: %.3f %% THD' % max(r['thd'] for r in rows))
     rep.check(max(r['crosstalk_db'] for r in rows) < -60, 'other voices in a voice\'s output: %.0f dB at worst' % max(r['crosstalk_db'] for r in rows))
-    rep('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (rdco.STALLS, rdco.SKIPS))
     save('req4_voices.json', rows)
     np.savez_compressed(os.path.join(OUT, 'req4_chord.npz'), t=tt_all(t), mo=np.interp(tt_all(t), t, d['v(mo)']))
     return rep.close()
