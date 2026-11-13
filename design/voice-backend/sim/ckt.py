@@ -18,7 +18,7 @@ def parse(path=CIRCUIT):
             val = next((w for w in line[3:] if '=' not in w), '')
             parts[ref] = (mpn, val)
         elif line[0] == 'net':
-            net = re.sub(r'^(SVF|EXPO)_', '', line[1]); net = {'VCA_INP': 'INP', 'VCA_INN': 'INN'}.get(net, net)   # the pasted blocks' prefixes
+            net = re.sub(r'^(SVF|EXPO|POWERIN)_', '', line[1]); net = {'VCA_INP': 'INP', 'VCA_INN': 'INN'}.get(net, net)   # the pasted blocks' prefixes
             for node in line[2:]:
                 r, p = node.split('.'); p = {'B': '1', 'E': '2', 'C': '3'}.get(p, p)
                 pkg = r[:-1] if re.fullmatch(r'U\d+[A-E]', r) else r

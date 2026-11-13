@@ -1,5 +1,6 @@
 placer:  pin-blocks; 94 of 94 part(s) kept from layout.json
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR58 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR03 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
@@ -9,8 +10,8 @@ erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pi
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U3 Pin 8 [Passive, Line]]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
-kicad:   ERC 9 findings, netlist agrees with the circuit on 52 nets
-claims: PORT4 overlaps PORT90
+kicad:   ERC 10 findings, netlist agrees with the circuit on 52 nets
+claims: PORT4 overlaps PORT82
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 vocab:   face: R38.2 at (27, -89) is on GND and points left; a part's rail pin points at its rail, down
 vocab:   face: R44 at (73, -264) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
@@ -37,23 +38,30 @@ circuit: block VREF at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
 circuit: block SVF at (0, 0) grids
 circuit: block VCA at (0, 0) grids
-circuit: block POWER at (0, 0) grids
 circuit: block IO at (0, 0) grids
+circuit: block POWERIN at (0, 0) grids
+circuit: block RAIL at (0, 0) grids
+circuit: block VREF2 at (0, 0) grids
 placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
 placer:  C8.1: no room for a VCC port near the pin
-placer:  C14.2: no room for a VCA_DC flag at its band spot
-placer:  C14.2: no room for a VCA_DC flag at its band spot
+placer:  U8.2: no room for a REF port near the pin
+placer:  C19.1: no room for a REF port near the pin
+placer:  C14.2: could not reach its VCA_DC port; pin left bare
+placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: flagged on the second pass
 placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
 placer:  C8.1: no room for a VCC port near the pin
-placer:  C14.2: no room for a VCA_DC flag at its band spot
-placer:  C14.2: no room for a VCA_DC flag at its band spot
+placer:  U8.2: no room for a REF port near the pin
+placer:  C19.1: no room for a REF port near the pin
+placer:  C14.2: could not reach its VCA_DC port; pin left bare
+placer:  C14.2: could not reach its VCA_DC port; pin left bare
+placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
-placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT226 (GND of C1.2) (GND), owner PORT226 (GND of C1.2), tip C1)
-overlap: text 'VREF' (PORT90) sits on PORT4
-score:   flags 29  joins 0  snakes 0  crossings 11  wire 810.7 grids  sheet 125.4 x 262.7 grids
+placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT235 (GND of C1.2) (GND), owner PORT235 (GND of C1.2), tip C1)
+overlap: text 'VREF' (PORT82) sits on PORT4
+score:   flags 31  joins 0  snakes 0  crossings 10  wire 809.7 grids  sheet 121.2 x 340.6 grids

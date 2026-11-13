@@ -1,3 +1,30 @@
+diff --git a/library/blocks/expo-2t-3v3/build/.gitignore b/library/blocks/expo-2t-3v3/build/.gitignore
+new file mode 100644
+index 00000000..78506bc3
+--- /dev/null
++++ b/library/blocks/expo-2t-3v3/build/.gitignore
+@@ -0,0 +1,21 @@
++# written by sch/pcb (sch/project.py keep_scratch_out): build/ is scratch; only what the tools read back is kept
++*
++!.gitignore
++!sch/
++!sch/tiles/
++!pcb/
++!sim/
++!sch/layout.json
++!sch/review.txt
++!sch/windows.json
++!sch/report.txt
++!sch/handed-over.txt
++!sch/*.kicad_sch
++sch/*.before-*.kicad_sch
++!sch/tiles/*.svg
++!pcb/blocks.json
++!pcb/review.txt
++!pcb/review-rounds.json
++!pcb/verdicts.json
++!pcb/frame.json
++!sim/report.txt
 diff --git a/library/blocks/expo-2t-3v3/build/sch/GS.kicad_sym b/library/blocks/expo-2t-3v3/build/sch/GS.kicad_sym
 index 2c15d16f..d7130064 100644
 --- a/library/blocks/expo-2t-3v3/build/sch/GS.kicad_sym
@@ -6903,6 +6930,3455 @@ index 96ceef2b..319370d3 100644
  part R7 0603WAF3002T5E 30kΩ           # CV in: 0 to 3.3 V spans the range, like the pot
  part R8 0603WAF3002T5E 30kΩ           # the pot in
  part R14 0603WAF3002T5E 30kΩ          # summer feedback
+diff --git a/library/blocks/powerin-lipo-pfet/build/.gitignore b/library/blocks/powerin-lipo-pfet/build/.gitignore
+new file mode 100644
+index 00000000..78506bc3
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/.gitignore
+@@ -0,0 +1,21 @@
++# written by sch/pcb (sch/project.py keep_scratch_out): build/ is scratch; only what the tools read back is kept
++*
++!.gitignore
++!sch/
++!sch/tiles/
++!pcb/
++!sim/
++!sch/layout.json
++!sch/review.txt
++!sch/windows.json
++!sch/report.txt
++!sch/handed-over.txt
++!sch/*.kicad_sch
++sch/*.before-*.kicad_sch
++!sch/tiles/*.svg
++!pcb/blocks.json
++!pcb/review.txt
++!pcb/review-rounds.json
++!pcb/verdicts.json
++!pcb/frame.json
++!sim/report.txt
+diff --git a/library/blocks/powerin-lipo-pfet/build/sch/layout.json b/library/blocks/powerin-lipo-pfet/build/sch/layout.json
+new file mode 100644
+index 00000000..862d9b2c
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/sch/layout.json
+@@ -0,0 +1,320 @@
++{
++ "circuit": "/home/user/tools/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt",
++ "target": "kicad",
++ "sheet_offset": [
++  -12.7,
++  40.64
++ ],
++ "kicad_frame": [
++  35.56,
++  25.4,
++  [
++   "A4",
++   297.0,
++   210.0
++  ]
++ ],
++ "placements": {
++  "J1": {
++   "x": 8.89,
++   "y": -60.96,
++   "angle": 0.0,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     1.27,
++     7.66,
++     0,
++     [
++      "right"
++     ]
++    ],
++    "Value": [
++     1.27,
++     -7.66,
++     0,
++     [
++      "right"
++     ]
++    ]
++   },
++   "absorbed": [
++    0.0,
++    false
++   ]
++  },
++  "Q1": {
++   "x": 10.159999999999997,
++   "y": -20.32,
++   "angle": 0.0,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     6.742,
++     1.04,
++     0,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     6.742,
++     -1.04,
++     0,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    0.0,
++    false
++   ]
++  }
++ },
++ "blocks": {
++  "POWERIN": [
++   "J1",
++   "Q1"
++  ]
++ },
++ "pinned_ports": [
++  {
++   "pin": [
++    "J1",
++    "2"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 20.32,
++   "y": -73.66,
++   "angle": 0.0,
++   "dx": 2,
++   "dy": -4
++  },
++  {
++   "pin": [
++    "J1",
++    "1"
++   ],
++   "net": "BAT",
++   "kind": "net",
++   "x": 25.4,
++   "y": -58.419999999999995,
++   "angle": 0.0,
++   "dx": 4,
++   "dy": 0
++  },
++  {
++   "pin": [
++    "Q1",
++    "1"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 0.0,
++   "y": -33.02,
++   "angle": 0.0,
++   "dx": -2,
++   "dy": -5
++  },
++  {
++   "pin": [
++    "Q1",
++    "3"
++   ],
++   "net": "BAT",
++   "kind": "net",
++   "x": 12.699999999999996,
++   "y": -7.6200000000000045,
++   "angle": 1.5707963267948966,
++   "dx": 0,
++   "dy": 3
++  },
++  {
++   "pin": [
++    "Q1",
++    "2"
++   ],
++   "net": "VOUT",
++   "kind": "vcc",
++   "x": 20.32,
++   "y": -30.480000000000004,
++   "angle": 0.0,
++   "dx": 3,
++   "dy": -2
++  }
++ ],
++ "wires": [
++  {
++   "net": "GND",
++   "points": [
++    [
++     15.239999999999995,
++     -63.50000000000001
++    ],
++    [
++     20.32,
++     -63.50000000000001
++    ],
++    [
++     20.32,
++     -73.66
++    ]
++   ],
++   "end1": [
++    "pin",
++    "J1",
++    "2"
++   ],
++   "end2": [
++    "port",
++    "J1",
++    "2"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "BAT",
++   "points": [
++    [
++     15.239999999999995,
++     -58.419999999999995
++    ],
++    [
++     25.4,
++     -58.419999999999995
++    ]
++   ],
++   "end1": [
++    "pin",
++    "J1",
++    "1"
++   ],
++   "end2": [
++    "port",
++    "J1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "GND",
++   "points": [
++    [
++     5.079999999999998,
++     -20.32
++    ],
++    [
++     0.0,
++     -20.32
++    ],
++    [
++     0.0,
++     -33.02
++    ]
++   ],
++   "end1": [
++    "pin",
++    "Q1",
++    "1"
++   ],
++   "end2": [
++    "port",
++    "Q1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "BAT",
++   "points": [
++    [
++     12.699999999999996,
++     -15.240000000000002
++    ],
++    [
++     12.699999999999996,
++     -7.6200000000000045
++    ]
++   ],
++   "end1": [
++    "pin",
++    "Q1",
++    "3"
++   ],
++   "end2": [
++    "port",
++    "Q1",
++    "3"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "VOUT",
++   "points": [
++    [
++     12.699999999999996,
++     -25.4
++    ],
++    [
++     12.699999999999996,
++     -31.75
++    ],
++    [
++     20.32,
++     -31.75
++    ],
++    [
++     20.32,
++     -30.480000000000004
++    ]
++   ],
++   "end1": [
++    "pin",
++    "Q1",
++    "2"
++   ],
++   "end2": [
++    "port",
++    "Q1",
++    "2"
++   ],
++   "drawn": true
++  }
++ ],
++ "flags": [],
++ "ports": [],
++ "drawn": {
++  "POWERIN": {
++   "by": "pin-blocks",
++   "how": "build",
++   "when": "2026-11-13T19:26:09",
++   "sch": "working tree",
++   "moves": 0
++  }
++ },
++ "draw_lines": [],
++ "synced": {
++  "sheets": {
++   "sch/powerin-lipo-pfet.kicad_sch": "0f13e3cb3238eea5",
++   "powerin-lipo-pfet.kicad_sch": "0f13e3cb3238eea5"
++  },
++  "circuit": "f780f5518367a3fc",
++  "netlist": "32b4b3ded45ebf98",
++  "when": "2026-11-13T19:26:41"
++ },
++ "pulled": {
++  "sheet": "powerin-lipo-pfet.kicad_sch",
++  "when": "2026-11-13T19:26:41",
++  "signed": "no: the sheet is as sch last wrote it, not a person's save",
++  "moved": {
++   "parts": [],
++   "wired": [],
++   "nets": []
++  }
++ },
++ "adopted": {}
++}
+\ No newline at end of file
+diff --git a/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch b/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch
+new file mode 100644
+index 00000000..d7883342
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch
+@@ -0,0 +1,1249 @@
++(kicad_sch
++	(version 20250114)
++	(generator "sch")
++	(generator_version "0.1")
++	(uuid "b1d4bd82-3875-496c-8c6f-3dbe22beab50")
++	(paper "A4")
++	(title_block
++		(title "Single-cell LiPo input with a reverse-polarity P-FET")
++	)
++	(lib_symbols
++		(symbol "powerin-lipo-pfet:AO3401A"
++			(pin_names
++				(offset 0.254)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "Q"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "AO3401A"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:SOT-23_L2.9-W1.3-P1.90-LS2.4-BR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "MOSFETs. 1 P-Channel 14nC@10V 30V 47mohm@10V60mohm@4.5V85mohm@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C15127"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "AO3401A"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C15127 AO3401A"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "AO3401A_0_1"
++				(polyline
++					(pts
++						(xy 2.54 0)
++						(xy 1.016 0.508)
++						(xy 1.016 -0.508)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 5.08 -0.508)
++						(xy 5.842 0.762)
++						(xy 4.318 0.762)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 -2.54)
++						(xy 5.08 -2.54)
++						(xy 5.08 -0.508)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 1.778)
++						(xy 2.54 2.54)
++						(xy 5.08 2.54)
++						(xy 5.08 0.762)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 1.778)
++						(xy 0 1.778)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 2.54 0)
++						(xy 2.54 -2.54)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 -1.778)
++						(xy 0 -1.778)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 2.286)
++						(xy -0.508 -2.286)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0 1.27)
++						(xy 0 2.286)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0 -0.508)
++						(xy 0 0.508)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0 -2.286)
++						(xy 0 -1.27)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -2.54 0)
++						(xy -0.508 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 5.842 -0.508)
++						(xy 5.588 -0.508)
++						(xy 4.572 -0.508)
++						(xy 4.318 -0.508)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "AO3401A_1_1"
++				(pin passive line
++					(at 2.54 5.08 270)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "3"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at 2.54 -5.08 90)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "powerin-lipo-pfet:B2B-PH-K-S(LF)(SN)"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "CN"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "B2B-PH-K-S(LF)(SN)"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:CONN-TH_B2B-PH-K-S"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Wire To Board / Wire To Wire Connector. -25C~+85C 1 100V 1x2P 2 2A 2P 2mm 4.5mm 5.9mm 6mm Brass K Pin PA66 PH Through Hole Tin UL94V-0 White ,P=2mm Wire To Board Connector ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C131337"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "B2B-PH-K-S(LF)(SN)"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C131337 B2B-PH-K-S(LF)(SN)"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "B2B-PH-K-S(LF)(SN)_0_1"
++				(rectangle
++					(start -6.35 5.08)
++					(end 1.27 -5.08)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "B2B-PH-K-S(LF)(SN)_1_1"
++				(pin passive line
++					(at 6.35 2.54 180)
++					(length 5.08)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at 6.35 -2.54 180)
++					(length 5.08)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "powerin-lipo-pfet:PWR_GND_GND"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "GND"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"GND\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_GND_GND_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 -2.54)
++						(xy 1.524 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.016 -3.302)
++						(xy 1.016 -3.302)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 -4.064)
++						(xy 0.508 -4.064)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_GND_GND_1_1"
++				(pin power_in line
++					(at 0 0 270)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "powerin-lipo-pfet:PWR_VCC_VOUT"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "VOUT"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"VOUT\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_VCC_VOUT_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 2.54)
++						(xy 1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_VCC_VOUT_1_1"
++				(pin power_in line
++					(at 0 0 90)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:B2B-PH-K-S(LF)(SN)")
++		(at 44.45 86.36 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "8a6add5a-9c03-4559-bf9a-28339a105fc8")
++		(property "Reference" "J1"
++			(at 45.72 78.7 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify right)
++			)
++		)
++		(property "Value" "BAT"
++			(at 45.72 94.02 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify right)
++			)
++		)
++		(property "Footprint" "GS:B2B-PH-K-S(LF)(SN)"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Wire To Board / Wire To Wire Connector. -25C~+85C 1 100V 1x2P 2 2A 2P 2mm 4.5mm 5.9mm 6mm Brass K Pin PA66 PH Through Hole Tin UL94V-0 White ,P=2mm Wire To Board Connector ROHS"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C131337"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "B2B-PH-K-S(LF)(SN)"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "POWERIN"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" "BAT"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Voltage" "100V"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Current" "2A"
++			(at 44.45 86.36 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "6475ea9c-a753-42d0-ae0e-22e196b0d506")
++		)
++		(pin "2"
++			(uuid "c80f3e70-e8dc-472c-8394-92b7affe75b5")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "J1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:AO3401A")
++		(at 45.72 45.72 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "7399271c-1c84-4ac3-9db6-d9d28c1e09c8")
++		(property "Reference" "Q1"
++			(at 52.462 44.68 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "AO3401A"
++			(at 52.462 46.76 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:AO3401A"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "MOSFETs. 1 P-Channel 14nC@10V 30V 47mohm@10V60mohm@4.5V85mohm@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs ROHS"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C15127"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "AO3401A"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "POWERIN"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" "AO3401A"
++			(at 45.72 45.72 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "3"
++			(uuid "b446900d-4948-48be-9327-394554c9d43c")
++		)
++		(pin "1"
++			(uuid "fa42c890-0b29-4226-8e71-176b0d51d740")
++		)
++		(pin "2"
++			(uuid "69336cfa-431d-4da1-b78f-98e5fdae0981")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "Q1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:PWR_GND_GND")
++		(at 55.88 99.06 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "3cb164dd-22d8-4d18-b3b7-5dad1ced6162")
++		(property "Reference" "#PWR01"
++			(at 55.88 99.06 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 55.88 104.66 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 55.88 99.06 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 55.88 99.06 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 55.88 99.06 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "d014b0aa-8d73-4c17-9b10-ab95b4110029")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "#PWR01")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(global_label "BAT"
++		(shape input)
++		(at 60.96 83.82 0)
++		(effects
++			(font
++				(size 1.27 1.27)
++			)
++			(justify left)
++		)
++		(uuid "1dec49d4-d6cc-4d6f-832e-9878a39f2c96")
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:PWR_GND_GND")
++		(at 35.56 58.42 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "bb1138ff-f089-4cbf-be10-eeabe2e1c4aa")
++		(property "Reference" "#PWR02"
++			(at 35.56 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 35.56 64.02 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 35.56 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 35.56 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 35.56 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "cb021ba7-ccce-4fbf-98f9-43cc3cc13446")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "#PWR02")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(global_label "BAT"
++		(shape output)
++		(at 48.26 33.02 90)
++		(effects
++			(font
++				(size 1.27 1.27)
++			)
++			(justify left)
++		)
++		(uuid "7bc97dca-aeeb-4a3b-b7f5-84735eca48a7")
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:PWR_VCC_VOUT")
++		(at 55.88 55.88 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "ec5cc6fd-891a-462d-ba37-740b31719b9d")
++		(property "Reference" "#PWR03"
++			(at 55.88 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "VOUT"
++			(at 55.88 51.98 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 55.88 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 55.88 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 55.88 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "12230a25-99d3-4e27-b3dc-a44c783295a9")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "#PWR03")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(wire
++		(pts
++			(xy 50.8 88.9)
++			(xy 55.88 88.9)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "0b46e705-44c3-4f7e-9587-33af855f9fab")
++	)
++	(wire
++		(pts
++			(xy 55.88 88.9)
++			(xy 55.88 99.06)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "778f7a84-de74-4516-895f-59713afab993")
++	)
++	(wire
++		(pts
++			(xy 50.8 83.82)
++			(xy 60.96 83.82)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "d321a868-8f61-4076-8bdd-6cb012c52907")
++	)
++	(wire
++		(pts
++			(xy 40.64 45.72)
++			(xy 35.56 45.72)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "e26fbc9e-d42a-45ca-9692-74cf50dabe2f")
++	)
++	(wire
++		(pts
++			(xy 35.56 45.72)
++			(xy 35.56 58.42)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "5f607ef7-a779-48ff-a83d-210268f6b007")
++	)
++	(wire
++		(pts
++			(xy 48.26 40.64)
++			(xy 48.26 33.02)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "f79fedf4-60de-473f-b9d6-ae9911af613a")
++	)
++	(wire
++		(pts
++			(xy 48.26 50.8)
++			(xy 48.26 57.15)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "a2f85df9-1db7-49e2-87cb-fde0dba2bc94")
++	)
++	(wire
++		(pts
++			(xy 48.26 57.15)
++			(xy 55.88 57.15)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "d22d4586-3c94-4eb3-ba4d-95770006fbbf")
++	)
++	(wire
++		(pts
++			(xy 55.88 57.15)
++			(xy 55.88 55.88)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "fed7cbb7-d7b2-4883-a34c-530d85163f41")
++	)
++	(sheet_instances
++		(path "/"
++			(page "1")
++		)
++	)
++	(embedded_fonts no)
++)
+diff --git a/library/blocks/powerin-lipo-pfet/build/sch/report.txt b/library/blocks/powerin-lipo-pfet/build/sch/report.txt
+new file mode 100644
+index 00000000..c8a84718
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/sch/report.txt
+@@ -0,0 +1,7 @@
++placer:  pin-blocks
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR03 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
++kicad:   ERC 2 findings, netlist agrees with the circuit on 3 nets
++circuit: block POWERIN: 2 parts, 0 flags out, 0 bare, 14 x 30 grids
++circuit: block POWERIN at (0, 0) grids
++score:   flags 2  joins 0  snakes 0  crossings 0  wire 26 grids  sheet 13.2 x 30.2 grids
+diff --git a/library/blocks/powerin-lipo-pfet/build/sch/review.txt b/library/blocks/powerin-lipo-pfet/build/sch/review.txt
+new file mode 100644
+index 00000000..c73624b7
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/sch/review.txt
+@@ -0,0 +1,12 @@
++# One tile per entry. Look at the picture, then answer all three lines. The hash is the tile's
++# content: a changed tile keeps its answers and marks them (stale: HASH); look again and rewrite.
++# A closing answer says `move first: nothing` and names a part in the tile; a fault no
++# command reaches is an `outside:` line, and a tile it keeps from beautiful stays open.
++# `looked by` is who looked: the drafter agent, through sch_review. The gate is here so that
++# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
++# builder writing its own pass.
++
++tile block-POWERIN 94f3b2d4
++  beautiful: 
++  move first: 
++  looked by: 
+diff --git a/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg b/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg
+new file mode 100644
+index 00000000..5d299977
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg
+@@ -0,0 +1,139 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="457" height="894" viewBox="0 0 457 894" font-family="Helvetica, Arial, sans-serif">
++<rect width="100%" height="100%" fill="white"/>
++<text x="6" y="14" font-size="11" fill="#666">powerin-lipo-pfet</text>
++<line x1="-0.0" y1="0" x2="-0.0" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="25.4" y1="0" x2="25.4" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="50.8" y1="0" x2="50.8" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="76.2" y1="0" x2="76.2" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="101.6" y1="0" x2="101.6" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="127.0" y1="0" x2="127.0" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="152.4" y1="0" x2="152.4" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="177.8" y1="0" x2="177.8" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="203.2" y1="0" x2="203.2" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="228.6" y1="0" x2="228.6" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="254.0" y1="0" x2="254.0" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="279.4" y1="0" x2="279.4" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="304.8" y1="0" x2="304.8" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="330.2" y1="0" x2="330.2" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="355.6" y1="0" x2="355.6" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="381.0" y1="0" x2="381.0" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="406.4" y1="0" x2="406.4" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="431.8" y1="0" x2="431.8" y2="864" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="863.6" x2="457" y2="863.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="838.2" x2="457" y2="838.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="812.8" x2="457" y2="812.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="787.4" x2="457" y2="787.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="762.0" x2="457" y2="762.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="736.6" x2="457" y2="736.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="711.2" x2="457" y2="711.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="685.8" x2="457" y2="685.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="660.4" x2="457" y2="660.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="635.0" x2="457" y2="635.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="609.6" x2="457" y2="609.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="584.2" x2="457" y2="584.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="558.8" x2="457" y2="558.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="533.4" x2="457" y2="533.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="508.0" x2="457" y2="508.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="482.6" x2="457" y2="482.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="457.2" x2="457" y2="457.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="431.8" x2="457" y2="431.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="406.4" x2="457" y2="406.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="381.0" x2="457" y2="381.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="355.6" x2="457" y2="355.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="330.2" x2="457" y2="330.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="304.8" x2="457" y2="304.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="279.4" x2="457" y2="279.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="254.0" x2="457" y2="254.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="228.6" x2="457" y2="228.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="203.2" x2="457" y2="203.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="177.8" x2="457" y2="177.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="152.4" x2="457" y2="152.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="127.0" x2="457" y2="127.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="101.6" x2="457" y2="101.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="76.2" x2="457" y2="76.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="50.8" x2="457" y2="50.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="25.4" x2="457" y2="25.4" stroke="#eef" stroke-width="0.5"/>
++<polyline points="254.0,660.4 304.8,660.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="304.8,660.4 304.8,762.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="152.4,228.6 101.6,228.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="101.6,228.6 101.6,355.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="254.0,609.6 355.6,609.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BAT</title></polyline>
++<polyline points="228.6,177.8 228.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BAT</title></polyline>
++<polyline points="228.6,279.4 228.6,342.9" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="228.6,342.9 304.8,342.9" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="304.8,342.9 304.8,330.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<line x1="127.0" y1="584.2" x2="203.2" y2="584.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="584.2" x2="203.2" y2="685.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="685.8" x2="127.0" y2="685.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="127.0" y1="685.8" x2="127.0" y2="584.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="609.6" x2="254.0" y2="609.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="254.0" cy="609.6" r="1.6" fill="#8b0000"/>
++<line x1="203.2" y1="660.4" x2="254.0" y2="660.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="254.0" cy="660.4" r="1.6" fill="#8b0000"/>
++<text x="228.6" y="602.8" font-size="11.9" text-anchor="middle" fill="#111">1</text>
++<text x="228.6" y="653.6" font-size="11.9" text-anchor="middle" fill="#111">2</text>
++<text x="203.2" y="564.0" font-size="16.0" text-anchor="end" fill="#111">J1</text>
++<text x="203.2" y="717.2" font-size="16.0" text-anchor="end" fill="#111">BAT</text>
++<line x1="228.6" y1="210.8" x2="203.2" y2="210.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="246.4" x2="203.2" y2="246.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="198.1" y1="205.7" x2="198.1" y2="251.5" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="215.9" x2="203.2" y2="205.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="233.7" x2="203.2" y2="223.5" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="251.5" x2="203.2" y2="241.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="177.8" y1="228.6" x2="198.1" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="228.6" x2="213.4" y2="223.5" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="213.4" y1="223.5" x2="213.4" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="233.7" x2="261.6" y2="221.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="261.6" y1="221.0" x2="246.4" y2="221.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="254.0" x2="254.0" y2="254.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="254.0" x2="254.0" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="210.8" x2="228.6" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="203.2" x2="254.0" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="203.2" x2="254.0" y2="221.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="203.2" y1="228.6" x2="228.6" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="228.6" x2="228.6" y2="254.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="261.6" y1="233.7" x2="259.1" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="259.1" y1="233.7" x2="248.9" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="248.9" y1="233.7" x2="246.4" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="203.2" x2="228.6" y2="177.8" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="177.8" r="1.6" fill="#8b0000"/>
++<line x1="177.8" y1="228.6" x2="152.4" y2="228.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="152.4" cy="228.6" r="1.6" fill="#8b0000"/>
++<line x1="228.6" y1="254.0" x2="228.6" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="279.4" r="1.6" fill="#8b0000"/>
++<text x="217.6" y="194.7" font-size="11.9" text-anchor="middle" fill="#111">3</text>
++<text x="165.1" y="243.8" font-size="11.9" text-anchor="middle" fill="#111">1</text>
++<text x="239.6" y="270.9" font-size="11.9" text-anchor="middle" fill="#111">2</text>
++<text x="270.6" y="223.8" font-size="16.0" text-anchor="start" fill="#111">Q1</text>
++<text x="270.6" y="244.6" font-size="16.0" text-anchor="start" fill="#111">AO3401A</text>
++<line x1="289.6" y1="787.4" x2="320.0" y2="787.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="294.6" y1="795.0" x2="315.0" y2="795.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="299.7" y1="802.6" x2="309.9" y2="802.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="304.8" y1="787.4" x2="304.8" y2="762.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="304.8" cy="762.0" r="1.6" fill="#7a3e00"/>
++<line x1="355.6" y1="599.4" x2="411.5" y2="599.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="411.5" y1="599.4" x2="421.6" y2="609.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="421.6" y1="609.6" x2="411.5" y2="619.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="411.5" y1="619.8" x2="355.6" y2="619.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="619.8" x2="355.6" y2="599.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="609.6" x2="355.6" y2="609.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="355.6" cy="609.6" r="1.6" fill="#7a3e00"/>
++<text x="388.6" y="615.2" font-size="16.0" text-anchor="middle" fill="#111">BAT</text>
++<line x1="86.4" y1="381.0" x2="116.8" y2="381.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="91.4" y1="388.6" x2="111.8" y2="388.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="96.5" y1="396.2" x2="106.7" y2="396.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="101.6" y1="381.0" x2="101.6" y2="355.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="101.6" cy="355.6" r="1.6" fill="#7a3e00"/>
++<line x1="218.4" y1="101.6" x2="218.4" y2="45.7" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="218.4" y1="45.7" x2="228.6" y2="35.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="35.6" x2="238.8" y2="45.7" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="238.8" y1="45.7" x2="238.8" y2="101.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="238.8" y1="101.6" x2="218.4" y2="101.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="101.6" x2="228.6" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="228.6" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="228.6" y="74.2" font-size="16.0" text-anchor="middle" fill="#111" transform="rotate(-90 228.6 68.6)">BAT</text>
++<line x1="289.6" y1="304.8" x2="320.0" y2="304.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="304.8" y1="304.8" x2="304.8" y2="330.2" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="304.8" cy="330.2" r="1.6" fill="#7a3e00"/>
++<text x="304.8" y="296.8" font-size="16.0" text-anchor="middle" fill="#111">VOUT</text>
++<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;457&quot; height=&quot;864&quot; viewBox=&quot;0 0 457 864&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="864" width="100%" height="30" fill="#b00" fill-opacity="0.92"/><text x="8" y="884.8" font-size="16" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
+\ No newline at end of file
+diff --git a/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt b/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt
+new file mode 100644
+index 00000000..c82b21cb
+--- /dev/null
++++ b/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt
+@@ -0,0 +1,17 @@
++title Single-cell LiPo input with a reverse-polarity P-FET
++
++plan The cell comes in on J1. Q1 blocks a reversed cell: its drain is on the connector, its
++plan source on the load, its gate on ground. A cell the right way round reaches the source
++plan through the body diode, the gate is then below the source by the cell voltage, and the
++plan channel closes over the diode. A reversed cell puts the gate above the source and the FET
++plan stays off. At 3.0 V the AO3401A is on at about 60 milliohm; its gate rating is 12 V, so
++plan this is for one cell, not for a higher rail. VOUT is the cell behind the FET.
++part J1 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
++part Q1 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
++net BAT J1.1 Q1.3
++net VOUT Q1.2
++net GND J1.2 Q1.1
++power VOUT GND
++block POWERIN J1 Q1
++flag VOUT out "the cell behind the FET: 3.0 to 4.2 V"
++near J1.1 Q1.3
+diff --git a/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf b/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf
+new file mode 100644
+index 00000000..33c6425a
+Binary files /dev/null and b/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf differ
+diff --git a/library/blocks/rail-rc/build/.gitignore b/library/blocks/rail-rc/build/.gitignore
+new file mode 100644
+index 00000000..78506bc3
+--- /dev/null
++++ b/library/blocks/rail-rc/build/.gitignore
+@@ -0,0 +1,21 @@
++# written by sch/pcb (sch/project.py keep_scratch_out): build/ is scratch; only what the tools read back is kept
++*
++!.gitignore
++!sch/
++!sch/tiles/
++!pcb/
++!sim/
++!sch/layout.json
++!sch/review.txt
++!sch/windows.json
++!sch/report.txt
++!sch/handed-over.txt
++!sch/*.kicad_sch
++sch/*.before-*.kicad_sch
++!sch/tiles/*.svg
++!pcb/blocks.json
++!pcb/review.txt
++!pcb/review-rounds.json
++!pcb/verdicts.json
++!pcb/frame.json
++!sim/report.txt
+diff --git a/library/blocks/rail-rc/build/sch/layout.json b/library/blocks/rail-rc/build/sch/layout.json
+new file mode 100644
+index 00000000..4da16c3a
+--- /dev/null
++++ b/library/blocks/rail-rc/build/sch/layout.json
+@@ -0,0 +1,266 @@
++{
++ "circuit": "/home/user/tools/library/blocks/rail-rc/docs/rail-rc.txt",
++ "target": "kicad",
++ "sheet_offset": [
++  -5.08,
++  20.32
++ ],
++ "kicad_frame": [
++  38.099999999999994,
++  30.479999999999997,
++  [
++   "A4",
++   297.0,
++   210.0
++  ]
++ ],
++ "placements": {
++  "R1": {
++   "x": 2.5400000000000063,
++   "y": -12.700000000000003,
++   "angle": 4.71238898038469,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     1.916,
++     1.04,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     1.916,
++     -1.04,
++     90,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    270.0,
++    false
++   ]
++  },
++  "C1": {
++   "x": 2.5400000000000063,
++   "y": -27.940000000000005,
++   "angle": 4.71238898038469,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     2.932,
++     2.08,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     2.932,
++     -0.0,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Voltage": [
++     2.932,
++     -2.08,
++     90,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    270.0,
++    false
++   ]
++  }
++ },
++ "blocks": {
++  "RAIL": [
++   "R1",
++   "C1"
++  ]
++ },
++ "pinned_ports": [
++  {
++   "pin": [
++    "R1",
++    "1"
++   ],
++   "net": "VIN",
++   "kind": "vcc",
++   "x": 2.5400000000000063,
++   "y": -5.080000000000005,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": 1
++  },
++  {
++   "pin": [
++    "C1",
++    "2"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 2.5400000000000063,
++   "y": -35.56000000000001,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": -1
++  },
++  {
++   "pin": [
++    "R1",
++    "2"
++   ],
++   "net": "VOUT",
++   "kind": "vcc",
++   "x": 10.160000000000004,
++   "y": -20.32,
++   "angle": 0.0,
++   "dx": 3,
++   "dy": -1
++  }
++ ],
++ "wires": [
++  {
++   "net": "VOUT",
++   "points": [
++    [
++     2.5400000000000063,
++     -17.78
++    ],
++    [
++     2.5400000000000063,
++     -20.32
++    ],
++    [
++     2.5400000000000063,
++     -22.860000000000007
++    ]
++   ],
++   "end1": [
++    "pin",
++    "R1",
++    "2"
++   ],
++   "end2": [
++    "pin",
++    "C1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "VIN",
++   "points": [
++    [
++     2.5400000000000063,
++     -7.6200000000000045
++    ],
++    [
++     2.5400000000000063,
++     -5.080000000000005
++    ]
++   ],
++   "end1": [
++    "pin",
++    "R1",
++    "1"
++   ],
++   "end2": [
++    "port",
++    "R1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "GND",
++   "points": [
++    [
++     2.5400000000000063,
++     -33.02
++    ],
++    [
++     2.5400000000000063,
++     -35.56000000000001
++    ]
++   ],
++   "end1": [
++    "pin",
++    "C1",
++    "2"
++   ],
++   "end2": [
++    "port",
++    "C1",
++    "2"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "VOUT",
++   "points": [
++    [
++     2.5400000000000063,
++     -20.32
++    ],
++    [
++     10.160000000000004,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "wire",
++    0,
++    2
++   ],
++   "end2": [
++    "port",
++    "R1",
++    "2"
++   ],
++   "drawn": true
++  }
++ ],
++ "flags": [],
++ "ports": [],
++ "drawn": {
++  "RAIL": {
++   "by": "pin-blocks",
++   "how": "build",
++   "when": "2026-11-13T19:25:47",
++   "sch": "working tree",
++   "moves": 0
++  }
++ },
++ "draw_lines": [],
++ "synced": {
++  "sheets": {
++   "sch/rail-rc.kicad_sch": "e1f18599af866e22",
++   "rail-rc.kicad_sch": "e1f18599af866e22"
++  },
++  "circuit": "f2982945518e3556",
++  "netlist": "fc233fcf6b8f259a",
++  "when": "2026-11-13T19:26:37"
++ },
++ "pulled": {
++  "sheet": "rail-rc.kicad_sch",
++  "when": "2026-11-13T19:26:37",
++  "signed": "no: the sheet is as sch last wrote it, not a person's save",
++  "moved": {
++   "parts": [],
++   "wired": [],
++   "nets": []
++  }
++ },
++ "adopted": {}
++}
+\ No newline at end of file
+diff --git a/library/blocks/rail-rc/build/sch/rail-rc.kicad_sch b/library/blocks/rail-rc/build/sch/rail-rc.kicad_sch
+new file mode 100644
+index 00000000..426ae725
+--- /dev/null
++++ b/library/blocks/rail-rc/build/sch/rail-rc.kicad_sch
+@@ -0,0 +1,1187 @@
++(kicad_sch
++	(version 20250114)
++	(generator "sch")
++	(generator_version "0.1")
++	(uuid "5a8dce83-4457-44be-80e3-5f530c43064a")
++	(paper "A4")
++	(title_block
++		(title "Filtered rail: a series resistor and a cap to ground")
++	)
++	(lib_symbols
++		(symbol "rail-rc:0603WAF100JT5E"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "R"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "10Ω"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:R0603"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Resistors. -55C~+155C 100mW 10ohm 75V Thick Film Resistor +/-1% +/-400ppm/C 0603 Chip Resistor - Surface Mount ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C22859"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "0603WAF100JT5E"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C22859 0603WAF100JT5E"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "0603WAF100JT5E_0_1"
++				(rectangle
++					(start -2.54 1.016)
++					(end 2.54 -1.016)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "0603WAF100JT5E_1_1"
++				(pin passive line
++					(at 5.08 0 180)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "rail-rc:CL21A106KAYNNNE"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "C"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "10uF"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:C0805"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 10uF 25V X5R +/-10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C15850"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "CL21A106KAYNNNE"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C15850 CL21A106KAYNNNE"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "CL21A106KAYNNNE_0_1"
++				(polyline
++					(pts
++						(xy -0.508 0)
++						(xy -2.54 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0.508 2.032)
++						(xy 0.508 -2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 0)
++						(xy 0.508 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 -2.032)
++						(xy -0.508 2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "CL21A106KAYNNNE_1_1"
++				(pin passive line
++					(at 5.08 0 180)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "rail-rc:PWR_GND_GND"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "GND"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"GND\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_GND_GND_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 -2.54)
++						(xy 1.524 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.016 -3.302)
++						(xy 1.016 -3.302)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 -4.064)
++						(xy 0.508 -4.064)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_GND_GND_1_1"
++				(pin power_in line
++					(at 0 0 270)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "rail-rc:PWR_VCC_VIN"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "VIN"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"VIN\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_VCC_VIN_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 2.54)
++						(xy 1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_VCC_VIN_1_1"
++				(pin power_in line
++					(at 0 0 90)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "rail-rc:PWR_VCC_VOUT"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "VOUT"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"VOUT\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_VCC_VOUT_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 2.54)
++						(xy 1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_VCC_VOUT_1_1"
++				(pin power_in line
++					(at 0 0 90)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "rail-rc:0603WAF100JT5E")
++		(at 40.64 43.18 270)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "d056631a-5d95-438e-8ae5-d5abd257e0d9")
++		(property "Reference" "R1"
++			(at 42.556 42.14 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "10Ω"
++			(at 42.556 44.22 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:0603WAF100JT5E"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Resistors. -55C~+155C 100mW 10ohm 75V Thick Film Resistor +/-1% +/-400ppm/C 0603 Chip Resistor - Surface Mount ROHS"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C22859"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "0603WAF100JT5E"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "RAIL"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" ""
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tolerance" "±1%"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "±400ppm/℃"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Power" "100mW"
++			(at 40.64 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "2"
++			(uuid "305ae791-0492-445c-8990-43bb85a6adfc")
++		)
++		(pin "1"
++			(uuid "114c0a41-640b-4360-a951-2c7f7eea257e")
++		)
++		(instances
++			(project "rail-rc"
++				(path "/5a8dce83-4457-44be-80e3-5f530c43064a"
++					(reference "R1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "rail-rc:CL21A106KAYNNNE")
++		(at 40.64 58.42 270)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "e6a5c4c3-3c65-45be-a5d0-b01d584c0be7")
++		(property "Reference" "C1"
++			(at 43.572 56.34 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "10uF"
++			(at 43.572 58.42 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:CL21A106KAYNNNE"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 10uF 25V X5R +/-10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C15850"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "CL21A106KAYNNNE"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "RAIL"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" ""
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Voltage" "25V"
++			(at 43.572 60.5 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Tolerance" "±10%"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "X5R"
++			(at 40.64 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "2"
++			(uuid "377b6d94-6925-4f33-8737-69a89257270d")
++		)
++		(pin "1"
++			(uuid "e638c0c5-530a-407d-a617-4680ac997f09")
++		)
++		(instances
++			(project "rail-rc"
++				(path "/5a8dce83-4457-44be-80e3-5f530c43064a"
++					(reference "C1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "rail-rc:PWR_VCC_VIN")
++		(at 40.64 35.56 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "5d650984-1635-4fbe-9275-25a78b09a33d")
++		(property "Reference" "#PWR01"
++			(at 40.64 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "VIN"
++			(at 40.64 31.66 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 40.64 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 40.64 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 40.64 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "fd115a13-2092-4c0c-b003-e15f6702cbca")
++		)
++		(instances
++			(project "rail-rc"
++				(path "/5a8dce83-4457-44be-80e3-5f530c43064a"
++					(reference "#PWR01")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "rail-rc:PWR_GND_GND")
++		(at 40.64 66.04 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "da8885a2-8ac7-4279-805d-0bb9e4fbb9eb")
++		(property "Reference" "#PWR02"
++			(at 40.64 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 40.64 71.64 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 40.64 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 40.64 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 40.64 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "657c9080-8dca-4db0-a8a3-e69af68cb863")
++		)
++		(instances
++			(project "rail-rc"
++				(path "/5a8dce83-4457-44be-80e3-5f530c43064a"
++					(reference "#PWR02")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "rail-rc:PWR_VCC_VOUT")
++		(at 48.26 50.8 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "be282ac2-c9bc-4208-bce3-4e447d752e7c")
++		(property "Reference" "#PWR03"
++			(at 48.26 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "VOUT"
++			(at 48.26 46.9 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 48.26 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 48.26 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 48.26 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "e266491f-d9af-4073-b870-2f8d3e6db73d")
++		)
++		(instances
++			(project "rail-rc"
++				(path "/5a8dce83-4457-44be-80e3-5f530c43064a"
++					(reference "#PWR03")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(wire
++		(pts
++			(xy 40.64 48.26)
++			(xy 40.64 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "b0960a43-ca98-44bc-91c4-ac945c9ef0b3")
++	)
++	(wire
++		(pts
++			(xy 40.64 50.8)
++			(xy 40.64 53.34)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "f3d2167f-dc59-4f58-bd1b-8ea71a3cf6e2")
++	)
++	(wire
++		(pts
++			(xy 40.64 38.1)
++			(xy 40.64 35.56)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "ad48e95a-823e-4959-90c3-7a8d8702f43e")
++	)
++	(wire
++		(pts
++			(xy 40.64 63.5)
++			(xy 40.64 66.04)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "ebeaa82a-91d2-40fb-93f6-c4ab94b6b639")
++	)
++	(wire
++		(pts
++			(xy 40.64 50.8)
++			(xy 48.26 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "6c306b0f-c9a5-4b31-aa7c-a27cb724845f")
++	)
++	(junction
++		(at 40.64 50.8)
++		(diameter 1.2)
++		(color 0 0 0 0)
++		(uuid "62e378c6-7e14-4e8e-8fb5-2f3ece7ace45")
++	)
++	(sheet_instances
++		(path "/"
++			(page "1")
++		)
++	)
++	(embedded_fonts no)
++)
+diff --git a/library/blocks/rail-rc/build/sch/report.txt b/library/blocks/rail-rc/build/sch/report.txt
+new file mode 100644
+index 00000000..2e9917de
+--- /dev/null
++++ b/library/blocks/rail-rc/build/sch/report.txt
+@@ -0,0 +1,10 @@
++placer:  pin-blocks
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR03 Pin 1 [Power input, Line]]
++kicad:   ERC 3 findings, netlist agrees with the circuit on 3 nets
++circuit: block RAIL: 2 parts, 0 flags out, 0 bare, 5 x 16 grids
++circuit: block RAIL at (1, 0) grids
++placer:  R1.2: pinned VOUT port sits on something (free? owner R1)
++draw:    VOUT: a rail made on the sheet, R1 over C1, one column
++score:   flags 0  joins 0  snakes 0  crossings 0  wire 7 grids  sheet 4.4 x 14.6 grids
+diff --git a/library/blocks/rail-rc/build/sch/review.txt b/library/blocks/rail-rc/build/sch/review.txt
+new file mode 100644
+index 00000000..999ed2e0
+--- /dev/null
++++ b/library/blocks/rail-rc/build/sch/review.txt
+@@ -0,0 +1,12 @@
++# One tile per entry. Look at the picture, then answer all three lines. The hash is the tile's
++# content: a changed tile keeps its answers and marks them (stale: HASH); look again and rewrite.
++# A closing answer says `move first: nothing` and names a part in the tile; a fault no
++# command reaches is an `outside:` line, and a tile it keeps from beautiful stays open.
++# `looked by` is who looked: the drafter agent, through sch_review. The gate is here so that
++# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
++# builder writing its own pass.
++
++tile block-RAIL 6323e8d9
++  beautiful: 
++  move first: 
++  looked by: 
+diff --git a/library/blocks/rail-rc/build/sch/tiles/block-RAIL.svg b/library/blocks/rail-rc/build/sch/tiles/block-RAIL.svg
+new file mode 100644
+index 00000000..3a9d1fff
+--- /dev/null
++++ b/library/blocks/rail-rc/build/sch/tiles/block-RAIL.svg
+@@ -0,0 +1,76 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="300" height="534" viewBox="0 0 300 534" font-family="Helvetica, Arial, sans-serif">
++<rect width="100%" height="100%" fill="white"/>
++<text x="6" y="14" font-size="11" fill="#666">rail-rc</text>
++<line x1="-5.1" y1="0" x2="-5.1" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="20.3" y1="0" x2="20.3" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="45.7" y1="0" x2="45.7" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="71.1" y1="0" x2="71.1" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="96.5" y1="0" x2="96.5" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="121.9" y1="0" x2="121.9" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="147.3" y1="0" x2="147.3" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="172.7" y1="0" x2="172.7" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="198.1" y1="0" x2="198.1" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="223.5" y1="0" x2="223.5" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="248.9" y1="0" x2="248.9" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="274.3" y1="0" x2="274.3" y2="508" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="508.0" x2="300" y2="508.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="482.6" x2="300" y2="482.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="457.2" x2="300" y2="457.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="431.8" x2="300" y2="431.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="406.4" x2="300" y2="406.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="381.0" x2="300" y2="381.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="355.6" x2="300" y2="355.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="330.2" x2="300" y2="330.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="304.8" x2="300" y2="304.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="279.4" x2="300" y2="279.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="254.0" x2="300" y2="254.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="228.6" x2="300" y2="228.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="203.2" x2="300" y2="203.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="177.8" x2="300" y2="177.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="152.4" x2="300" y2="152.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="127.0" x2="300" y2="127.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="101.6" x2="300" y2="101.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="76.2" x2="300" y2="76.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="50.8" x2="300" y2="50.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="25.4" x2="300" y2="25.4" stroke="#eef" stroke-width="0.5"/>
++<polyline points="121.9,228.6 121.9,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="121.9,254.0 121.9,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="121.9,254.0 198.1,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="121.9,127.0 121.9,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VIN</title></polyline>
++<polyline points="121.9,381.0 121.9,406.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<circle cx="121.9" cy="254.0" r="6.0" fill="#1a5fb4"><title>VOUT</title></circle>
++<line x1="132.1" y1="152.4" x2="132.1" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="132.1" y1="203.2" x2="111.8" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="111.8" y1="203.2" x2="111.8" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="111.8" y1="152.4" x2="132.1" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="121.9" y1="203.2" x2="121.9" y2="228.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="121.9" cy="228.6" r="1.6" fill="#8b0000"/>
++<line x1="121.9" y1="152.4" x2="121.9" y2="127.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="121.9" cy="127.0" r="1.6" fill="#8b0000"/>
++<text x="141.1" y="173.0" font-size="16.0" text-anchor="start" fill="#111">R1</text>
++<text x="141.1" y="193.8" font-size="16.0" text-anchor="start" fill="#111">10Ω</text>
++<line x1="121.9" y1="325.1" x2="121.9" y2="304.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="142.2" y1="335.3" x2="101.6" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="121.9" y1="355.6" x2="121.9" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="101.6" y1="325.1" x2="142.2" y2="325.1" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="121.9" y1="355.6" x2="121.9" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="121.9" cy="381.0" r="1.6" fill="#8b0000"/>
++<line x1="121.9" y1="304.8" x2="121.9" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="121.9" cy="279.4" r="1.6" fill="#8b0000"/>
++<text x="151.2" y="315.0" font-size="16.0" text-anchor="start" fill="#111">C1</text>
++<text x="151.2" y="335.8" font-size="16.0" text-anchor="start" fill="#111">10uF</text>
++<text x="151.2" y="356.6" font-size="16.0" text-anchor="start" fill="#111">25V</text>
++<line x1="106.7" y1="76.2" x2="137.2" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="121.9" y1="76.2" x2="121.9" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="121.9" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="121.9" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VIN</text>
++<line x1="106.7" y1="431.8" x2="137.2" y2="431.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="111.8" y1="439.4" x2="132.1" y2="439.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="116.8" y1="447.0" x2="127.0" y2="447.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="121.9" y1="431.8" x2="121.9" y2="406.4" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="121.9" cy="406.4" r="1.6" fill="#7a3e00"/>
++<line x1="182.9" y1="228.6" x2="213.4" y2="228.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="198.1" y1="228.6" x2="198.1" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="198.1" cy="254.0" r="1.6" fill="#7a3e00"/>
++<text x="198.1" y="220.6" font-size="16.0" text-anchor="middle" fill="#111">VOUT</text>
++<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;300&quot; height=&quot;508&quot; viewBox=&quot;0 0 300 508&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="508" width="100%" height="26" fill="#b00" fill-opacity="0.92"/><text x="7" y="526.2" font-size="14" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
+\ No newline at end of file
+diff --git a/library/blocks/rail-rc/docs/rail-rc.txt b/library/blocks/rail-rc/docs/rail-rc.txt
+new file mode 100644
+index 00000000..9a1b2287
+--- /dev/null
++++ b/library/blocks/rail-rc/docs/rail-rc.txt
+@@ -0,0 +1,16 @@
++title Filtered rail: a series resistor and a cap to ground
++
++plan R1 and C1 make a quiet rail from a supply: 10 ohm and 10 uF, a 1.6 kHz corner. It keeps
++plan one stage's supply current off the next stage's rail and takes the edge off a cell's
++plan connector. The drop is the load current times R1: 50 mV at 5 mA. Size R1 for the drop the
++plan load can lose and C1 for the corner.
++part R1 0603WAF100JT5E 10Ω               # the drop: 10 mV per mA
++part C1 CL21A106KAYNNNE 10uF             # with R1, 1.6 kHz
++net VIN R1.1
++net VOUT R1.2 C1.1
++net GND C1.2
++power VIN VOUT GND
++block RAIL R1 C1
++flag VIN in "the supply"
++flag VOUT out "the supply through R1, C1 to ground"
++near R1.2 C1.1
+diff --git a/library/blocks/rail-rc/rail-rc.pdf b/library/blocks/rail-rc/rail-rc.pdf
+new file mode 100644
+index 00000000..4ed6dfb6
+Binary files /dev/null and b/library/blocks/rail-rc/rail-rc.pdf differ
 diff --git a/library/blocks/svf-lm13700-3v3/build/sch/GS.kicad_sym b/library/blocks/svf-lm13700-3v3/build/sch/GS.kicad_sym
 index 4666b7d3..ae1edbb5 100644
 --- a/library/blocks/svf-lm13700-3v3/build/sch/GS.kicad_sym
@@ -22120,6 +25596,2383 @@ index 4c93ecf4..21a20ebd 100644
  part C1 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
  part C2 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
  part C3 CL10A105KB8NNNC 1uF             # input coupling
+diff --git a/library/blocks/vref-cj431-2v5/build/.gitignore b/library/blocks/vref-cj431-2v5/build/.gitignore
+new file mode 100644
+index 00000000..78506bc3
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/.gitignore
+@@ -0,0 +1,21 @@
++# written by sch/pcb (sch/project.py keep_scratch_out): build/ is scratch; only what the tools read back is kept
++*
++!.gitignore
++!sch/
++!sch/tiles/
++!pcb/
++!sim/
++!sch/layout.json
++!sch/review.txt
++!sch/windows.json
++!sch/report.txt
++!sch/handed-over.txt
++!sch/*.kicad_sch
++sch/*.before-*.kicad_sch
++!sch/tiles/*.svg
++!pcb/blocks.json
++!pcb/review.txt
++!pcb/review-rounds.json
++!pcb/verdicts.json
++!pcb/frame.json
++!sim/report.txt
+diff --git a/library/blocks/vref-cj431-2v5/build/sch/layout.json b/library/blocks/vref-cj431-2v5/build/sch/layout.json
+new file mode 100644
+index 00000000..400af90f
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/sch/layout.json
+@@ -0,0 +1,413 @@
++{
++ "circuit": "/home/user/tools/library/blocks/vref-cj431-2v5/docs/vref-cj431-2v5.txt",
++ "target": "kicad",
++ "sheet_offset": [
++  -17.78,
++  25.4
++ ],
++ "kicad_frame": [
++  38.099999999999994,
++  30.479999999999997,
++  [
++   "A4",
++   297.0,
++   210.0
++  ]
++ ],
++ "placements": {
++  "R1": {
++   "x": 12.700000000000003,
++   "y": -12.700000000000003,
++   "angle": 4.71238898038469,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     1.916,
++     1.04,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     1.916,
++     -1.04,
++     90,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    270.0,
++    false
++   ]
++  },
++  "U1": {
++   "x": 8.890000000000008,
++   "y": -33.02,
++   "angle": 0.0,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     7.25,
++     1.04,
++     0,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     7.25,
++     -1.04,
++     0,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    0.0,
++    false
++   ]
++  },
++  "C1": {
++   "x": 25.400000000000006,
++   "y": -27.940000000000005,
++   "angle": 4.71238898038469,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     2.932,
++     2.08,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     2.932,
++     -0.0,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Voltage": [
++     2.932,
++     -2.08,
++     90,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    270.0,
++    false
++   ]
++  }
++ },
++ "blocks": {
++  "VREF": [
++   "R1",
++   "U1",
++   "C1"
++  ]
++ },
++ "pinned_ports": [
++  {
++   "pin": [
++    "R1",
++    "1"
++   ],
++   "net": "VIN",
++   "kind": "vcc",
++   "x": 12.700000000000003,
++   "y": -5.080000000000005,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": 1
++  },
++  {
++   "pin": [
++    "U1",
++    "3"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 12.700000000000003,
++   "y": -45.720000000000006,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": -1
++  },
++  {
++   "pin": [
++    "C1",
++    "2"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 25.400000000000006,
++   "y": -35.56000000000001,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": -1
++  },
++  {
++   "pin": [
++    "R1",
++    "2"
++   ],
++   "net": "REF",
++   "kind": "vcc",
++   "x": 33.02000000000001,
++   "y": -20.32,
++   "angle": 0.0,
++   "dx": 8,
++   "dy": -1
++  }
++ ],
++ "wires": [
++  {
++   "net": "REF",
++   "points": [
++    [
++     12.700000000000003,
++     -17.78
++    ],
++    [
++     12.700000000000003,
++     -20.32
++    ],
++    [
++     12.700000000000003,
++     -22.860000000000007
++    ]
++   ],
++   "end1": [
++    "pin",
++    "R1",
++    "2"
++   ],
++   "end2": [
++    "pin",
++    "U1",
++    "2"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "REF",
++   "points": [
++    [
++     12.700000000000003,
++     -20.32
++    ],
++    [
++     25.400000000000006,
++     -20.32
++    ],
++    [
++     33.02000000000001,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "wire",
++    0,
++    2
++   ],
++   "end2": [
++    "port",
++    "R1",
++    "2"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "REF",
++   "points": [
++    [
++     25.400000000000006,
++     -20.32
++    ],
++    [
++     25.400000000000006,
++     -22.860000000000007
++    ]
++   ],
++   "end1": [
++    "wire",
++    1,
++    2
++   ],
++   "end2": [
++    "pin",
++    "C1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "REF",
++   "points": [
++    [
++     12.700000000000003,
++     -20.32
++    ],
++    [
++     7.105427357601002e-15,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "wire",
++    0,
++    2
++   ],
++   "end2": [
++    "wire",
++    4,
++    3
++   ],
++   "drawn": true
++  },
++  {
++   "net": "REF",
++   "points": [
++    [
++     2.5400000000000063,
++     -33.02
++    ],
++    [
++     7.105427357601002e-15,
++     -33.02
++    ],
++    [
++     7.105427357601002e-15,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "pin",
++    "U1",
++    "1"
++   ],
++   "end2": [
++    "wire",
++    3,
++    2
++   ],
++   "drawn": true
++  },
++  {
++   "net": "VIN",
++   "points": [
++    [
++     12.700000000000003,
++     -7.6200000000000045
++    ],
++    [
++     12.700000000000003,
++     -5.080000000000005
++    ]
++   ],
++   "end1": [
++    "pin",
++    "R1",
++    "1"
++   ],
++   "end2": [
++    "port",
++    "R1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "GND",
++   "points": [
++    [
++     12.700000000000003,
++     -43.18
++    ],
++    [
++     12.700000000000003,
++     -45.720000000000006
++    ]
++   ],
++   "end1": [
++    "pin",
++    "U1",
++    "3"
++   ],
++   "end2": [
++    "port",
++    "U1",
++    "3"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "GND",
++   "points": [
++    [
++     25.400000000000006,
++     -33.02
++    ],
++    [
++     25.400000000000006,
++     -35.56000000000001
++    ]
++   ],
++   "end1": [
++    "pin",
++    "C1",
++    "2"
++   ],
++   "end2": [
++    "port",
++    "C1",
++    "2"
++   ],
++   "drawn": true
++  }
++ ],
++ "flags": [],
++ "ports": [],
++ "drawn": {
++  "VREF": {
++   "by": "pin-blocks",
++   "how": "build",
++   "when": "2026-11-13T19:25:51",
++   "sch": "working tree",
++   "moves": 0
++  }
++ },
++ "draw_lines": [],
++ "synced": {
++  "sheets": {
++   "sch/vref-cj431-2v5.kicad_sch": "eec009e27c5131a1",
++   "vref-cj431-2v5.kicad_sch": "eec009e27c5131a1"
++  },
++  "circuit": "3bf318b43d543704",
++  "netlist": "4eb667ba52a92823",
++  "when": "2026-11-13T19:26:40"
++ },
++ "pulled": {
++  "sheet": "vref-cj431-2v5.kicad_sch",
++  "when": "2026-11-13T19:26:40",
++  "signed": "no: the sheet is as sch last wrote it, not a person's save",
++  "moved": {
++   "parts": [],
++   "wired": [],
++   "nets": []
++  }
++ },
++ "adopted": {}
++}
+\ No newline at end of file
+diff --git a/library/blocks/vref-cj431-2v5/build/sch/report.txt b/library/blocks/vref-cj431-2v5/build/sch/report.txt
+new file mode 100644
+index 00000000..80bef07c
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/sch/report.txt
+@@ -0,0 +1,10 @@
++placer:  pin-blocks
++kicad:   3D model at the offset filed, never seated (filed before 8/30): CL10A106KP8NNNC
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR04 Pin 1 [Power input, Line]]
++kicad:   ERC 3 findings, netlist agrees with the circuit on 3 nets
++circuit: block VREF: 3 parts, 0 flags out, 0 bare, 14 x 20 grids
++circuit: block VREF at (5, 0) grids
++draw:    REF: a rail made on the sheet, R1 over U1, C1, one column
++score:   flags 0  joins 0  snakes 0  crossings 0  wire 25 grids  sheet 13.6 x 18.6 grids
+diff --git a/library/blocks/vref-cj431-2v5/build/sch/review.txt b/library/blocks/vref-cj431-2v5/build/sch/review.txt
+new file mode 100644
+index 00000000..089f1984
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/sch/review.txt
+@@ -0,0 +1,12 @@
++# One tile per entry. Look at the picture, then answer all three lines. The hash is the tile's
++# content: a changed tile keeps its answers and marks them (stale: HASH); look again and rewrite.
++# A closing answer says `move first: nothing` and names a part in the tile; a fault no
++# command reaches is an `outside:` line, and a tile it keeps from beautiful stays open.
++# `looked by` is who looked: the drafter agent, through sch_review. The gate is here so that
++# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
++# builder writing its own pass.
++
++tile block-VREF a696d217
++  beautiful: 
++  move first: 
++  looked by: 
+diff --git a/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg b/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg
+new file mode 100644
+index 00000000..fdd8a19f
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg
+@@ -0,0 +1,124 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="533" height="646" viewBox="0 0 533 646" font-family="Helvetica, Arial, sans-serif">
++<rect width="100%" height="100%" fill="white"/>
++<text x="6" y="14" font-size="11" fill="#666">vref-cj431-2v5</text>
++<line x1="-25.4" y1="0" x2="-25.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="0.0" y1="0" x2="0.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="25.4" y1="0" x2="25.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="50.8" y1="0" x2="50.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="76.2" y1="0" x2="76.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="101.6" y1="0" x2="101.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="127.0" y1="0" x2="127.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="152.4" y1="0" x2="152.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="177.8" y1="0" x2="177.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="203.2" y1="0" x2="203.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="228.6" y1="0" x2="228.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="254.0" y1="0" x2="254.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="279.4" y1="0" x2="279.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="304.8" y1="0" x2="304.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="330.2" y1="0" x2="330.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="355.6" y1="0" x2="355.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="381.0" y1="0" x2="381.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="406.4" y1="0" x2="406.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="431.8" y1="0" x2="431.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="457.2" y1="0" x2="457.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="482.6" y1="0" x2="482.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="508.0" y1="0" x2="508.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="609.6" x2="533" y2="609.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="584.2" x2="533" y2="584.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="558.8" x2="533" y2="558.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="533.4" x2="533" y2="533.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="508.0" x2="533" y2="508.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="482.6" x2="533" y2="482.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="457.2" x2="533" y2="457.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="431.8" x2="533" y2="431.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="406.4" x2="533" y2="406.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="381.0" x2="533" y2="381.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="355.6" x2="533" y2="355.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="330.2" x2="533" y2="330.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="304.8" x2="533" y2="304.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="279.4" x2="533" y2="279.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="254.0" x2="533" y2="254.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="228.6" x2="533" y2="228.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="203.2" x2="533" y2="203.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="177.8" x2="533" y2="177.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="152.4" x2="533" y2="152.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="127.0" x2="533" y2="127.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="101.6" x2="533" y2="101.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="76.2" x2="533" y2="76.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="50.8" x2="533" y2="50.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="25.4" x2="533" y2="25.4" stroke="#eef" stroke-width="0.5"/>
++<polyline points="228.6,228.6 228.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 228.6,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 355.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 101.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="355.6,254.0 355.6,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="355.6,254.0 431.8,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="101.6,381.0 101.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="127.0,381.0 101.6,381.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,127.0 228.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VIN</title></polyline>
++<polyline points="228.6,482.6 228.6,508.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="355.6,381.0 355.6,406.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<circle cx="228.6" cy="254.0" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
++<circle cx="355.6" cy="254.0" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
++<line x1="238.8" y1="152.4" x2="238.8" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="238.8" y1="203.2" x2="218.4" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="218.4" y1="203.2" x2="218.4" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="218.4" y1="152.4" x2="238.8" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="203.2" x2="228.6" y2="228.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="228.6" r="1.6" fill="#8b0000"/>
++<line x1="228.6" y1="152.4" x2="228.6" y2="127.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="127.0" r="1.6" fill="#8b0000"/>
++<text x="247.8" y="173.0" font-size="16.0" text-anchor="start" fill="#111">R1</text>
++<text x="247.8" y="193.8" font-size="16.0" text-anchor="start" fill="#111">470Ω</text>
++<line x1="177.8" y1="330.2" x2="254.0" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="330.2" x2="254.0" y2="431.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="431.8" x2="177.8" y2="431.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="177.8" y1="431.8" x2="177.8" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="355.6" x2="228.6" y2="406.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="221.0" y1="365.8" x2="218.4" y2="368.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="198.1" y1="381.0" x2="215.9" y2="381.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="365.8" x2="215.9" y2="388.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="215.9" y1="388.6" x2="241.3" y2="388.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="241.3" y1="388.6" x2="228.6" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="221.0" y1="365.8" x2="236.2" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="236.2" y1="365.8" x2="238.8" y2="363.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="330.2" x2="228.6" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="279.4" r="1.6" fill="#8b0000"/>
++<line x1="177.8" y1="381.0" x2="127.0" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="127.0" cy="381.0" r="1.6" fill="#8b0000"/>
++<line x1="228.6" y1="431.8" x2="228.6" y2="482.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="482.6" r="1.6" fill="#8b0000"/>
++<text x="263.0" y="376.2" font-size="16.0" text-anchor="start" fill="#111">U1</text>
++<text x="263.0" y="397.0" font-size="16.0" text-anchor="start" fill="#111">CJ431</text>
++<line x1="335.3" y1="325.1" x2="375.9" y2="325.1" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="355.6" x2="355.6" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="375.9" y1="335.3" x2="335.3" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="325.1" x2="355.6" y2="304.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="304.8" x2="355.6" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="355.6" cy="279.4" r="1.6" fill="#8b0000"/>
++<line x1="355.6" y1="355.6" x2="355.6" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="355.6" cy="381.0" r="1.6" fill="#8b0000"/>
++<text x="384.9" y="315.0" font-size="16.0" text-anchor="start" fill="#111">C1</text>
++<text x="384.9" y="335.8" font-size="16.0" text-anchor="start" fill="#111">10uF</text>
++<text x="384.9" y="356.6" font-size="16.0" text-anchor="start" fill="#111">10V</text>
++<line x1="213.4" y1="76.2" x2="243.8" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="76.2" x2="228.6" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="228.6" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="228.6" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VIN</text>
++<line x1="213.4" y1="533.4" x2="243.8" y2="533.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="218.4" y1="541.0" x2="238.8" y2="541.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="223.5" y1="548.6" x2="233.7" y2="548.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="533.4" x2="228.6" y2="508.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="228.6" cy="508.0" r="1.6" fill="#7a3e00"/>
++<line x1="340.4" y1="431.8" x2="370.8" y2="431.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="345.4" y1="439.4" x2="365.8" y2="439.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="350.5" y1="447.0" x2="360.7" y2="447.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="431.8" x2="355.6" y2="406.4" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="355.6" cy="406.4" r="1.6" fill="#7a3e00"/>
++<line x1="416.6" y1="228.6" x2="447.0" y2="228.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="447.0" y1="228.6" x2="431.8" y2="210.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="431.8" y1="210.8" x2="416.6" y2="228.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="431.8" y1="228.6" x2="431.8" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="431.8" cy="254.0" r="1.6" fill="#7a3e00"/>
++<text x="431.8" y="199.6" font-size="16.0" text-anchor="middle" fill="#111">REF</text>
++<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;533&quot; height=&quot;610&quot; viewBox=&quot;0 0 533 610&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="610" width="100%" height="36" fill="#b00" fill-opacity="0.92"/><text x="9" y="634.7" font-size="19" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
+\ No newline at end of file
+diff --git a/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch b/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch
+new file mode 100644
+index 00000000..315697f5
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch
+@@ -0,0 +1,1702 @@
++(kicad_sch
++	(version 20250114)
++	(generator "sch")
++	(generator_version "0.1")
++	(uuid "4d07fc2e-f690-4644-94d4-62f692e862fb")
++	(paper "A4")
++	(title_block
++		(title "2.5 V shunt reference, CJ431")
++	)
++	(lib_symbols
++		(symbol "vref-cj431-2v5:0603WAF4700T5E"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "R"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "470Ω"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:R0603"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Resistors. -55C~+155C 100mW 470ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C23179"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "0603WAF4700T5E"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C23179 0603WAF4700T5E"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "0603WAF4700T5E_0_1"
++				(rectangle
++					(start -2.54 1.016)
++					(end 2.54 -1.016)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "0603WAF4700T5E_1_1"
++				(pin passive line
++					(at 5.08 0 180)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "vref-cj431-2v5:CJ431"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "U"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "CJ431"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Voltage References. CJ431_C3113"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C3113"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "CJ431"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C3113 CJ431"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "CJ431_0_1"
++				(rectangle
++					(start -1.27 5.08)
++					(end 6.35 -5.08)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 3.81 2.54)
++						(xy 3.81 -2.54)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 3.81 1.524)
++						(xy 2.54 -0.762)
++						(xy 5.08 -0.762)
++						(xy 3.81 1.524)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 3.048 1.524)
++						(xy 4.572 1.524)
++						(xy 4.826 1.778)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 3.048 1.524)
++						(xy 2.794 1.27)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0.762 0)
++						(xy 2.54 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "CJ431_1_1"
++				(pin passive line
++					(at 3.81 10.16 270)
++					(length 5.08)
++					(name "K"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -6.35 0 0)
++					(length 5.08)
++					(name "R"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at 3.81 -10.16 90)
++					(length 5.08)
++					(name "A"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "3"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "vref-cj431-2v5:CL10A106KP8NNNC"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "C"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "10uF"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:C0603"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "CL10A106KP8NNNC"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C19702"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "CL10A106KP8NNNC"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C19702 CL10A106KP8NNNC"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "CL10A106KP8NNNC_0_1"
++				(polyline
++					(pts
++						(xy -0.508 -2.032)
++						(xy -0.508 2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 0)
++						(xy 0.508 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0.508 2.032)
++						(xy 0.508 -2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 0)
++						(xy -2.54 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "CL10A106KP8NNNC_1_1"
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at 5.08 0 180)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "vref-cj431-2v5:PWR_GND_GND"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "GND"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"GND\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_GND_GND_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 -2.54)
++						(xy 1.524 -2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.016 -3.302)
++						(xy 1.016 -3.302)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 -4.064)
++						(xy 0.508 -4.064)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_GND_GND_1_1"
++				(pin power_in line
++					(at 0 0 270)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "vref-cj431-2v5:PWR_REF_UP_REF"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "REF"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"REF\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_REF_UP_REF_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 2.54)
++						(xy 1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 1.524 2.54)
++						(xy 0 4.318)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0 4.318)
++						(xy -1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_REF_UP_REF_1_1"
++				(pin power_in line
++					(at 0 0 90)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "vref-cj431-2v5:PWR_VCC_VIN"
++			(power global)
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "#PWR"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Value" "VIN"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Power symbol creates a global label with name \"VIN\""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "PWR_VCC_VIN_0_1"
++				(polyline
++					(pts
++						(xy 0 0)
++						(xy 0 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -1.524 2.54)
++						(xy 1.524 2.54)
++					)
++					(stroke
++						(width 0)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "PWR_VCC_VIN_1_1"
++				(pin power_in line
++					(at 0 0 90)
++					(length 0)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:0603WAF4700T5E")
++		(at 50.8 43.18 270)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "9559d2d1-6f65-456f-be20-47e91f85e18c")
++		(property "Reference" "R1"
++			(at 52.716 42.14 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "470Ω"
++			(at 52.716 44.22 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:0603WAF4700T5E"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Resistors. -55C~+155C 100mW 470ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C23179"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "0603WAF4700T5E"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "VREF"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" ""
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tolerance" "±1%"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "±100ppm/℃"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Power" "100mW"
++			(at 50.8 43.18 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "2"
++			(uuid "c24cc3a8-2495-4bbc-a648-c7802be45e3b")
++		)
++		(pin "1"
++			(uuid "8e8cf458-2728-48a1-992c-8061bcf00320")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "R1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:CJ431")
++		(at 46.99 63.5 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "9a955d8c-5943-46d4-b78e-826d5b94723d")
++		(property "Reference" "U1"
++			(at 54.24 62.46 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "CJ431"
++			(at 54.24 64.54 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:CJ431"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Voltage References. CJ431_C3113"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C3113"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "CJ431"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "VREF"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" "CJ431"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tolerance" "±0.5%"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "50ppm/℃"
++			(at 46.99 63.5 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "2"
++			(uuid "df202de6-5b43-4312-9b55-6f1954112b5e")
++		)
++		(pin "1"
++			(uuid "a6128cd3-10bc-4b86-8f16-5ae7a0b12f9b")
++		)
++		(pin "3"
++			(uuid "0c97212d-1b60-4396-afde-a84fa3d23026")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "U1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:CL10A106KP8NNNC")
++		(at 63.5 58.42 270)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(dnp no)
++		(uuid "b6f5f4ed-ac20-41fa-a2e3-97c9d250bed4")
++		(property "Reference" "C1"
++			(at 66.432 56.34 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "10uF"
++			(at 66.432 58.42 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" "GS:CL10A106KP8NNNC"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "CL10A106KP8NNNC"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C19702"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "CL10A106KP8NNNC"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "VREF"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" ""
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Voltage" "10V"
++			(at 66.432 60.5 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Tolerance" "±10%"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "X5R"
++			(at 63.5 58.42 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "9e62c3dc-a2c9-4167-8f7f-0ae9a23858a6")
++		)
++		(pin "2"
++			(uuid "8742fd0d-156b-4b6d-a2d7-b2e84949e5ef")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "C1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:PWR_VCC_VIN")
++		(at 50.8 35.56 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "614e46d3-007e-45eb-9bb3-19138d2b555d")
++		(property "Reference" "#PWR01"
++			(at 50.8 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "VIN"
++			(at 50.8 31.66 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 50.8 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 50.8 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 50.8 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "e796a08a-2d73-4789-bbb9-aee83771beb3")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "#PWR01")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:PWR_GND_GND")
++		(at 50.8 76.2 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "f775dba0-678b-4017-a624-854f4785afec")
++		(property "Reference" "#PWR02"
++			(at 50.8 76.2 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 50.8 81.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 50.8 76.2 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 50.8 76.2 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 50.8 76.2 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "d3d76b27-a1c1-4002-86b5-901b71b0d72a")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "#PWR02")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:PWR_GND_GND")
++		(at 63.5 66.04 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "8b870d10-795b-4625-a9a6-ea93200dad1c")
++		(property "Reference" "#PWR03"
++			(at 63.5 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 63.5 71.64 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 63.5 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 63.5 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 63.5 66.04 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "6b4253a7-0c0c-4022-becf-646e21af4d24")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "#PWR03")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "vref-cj431-2v5:PWR_REF_UP_REF")
++		(at 71.12 50.8 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "eed5a735-2aa8-4f82-9a8d-3a5fca7c4090")
++		(property "Reference" "#PWR04"
++			(at 71.12 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "REF"
++			(at 71.12 44.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 71.12 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 71.12 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 71.12 50.8 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "40d0816a-6c18-499c-9d90-8497716b6bca")
++		)
++		(instances
++			(project "vref-cj431-2v5"
++				(path "/4d07fc2e-f690-4644-94d4-62f692e862fb"
++					(reference "#PWR04")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(wire
++		(pts
++			(xy 50.8 48.26)
++			(xy 50.8 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "4a74bf53-8833-4ff5-949b-50836b856b5b")
++	)
++	(wire
++		(pts
++			(xy 50.8 50.8)
++			(xy 50.8 53.34)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "49c8760a-06c3-4c86-b1c2-590696bccd5b")
++	)
++	(wire
++		(pts
++			(xy 50.8 50.8)
++			(xy 63.5 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "9eadffa6-76a6-4671-8601-189f527fe949")
++	)
++	(wire
++		(pts
++			(xy 63.5 50.8)
++			(xy 63.5 53.34)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "e1e1620f-e59b-4c69-83ab-8ef9166e402a")
++	)
++	(wire
++		(pts
++			(xy 50.8 50.8)
++			(xy 38.1 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "69290f71-d60b-4544-8d3d-d84660779eb0")
++	)
++	(wire
++		(pts
++			(xy 40.64 63.5)
++			(xy 38.1 63.5)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "bc37f4bd-e34c-4e29-9925-8484489c5798")
++	)
++	(wire
++		(pts
++			(xy 38.1 63.5)
++			(xy 38.1 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "7c0ef103-2f13-4c05-838b-3fc5bce51cf6")
++	)
++	(wire
++		(pts
++			(xy 50.8 38.1)
++			(xy 50.8 35.56)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "4bf681b8-af0a-4bf7-8dc8-362efd951b3e")
++	)
++	(wire
++		(pts
++			(xy 50.8 73.66)
++			(xy 50.8 76.2)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "37428bae-eff7-4b95-8ae7-0add2f1ae8e3")
++	)
++	(wire
++		(pts
++			(xy 63.5 63.5)
++			(xy 63.5 66.04)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "58528d51-7c92-4745-9139-102b3058f728")
++	)
++	(wire
++		(pts
++			(xy 63.5 50.8)
++			(xy 71.12 50.8)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "aa20e152-375e-4f91-9055-ef2bc5359b17")
++	)
++	(junction
++		(at 38.1 50.8)
++		(diameter 1.2)
++		(color 0 0 0 0)
++		(uuid "ab8920bb-ec25-4aa4-b3bd-16927733dc8b")
++	)
++	(junction
++		(at 50.8 50.8)
++		(diameter 1.2)
++		(color 0 0 0 0)
++		(uuid "28ff4219-2d6e-4187-9676-5f0ce36f50b6")
++	)
++	(junction
++		(at 63.5 50.8)
++		(diameter 1.2)
++		(color 0 0 0 0)
++		(uuid "59c8a065-ea33-4891-876d-4f6129e81e57")
++	)
++	(sheet_instances
++		(path "/"
++			(page "1")
++		)
++	)
++	(embedded_fonts no)
++)
+diff --git a/library/blocks/vref-cj431-2v5/docs/vref-cj431-2v5.txt b/library/blocks/vref-cj431-2v5/docs/vref-cj431-2v5.txt
+new file mode 100644
+index 00000000..af28e02a
+--- /dev/null
++++ b/library/blocks/vref-cj431-2v5/docs/vref-cj431-2v5.txt
+@@ -0,0 +1,20 @@
++title 2.5 V shunt reference, CJ431
++
++plan A 431 with its reference pin on its cathode holds REF at 2.495 V. R1 feeds it from IN.
++plan The 431 needs 1 mA to regulate, so R1 is sized at the lowest input: (VIN_min - 2.5 V) / R1
++plan must exceed 1 mA plus the load. 470 ohm gives 1.06 mA at 3.0 V and 3.6 mA at 4.2 V, for
++plan a load of tens of microamps. C1 keeps the 431 stable and is the reference's reservoir:
++plan the CJ431 is stable below 10 nF or above 1 uF, never between.
++part R1 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
++part U1 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
++part C1 CL10A106KP8NNNC 10uF          # above the 431's unstable band
++net VIN R1.1
++net REF R1.2 U1.1 U1.2 C1.1
++net GND U1.3 C1.2
++power VIN GND REF
++reference REF up
++block VREF R1 U1 C1
++flag VIN in "the supply: 3.0 V or more"
++flag REF out "2.495 V, 0.5 percent; sinks up to (VIN - 2.5 V) / 470 ohm less 1 mA"
++near U1.2 U1.1 C1.1 R1.2
++near U1.3 C1.2
+diff --git a/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf b/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf
+new file mode 100644
+index 00000000..4159325f
+Binary files /dev/null and b/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf differ
+diff --git a/library/blocks/vref-tlv9002-3v3/build/.gitignore b/library/blocks/vref-tlv9002-3v3/build/.gitignore
+new file mode 100644
+index 00000000..78506bc3
+--- /dev/null
++++ b/library/blocks/vref-tlv9002-3v3/build/.gitignore
+@@ -0,0 +1,21 @@
++# written by sch/pcb (sch/project.py keep_scratch_out): build/ is scratch; only what the tools read back is kept
++*
++!.gitignore
++!sch/
++!sch/tiles/
++!pcb/
++!sim/
++!sch/layout.json
++!sch/review.txt
++!sch/windows.json
++!sch/report.txt
++!sch/handed-over.txt
++!sch/*.kicad_sch
++sch/*.before-*.kicad_sch
++!sch/tiles/*.svg
++!pcb/blocks.json
++!pcb/review.txt
++!pcb/review-rounds.json
++!pcb/verdicts.json
++!pcb/frame.json
++!sim/report.txt
 diff --git a/library/blocks/vref-tlv9002-3v3/build/sch/GS.kicad_sym b/library/blocks/vref-tlv9002-3v3/build/sch/GS.kicad_sym
 index 1ca16659..27badd88 100644
 --- a/library/blocks/vref-tlv9002-3v3/build/sch/GS.kicad_sym

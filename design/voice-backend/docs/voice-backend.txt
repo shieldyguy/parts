@@ -12,10 +12,10 @@ part R1 0603WAF1003T5E 100kΩ   # R1/R2: VREF = 2/3 REF, 1.67 V
 part R2 0603WAF2003T5E 200kΩ
 part C1 CL10A105KB8NNNC 1uF           # across R2: 3.2 Hz on the divider
 part C2 CC0603KRX7R9BB104 100nF       # op amp rail
-net VCC U1C.8 C2.1 R48.2 C16.1
-net GND R2.2 C1.2 U1C.4 C2.2 J1.2 Q4.1 C16.2 U7.3 C17.2 J2.1
+net VCC U1C.8 C2.1
+net GND R2.2 C1.2 U1C.4 C2.2 J2.1
 net VREF_MID R1.2 R2.1 C1.1 U1A.3
-net REF R1.1 R23.1 R27.1 R35.1 R37.1 RV4.1 R49.2 U7.1 U7.2 C17.1
+net REF R1.1 R23.1 R27.1 R35.1 R37.1 RV4.1
 net VREF U1A.1 U1A.2
 # lines of library block vref-tlv9002-3v3 (VREF), brought with the paste
 near U1A.3 C1.1 R2.1 R1.2
@@ -223,19 +223,6 @@ bypass C12 U5E.11
 bypass C13 U6C.8
 block VCA U5B U5D U5E U6A U6B U6C Q3 R23 R24 C9 R25 R26 R27 C10 C11 R30 R31 R32 R33 R34 C12 C13 R44 R45 RV3 RV4 R46 C14 C15 R50 U5A U5C
 
-# ---- POWER: the cell in, the rail and the 2.5 V reference
-part J1 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: 3.0 to 4.2 V
-part Q4 AO3401A label=AO3401A kind=ic     # reverse-battery: body diode first, then the channel
-part R48 0603WAF100JT5E 10Ω               # R48/C16: the rail, straight off the cell
-part C16 CL21A106KAYNNNE 10uF
-part R49 0603WAF4700T5E 470Ω              # the CJ431's feed: 1.1 mA at 3.0 V, 3.6 mA at 4.2 V
-part U7 CJ431 label=CJ431                 # REF, 2.5 V: every frequency and level hangs from it
-part C17 CL10A106KP8NNNC 10uF
-net BAT J1.1 Q4.3
-net VCELL Q4.2 R48.1 R49.1
-bypass C16 bulk
-bypass C17 U7.2
-block POWER J1 Q4 R48 C16 R49 U7 C17
 # ---- IO
 part J2 PZ254V-11-07P label=IO kind=connector   # 1 GND, 2 AUDIO_IN, 3 CUTOFF_CV, 4 VCA_CV, 5 VCA_OUT, 6 LP_OUT, 7 BP_OUT
 block IO J2
@@ -245,3 +232,38 @@ flag VCA_CV in "0 to 3.3 V linear; off below about 40 mV"
 flag VCA_OUT out "AC coupled"
 flag LP_OUT out "low pass, about VRS (1.67 V); the sine when RES is fully up"
 flag BP_OUT out "band pass, about VRS (1.67 V)"
+
+# ---- POWERIN: powerin-lipo-pfet pasted from the library on 2026-11-13
+part J3 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
+part Q5 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
+net POWERIN_BAT J3.1 Q5.3
+net VCELL Q5.2
+net GND J3.2 Q5.1
+# lines of library block powerin-lipo-pfet (POWERIN), brought with the paste
+near J3.1 Q5.3
+power VCELL
+label POWERIN_BAT BAT
+block POWERIN J3 Q5
+
+# ---- RAIL: rail-rc pasted from the library on 2026-11-13
+part R51 0603WAF100JT5E 10Ω               # the drop: 10 mV per mA
+part C18 CL21A106KAYNNNE 10uF             # with R51, 1.6 kHz
+net VCELL R51.1
+net VCC R51.2 C18.1
+net GND C18.2
+# lines of library block rail-rc (RAIL), brought with the paste
+near R51.2 C18.1
+block RAIL R51 C18
+
+# ---- VREF2: vref-cj431-2v5 pasted from the library on 2026-11-13
+part R52 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
+part U8 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
+part C19 CL10A106KP8NNNC 10uF          # above the 431's unstable band
+net VCELL R52.1
+net REF R52.2 U8.1 U8.2 C19.1
+net GND U8.3 C19.2
+# lines of library block vref-cj431-2v5 (VREF2), brought with the paste
+near U8.2 U8.1 C19.1 R52.2
+near U8.3 C19.2
+reference REF up
+block VREF2 R52 U8 C19
