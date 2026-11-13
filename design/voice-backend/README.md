@@ -6,13 +6,12 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built, and not yet drawn.** The design is the
-circuit file `docs/voice-backend.txt`, in the house format. It parses with `sch`'s own
-reader (95 parts, 53 nets), but `sch build --for kicad` has not been run on it: `sch`
-needs packages from the `lcsc2altium` repository, which this session could not reach.
-So there is no KiCad schematic for this version yet, and no review-gate or ERC result.
-The earlier hand-generated KiCad sheets described a different, larger circuit and have
-been removed (they are in the branch history).
+**Status: designed and simulated, not built; the drawing is a first draft.** The design is
+the circuit file `docs/voice-backend.txt`, in the house format. `sch build --for kicad`
+draws it (`build/sch/`, tiles in `doc/09`–`12`), but the draft has not passed: one FAIL
+(R9 has no slot), R47/C16 overlap their ports, the bypass capacitors have no `bypass`
+lines, and the review questions are unanswered. KiCad's ERC has not run on it: the sheet
+is KiCad 10 format and the session had KiCad 9.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing
 has been measured on hardware.
@@ -92,7 +91,7 @@ The output cannot exceed ABC current × R42, so the level CV still bounds the lo
 
 ## Before building
 
-- Run `sch build --for kicad` on the circuit file and clear its review gate.
+- Clear `sch build`'s findings and its review gate, then run ERC in KiCad 10.
 - TI's data sheet recommends 9.5 V minimum for the LM13700. This design relies on the part
   working at 3.0 V. The SPICE model is the transistor-level one filed with the part, built
   on generic transistors; low-rail headroom is where a real part is most likely to differ.

@@ -17,7 +17,7 @@ plan Does the VCA stay under 0.1 percent THD with DIRT down?
 
 # ---- power and references
 part J1 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +
-part Q1 AO3401A label=AO3401A                 # reverse-battery: body diode first, then the channel
+part Q1 AO3401A kind=ic label=AO3401A                 # reverse-battery: body diode first, then the channel
 part R1 0603WAF100JT5E 10Ω                            # R1/C1: the cell's rail, quietened
 part C1 CL21A106KAYNNNE 10uF
 part R2 0603WAF4700T5E 470Ω                           # the reference's feed: 1.06 mA at 3.0 V, 3.6 mA at 4.2 V
@@ -173,12 +173,14 @@ net NC3 U5C.9 R40.1
 net NC4 U5D.8 R41.1
 
 power VCC GND VREF VRS REF
+reference VREF down
 reference VRS down
 
-block POWER J1 Q1 R1 C1 R2 U1 C2 R3 R4 C3 U2A U2C C4 R47 C16
+block POWER J1 Q1 R1 C1 R2 U1 C2 R3 R4 C3 U2A U2C C4
 block EXPO U2B R44 R5 RV1 R6 R7 R8 R9 R10 R11 R12 Q2 R13 Q3 R14
-block SVF U3A U3B U3C U3D U3E U4A U4B U4C C5 C6 R45 R46 C7 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 RV2 R26 R27 D1 D2 C8 C9 R28 R29
-block VCA U5A U5B U5C U5D U5E U6A U6B U6C Q4 R30 R31 C10 R32 R33 R34 R35 C11 R36 R37 RV3 R38 RV4 R39 R40 R41 R42 C12 C13 R43 C14 C15 J2
+block SVF U3A U3B U3C U3D U3E U4A U4B U4C C5 C6 R45 R46 C7 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 RV2 R26 R27 D1 D2 C8 C9 R28 R29 R47 C16
+block VCA U5A U5B U5C U5D U5E U6A U6B U6C Q4 R30 R31 C10 R32 R33 R34 R35 C11 R36 R37 RV3 R38 RV4 R39 R40 R41 R42 C12 C13 R43 C14 C15
+block IO J2
 
 flag AUDIO_IN in "audio, AC coupled, 0.5 Vpp nominal"
 flag CUTOFF_CV in "0 to 3.3 V, 0.33 V per octave, adds to the CUTOFF pot"

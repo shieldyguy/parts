@@ -1,0 +1,115 @@
+FAIL spare: R9 found no slot; it sits in the spare row
+placer:  pin-blocks
+kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
+kicad:   kicad-cli sch erc failed: ['Failed to load schematic']
+kicad:   kicad-cli sch export netlist failed: ['Failed to load schematic']
+claims: C16 overlaps PORT52
+claims: R47 overlaps PORT54
+claims: R47 overlaps PORT55
+header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
+vocab:   face: R47 at (74, -37) sits across VRS and VREF with pin 2 pointing left; ground is the bottom: pin 2 down, pin 1 up
+vocab:   face: C16 at (66, -37) sits across VRS and GND with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
+vocab:   face: R9.2 at (48, -271) is on GND and points right; a part's rail pin points at its rail, down
+vocab:   room: C13 stands in the three grids in front of U6B.7 at (75, -160)
+vocab:   room: Q4 stands in the three grids in front of U6A.1 at (59, -200)
+vocab:   room: U6A stands in the three grids in front of Q4.1 at (61, -200)
+vocab:   clear: U4A.2 at (63, -47) carries a junction on its tip; 1 grid of O1 between a pin and any join
+vocab:   clear: U4B.6 at (119, -50) carries a junction on its tip; 1 grid of O2 between a pin and any join
+circuit: U3A pins not on any net: 15
+circuit: U3B pins not on any net: 2
+circuit: U5B pins not on any net: 2
+circuit: U5A pins not on any net: 16, 12, 15
+circuit: block POWER: 13 parts, 0 flags out, 0 bare, 48 x 51 grids
+circuit: block EXPO: U2B: R9: hang-to-ground on ('U2B', '6'): not on a side pin blocks draws; placed in the spare row
+circuit: block EXPO: 15 parts, 2 flags out, 0 bare, 66 x 28 grids
+circuit: block SVF: 35 parts, 5 flags out, 0 bare, 127 x 118 grids
+circuit: block VCA: 31 parts, 3 flags out, 0 bare, 92 x 104 grids
+circuit: block IO: 1 parts, 6 flags out, 0 bare, 14 x 14 grids
+circuit: block SVF at (0, 2) grids
+circuit: block VCA at (0, -124) grids
+circuit: block POWER at (99, -124) grids
+circuit: block EXPO at (0, -234) grids
+circuit: block IO at (82, -239) grids
+placer:  C16.1: pinned VRS port sits on something (free? owner C16, tip C16)
+placer:  R47.2: pinned VRS port sits on something (free? owner R47, tip R47)
+placer:  R47.1: pinned VREF port sits on something (free? owner R47, tip R47)
+draw:    R1 hang-to-rail from Q1.2
+draw:    R2 hang-to-rail from Q1.2
+draw:    C2 bypass from U1.1
+draw:    C2: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C2 U1.PIN ...`) or that it is bulk (`bypass C2 bulk`)
+draw:    C3 hang-to-ground from U2A.3
+draw:    R3 hang-to-rail from U2A.3
+draw:    R4 hang-to-ground from U2A.3
+draw:    C1 bypass from U2C.8
+draw:    C4 bypass from U2C.8
+draw:    C1: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C1 U2C.PIN ...`) or that it is bulk (`bypass C1 bulk`)
+draw:    C4: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C4 U2C.PIN ...`) or that it is bulk (`bypass C4 bulk`)
+draw:    R11 series-then-flag from Q2.1
+draw:    R12 hang-to-ground from Q2.1
+draw:    R13 hang-to-ground from Q2.2
+draw:    R14 hang-to-ground from Q3.2
+draw:    R10 bridge from U2B.7
+draw:    R44 hang-to-rail from U2B.6
+draw:    R7 series-then-flag from U2B.6
+draw:    R8 series-then-hang from U2B.6
+draw:    R9 hang-to-ground from U2B.6 via R8
+draw:    R5 hang-to-rail from RV1.3
+draw:    R6 hang-to-ground from RV1.1
+draw:    C7 series-then-flag from U3A.13 via R15
+draw:    R15 series-then-flag from U3A.13
+draw:    R16 hang-to-ground from U3A.13
+draw:    R17 hang-to-ground from U3A.14
+draw:    R21 series-then-flag from U3B.4
+draw:    R22 hang-to-ground from U3B.4
+draw:    R23 hang-to-ground from U3B.3
+draw:    R18 series-then-flag from RV2.2
+draw:    R26 hang-to-ground from RV2.3
+draw:    C16 rail-to-rail from U4A.3
+draw:    R29 series-then-flag from U4A.1
+draw:    R47 rail-to-rail from U4A.3
+draw:    R29: stacked off U4A.1's row, an input stack
+draw:    R28 series-then-flag from U4B.7
+draw:    R28: stacked off U4B.7's row, an input stack
+draw:    R20 hang-to-ground from U3C.9
+draw:    R24 hang-to-ground from U3D.8
+draw:    C8 bypass from U3E.11
+draw:    C9 bypass from U3E.11
+draw:    C8: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C8 U3E.PIN ...`) or that it is bulk (`bypass C8 bulk`)
+draw:    C9: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C9 U3E.PIN ...`) or that it is bulk (`bypass C9 bulk`)
+draw:    R19: the return from U4B.7 into U3A.14, in a lane under the row
+draw:    C5, R45: the return from U4A.1 into U4A.2, in a lane over the row
+draw:    R27, R25: the return from U4A.1 into U3A.13, in a lane over the row
+draw:    C6, R46: the return from U4B.7 into U4B.6, in a lane over the row
+draw:    C11 series-then-flag from U5B.3 via R36
+draw:    R36 series-then-flag from U5B.3
+draw:    R38 hang-to-ground from U5B.4
+draw:    R39 series-then-flag from U5B.4
+draw:    R37 series-then-flag from RV3.3
+draw:    R35 hang-to-rail from Q4.2
+draw:    C10 hang-to-ground from U6A.3
+draw:    R30 hang-to-rail from U6A.3
+draw:    R31 hang-to-ground from U6A.3
+draw:    R33 series-then-hang from U6A.2
+draw:    R34 hang-to-ground from U6A.2 via R33
+draw:    C12 bridge from U6B.6
+draw:    C13 series-then-hang from U6B.7
+draw:    R42 bridge from U6B.7
+draw:    R43 hang-to-ground from U6B.7 via C13
+draw:    R40 hang-to-ground from U5C.9
+draw:    R41 hang-to-ground from U5D.8
+draw:    C14 bypass from U5E.11
+draw:    C15 bypass from U5E.11
+draw:    C14: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C14 U5E.PIN ...`) or that it is bulk (`bypass C14 bulk`)
+draw:    C15: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C15 U5E.PIN ...`) or that it is bulk (`bypass C15 bulk`)
+draw:    R32: the return from Q4.2 into U6A.2, in a lane over the row
+overlap: wire GND crosses PORT53
+overlap: wire VREF crosses PORT55
+overlap: wire VREF runs through text 'VREF' (PORT55)
+overlap: wire VRS crosses PORT52
+overlap: wire VRS runs through text 'VRS' (PORT52)
+overlap: wire VRS crosses PORT54
+overlap: wire VRS runs through text 'VRS' (PORT54)
+overlap: pin of C16 runs through text 'VRS' (PORT52)
+overlap: pin of R47 runs through text 'VRS' (PORT54)
+overlap: pin of R47 runs through text 'VREF' (PORT55)
+score:   flags 29  joins 0  snakes 0  crossings 14  wire 1113 grids  sheet 145.2 x 259.4 grids
