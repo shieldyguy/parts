@@ -530,7 +530,7 @@
   "width": 74.99985,
   "height": 9.019971799999999,
   "seated": true,
-  "seat_note": null
+  "seat_note": "2026-11-13 review: EasyEDA's STEP draws the lever 1.8 mm thick where Alps draws 1.2; a slot measured off this model is 0.6 mm wide of the part."
  },
  "_filed": {
   "from": "C370993",
@@ -555,14 +555,23 @@
   "resistance": 10000,
   "tolerance": 20,
   "power": 0.2,
+  "taper": "linear",
   "style": "slide",
   "mount": "tht",
-  "voltage_max": 10
+  "voltage_max": 10,
+  "temp": [
+   -10,
+   60
+  ],
+  "shaft_length": 60,
+  "gangs": 1,
+  "detents": 0,
+  "switch": false
  },
  "params_filed": {
-  "by": "opus-gaps-B",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "claude",
+  "from": "Alps RS6011_P Super P Fader sheet: product table and main specs p.408 (PDF p.1), rated power p.4 of the PDF",
+  "date": "2026-11-13"
  },
  "panel": {
   "feature": "lever",
