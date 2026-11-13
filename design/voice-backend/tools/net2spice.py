@@ -1,14 +1,13 @@
 """KiCad netlist -> ngspice deck, so what is simulated is what is drawn.
 
 Reads the netlist kicad-cli exports from the schematic and maps each part to a model by its MPN.
-The power sheet is left out (ideal +5 V / -5 V sources stand in for it); everything else is taken
-from the drawing: every resistor, capacitor, transistor, op-amp half and LM13700 half.
+Everything is taken from the drawing, the regulator included: the only source in the deck is the
+cell on J1. Every resistor, capacitor, transistor, op-amp half and LM13700 half comes from the netlist.
 """
 import re, subprocess, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.abspath(os.path.join(HERE, '..'))
-POWER_REFS = {'U8', 'U9', 'U10', 'L1', 'D1', 'Q8', 'J1', 'R1', 'R2', 'R3', 'R4'} | {f'C{i}' for i in range(1, 11)}
 
 
 def export_netlist(out):
@@ -37,7 +36,7 @@ def parse(netfile):
 def sp(name):
     if name == 'GND':
         return '0'
-    n = re.sub(r'[^A-Za-z0-9_]', '_', name.replace('+5V', 'P5V').replace('-5V', 'N5V')).strip('_')
+    n = re.sub(r'[^A-Za-z0-9_]', '_', name).strip('_')
     return n.lower()
 
 
@@ -46,20 +45,20 @@ def num(v):
     return float(m.group(1)) * {'': 1, 'R': 1, 'k': 1e3, 'M': 1e6, 'p': 1e-12, 'n': 1e-9, 'u': 1e-6}[m.group(2)]
 
 
-def deck(netfile, pots=None, trims=None, jumpers=None, mismatch=None, source='LP', gbw=1e6, cstray=8e-12, temp=27, title='voice back end'):
+def deck(netfile, pots=None, trims=None, jumpers=None, mismatch=None, source='LP', gbw=1e6, cstray=8e-12, temp=27, vbat=3.6, title='voice back end'):
     """pots / trims: {ref: fraction 0..1} (pots: 0 = fully CCW). jumpers: {'JP1': True/False}. mismatch: {'U1A': area ratio}."""
     comps, nets = parse(netfile)
     pots = dict({'RV1': 0.5, 'RV7': 0.0, 'RV9': 0.0}, **(pots or {}))
-    trims = dict({'RV2': 0.5, 'RV3': 0.5, 'RV4': 0.5, 'RV5': 0.4, 'RV6': 0.4, 'RV8': 0.4}, **(trims or {}))
+    trims = dict({'RV2': 0.5, 'RV3': 0.5, 'RV4': 0.5, 'RV5': 0.5, 'RV6': 0.5, 'RV8': 0.5}, **(trims or {}))
     jumpers = dict({'JP1': True, 'JP2': True}, **(jumpers or {}))
     mismatch = mismatch or {}
     N = lambda ref, pin: sp(nets.get((ref, str(pin)), f'nc_{ref}_{pin}'))
     o = [f'* {title} -- generated from the KiCad netlist by tools/net2spice.py', '.include models.lib', f'.temp {temp}',
-         'VP5 p5v 0 5', 'VN5 n5v 0 -5']
+         f'VCELL {N("J1", 1)} 0 {vbat}']
     used_nodes = set()
     for ref in sorted(comps, key=lambda r: (re.match(r'[A-Z#]+', r).group(0), int(re.sub(r'\D', '', r) or 0))):
         c = comps[ref]; mpn = c['mpn']; v = c['value']
-        if ref in POWER_REFS or ref.startswith('#'):
+        if ref.startswith('#'):
             continue
         if mpn in ('RK09L1140A2U', '3314J-1-103E', '3362P-1-504'):
             tot = 500e3 if mpn.startswith('3362') else 10e3
@@ -72,6 +71,13 @@ def deck(netfile, pots=None, trims=None, jumpers=None, mismatch=None, source='LP
             o.append(f'{ref} {N(ref, 1)} {N(ref, 2)} {num(v):g}')
         elif mpn == '1N4148WS':
             o.append(f'{ref} {N(ref, 2)} {N(ref, 1)} D4148')
+        elif mpn == 'BAT54WS':
+            o.append(f'{ref} {N(ref, 2)} {N(ref, 1)} DBAT54')
+        elif mpn == 'AO3401A':      # D 3, G 1, S 2
+            o.append(f'M{ref} {N(ref, 3)} {N(ref, 1)} {N(ref, 2)} {N(ref, 2)} PAO3401')
+            o.append(f'CG{ref} {N(ref, 1)} {N(ref, 2)} 1n')
+        elif mpn == 'CJ431':        # R 1, K 2, A 3: 2.5 V, 0.2 ohm
+            o.append(f'B{ref} {N(ref, 2)} {N(ref, 3)} I = V({N(ref, 1)},{N(ref, 3)}) > 2.5 ? (V({N(ref, 1)},{N(ref, 3)}) - 2.5) * 5 : 0')
         elif mpn == 'DMMT3906W-7-F':
             o.append(f'{ref}A {N(ref, 3)} {N(ref, 2)} {N(ref, 4)} Q3906')
             o.append(f'{ref}B {N(ref, 6)} {N(ref, 1)} {N(ref, 5)} Q3906')
@@ -95,7 +101,7 @@ def deck(netfile, pots=None, trims=None, jumpers=None, mismatch=None, source='LP
             if source in ('LP', 'BP'):   # 'EXT': jumper off, the test bench drives VCA_IN itself
                 a, b = (1, 2) if source == 'LP' else (2, 3)
                 o.append(f'R{ref} {N(ref, a)} {N(ref, b)} 1m')
-        elif mpn in ('61300811121', 'PZ254V-11-04P'):
+        elif mpn in ('61300811121', 'PZ254V-11-04P', 'B2B-PH-K-S(LF)(SN)'):
             continue
         else:
             raise KeyError(f'no model mapping for {ref} ({mpn})')

@@ -67,6 +67,16 @@ class Draw:
         self.sh = sh
 
     def _two(self, mpn, ref, val, at, rot, pin_at, lab):
+        p1 = sym(mpn).pin('1')[1]; p2 = sym(mpn).pin('2')[1]
+        if abs(p1.x - p2.x) < 1e-6:        # a few library symbols are drawn standing up: lay them down first
+            rot = (rot + (90 if p1.y > p2.y else 270)) % 360
+            flipped = True
+        else:
+            flipped = p1.x > p2.x          # ... or with pin 1 on the right
+            if flipped:
+                rot = (rot + 180) % 360
+        if lab is None:
+            lab = 'h' if (rot in (0, 180)) != (abs(p1.x - p2.x) < 1e-6) else 'v'
         if lab is None:
             lab = 'h' if rot in (0, 180) else 'v'
         ra, va = {'h': ((0, -1.9, 'c'), (0, 2.1, 'c')), 'v': ((1.6, -1.1, 'l'), (1.6, 1.3, 'l')),
@@ -143,28 +153,26 @@ class Draw:
 # pin numbers by function
 OTA = {1: dict(abc='16', p='14', n='13', out='12', db='15'), 2: dict(abc='1', p='3', n='4', out='5', db='2')}
 OPA = {1: dict(p='3', n='2', out='1', vp='8', vn='4'), 2: dict(p='5', n='6', out='7')}
+FET = dict(g='1', s='2', d='3')        # AO3401A
+REF431 = dict(r='1', k='2', a='3')     # CJ431
 PNP2 = {1: dict(b='2', c='3', e='4'), 2: dict(b='1', c='6', e='5')}   # DMMT3906W units
 BJT = dict(b='1', e='2', c='3')                                         # MMBT3904 / MMBT3906
 
 
-def trimmer_rheostat(d, ref, top, note='10k'):
+def trimmer_rheostat(d, ref, top, note='10k', gnd=True):
     """3314J as a variable resistor hanging from `top`: pin 1 on top, wiper tied to pin 3, pin 3 to ground."""
     rv = d.part('3314J-1-103E', ref, top, pin_at='1', value=note, ref_at=(3.2, -1.2, 'l'), val_at=(3.2, 1.2, 'l'))
     x3, y3 = d.xy(rv, '3'); xw, yw = d.xy(rv, '2')
     d.w((rv, '2'), (xw, y3), (rv, '3'))
-    d.gnd((rv, '3'))
+    if gnd:
+        d.gnd((rv, '3'))
     return rv
 
 
-def decouple(d, ref, at, rail='+5V', val='100n'):
+def decouple(d, ref, at, rail='VCC', val='100n'):
     """rail symbol - capacitor - ground, standing alone next to its IC"""
     x, y = at
-    if rail == '-5V':
-        d.gnd_up = d.pwr('GND', (x, y), rot=180)
-        c = d.C(ref, val, (x, y), 270, pin_at='1')
-        d.pwr('-5V', (c, '2'))
-    else:
-        d.pwr(rail, (x, y))
-        c = d.C(ref, val, (x, y), 270, pin_at='1')
-        d.gnd((c, '2'))
+    d.pwr(rail, (x, y))
+    c = d.C(ref, val, (x, y), 270, pin_at='1')
+    d.gnd((c, '2'))
     return c

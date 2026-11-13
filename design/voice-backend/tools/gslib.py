@@ -222,7 +222,7 @@ def _port(name, style):
 
 
 def power_symbols():
-    return {n: _port(n, st) for n, st in (('GND', 'gnd'), ('+5V', 'up'), ('-5V', 'down'), ('VREF', 'up'),
+    return {n: _port(n, st) for n, st in (('GND', 'gnd'), ('VCC', 'up'), ('VREF', 'up'),
                                          ('VBAT', 'up'), ('PWR_FLAG', 'flag'))}
 
 
