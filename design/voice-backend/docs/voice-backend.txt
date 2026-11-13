@@ -259,13 +259,13 @@ near R53.2 C20.1
 block RAIL R53 C20
 
 # ---- REF2V5: vref-cj431-2v5 pasted from the library on 2026-11-13
-part R54 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
-part U9 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
-part C21 CL10A106KP8NNNC 10uF          # above the 431's unstable band
-net VCELL R54.1
-net REF R54.2 U9.1 U9.2 C21.1
-net GND U9.3 C21.2
+part R55 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
+part U10 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
+part C22 CL10A106KP8NNNC 10uF          # above the 431's unstable band
+net VCELL R55.1
+net REF R55.2 U10.1 U10.2 C22.1
+net GND U10.3 C22.2
 # lines of library block vref-cj431-2v5 (REF2V5), brought with the paste
-near U9.2 U9.1 C21.1 R54.2
-near U9.3 C21.2
-block REF2V5 R54 U9 C21
+near U10.2 U10.1 C22.1 R55.2
+near U10.3 C22.2
+block REF2V5 R55 U10 C22

@@ -16,7 +16,6 @@ header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=V
 vocab:   face: R38.2 at (28, -89) is on GND and points left; a part's rail pin points at its rail, down
 vocab:   face: R44 at (74, -264) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
 vocab:   face: R53 at (21, -376) lies across VCC and VCELL; a part between two rails stands, and which of two supplies stands up is what a `face` line settles
-vocab:   face: R54 at (21, -392) lies across REF and VCELL; a part between two rails stands, and which of two supplies stands up is what a `face` line settles
 vocab:   room: Q3 stands in the three grids in front of U6A.1 at (55, -247)
 vocab:   room: R26 stands in the three grids in front of U6A.2 at (47, -246)
 vocab:   room: R38 stands in the three grids in front of RV1.1 at (35, -89)
@@ -63,25 +62,14 @@ placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
 placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT231 (GND of C1.2) (GND), owner PORT231 (GND of C1.2), tip C1)
-placer:  redrawn: VCC wire 35: R51.2 is gone
-placer:  redrawn: REF wire 36: R52.2 is gone
-placer:  redrawn: REF wire 62: joins wire 36, not kept
-placer:  redrawn: REF wire 63: U8.1 is gone
-placer:  redrawn: GND wire 158: J3.2 is gone
-placer:  redrawn: POWERIN_BAT wire 159: J3.1 is gone
-placer:  redrawn: GND wire 160: Q5.1 is gone
-placer:  redrawn: POWERIN_BAT wire 161: Q5.3 is gone
-placer:  redrawn: VCELL wire 162: Q5.2 is gone
-placer:  redrawn: VCELL wire 163: R51.1 is gone
-placer:  redrawn: GND wire 164: C18.2 is gone
-placer:  redrawn: VCELL wire 167: R52.1 is gone
-placer:  redrawn: GND wire 168: U8.3 is gone
-placer:  redrawn: GND wire 169: C19.2 is gone
-placer:  redrawn: VCC wire 165: joins wire 35, not kept
-placer:  redrawn: REF wire 166: joins wire 36, not kept
-placer:  redrawn: REF wire 182: joins wire 166, not kept
-placer:  Q6: its refdes and value were filed on top of each other; both put back where the placer puts them
-placer:  C20: its refdes and value were filed on top of each other; both put back where the placer puts them
-placer:  C21: its refdes and value were filed on top of each other; both put back where the placer puts them
+placer:  redrawn: REF wire 161: the port of R54.2 moved or is gone
+placer:  redrawn: VCELL wire 162: R54.1 is gone
+placer:  redrawn: GND wire 163: U9.3 is gone
+placer:  redrawn: GND wire 164: C21.2 is gone
+placer:  redrawn: REF wire 178: R54.2 is gone
+placer:  redrawn: REF wire 180: joins wire 178, not kept
+placer:  redrawn: REF wire 181: U9.1 is gone
+placer:  R55: its refdes and value were filed on top of each other; both put back where the placer puts them
+placer:  C22: its refdes and value were filed on top of each other; both put back where the placer puts them
 overlap: text 'VREF' (PORT82) sits on PORT4
-score:   flags 29  joins 0  snakes 0  crossings 10  wire 803.7 grids  sheet 123.4 x 390.6 grids
+score:   flags 29  joins 0  snakes 0  crossings 10  wire 804.7 grids  sheet 123.4 x 414.6 grids

@@ -17,7 +17,9 @@ placer with no hand moves: `powerin-lipo-pfet` (cell connector and reverse-polar
 reference). `sch regress` over the library against tools main: 140 of 143 drawings
 identical, the three that moved are these blocks. All three needed placer work, kept as `docs/tools-placer.patch` and pushed as the
 `claude/voice-backend-library-local` branch of tools: a made rail that is a whole tile is
-drawn as a row (supply at the left, the part lying, the rail's symbol over its capacitor),
+drawn as a row when it is a series filter (supply at the left, the part lying, the rail's
+symbol over its capacitor) and as a column when it is a shunt reference (supply, feed,
+node, shunt, ground, with the rail and its capacitor in the next column),
 and a connector's pass FET lies on the connector's row with its gate down to ground
 (`doc/17_power_blocks.png`). Still to do in the drawing: EXPO, SVF and VCA carry the small
 items listed in `build/sch/review.txt`, and the refdes numbers have gaps from re-pasting.

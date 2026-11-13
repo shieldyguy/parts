@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..4bb05170 100644
+index 70000c51..b3340e96 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -76,7 +76,7 @@ index 70000c51..4bb05170 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1944,202 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1922,12 +1944,264 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -106,6 +106,65 @@ index 70000c51..4bb05170 100644
 +    tx, ty = full.pin_tip(ref, top)
 +    full.placements[ref] = Placement(ref, round(x - tx, 4), round(y - ty, 4), angle)
 +    _align(full, ref)
++
++
++def _draw_made_col(full: Layout, circuit: Circuit, name: str, m: dict) -> None:
++    """A made rail whose first part to ground is a tied shunt (a 431), as a whole tile: one column from
++    the supply's symbol down through the feed, the node and the shunt to ground, the shunt's tie rising
++    on the near side to the node's row; the node plucked off to the next column, where the rail's symbol
++    stands over its capacitor, level with the supply's; grounds on one baseline."""
++    from .edit import pin_request
++    kw = full.kept_wires
++    up, u_rail, u_node = m["up"]
++    ties, downs = m.get("ties", {}), m["down"]
++    def pin_q(ref, num):
++        return next(q for q in circuit.parts[ref].comp.symbol.pins if q.number == num)
++    def port_at(pin, x, y):
++        po = pin_request(full, pin, 0, 0, kind=T.kind(circuit.net_of(*pin)))
++        po.x, po.y, po.dx, po.dy, po.drawn = round(x, 4), round(y, 4), None, None, True
++        full.pinned.append((pin, po))
++    y = 0.0                               # the node's row
++    _place_vertical(full, circuit.parts[up], 0.0, y, up_pin=pin_q(up, u_rail), centered=False, anchor_up=False, offset=G)
++    st, ut = full.pin_tip(up, u_rail), full.pin_tip(up, u_node)
++    y_sup = st[1] + G
++    port_at((up, u_rail), st[0], y_sup)
++    kw.append({"net": circuit.net_of(up, u_rail).name, "points": [[st[0], st[1]], [st[0], y_sup]], "end1": ["pin", up, u_rail], "end2": ["port", up, u_rail]})
++    prev = None
++    for i, (d, d_node, d_gnd) in enumerate(downs):
++        x = snap(ut[0] + i * HANG_PITCH * G)
++        if d in ties:
++            _stand_tied(full, circuit, d, d_node, x, y - G)
++        else:
++            _place_vertical(full, circuit.parts[d], x, y, up_pin=pin_q(d, d_node), centered=False, anchor_up=True, offset=G)
++        dt = full.pin_tip(d, d_node)
++        if i == 0:
++            kw.append({"net": name, "points": [[ut[0], ut[1]], [ut[0], y], [dt[0], dt[1]]], "end1": ["pin", up, u_node], "end2": ["pin", d, d_node]})
++            col = len(kw) - 1
++            prev = (col, 2, ut[0])
++            for t in ties.get(d, ()):
++                tt = full.pin_tip(d, t)
++                tx = snap(tt[0] + round(full.pin_dir(d, t)[0]) * G)
++                n0 = len(kw)
++                kw.append({"net": name, "points": [[ut[0], y], [tx, y]], "end1": ["wire", col, 2], "end2": ["wire", n0 + 1, 3]})
++                kw.append({"net": name, "points": [[tt[0], tt[1]], [tx, tt[1]], [tx, y]], "end1": ["pin", d, t], "end2": ["wire", n0, 2]})
++        else:
++            kw.append({"net": name, "points": [[prev[2], y], [x, y], [dt[0], dt[1]]], "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
++            prev = (len(kw) - 1, 2, x)
++    base = min(full.pin_tip(d, g)[1] for d, _n, g in downs) - G
++    for d, _n, d_gnd in downs:
++        gt = full.pin_tip(d, d_gnd)
++        port_at((d, d_gnd), gt[0], base)
++        kw.append({"net": circuit.net_of(d, d_gnd).name, "points": [[gt[0], gt[1]], [gt[0], base]], "end1": ["pin", d, d_gnd], "end2": ["port", d, d_gnd]})
++    # the rail's symbol over the last column, on the supply symbol's row; with nothing but the shunt
++    # under the node, over a column of its own
++    if len(downs) > 1:
++        port_at((up, u_node), prev[2], y_sup)
++        kw.append({"net": name, "points": [[prev[2], y], [prev[2], y_sup]], "end1": ["wire", prev[0], prev[1]], "end2": ["port", up, u_node]})
++    else:
++        xs = snap(ut[0] + HANG_PITCH * G)
++        port_at((up, u_node), xs, y_sup)
++        kw.append({"net": name, "points": [[ut[0], y], [xs, y], [xs, y_sup]], "end1": ["wire", prev[0], prev[1]], "end2": ["port", up, u_node]})
++    full.warnings.append(f"draw: {name}: a shunt under its feed, {up} over {downs[0][0]} in one column, its rail over {downs[-1][0]}")
 +
 +
 +def _draw_made_row(full: Layout, circuit: Circuit, name: str, m: dict) -> None:
@@ -269,7 +328,10 @@ index 70000c51..4bb05170 100644
 +    layout.claims = Claims()
 +    layout.blocks = dict(getattr(circuit, "blocks", {}) or {})
 +    layout.pinned, layout.kept_wires = [], []
-+    _draw_made_row(layout, circuit, name, m)
++    # a shunt element under its feed is a column (a reference reads top to bottom: supply, feed, node,
++    # shunt, ground), its rail and capacitor plucked off the node into the next column; a series filter
++    # with only capacitors under it is a row (Chris, 11/13, on both)
++    (_draw_made_col if m.get("ties") else _draw_made_row)(layout, circuit, name, m)
 +    reclaim(layout)
 +    install_wires(layout, phase="pins")
 +    for ref in layout.placements:
@@ -283,7 +345,7 @@ index 70000c51..4bb05170 100644
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
-index 367880a1..604f7943 100644
+index 367880a1..049739c9 100644
 --- a/sch/sch/pinrules.py
 +++ b/sch/sch/pinrules.py
 @@ -306,7 +306,8 @@ class Tile:
@@ -317,24 +379,32 @@ index 367880a1..604f7943 100644
          for side in self.sides.values():
              self.ground_bus(side)
              self.rail_height(side)
-@@ -631,6 +637,29 @@ class Tile:
+@@ -631,6 +637,38 @@ class Tile:
              ut = v.tip(up, u_node)
              dts = [(d[0], v.tip(d[0], d[1])) for d in m["down"]]
              bad = []
 +            if self.made_block:
-+                # the whole tile is the made rail: it is drawn as a row (pinblocks._draw_made_row)
++                # the whole tile is the made rail: a column when a tied shunt hangs under the feed
++                # (pinblocks._draw_made_col), a row otherwise (pinblocks._draw_made_row)
 +                lt = v.tip(up, m["up"][1])
-+                if not same(lt[1], ut[1]) or not lt[0] < ut[0]:
-+                    bad.append(f"{up} does not lie on the row with its supply end on the left")
-+                if len({round(t[1], 2) for _r, t in dts}) > 1 or not all(t[1] < ut[1] and t[0] > ut[0] for _r, t in dts):
-+                    bad.append("the parts to ground do not hang from the row past the part: " + ", ".join(f"{r} at {at(*t)}" for r, t in dts))
++                shunt = bool(m.get("ties"))
++                if shunt:
++                    if not same(lt[0], ut[0]) or not lt[1] > ut[1] or not same(dts[0][1][0], ut[0]):
++                        bad.append(f"{up} does not stand over the node with {dts[0][0]} under it in one column")
++                    if len({round(t[1], 2) for _r, t in dts}) > 1 or not all(t[0] > ut[0] for _r, t in dts[1:]):
++                        bad.append("the parts to ground do not hang from the node's row, the rest past the shunt")
++                else:
++                    if not same(lt[1], ut[1]) or not lt[0] < ut[0]:
++                        bad.append(f"{up} does not lie on the row with its supply end on the left")
++                    if len({round(t[1], 2) for _r, t in dts}) > 1 or not all(t[1] < ut[1] and t[0] > ut[0] for _r, t in dts):
++                        bad.append("the parts to ground do not hang from the row past the part: " + ", ".join(f"{r} at {at(*t)}" for r, t in dts))
 +                pins = {(up, u_node)} | {(d[0], d[1]) for d in m["down"]}
 +                syms = [po for pin, po in v.ports.items() if pin in pins and po.net == name]
 +                sup = v.ports.get((up, m["up"][1]))
 +                if len(syms) != 1:
 +                    bad.append(f"{len(syms)} {name} symbols on its node, not one")
 +                else:
-+                    if not same(syms[0].x, dts[-1][1][0]):
++                    if len(dts) > 1 and not same(syms[0].x, dts[-1][1][0]) or len(dts) == 1 and shunt and not syms[0].x > ut[0]:
 +                        bad.append(f"the {name} symbol at x={g(syms[0].x)} does not stand over {dts[-1][0]} at x={g(dts[-1][1][0])}")
 +                    if sup is not None and not same(sup.y, syms[0].y):
 +                        bad.append(f"the supply's symbol and the {name} symbol are not on one row")
@@ -342,7 +412,8 @@ index 367880a1..604f7943 100644
 +                if None not in grounds and len({round(po.y, 2) for po in grounds}) > 1:
 +                    bad.append("the grounds are not on one baseline")
 +                self.say("made-rail", not bad, name, "; ".join(bad) if bad else
-+                         f"{up} on the row, {', '.join(r for r, _t in dts)} under it, the {name} symbol over {dts[-1][0]}, grounds level")
++                         (f"{up} over {dts[0][0]} in one column, " if shunt else f"{up} on the row, {', '.join(r for r, _t in dts)} under it, ")
++                         + f"the {name} symbol over {dts[-1][0]}, grounds level")
 +                continue
              if not same(dts[0][1][0], ut[0]):
                  bad.append(f"not one column: {up} at x={g(ut[0])}, {dts[0][0]} at x={g(dts[0][1][0])}")

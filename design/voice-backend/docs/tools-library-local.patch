@@ -25506,19 +25506,19 @@ index 00000000..78506bc3
 +!sim/report.txt
 diff --git a/library/blocks/vref-cj431-2v5/build/sch/layout.json b/library/blocks/vref-cj431-2v5/build/sch/layout.json
 new file mode 100644
-index 00000000..1a99895c
+index 00000000..89fa8f3b
 --- /dev/null
 +++ b/library/blocks/vref-cj431-2v5/build/sch/layout.json
-@@ -0,0 +1,393 @@
+@@ -0,0 +1,413 @@
 +{
 + "circuit": "/home/user/tools/library/blocks/vref-cj431-2v5/docs/vref-cj431-2v5.txt",
 + "target": "kicad",
 + "sheet_offset": [
-+  -25.4,
-+  20.32
++  -12.7,
++  25.4
 + ],
 + "kicad_frame": [
-+  33.019999999999996,
++  38.099999999999994,
 +  30.479999999999997,
 +  [
 +   "A4",
@@ -25528,33 +25528,37 @@ index 00000000..1a99895c
 + ],
 + "placements": {
 +  "R1": {
-+   "x": 10.160000000000004,
-+   "y": -10.160000000000004,
-+   "angle": 0.0,
++   "x": 12.700000000000003,
++   "y": -12.700000000000003,
++   "angle": 4.71238898038469,
 +   "hflip": false,
 +   "text_side": 1,
 +   "texts": {
 +    "Reference": [
-+     0.0,
-+     3.596,
-+     0,
-+     []
++     1.916,
++     1.04,
++     90,
++     [
++      "left"
++     ]
 +    ],
 +    "Value": [
-+     0.0,
-+     -3.596,
-+     0,
-+     []
++     1.916,
++     -1.04,
++     90,
++     [
++      "left"
++     ]
 +    ]
 +   },
 +   "absorbed": [
-+    0.0,
++    270.0,
 +    false
 +   ]
 +  },
 +  "U1": {
-+   "x": 29.21,
-+   "y": -22.860000000000007,
++   "x": 8.890000000000008,
++   "y": -33.02,
 +   "angle": 0.0,
 +   "hflip": false,
 +   "text_side": 1,
@@ -25582,8 +25586,8 @@ index 00000000..1a99895c
 +   ]
 +  },
 +  "C1": {
-+   "x": 45.72,
-+   "y": -17.78,
++   "x": 25.400000000000006,
++   "y": -27.940000000000005,
 +   "angle": 4.71238898038469,
 +   "hflip": false,
 +   "text_side": 1,
@@ -25634,11 +25638,11 @@ index 00000000..1a99895c
 +   ],
 +   "net": "VIN",
 +   "kind": "vcc",
-+   "x": 2.5400000000000063,
++   "x": 12.700000000000003,
 +   "y": -5.080000000000005,
 +   "angle": 0.0,
-+   "dx": -1,
-+   "dy": 2
++   "dx": 0,
++   "dy": 1
 +  },
 +  {
 +   "pin": [
@@ -25647,8 +25651,8 @@ index 00000000..1a99895c
 +   ],
 +   "net": "GND",
 +   "kind": "gnd",
-+   "x": 33.02000000000001,
-+   "y": -35.56000000000001,
++   "x": 12.700000000000003,
++   "y": -45.720000000000006,
 +   "angle": 0.0,
 +   "dx": 0,
 +   "dy": -1
@@ -25660,8 +25664,8 @@ index 00000000..1a99895c
 +   ],
 +   "net": "GND",
 +   "kind": "gnd",
-+   "x": 45.72,
-+   "y": -35.56000000000001,
++   "x": 25.400000000000006,
++   "y": -45.720000000000006,
 +   "angle": 0.0,
 +   "dx": 0,
 +   "dy": -5
@@ -25673,11 +25677,11 @@ index 00000000..1a99895c
 +   ],
 +   "net": "REF",
 +   "kind": "vcc",
-+   "x": 45.72,
++   "x": 25.400000000000006,
 +   "y": -5.080000000000005,
 +   "angle": 0.0,
-+   "dx": 12,
-+   "dy": 2
++   "dx": 5,
++   "dy": 5
 +  }
 + ],
 + "wires": [
@@ -25685,20 +25689,16 @@ index 00000000..1a99895c
 +   "net": "REF",
 +   "points": [
 +    [
-+     15.240000000000002,
-+     -10.160000000000004
++     12.700000000000003,
++     -17.78
 +    ],
 +    [
-+     20.320000000000007,
-+     -10.160000000000004
++     12.700000000000003,
++     -20.32
 +    ],
 +    [
-+     33.02000000000001,
-+     -10.160000000000004
-+    ],
-+    [
-+     45.72,
-+     -10.160000000000004
++     12.700000000000003,
++     -22.860000000000007
 +    ]
 +   ],
 +   "end1": [
@@ -25707,30 +25707,6 @@ index 00000000..1a99895c
 +    "2"
 +   ],
 +   "end2": [
-+    "wire",
-+    3,
-+    2
-+   ],
-+   "drawn": true
-+  },
-+  {
-+   "net": "REF",
-+   "points": [
-+    [
-+     33.02000000000001,
-+     -10.160000000000004
-+    ],
-+    [
-+     33.02000000000001,
-+     -12.700000000000003
-+    ]
-+   ],
-+   "end1": [
-+    "wire",
-+    0,
-+    3
-+   ],
-+   "end2": [
 +    "pin",
 +    "U1",
 +    "2"
@@ -25741,26 +25717,22 @@ index 00000000..1a99895c
 +   "net": "REF",
 +   "points": [
 +    [
-+     22.860000000000007,
-+     -22.860000000000007
++     12.700000000000003,
++     -20.32
 +    ],
 +    [
-+     20.320000000000007,
-+     -22.860000000000007
-+    ],
-+    [
-+     20.320000000000007,
-+     -10.160000000000004
++     25.400000000000006,
++     -20.32
 +    ]
 +   ],
 +   "end1": [
-+    "pin",
-+    "U1",
-+    "1"
++    "wire",
++    0,
++    2
 +   ],
 +   "end2": [
 +    "wire",
-+    0,
++    2,
 +    2
 +   ],
 +   "drawn": true
@@ -25769,16 +25741,16 @@ index 00000000..1a99895c
 +   "net": "REF",
 +   "points": [
 +    [
-+     45.72,
++     25.400000000000006,
 +     -5.080000000000005
 +    ],
 +    [
-+     45.72,
-+     -10.160000000000004
++     25.400000000000006,
++     -20.32
 +    ],
 +    [
-+     45.72,
-+     -12.700000000000003
++     25.400000000000006,
++     -22.860000000000007
 +    ]
 +   ],
 +   "end1": [
@@ -25794,18 +25766,66 @@ index 00000000..1a99895c
 +   "drawn": true
 +  },
 +  {
++   "net": "REF",
++   "points": [
++    [
++     12.700000000000003,
++     -20.32
++    ],
++    [
++     7.105427357601002e-15,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "wire",
++    0,
++    2
++   ],
++   "end2": [
++    "wire",
++    4,
++    3
++   ],
++   "drawn": true
++  },
++  {
++   "net": "REF",
++   "points": [
++    [
++     2.5400000000000063,
++     -33.02
++    ],
++    [
++     7.105427357601002e-15,
++     -33.02
++    ],
++    [
++     7.105427357601002e-15,
++     -20.32
++    ]
++   ],
++   "end1": [
++    "pin",
++    "U1",
++    "1"
++   ],
++   "end2": [
++    "wire",
++    3,
++    2
++   ],
++   "drawn": true
++  },
++  {
 +   "net": "VIN",
 +   "points": [
 +    [
-+     5.080000000000005,
-+     -10.160000000000004
++     12.700000000000003,
++     -7.6200000000000045
 +    ],
 +    [
-+     2.5400000000000063,
-+     -10.160000000000004
-+    ],
-+    [
-+     2.5400000000000063,
++     12.700000000000003,
 +     -5.080000000000005
 +    ]
 +   ],
@@ -25825,12 +25845,12 @@ index 00000000..1a99895c
 +   "net": "GND",
 +   "points": [
 +    [
-+     33.02000000000001,
-+     -33.02
++     12.700000000000003,
++     -43.18
 +    ],
 +    [
-+     33.02000000000001,
-+     -35.56000000000001
++     12.700000000000003,
++     -45.720000000000006
 +    ]
 +   ],
 +   "end1": [
@@ -25849,12 +25869,12 @@ index 00000000..1a99895c
 +   "net": "GND",
 +   "points": [
 +    [
-+     45.72,
-+     -22.860000000000007
++     25.400000000000006,
++     -33.02
 +    ],
 +    [
-+     45.72,
-+     -35.56000000000001
++     25.400000000000006,
++     -45.720000000000006
 +    ]
 +   ],
 +   "end1": [
@@ -25876,7 +25896,7 @@ index 00000000..1a99895c
 +  "VREF": {
 +   "by": "pin-blocks",
 +   "how": "build",
-+   "when": "2026-11-13T19:44:59",
++   "when": "2026-11-13T21:09:57",
 +   "sch": "working tree",
 +   "moves": 0
 +  }
@@ -25884,16 +25904,16 @@ index 00000000..1a99895c
 + "draw_lines": [],
 + "synced": {
 +  "sheets": {
-+   "sch/vref-cj431-2v5.kicad_sch": "69c80b13c22db823",
-+   "vref-cj431-2v5.kicad_sch": "69c80b13c22db823"
++   "sch/vref-cj431-2v5.kicad_sch": "1ad37ba601522969",
++   "vref-cj431-2v5.kicad_sch": "1ad37ba601522969"
 +  },
 +  "circuit": "3bf318b43d543704",
 +  "netlist": "4eb667ba52a92823",
-+  "when": "2026-11-13T19:46:27"
++  "when": "2026-11-13T21:10:34"
 + },
 + "pulled": {
 +  "sheet": "vref-cj431-2v5.kicad_sch",
-+  "when": "2026-11-13T19:46:27",
++  "when": "2026-11-13T21:10:34",
 +  "signed": "no: the sheet is as sch last wrote it, not a person's save",
 +  "moved": {
 +   "parts": [],
@@ -25906,24 +25926,23 @@ index 00000000..1a99895c
 \ No newline at end of file
 diff --git a/library/blocks/vref-cj431-2v5/build/sch/report.txt b/library/blocks/vref-cj431-2v5/build/sch/report.txt
 new file mode 100644
-index 00000000..3cf10fe8
+index 00000000..c94f4a57
 --- /dev/null
 +++ b/library/blocks/vref-cj431-2v5/build/sch/report.txt
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,10 @@
 +placer:  pin-blocks
 +kicad:   3D model at the offset filed, never seated (filed before 8/30): CL10A106KP8NNNC
 +erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
 +erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
 +erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR04 Pin 1 [Power input, Line]]
 +kicad:   ERC 3 findings, netlist agrees with the circuit on 3 nets
-+vocab:   face: R1 at (19, -16) lies across REF and VIN; a part between two rails stands, and which of two supplies stands up is what a `face` line settles
-+circuit: block VREF: 3 parts, 0 flags out, 0 bare, 21 x 16 grids
-+circuit: block VREF at (2, -4) grids
-+draw:    REF: a rail made on the sheet, R1 on the row, U1, C1 under it, its symbol over C1
-+score:   flags 0  joins 0  snakes 0  crossings 0  wire 31 grids  sheet 18.4 x 15.3 grids
++circuit: block VREF: 3 parts, 0 flags out, 0 bare, 14 x 20 grids
++circuit: block VREF at (5, -8) grids
++draw:    REF: a shunt under its feed, R1 over U1 in one column, its rail over C1
++score:   flags 0  joins 0  snakes 0  crossings 0  wire 32 grids  sheet 10.8 x 19.3 grids
 diff --git a/library/blocks/vref-cj431-2v5/build/sch/review.txt b/library/blocks/vref-cj431-2v5/build/sch/review.txt
 new file mode 100644
-index 00000000..481af427
+index 00000000..6020e3b0
 --- /dev/null
 +++ b/library/blocks/vref-cj431-2v5/build/sch/review.txt
 @@ -0,0 +1,12 @@
@@ -25935,152 +25954,147 @@ index 00000000..481af427
 +# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 +# builder writing its own pass.
 +
-+tile block-VREF 2a004ac4
++tile block-VREF bd59a462
 +  beautiful: 
 +  move first: 
 +  looked by: 
 diff --git a/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg b/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg
 new file mode 100644
-index 00000000..8a2f0897
+index 00000000..bc116af5
 --- /dev/null
 +++ b/library/blocks/vref-cj431-2v5/build/sch/tiles/block-VREF.svg
-@@ -0,0 +1,129 @@
-+<svg xmlns="http://www.w3.org/2000/svg" width="706" height="555" viewBox="0 0 706 555" font-family="Helvetica, Arial, sans-serif">
+@@ -0,0 +1,124 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="529" height="644" viewBox="0 0 529 644" font-family="Helvetica, Arial, sans-serif">
 +<rect width="100%" height="100%" fill="white"/>
 +<text x="6" y="14" font-size="11" fill="#666">vref-cj431-2v5</text>
-+<line x1="-25.4" y1="0" x2="-25.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0.0" y1="0" x2="0.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="25.4" y1="0" x2="25.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="50.8" y1="0" x2="50.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="76.2" y1="0" x2="76.2" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="101.6" y1="0" x2="101.6" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="127.0" y1="0" x2="127.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="152.4" y1="0" x2="152.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="177.8" y1="0" x2="177.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="203.2" y1="0" x2="203.2" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="228.6" y1="0" x2="228.6" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="254.0" y1="0" x2="254.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="279.4" y1="0" x2="279.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="304.8" y1="0" x2="304.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="330.2" y1="0" x2="330.2" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="355.6" y1="0" x2="355.6" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="381.0" y1="0" x2="381.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="406.4" y1="0" x2="406.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="431.8" y1="0" x2="431.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="457.2" y1="0" x2="457.2" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="482.6" y1="0" x2="482.6" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="508.0" y1="0" x2="508.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="533.4" y1="0" x2="533.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="558.8" y1="0" x2="558.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="584.2" y1="0" x2="584.2" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="609.6" y1="0" x2="609.6" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="635.0" y1="0" x2="635.0" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="660.4" y1="0" x2="660.4" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="685.8" y1="0" x2="685.8" y2="508" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="508.0" x2="706" y2="508.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="482.6" x2="706" y2="482.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="457.2" x2="706" y2="457.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="431.8" x2="706" y2="431.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="406.4" x2="706" y2="406.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="381.0" x2="706" y2="381.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="355.6" x2="706" y2="355.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="330.2" x2="706" y2="330.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="304.8" x2="706" y2="304.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="279.4" x2="706" y2="279.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="254.0" x2="706" y2="254.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="228.6" x2="706" y2="228.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="203.2" x2="706" y2="203.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="177.8" x2="706" y2="177.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="152.4" x2="706" y2="152.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="127.0" x2="706" y2="127.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="101.6" x2="706" y2="101.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="76.2" x2="706" y2="76.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="50.8" x2="706" y2="50.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="25.4" x2="706" y2="25.4" stroke="#eef" stroke-width="0.5"/>
-+<polyline points="228.6,152.4 279.4,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="279.4,152.4 406.4,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="279.4,279.4 279.4,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="406.4,152.4 406.4,177.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="406.4,152.4 533.4,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="304.8,279.4 279.4,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="533.4,152.4 533.4,177.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="533.4,152.4 533.4,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
-+<polyline points="127.0,152.4 101.6,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VIN</title></polyline>
-+<polyline points="101.6,152.4 101.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VIN</title></polyline>
-+<polyline points="406.4,381.0 406.4,406.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-+<polyline points="533.4,279.4 533.4,406.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-+<circle cx="279.4" cy="152.4" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
-+<circle cx="406.4" cy="152.4" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
-+<circle cx="533.4" cy="152.4" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
-+<line x1="152.4" y1="142.2" x2="203.2" y2="142.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="203.2" y1="142.2" x2="203.2" y2="162.6" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="203.2" y1="162.6" x2="152.4" y2="162.6" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="152.4" y1="162.6" x2="152.4" y2="142.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="203.2" y1="152.4" x2="228.6" y2="152.4" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="228.6" cy="152.4" r="1.6" fill="#8b0000"/>
-+<line x1="152.4" y1="152.4" x2="127.0" y2="152.4" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="127.0" cy="152.4" r="1.6" fill="#8b0000"/>
-+<text x="177.8" y="122.0" font-size="16.0" text-anchor="middle" fill="#111">R1</text>
-+<text x="177.8" y="194.0" font-size="16.0" text-anchor="middle" fill="#111">470Ω</text>
-+<line x1="355.6" y1="228.6" x2="431.8" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="431.8" y1="228.6" x2="431.8" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="431.8" y1="330.2" x2="355.6" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="355.6" y1="330.2" x2="355.6" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="406.4" y1="254.0" x2="406.4" y2="304.8" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="398.8" y1="264.2" x2="396.2" y2="266.7" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="375.9" y1="279.4" x2="393.7" y2="279.4" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="406.4" y1="264.2" x2="393.7" y2="287.0" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="393.7" y1="287.0" x2="419.1" y2="287.0" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="419.1" y1="287.0" x2="406.4" y2="264.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="398.8" y1="264.2" x2="414.0" y2="264.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="414.0" y1="264.2" x2="416.6" y2="261.6" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="406.4" y1="228.6" x2="406.4" y2="177.8" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="406.4" cy="177.8" r="1.6" fill="#8b0000"/>
-+<line x1="355.6" y1="279.4" x2="304.8" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="304.8" cy="279.4" r="1.6" fill="#8b0000"/>
-+<line x1="406.4" y1="330.2" x2="406.4" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="406.4" cy="381.0" r="1.6" fill="#8b0000"/>
-+<text x="440.8" y="274.6" font-size="16.0" text-anchor="start" fill="#111">U1</text>
-+<text x="440.8" y="295.4" font-size="16.0" text-anchor="start" fill="#111">CJ431</text>
-+<line x1="513.1" y1="223.5" x2="553.7" y2="223.5" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="533.4" y1="254.0" x2="533.4" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="553.7" y1="233.7" x2="513.1" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="533.4" y1="223.5" x2="533.4" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
-+<line x1="533.4" y1="203.2" x2="533.4" y2="177.8" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="533.4" cy="177.8" r="1.6" fill="#8b0000"/>
-+<line x1="533.4" y1="254.0" x2="533.4" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
-+<circle cx="533.4" cy="279.4" r="1.6" fill="#8b0000"/>
-+<text x="562.7" y="213.4" font-size="16.0" text-anchor="start" fill="#111">C1</text>
-+<text x="562.7" y="234.2" font-size="16.0" text-anchor="start" fill="#111">10uF</text>
-+<text x="562.7" y="255.0" font-size="16.0" text-anchor="start" fill="#111">10V</text>
-+<line x1="86.4" y1="76.2" x2="116.8" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="101.6" y1="76.2" x2="101.6" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="101.6" cy="101.6" r="1.6" fill="#7a3e00"/>
-+<text x="101.6" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VIN</text>
-+<line x1="391.2" y1="431.8" x2="421.6" y2="431.8" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="396.2" y1="439.4" x2="416.6" y2="439.4" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="401.3" y1="447.0" x2="411.5" y2="447.0" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="406.4" y1="431.8" x2="406.4" y2="406.4" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="406.4" cy="406.4" r="1.6" fill="#7a3e00"/>
-+<line x1="518.2" y1="431.8" x2="548.6" y2="431.8" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="523.2" y1="439.4" x2="543.6" y2="439.4" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="528.3" y1="447.0" x2="538.5" y2="447.0" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="533.4" y1="431.8" x2="533.4" y2="406.4" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="533.4" cy="406.4" r="1.6" fill="#7a3e00"/>
-+<line x1="518.2" y1="76.2" x2="548.6" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="548.6" y1="76.2" x2="533.4" y2="58.4" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="533.4" y1="58.4" x2="518.2" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="533.4" y1="76.2" x2="533.4" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="533.4" cy="101.6" r="1.6" fill="#7a3e00"/>
-+<text x="533.4" y="47.2" font-size="16.0" text-anchor="middle" fill="#111">REF</text>
-+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;706&quot; height=&quot;508&quot; viewBox=&quot;0 0 706 508&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="508" width="100%" height="47" fill="#b00" fill-opacity="0.92"/><text x="12" y="540.5" font-size="25" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
++<line x1="-25.4" y1="0" x2="-25.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="0.0" y1="0" x2="0.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="25.4" y1="0" x2="25.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="50.8" y1="0" x2="50.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="76.2" y1="0" x2="76.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="101.6" y1="0" x2="101.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="127.0" y1="0" x2="127.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="152.4" y1="0" x2="152.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="177.8" y1="0" x2="177.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="203.2" y1="0" x2="203.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="228.6" y1="0" x2="228.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="254.0" y1="0" x2="254.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="279.4" y1="0" x2="279.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="304.8" y1="0" x2="304.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="330.2" y1="0" x2="330.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="355.6" y1="0" x2="355.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="381.0" y1="0" x2="381.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="406.4" y1="0" x2="406.4" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="431.8" y1="0" x2="431.8" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="457.2" y1="0" x2="457.2" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="482.6" y1="0" x2="482.6" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="508.0" y1="0" x2="508.0" y2="610" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="609.6" x2="529" y2="609.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="584.2" x2="529" y2="584.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="558.8" x2="529" y2="558.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="533.4" x2="529" y2="533.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="508.0" x2="529" y2="508.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="482.6" x2="529" y2="482.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="457.2" x2="529" y2="457.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="431.8" x2="529" y2="431.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="406.4" x2="529" y2="406.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="381.0" x2="529" y2="381.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="355.6" x2="529" y2="355.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="330.2" x2="529" y2="330.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="304.8" x2="529" y2="304.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="279.4" x2="529" y2="279.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="254.0" x2="529" y2="254.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="228.6" x2="529" y2="228.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="203.2" x2="529" y2="203.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="177.8" x2="529" y2="177.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="152.4" x2="529" y2="152.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="127.0" x2="529" y2="127.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="101.6" x2="529" y2="101.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="76.2" x2="529" y2="76.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="50.8" x2="529" y2="50.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="25.4" x2="529" y2="25.4" stroke="#eef" stroke-width="0.5"/>
++<polyline points="228.6,228.6 228.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 228.6,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 355.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,254.0 101.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="355.6,254.0 355.6,279.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="355.6,254.0 355.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="101.6,381.0 101.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="127.0,381.0 101.6,381.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>REF</title></polyline>
++<polyline points="228.6,127.0 228.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VIN</title></polyline>
++<polyline points="228.6,482.6 228.6,508.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="355.6,381.0 355.6,508.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<circle cx="228.6" cy="254.0" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
++<circle cx="355.6" cy="254.0" r="6.0" fill="#1a5fb4"><title>REF</title></circle>
++<line x1="238.8" y1="152.4" x2="238.8" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="238.8" y1="203.2" x2="218.4" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="218.4" y1="203.2" x2="218.4" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="218.4" y1="152.4" x2="238.8" y2="152.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="203.2" x2="228.6" y2="228.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="228.6" r="1.6" fill="#8b0000"/>
++<line x1="228.6" y1="152.4" x2="228.6" y2="127.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="127.0" r="1.6" fill="#8b0000"/>
++<text x="247.8" y="173.0" font-size="16.0" text-anchor="start" fill="#111">R1</text>
++<text x="247.8" y="193.8" font-size="16.0" text-anchor="start" fill="#111">470Ω</text>
++<line x1="177.8" y1="330.2" x2="254.0" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="330.2" x2="254.0" y2="431.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="254.0" y1="431.8" x2="177.8" y2="431.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="177.8" y1="431.8" x2="177.8" y2="330.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="355.6" x2="228.6" y2="406.4" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="221.0" y1="365.8" x2="218.4" y2="368.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="198.1" y1="381.0" x2="215.9" y2="381.0" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="365.8" x2="215.9" y2="388.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="215.9" y1="388.6" x2="241.3" y2="388.6" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="241.3" y1="388.6" x2="228.6" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="221.0" y1="365.8" x2="236.2" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="236.2" y1="365.8" x2="238.8" y2="363.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="228.6" y1="330.2" x2="228.6" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="279.4" r="1.6" fill="#8b0000"/>
++<line x1="177.8" y1="381.0" x2="127.0" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="127.0" cy="381.0" r="1.6" fill="#8b0000"/>
++<line x1="228.6" y1="431.8" x2="228.6" y2="482.6" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="228.6" cy="482.6" r="1.6" fill="#8b0000"/>
++<text x="263.0" y="376.2" font-size="16.0" text-anchor="start" fill="#111">U1</text>
++<text x="263.0" y="397.0" font-size="16.0" text-anchor="start" fill="#111">CJ431</text>
++<line x1="335.3" y1="325.1" x2="375.9" y2="325.1" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="355.6" x2="355.6" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="375.9" y1="335.3" x2="335.3" y2="335.3" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="325.1" x2="355.6" y2="304.8" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="355.6" y1="304.8" x2="355.6" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="355.6" cy="279.4" r="1.6" fill="#8b0000"/>
++<line x1="355.6" y1="355.6" x2="355.6" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="355.6" cy="381.0" r="1.6" fill="#8b0000"/>
++<text x="384.9" y="315.0" font-size="16.0" text-anchor="start" fill="#111">C1</text>
++<text x="384.9" y="335.8" font-size="16.0" text-anchor="start" fill="#111">10uF</text>
++<text x="384.9" y="356.6" font-size="16.0" text-anchor="start" fill="#111">10V</text>
++<line x1="213.4" y1="76.2" x2="243.8" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="76.2" x2="228.6" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="228.6" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="228.6" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VIN</text>
++<line x1="213.4" y1="533.4" x2="243.8" y2="533.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="218.4" y1="541.0" x2="238.8" y2="541.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="223.5" y1="548.6" x2="233.7" y2="548.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="228.6" y1="533.4" x2="228.6" y2="508.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="228.6" cy="508.0" r="1.6" fill="#7a3e00"/>
++<line x1="340.4" y1="533.4" x2="370.8" y2="533.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="345.4" y1="541.0" x2="365.8" y2="541.0" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="350.5" y1="548.6" x2="360.7" y2="548.6" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="533.4" x2="355.6" y2="508.0" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="355.6" cy="508.0" r="1.6" fill="#7a3e00"/>
++<line x1="340.4" y1="76.2" x2="370.8" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="370.8" y1="76.2" x2="355.6" y2="58.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="58.4" x2="340.4" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="355.6" y1="76.2" x2="355.6" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="355.6" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="355.6" y="47.2" font-size="16.0" text-anchor="middle" fill="#111">REF</text>
++<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;529&quot; height=&quot;610&quot; viewBox=&quot;0 0 529 610&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="610" width="100%" height="34" fill="#b00" fill-opacity="0.92"/><text x="9" y="633.4" font-size="18" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
 \ No newline at end of file
 diff --git a/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch b/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch
 new file mode 100644
-index 00000000..6a151fab
+index 00000000..8a947822
 --- /dev/null
 +++ b/library/blocks/vref-cj431-2v5/build/sch/vref-cj431-2v5.kicad_sch
-@@ -0,0 +1,1711 @@
+@@ -0,0 +1,1702 @@
 +(kicad_sch
 +	(version 20250114)
 +	(generator "sch")
@@ -26987,7 +27001,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:0603WAF4700T5E")
-+		(at 43.18 40.64 0)
++		(at 50.8 43.18 270)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom yes)
@@ -26995,23 +27009,25 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "9559d2d1-6f65-456f-be20-47e91f85e18c")
 +		(property "Reference" "R1"
-+			(at 43.18 37.044 0)
++			(at 52.716 42.14 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
 +				)
++				(justify left)
 +			)
 +		)
 +		(property "Value" "470Ω"
-+			(at 43.18 44.236 0)
++			(at 52.716 44.22 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
 +				)
++				(justify left)
 +			)
 +		)
 +		(property "Footprint" "GS:0603WAF4700T5E"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27020,7 +27036,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27029,7 +27045,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" "Resistors. -55C~+155C 100mW 470ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27038,7 +27054,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "LCSC" "C23179"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27047,7 +27063,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "MPN" "0603WAF4700T5E"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27056,7 +27072,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Block" "VREF"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27065,7 +27081,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Label" ""
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27074,7 +27090,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tolerance" "±1%"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27083,7 +27099,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tempco" "±100ppm/℃"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27092,7 +27108,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Power" "100mW"
-+			(at 43.18 40.64 0)
++			(at 50.8 43.18 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27117,7 +27133,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:CJ431")
-+		(at 62.23 53.34 0)
++		(at 46.99 63.5 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom yes)
@@ -27125,7 +27141,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "9a955d8c-5943-46d4-b78e-826d5b94723d")
 +		(property "Reference" "U1"
-+			(at 69.48 52.3 0)
++			(at 54.24 62.46 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27134,7 +27150,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "CJ431"
-+			(at 69.48 54.38 0)
++			(at 54.24 64.54 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27143,7 +27159,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" "GS:CJ431"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27152,7 +27168,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27161,7 +27177,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" "Voltage References. CJ431_C3113"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27170,7 +27186,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "LCSC" "C3113"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27179,7 +27195,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "MPN" "CJ431"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27188,7 +27204,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Block" "VREF"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27197,7 +27213,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Label" "CJ431"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27206,7 +27222,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tolerance" "±0.5%"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27215,7 +27231,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tempco" "50ppm/℃"
-+			(at 62.23 53.34 0)
++			(at 46.99 63.5 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27243,7 +27259,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:CL10A106KP8NNNC")
-+		(at 78.74 48.26 270)
++		(at 63.5 58.42 270)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom yes)
@@ -27251,7 +27267,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "b6f5f4ed-ac20-41fa-a2e3-97c9d250bed4")
 +		(property "Reference" "C1"
-+			(at 81.672 46.18 90)
++			(at 66.432 56.34 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27260,7 +27276,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "10uF"
-+			(at 81.672 48.26 90)
++			(at 66.432 58.42 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27269,7 +27285,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" "GS:CL10A106KP8NNNC"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27278,7 +27294,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27287,7 +27303,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" "CL10A106KP8NNNC"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27296,7 +27312,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "LCSC" "C19702"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27305,7 +27321,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "MPN" "CL10A106KP8NNNC"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27314,7 +27330,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Block" "VREF"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27323,7 +27339,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Label" ""
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27332,7 +27348,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Voltage" "10V"
-+			(at 81.672 50.34 90)
++			(at 66.432 60.5 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27341,7 +27357,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tolerance" "±10%"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27350,7 +27366,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Tempco" "X5R"
-+			(at 78.74 48.26 0)
++			(at 63.5 58.42 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27375,7 +27391,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:PWR_VCC_VIN")
-+		(at 35.56 35.56 0)
++		(at 50.8 35.56 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
@@ -27383,7 +27399,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "614e46d3-007e-45eb-9bb3-19138d2b555d")
 +		(property "Reference" "#PWR01"
-+			(at 35.56 35.56 0)
++			(at 50.8 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27392,7 +27408,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "VIN"
-+			(at 35.56 31.66 0)
++			(at 50.8 31.66 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27400,7 +27416,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 35.56 35.56 0)
++			(at 50.8 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27409,7 +27425,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 35.56 35.56 0)
++			(at 50.8 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27418,7 +27434,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" ""
-+			(at 35.56 35.56 0)
++			(at 50.8 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27440,7 +27456,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:PWR_GND_GND")
-+		(at 66.04 66.04 0)
++		(at 50.8 76.2 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
@@ -27448,7 +27464,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "f775dba0-678b-4017-a624-854f4785afec")
 +		(property "Reference" "#PWR02"
-+			(at 66.04 66.04 0)
++			(at 50.8 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27457,7 +27473,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "GND"
-+			(at 66.04 71.64 0)
++			(at 50.8 81.8 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27466,7 +27482,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 66.04 66.04 0)
++			(at 50.8 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27475,7 +27491,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 66.04 66.04 0)
++			(at 50.8 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27484,7 +27500,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" ""
-+			(at 66.04 66.04 0)
++			(at 50.8 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27506,7 +27522,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:PWR_GND_GND")
-+		(at 78.74 66.04 0)
++		(at 63.5 76.2 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
@@ -27514,7 +27530,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "8b870d10-795b-4625-a9a6-ea93200dad1c")
 +		(property "Reference" "#PWR03"
-+			(at 78.74 66.04 0)
++			(at 63.5 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27523,7 +27539,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "GND"
-+			(at 78.74 71.64 0)
++			(at 63.5 81.8 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27532,7 +27548,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 78.74 66.04 0)
++			(at 63.5 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27541,7 +27557,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 78.74 66.04 0)
++			(at 63.5 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27550,7 +27566,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" ""
-+			(at 78.74 66.04 0)
++			(at 63.5 76.2 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27572,7 +27588,7 @@ index 00000000..6a151fab
 +	)
 +	(symbol
 +		(lib_id "vref-cj431-2v5:PWR_REF_UP_REF")
-+		(at 78.74 35.56 0)
++		(at 63.5 35.56 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
@@ -27580,7 +27596,7 @@ index 00000000..6a151fab
 +		(dnp no)
 +		(uuid "eed5a735-2aa8-4f82-9a8d-3a5fca7c4090")
 +		(property "Reference" "#PWR04"
-+			(at 78.74 35.56 0)
++			(at 63.5 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27589,7 +27605,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Value" "REF"
-+			(at 78.74 29.56 0)
++			(at 63.5 29.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27597,7 +27613,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 78.74 35.56 0)
++			(at 63.5 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27606,7 +27622,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 78.74 35.56 0)
++			(at 63.5 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27615,7 +27631,7 @@ index 00000000..6a151fab
 +			)
 +		)
 +		(property "Description" ""
-+			(at 78.74 35.56 0)
++			(at 63.5 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -27637,8 +27653,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 48.26 40.64)
-+			(xy 53.34 40.64)
++			(xy 50.8 48.26)
++			(xy 50.8 50.8)
 +		)
 +		(stroke
 +			(width 0)
@@ -27648,8 +27664,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 53.34 40.64)
-+			(xy 66.04 40.64)
++			(xy 50.8 50.8)
++			(xy 50.8 53.34)
 +		)
 +		(stroke
 +			(width 0)
@@ -27659,8 +27675,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 66.04 40.64)
-+			(xy 66.04 43.18)
++			(xy 50.8 50.8)
++			(xy 63.5 50.8)
 +		)
 +		(stroke
 +			(width 0)
@@ -27670,8 +27686,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 55.88 53.34)
-+			(xy 53.34 53.34)
++			(xy 63.5 50.8)
++			(xy 63.5 53.34)
 +		)
 +		(stroke
 +			(width 0)
@@ -27681,8 +27697,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 53.34 53.34)
-+			(xy 53.34 40.64)
++			(xy 50.8 50.8)
++			(xy 38.1 50.8)
 +		)
 +		(stroke
 +			(width 0)
@@ -27692,8 +27708,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 66.04 40.64)
-+			(xy 78.74 40.64)
++			(xy 40.64 63.5)
++			(xy 38.1 63.5)
 +		)
 +		(stroke
 +			(width 0)
@@ -27703,8 +27719,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 78.74 40.64)
-+			(xy 78.74 43.18)
++			(xy 38.1 63.5)
++			(xy 38.1 50.8)
 +		)
 +		(stroke
 +			(width 0)
@@ -27714,8 +27730,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 38.1 40.64)
-+			(xy 35.56 40.64)
++			(xy 50.8 38.1)
++			(xy 50.8 35.56)
 +		)
 +		(stroke
 +			(width 0)
@@ -27725,8 +27741,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 35.56 40.64)
-+			(xy 35.56 35.56)
++			(xy 50.8 73.66)
++			(xy 50.8 76.2)
 +		)
 +		(stroke
 +			(width 0)
@@ -27736,8 +27752,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 66.04 63.5)
-+			(xy 66.04 66.04)
++			(xy 63.5 63.5)
++			(xy 63.5 76.2)
 +		)
 +		(stroke
 +			(width 0)
@@ -27747,8 +27763,8 @@ index 00000000..6a151fab
 +	)
 +	(wire
 +		(pts
-+			(xy 78.74 53.34)
-+			(xy 78.74 66.04)
++			(xy 63.5 50.8)
++			(xy 63.5 35.56)
 +		)
 +		(stroke
 +			(width 0)
@@ -27756,34 +27772,23 @@ index 00000000..6a151fab
 +		)
 +		(uuid "aa20e152-375e-4f91-9055-ef2bc5359b17")
 +	)
-+	(wire
-+		(pts
-+			(xy 78.74 40.64)
-+			(xy 78.74 35.56)
-+		)
-+		(stroke
-+			(width 0)
-+			(type default)
-+		)
++	(junction
++		(at 38.1 50.8)
++		(diameter 1.2)
++		(color 0 0 0 0)
 +		(uuid "ab8920bb-ec25-4aa4-b3bd-16927733dc8b")
 +	)
 +	(junction
-+		(at 53.34 40.64)
++		(at 50.8 50.8)
 +		(diameter 1.2)
 +		(color 0 0 0 0)
 +		(uuid "28ff4219-2d6e-4187-9676-5f0ce36f50b6")
 +	)
 +	(junction
-+		(at 66.04 40.64)
++		(at 63.5 50.8)
 +		(diameter 1.2)
 +		(color 0 0 0 0)
 +		(uuid "59c8a065-ea33-4891-876d-4f6129e81e57")
-+	)
-+	(junction
-+		(at 78.74 40.64)
-+		(diameter 1.2)
-+		(color 0 0 0 0)
-+		(uuid "f1e8a89b-161a-48bf-b8ce-5d383259be4b")
 +	)
 +	(sheet_instances
 +		(path "/"
@@ -27820,7 +27825,7 @@ index 00000000..af28e02a
 +near U1.3 C1.2
 diff --git a/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf b/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf
 new file mode 100644
-index 00000000..b4ba7b04
+index 00000000..f57bf69c
 Binary files /dev/null and b/library/blocks/vref-cj431-2v5/vref-cj431-2v5.pdf differ
 diff --git a/library/blocks/vref-tlv9002-3v3/build/.gitignore b/library/blocks/vref-tlv9002-3v3/build/.gitignore
 new file mode 100644
