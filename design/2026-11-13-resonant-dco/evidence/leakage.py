@@ -35,7 +35,7 @@ def job(a):
 def main():
     rep = Report('leakage')
     rep('Reset switch leakage out of each integrator capacitor, low notes, servo from nominal codes')
-    rep('(wave asked for: 0.224 V to 1.824 V; the followers and the DAC reach 0.02 V to 3.28 V)')
+    rep('(wave asked for: 0.224 V to 1.824 V, lp put on its level at the bottom; the followers reach 0.02 V to 3.28 V)')
     rows = pmap(job, [(n, l) for l in LEAKS for n in NOTES])
     rep('leakage     ' + ''.join('| note %-3d %7.2f Hz      ' % (n, rdco.midi_hz(n)) for n in NOTES))
     limit = {}

@@ -50,7 +50,7 @@ static const voice_hw_t voice_hw[NVOICE] = {
 typedef struct {
     uint8_t note;                   /* MIDI note the timer is on */
     uint8_t sounding;
-    float level;                    /* lp reset level above centre, V */
+    float level;                    /* lp reset level from the centre, V; negative in use */
     float ratio;                    /* resonant frequency / pitch; 1 = the sine */
     float damp;                     /* 1/Q asked for; 0 = the sine */
     servo_state_t servo;
@@ -262,19 +262,27 @@ static uint16_t volts_to_code(float v)
     return (uint16_t)(c < 0.0f ? 0.0f : (c > 4095.0f ? 4095.0f : c));
 }
 
-/* Wait until the measured voice is between 60 % and 90 % of the way through
+/* Wait until the measured voice is between 60 % and 85 % of the way through
  * a period, then read the four captures in one go. Early edges are from this
- * period, late ones from the period before; in steady state they agree. */
-static void meas_read(uint32_t period, uint32_t *lp_rise, uint32_t *lp_fall,
-                      uint32_t *bp_rise, uint32_t *bp_fall)
+ * period, late ones from the period before; in steady state they agree.
+ * A capture register keeps its old value when no new edge comes, so the
+ * capture flags (cleared by meas_arm) say which of the four are fresh; a
+ * stale one is returned as 0, "no such edge". Returns 0 if the read ran past
+ * the window and has to be done again. */
+static int meas_read(uint32_t period, uint32_t *lp_rise, uint32_t *lp_fall,
+                     uint32_t *bp_rise, uint32_t *bp_fall)
 {
-    uint32_t lo = period / 10u * 6u, hi = period / 10u * 9u, c0, c1;
-    do {
-        c0 = TIM2->CNT;
-        *lp_rise = TIM2->CCR1; *lp_fall = TIM2->CCR2;
-        *bp_fall = TIM2->CCR3; *bp_rise = TIM2->CCR4;
-        c1 = TIM2->CNT;
-    } while (c0 < lo || c1 > hi || c1 < c0);
+    uint32_t lo = period / 20u * 12u, hi = period / 20u * 17u, sr, c;
+    do { c = TIM2->CNT; } while (c < lo || c > hi);
+    sr = TIM2->SR;                              /* before the registers: reading them clears the flags */
+    *lp_rise = TIM2->CCR1; *lp_fall = TIM2->CCR2;
+    *bp_fall = TIM2->CCR3; *bp_rise = TIM2->CCR4;
+    c = TIM2->CNT;
+    if (!(sr & TIM_SR_CC1IF)) *lp_rise = 0;
+    if (!(sr & TIM_SR_CC2IF)) *lp_fall = 0;
+    if (!(sr & TIM_SR_CC3IF)) *bp_fall = 0;
+    if (!(sr & TIM_SR_CC4IF)) *bp_rise = 0;
+    return c >= lo && c <= period / 20u * 19u;
 }
 
 /* Let one whole period of the measured voice go by. */
@@ -288,6 +296,12 @@ static void meas_wait_period(void)
     }
 }
 
+/* Forget every capture so far. */
+static void meas_arm(void)
+{
+    TIM2->SR = 0;
+}
+
 /* One measurement of voice v: eight periods, as tools/bench.py does it. */
 static void meas_voice(int v, servo_result_t *r)
 {
@@ -299,19 +313,31 @@ static void meas_voice(int v, servo_result_t *r)
     float l2 = (float)DAC_CENTRE * (VREFP / 4096.0f);
     int i;
 
+    /* A level under the centre puts lp on the bottom of its swing instead of
+     * the top. Everything is then the same upside down: thresholds go on the
+     * other side and rising and falling captures change places. */
+    float up = (vc->level >= 0.0f) ? 1.0f : -1.0f;
+
     su.period = ((uint32_t)d->psc + 1u) * ((uint32_t)d->arr + 1u);
     su.release = (uint32_t)d->ccr * ((uint32_t)d->psc + 1u) + RELEASE_EXTRA;
-    su.level = vc->level;
-    servo_thresholds(&su);
+    su.level = up * vc->level;
+    servo_thresholds(&su, vc->servo.wide);
     meas_select(v);
-    DAC3->DHR12R1 = volts_to_code(l2 + su.level - su.d_lp);
+    DAC3->DHR12R1 = volts_to_code(l2 + vc->level - up * su.d_lp);
     for (i = 0; i < 4; i++) {
         static const float sign[4] = {1.0f, 1.0f, -1.0f, -1.0f};
         float dd = (i == 0 || i == 3) ? su.d2 : su.d1;
-        DAC3->DHR12R2 = volts_to_code(l2 + sign[i] * dd);
-        meas_wait_period();                     /* threshold set in one period */
-        meas_wait_period();
-        meas_read(su.period, &lr, &lf, &br, &bf);   /* and read in the next */
+        DAC3->DHR12R2 = volts_to_code(l2 + up * sign[i] * dd);
+        do {
+            meas_wait_period();                 /* threshold settles in what is left of this period */
+            meas_arm();                         /* the next whole period is the one measured */
+            meas_wait_period();
+        } while (!meas_read(su.period, &lr, &lf, &br, &bf));   /* read in the period after */
+        if (up < 0.0f) {
+            uint32_t x;
+            x = lr; lr = lf; lf = x;
+            x = br; br = bf; bf = x;
+        }
         if (i == 0) { c.hi2_fall = bf; }
         if (i == 1) { c.hi1_rise = br; c.hi1_fall = bf; }
         if (i == 2) { c.lo1_fall = bf; c.lo1_rise = br; }
@@ -390,7 +416,7 @@ void rdco_service(void)
     voice_t *vc;
     v = (v + 1) % NVOICE;
     vc = &voice[v];
-    if (!vc->sounding || vc->ratio != 1.0f || vc->damp != 0.0f || vc->level < 0.05f)
+    if (!vc->sounding || vc->ratio != 1.0f || vc->damp != 0.0f || fabsf(vc->level) < 0.05f)
         return;
     meas_voice(v, &r);
     servo_step(&vc->servo, &r);
@@ -415,7 +441,7 @@ void rdco_init(void)
     for (v = 0; v < NVOICE; v++) {
         voice[v].ratio = 1.0f;
         voice[v].damp = 0.0f;
-        voice[v].level = 0.8f;
+        voice[v].level = -0.8f;                 /* below the centre: see the README */
         /* starting guesses; the servo learns the converter's real slope */
         servo_init(&voice[v].servo, DAC_CENTRE, 3585, 0.0025f, -0.00031f);
         voice_timer_init(v);
@@ -427,7 +453,7 @@ void rdco_init(void)
 int main(void)
 {
     rdco_init();
-    rdco_note_on(0, 69, 0.8f);
+    rdco_note_on(0, 69, -0.8f);
     pin_write(PIN_MUTE, 0);
     for (;;)
         rdco_service();

@@ -34,7 +34,7 @@ def waveforms():
     T = period / bench.F_TIM
     fig, ax = plt.subplots(1, 3, figsize=(11, 2.9), sharey=True)
     for a, (dcf, dcq, title) in zip(ax, ((0, 0, 'locked by the servo'), (-8, 0, 'pair 2 % flat'), (0, -66, 'ring losing: 1/Q = 2 %'))):
-        d = bench.run(period, pulse, cf + dcf, cq + dcq, 3648, ncyc=9)
+        d = bench.run(period, pulse, cf + dcf, cq + dcq, bench.LEVEL_CODE, ncyc=9)
         m = (d['time'] > 5 * T) & (d['time'] < 7.5 * T)
         t = (d['time'][m] - 5 * T) * 1e3
         a.plot(t, d['v(lp)'][m], color=BLUE, lw=1.4, label='lp')
@@ -58,7 +58,7 @@ def resonant():
     fig, ax = plt.subplots(1, 3, figsize=(11, 2.9), sharey=True)
     for a, (ratio, dq, title) in zip(ax, ((3.0, 100, 'ringing at 3x the pitch, 1/Q 0.03'),
                                            (7.3, 260, 'at 7.3x, 1/Q 0.08'), (7.3, 1200, 'at 7.3x, 1/Q 0.36'))):
-        d = bench.run(period, pulse, nominal_code(ratio * rdco.midi_hz(45)), Q_ZERO - dq, 3445, ncyc=6)
+        d = bench.run(period, pulse, nominal_code(ratio * rdco.midi_hz(45)), Q_ZERO - dq, 648, ncyc=6)
         m = (d['time'] > 3 * T) & (d['time'] < 5.2 * T)
         a.plot((d['time'][m] - 3 * T) * 1e3, d['v(lp)'][m], color=BLUE, lw=1.2)
         for k in (1, 2):

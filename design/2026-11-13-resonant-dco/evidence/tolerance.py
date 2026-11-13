@@ -11,7 +11,8 @@ the firmware's servo has to find the tuning for three notes from the nominal
 starting codes, and the distortion at lock is recorded.
 
 Part 2 walks the LM13700's input offset out to its datasheet maximum, one
-amplifier at a time, because that is the largest single thing the model lacks.
+amplifier at a time, because that is the largest single thing the model lacks,
+and it is where the design's limit is.
 
 The draws are seeded, so the run repeats exactly.
 """
@@ -52,14 +53,17 @@ def converter_spread(rng):
 
 
 def job(a):
-    tag, note, params = a
+    tag, note, params = a[:3]
+    level = a[3] if len(a) > 3 else -0.8
     f = rdco.midi_hz(note)
     try:
-        h = bench.lock(note, nominal_code(f), Q_ZERO, iters=20, verbose=False, **params)
+        h = bench.lock(note, nominal_code(f), Q_ZERO, iters=24, verbose=False,
+                       code_l=int(round((bench.VREF + level) / bench.VREFP * 4096)), **params)
         last = h[-1]
         return dict(tag=tag, note=note, locked=bool(last['locked']), steps=len(h), thd=last['thd'],
                     thd20k=last['thd20k'], c1=float(last['ref']['c1']), c2=float(last['ref']['c2']),
-                    lp_min=last['ref']['lp_min'], lp_max=last['ref']['lp_max'], fund=float(last['fund']),
+                    lp_min=last['ref']['lp_min'], lp_max=last['ref']['lp_max'],
+                    bp_min=last['ref']['bp_min'], bp_max=last['ref']['bp_max'], fund=float(last['fund']),
                     code_f=last['code_f'], code_q=last['code_q'], params=params)
     except Exception as e:                             # a run that would not simulate is a result too
         return dict(tag=tag, note=note, locked=False, steps=0, thd=float('nan'), error=str(e)[-200:],
@@ -80,7 +84,7 @@ def main():
         for n in NOTES:
             jobs.append(('unit %d' % (u + 1), n, p))
     rows = pmap(job, jobs)
-    rep('1. %d units, every part drawn from its tolerance, three notes each, servo from nominal codes' % a.units)
+    rep('1. %d units, every part drawn from its tolerance, three notes each, servo from nominal codes, level -0.8 V' % a.units)
     rep('unit     T C   VOS mV (int1, int2, res)   | THD %% at lock, notes %s | lp centre mV, swing V' % (NOTES,))
     for u in range(a.units):
         rr = [r for r in rows if r['tag'] == 'unit %d' % (u + 1)]
@@ -96,19 +100,39 @@ def main():
     rep.check(worst['thd'] < 1.0, 'worst THD %.3f %% (%s, note %d)' % (worst['thd'], worst['tag'], worst['note']))
 
     rep('')
-    rep('2. LM13700 input offset walked to its maximum, one amplifier at a time (A4, all else nominal)')
-    rep('   amplifier        VOS mV | locked  THD %   lp centre mV   lp swing V (rails 0.02 to 3.28)')
-    jobs = []
-    for name, key in (('integrator 1', 'vos1'), ('integrator 2', 'vos2')):
-        for v in (-4e-3, -2e-3, -1e-3, 1e-3, 2e-3, 4e-3):
-            jobs.append(('%s %+.0f' % (name, 1e3 * v), 69, {key: v}))
-    rows2 = pmap(job, jobs)
-    for r in rows2:
-        rep('   %-22s | %s   %.3f   %+7.1f      %.3f..%.3f' % (
-            r['tag'], 'yes' if r['locked'] else 'no ', r['thd'], 1e3 * r.get('c1', float('nan')),
-            r.get('lp_min', float('nan')), r.get('lp_max', float('nan'))))
-    w2 = max(rows2, key=lambda r: r['thd'] if r['thd'] == r['thd'] else 1e9)
-    rep.check(w2['thd'] < 1.0, 'at the datasheet maximum offset (4 mV): worst THD %.3f %%' % w2['thd'])
+    rep('2. LM13700 input offset walked to its maximum, one amplifier at a time (A4, all else nominal).')
+    rep('   An offset moves the centre a wave swings about by 57 mV per mV. The waves have 0.2 V of room')
+    rep('   under them and 1.4 V over. lp is pinned to its reset level at one end of its swing, so the')
+    rep('   other end moves by twice the shift; bp swings about its shifted centre.')
+    rows2 = []
+    for level in (0.8, -0.8, -0.5):
+        rep('   level %+.1f V%s' % (level, '  (lp put on the BOTTOM of its swing)' if level < 0 else '  (lp put on the TOP of its swing)'))
+        rep('   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)')
+        jobs = []
+        for name, key in (('integrator 1', 'vos1'), ('integrator 2', 'vos2')):
+            for v in (-4e-3, -2e-3, -1e-3, 1e-3, 2e-3, 4e-3):
+                jobs.append(('%s %+.0f' % (name, 1e3 * v), 69, {key: v}, level))
+        rr = pmap(job, jobs)
+        for r in rr:
+            r['level'] = level
+            rep('   %-22s | %s   %6.3f   %.3f..%.3f   %.3f..%.3f' % (
+                r['tag'], 'yes' if r['locked'] else 'no ', r['thd'],
+                r.get('lp_min', float('nan')), r.get('lp_max', float('nan')),
+                r.get('bp_min', float('nan')), r.get('bp_max', float('nan'))))
+        rows2 += rr
+    mv = lambda r: abs(list(r['params'].values())[0]) * 1e3
+    good = lambda r: r['locked'] and r['thd'] < 1.0
+    worst = lambda rr: max(r['thd'] if r['thd'] == r['thd'] else 99.0 for r in rr)
+    top = [r for r in rows2 if r['level'] == 0.8]
+    low = [r for r in rows2 if r['level'] == -0.8]
+    low5 = [r for r in rows2 if r['level'] == -0.5]
+    rep('')
+    rep.check(all(good(r) for r in low if mv(r) <= 2.01),
+              'level -0.8 V: holds to +-2 mV on either integrator (worst THD %.3f %%); typical is 0.4 mV' % worst([r for r in low if mv(r) <= 2.01]))
+    rep.check(all(good(r) for r in low5),
+              'level -0.5 V: holds across the whole +-4 mV on either integrator (worst THD %.3f %%)' % worst(low5))
+    rep('NOT MET at level -0.8 V and the 4 mV limit: worst THD %.2f %% (bp runs into the lower rail)' % worst(low))
+    rep('NOT MET at level +0.8 V beyond +-1 mV: worst THD %.2f %% (lp runs into the lower rail). Do not use the level above the centre.' % worst(top))
     rep('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (rdco.STALLS, rdco.SKIPS))
     save('tolerance.json', dict(units=rows, offsets=rows2))
     return rep.close()

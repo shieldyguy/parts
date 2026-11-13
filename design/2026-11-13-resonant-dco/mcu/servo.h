@@ -74,6 +74,8 @@ typedef struct {
     float last_detune, last_damp;
     uint8_t have_last_f, have_last_d;
     uint8_t locked;     /* both errors inside one DAC step */
+    uint8_t wide;       /* still finding the pitch: use the wide bp thresholds */
+    uint8_t creep;      /* steps taken upward on the close thresholds without seeing bp return */
     uint16_t code_min, code_max;
 } servo_state_t;
 
@@ -81,7 +83,9 @@ void servo_init(servo_state_t *s, int32_t code_f, int32_t code_q,
                 float f_per_code, float q_per_code);
 void servo_measure(const servo_setup_t *su, const servo_capture_t *c, servo_result_t *r);
 void servo_step(servo_state_t *s, const servo_result_t *r);
-/* thresholds to use at a given period, release and level */
-void servo_thresholds(servo_setup_t *su);
+/* thresholds to use at a given period, release and level. wide: thresholds
+ * far enough out to catch a pair that is several percent slow (less exact);
+ * otherwise as close in as the reset pulse allows (the final trim). */
+void servo_thresholds(servo_setup_t *su, int wide);
 
 #endif

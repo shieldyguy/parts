@@ -90,10 +90,41 @@ slightly negative (the ring grows) to 0.71.
 **The resets.** One 74LVC1G3157 on each integrator capacitor, closed by the
 voice timer's pulse for 1 µs. 7.8 Ω into 2.2 nF: the capacitor is within 1 mV
 in 120 ns. lp goes to LEVEL, a per-voice held DAC voltage behind 47 Ω and
-1 µF; bp goes to LEVEL2, one buffered DAC output for all voices.
+1 µF; bp goes to LEVEL2, one buffered DAC output for all voices. With no
+loss in the ring, LEVEL is the size of the wave: there is no VCA, and an
+envelope is the level DAC moving (`audio/2_notes_and_levels.wav`).
 
 **Levels.** Everything is a fraction of VREF+ = 2.048 V, the STM32's own
 reference buffer. The wave swings about VREF+/2 = 1.024 V, up to ±0.8 V.
+
+**Which way up, and the LM13700's offset.** lp is reset to a level *below* the
+centre: it is put on the bottom of its swing, at 0.224 V, and swings up from
+there. The other way up is the same wave inverted, and on nominal parts it
+measures the same; on real ones it does not. An input offset in an LM13700
+moves the centre its integrator's output swings about by 57 mV for every mV
+(the same 1/57 that keeps the tanh quiet), and the waves have 0.2 V of room
+under them and 1.4 V over.
+
+- lp is pinned to its reset level at one end, so the other end moves by twice
+  the shift. Pinned at the top, +2 mV of offset on integrator 1 puts the
+  bottom on the rail (OFFSET_TOP). Pinned at the bottom, the free end is the
+  top, where the room is, and integrator 1 can have the whole ±4 mV.
+- bp swings about its own shifted centre. −4 mV on integrator 2 moves it 0.2 V
+  down, and at full level bp then touches the lower rail: OFFSET_BP.
+
+So, with lp reset to the bottom (`evidence/tolerance.py`):
+
+| LM13700 input offset, either integrator | level 0.8 V | level 0.5 V |
+| --- | --- | --- |
+| typical, 0.4 mV | holds | holds |
+| ±2 mV | holds (OFFSET_2) | holds |
+| ±4 mV, the datasheet limit | **does not hold: OFFSET_4** | holds (OFFSET_45) |
+
+Requirement 1 is met at full level for offsets to ±2 mV, five times typical,
+and at the datasheet limit only with the level kept to 0.5 V. The cure for
+the last cell is to raise the centre to about 1.3 V, so there is room on both
+sides, and run the followers from 5 V so the top of the wave stays out of
+their input crossover. I found this late and have not made that change.
 
 **Control voltages.** Three DAC pins, each through a TMUX1308 onto eight
 33 nF C0G hold capacitors (frequency, resonance, level for each voice). The
@@ -145,7 +176,9 @@ cross thresholds set by DAC3:
 
 `servo.c` turns eight timestamps into two corrections. It learns each DAC's
 slope from its own last move, so a converter whose volts per octave are not
-what was assumed still converges. The first version of this measurement took
+what was assumed still converges. It starts on wide thresholds, which catch a
+pair up to 5 % slow, and moves to close ones for the final trim; lock is only
+ever declared on the close ones. The first version of this measurement took
 the wave's size on trust and was 0.1 % out; the LM13700's real offsets would
 have made that several percent. `tools/bench.py` runs this C, compiled for
 the PC, against the SPICE circuit, giving it only what the capture registers
@@ -195,7 +228,16 @@ AUDIO_TABLE
   comparator are my models from datasheet numbers
   (`evidence/models_check.py` holds them to those numbers), not the makers'.
   They leave out noise, supply rejection, and the TLV9064's input-stage
-  crossover 1.4 V under its supply (1.9 V here; the wave tops out at 1.82 V).
+  crossover 1.4 V under its supply (1.9 V on 3.3 V). The wave tops out at
+  1.82 V on a nominal part, but a part at the offset limit swings to 2.29 V,
+  through that crossover.
+- **Requirement 1 at the LM13700's worst-case offset and full level.** It is
+  not met there: see "Which way up" above. Shown to hold to ±2 mV at 0.8 V,
+  and to ±4 mV at 0.5 V.
+- **The same loudness from every voice.** The offset that moves lp's centre
+  also changes the wave's size, by up to ±29 % at the LM13700's limit. The
+  servo's bp timing already measures the real size, so the firmware could
+  correct the level per voice; it does not yet.
 - **Switch leakage at the lowest notes.** LEAKAGE_LINE
 - **The boost converter.** No model of the AP3012 in the library, so the
   supply is datasheet arithmetic (`evidence/power.py`), with its ripple put

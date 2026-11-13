@@ -35,7 +35,7 @@ def job(a):
     f = rdco.midi_hz(note)
     h = bench.lock(note, nominal_code(f), Q_ZERO, iters=8, verbose=False)
     cf, cq = h[-1]['code_f'], h[-1]['code_q']
-    d = bench.run(period, pulse, cf + off, cq, 3648, ncyc=12)
+    d = bench.run(period, pulse, cf + off, cq, bench.LEVEL_CODE, ncyc=12)
     To = out_period(d, 3, 10)
     return dict(note=note, f=f, off=off, f_timer=bench.F_TIM / period, f_out=1 / To,
                 cents_vs_timer=rdco.cents((1 / To) / (bench.F_TIM / period), 1),

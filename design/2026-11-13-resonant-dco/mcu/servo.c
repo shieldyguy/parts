@@ -13,21 +13,27 @@ void servo_init(servo_state_t *s, int32_t code_f, int32_t code_q,
     s->q_per_code = q_per_code;
     s->have_last_f = s->have_last_d = 0;
     s->locked = 0;
+    s->wide = 1;
+    s->creep = 0;
     s->code_min = 400;      /* the buffered DAC reaches 0.2 V .. VREF+ - 0.2 V */
     s->code_max = 3695;
 }
 
 /* Choose the bp thresholds. bp's last crossing must come before the next reset
- * even when the pair is a little slow, so d1 has to be worth more of the turn
- * than the reset pulse takes: 0.6 % of a turn more, and never under 0.8 %.
- * d2 is twice d1. Smaller is better: less of the turn is extrapolated. */
-void servo_thresholds(servo_setup_t *su)
+ * even when the pair is slow, so d1 has to be worth more of the turn than the
+ * reset pulse takes.
+ *   close in: 0.6 % of a turn more than the pulse, never under 0.8 %; d2 twice
+ *             d1. As little of the turn as possible is extrapolated.
+ *   wide:     6 % of a turn, d2 one and a half times d1. Catches a pair up to
+ *             5 % slow, well enough to bring it inside the close thresholds. */
+void servo_thresholds(servo_setup_t *su, int wide)
 {
     float frac = (float)su->release / (float)su->period + 0.006f;
     if (frac < 0.008f) frac = 0.008f;
     if (frac > 0.035f) frac = 0.035f;
+    if (wide) frac = 0.06f;
     su->d1 = su->level * sinf(2.0f * PI_F * frac);
-    su->d2 = 2.0f * su->d1;
+    su->d2 = (wide ? 1.5f : 2.0f) * su->d1;
     su->d_lp = su->level * 0.031f;          /* a quarter radian either side of the peak */
 }
 
@@ -42,7 +48,7 @@ void servo_measure(const servo_setup_t *su, const servo_capture_t *c, servo_resu
     const float t0 = (float)su->release;
     const uint32_t half = su->period / 2u;
     float w = 2.0f * PI_F / n;              /* rad per tick, if nothing better */
-    float x1, x2, a1, a2, kappa, per_volt, turn, th1, th2, tanphi, den, mid;
+    float x1, x2, a1, a2, kappa, per_volt, turn, th1, th2, ca, cb, den, mid;
 
     r->detune = 0.0f; r->damp = 0.0f; r->phi = 0.0f;
     r->have_f = r->have_d = r->slow = r->lossy = 0;
@@ -86,11 +92,15 @@ void servo_measure(const servo_setup_t *su, const servo_capture_t *c, servo_resu
     /* damping, from lp either side of its peak */
     if (r->have_f && c->lp_fall > 0u && c->lp_fall < half) {
         if (c->lp_rise > half) {
-            th1 = w * ((float)c->lp_fall - t0);                 /* after the start */
-            th2 = 2.0f * PI_F - w * ((float)c->lp_rise - t0);   /* before the close */
-            tanphi = tanf(r->phi);
-            den = PI_F - 0.5f * (th1 + th2);
-            r->damp = (0.5f * (th1 * th1 - th2 * th2) + (th1 + th2) * tanphi) / den;
+            /* lp = R*cos(angle + phi)*exp(-damp*angle/2) about its centre. It
+             * crosses the same threshold th1 after the start and th2 before
+             * the close; equating the two and keeping first order in damp: */
+            th1 = w * ((float)c->lp_fall - t0);
+            th2 = 2.0f * PI_F - w * ((float)c->lp_rise - t0);
+            ca = cosf(th1 + r->phi);
+            cb = cosf(r->phi - th2);
+            den = PI_F * cb - 0.5f * (th2 * cb + th1 * ca);
+            r->damp = (cb - ca) / den;
             r->have_d = 1;
         } else {
             r->lossy = 1;           /* lost more than d_lp over the turn */
@@ -115,15 +125,30 @@ void servo_step(servo_state_t *s, const servo_result_t *r)
 {
     int32_t df = 0, dq = 0;
     float slope;
+    const uint8_t was_wide = s->wide;
 
     if (r->slow && !r->have_f) {
-        /* out of the fine range: move by the rough estimate, bounded */
-        float e = r->detune;
-        if (e < -0.5f) e = -0.5f;
-        if (e > 0.5f) e = 0.5f;
-        df = roundi(-e / s->f_per_code);
-        if (df == 0) df = 4;
+        /* bp never came back before the reset: the pair is slower than the
+         * thresholds reach. */
         s->have_last_f = 0;
+        if (was_wide) {
+            /* The half-turn estimate is only good to a few percent (the tilt
+             * of the start point is in it), so it is trusted when it says
+             * "far", and otherwise the frequency goes up 3 %. */
+            float e = r->detune;
+            if (e < -0.5f) e = -0.5f;
+            df = roundi(0.03f / s->f_per_code);
+            if (e < -0.10f) df = roundi(-e / s->f_per_code);
+        } else {
+            /* On the close thresholds, just handed over from the wide ones,
+             * whose answer can be a couple of percent out when the wave sits
+             * well off centre. Creep up 1 % at a time until bp shows. */
+            df = roundi(0.01f / s->f_per_code);
+            if (++s->creep > 8) {
+                s->creep = 0;
+                s->wide = 1;
+            }
+        }
     } else if (r->have_f) {
         if (s->have_last_f && s->code_f != s->last_code_f) {
             slope = (r->detune - s->last_detune) / (float)(s->code_f - s->last_code_f);
@@ -133,7 +158,13 @@ void servo_step(servo_state_t *s, const servo_result_t *r)
         s->last_code_f = s->code_f;
         s->last_detune = r->detune;
         s->have_last_f = 1;
+        s->creep = 0;
         df = roundi(-r->detune / s->f_per_code);
+        /* inside half a percent on the wide thresholds: go to the close ones */
+        if (was_wide && r->detune > -0.005f && r->detune < 0.005f) {
+            s->wide = 0;
+            s->have_last_f = 0;
+        }
     }
 
     if (r->lossy) {
@@ -152,7 +183,8 @@ void servo_step(servo_state_t *s, const servo_result_t *r)
         dq = roundi(-r->damp / s->q_per_code);
     }
 
-    s->locked = (r->have_f && r->have_d && df == 0 && dq == 0);
+    /* locked only on a measurement made with the close thresholds */
+    s->locked = (!was_wide && r->have_f && r->have_d && df == 0 && dq == 0);
     s->code_f = clampi(s->code_f + df, s->code_min, s->code_max);
     s->code_q = clampi(s->code_q + dq, s->code_min, s->code_max);
 }

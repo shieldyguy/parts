@@ -22,7 +22,7 @@ from req1_sine import nominal_code, Q_ZERO
 def ring(code_f, code_q, f_guess, ncyc=9):
     period = int(round(bench.F_TIM / f_guess))
     T = period / bench.F_TIM
-    d = bench.run(period, 170, code_f, code_q, 3648, ncyc=ncyc, resets=[], tstop=(ncyc + 0.2) * T)
+    d = bench.run(period, 170, code_f, code_q, bench.LEVEL_CODE, ncyc=ncyc, resets=[], tstop=(ncyc + 0.2) * T)
     t, v = d['time'], d['v(lp)'] - bench.VREF
     m = t > 1.2e-6
     t, v = t[m], v[m]

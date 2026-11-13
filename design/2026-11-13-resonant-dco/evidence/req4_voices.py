@@ -24,7 +24,7 @@ from req1_sine import nominal_code, Q_ZERO
 # and nothing else.
 NOTES = [48, 53, 58, 63, 68, 73, 78, 83]
 DECK = os.path.join(ROOT, 'sim', 'system.cir')
-TSTOP = 0.050
+TSTOP = 0.055
 
 
 def lock_one(note):
@@ -81,7 +81,7 @@ def main():
     for k, (lk, (period, pulse)) in enumerate(zip(locks, timers), 1):
         params.update({'f%d' % k: bench.F_TIM / period, 'w%d' % k: pulse / bench.F_TIM,
                        'cvf%d' % k: bench.dac(lk['code_f']), 'cvq%d' % k: bench.dac(lk['code_q']),
-                       'cvl%d' % k: bench.dac(3648)})
+                       'cvl%d' % k: bench.dac(bench.LEVEL_CODE)})
     edge = 5e-9
     for attempt in range(12):
         try:
@@ -103,8 +103,8 @@ def main():
     rows = []
     for k, (lk, (period, pulse)) in enumerate(zip(locks, timers), 1):
         T = period / bench.F_TIM
-        nper = int((TSTOP - 0.012) / T)
-        k0 = int(TSTOP / T) - nper - 1
+        k0 = 2                              # the first two periods are start-up
+        nper = int(TSTOP / T) - k0
         x = rdco.periods(t, d['v(lp%d)' % k], k0 * T, T, nper, 1024)
         thd = rdco.thd(x, nper) * 100
         # crosstalk: fit over the same stretch

@@ -16,6 +16,8 @@ F_TIM = 170e6
 VREFP = 2.048           # VREFBUF, the DACs' reference
 VREF = VREFP / 2        # the centre the wave swings about
 RELEASE_EXTRA = 4       # ticks: switch disable 3.6 ns + comparator 16.7 ns
+LEVEL_CODE = 448        # lp's reset level in every test unless it says otherwise: 0.224 V, which is
+                        # 0.8 V BELOW the centre, so lp is put on the bottom of its swing (see README)
 
 
 class Setup(ctypes.Structure):
@@ -44,7 +46,7 @@ class State(ctypes.Structure):
                 ('last_code_f', ctypes.c_int32), ('last_code_q', ctypes.c_int32),
                 ('last_detune', ctypes.c_float), ('last_damp', ctypes.c_float),
                 ('have_last_f', ctypes.c_uint8), ('have_last_d', ctypes.c_uint8),
-                ('locked', ctypes.c_uint8),
+                ('locked', ctypes.c_uint8), ('wide', ctypes.c_uint8), ('creep', ctypes.c_uint8),
                 ('code_min', ctypes.c_uint16), ('code_max', ctypes.c_uint16)]
 
 
@@ -61,7 +63,7 @@ def firmware():
     lib.servo_measure.argtypes = [ctypes.POINTER(Setup), ctypes.POINTER(Capture),
                                   ctypes.POINTER(Result)]
     lib.servo_step.argtypes = [ctypes.POINTER(State), ctypes.POINTER(Result)]
-    lib.servo_thresholds.argtypes = [ctypes.POINTER(Setup)]
+    lib.servo_thresholds.argtypes = [ctypes.POINTER(Setup), ctypes.c_int]
     return lib
 
 
@@ -88,22 +90,31 @@ MEAS = 8        # periods the firmware spends on one measurement: each of the
 
 
 def run(period_ticks, pulse_ticks, code_f, code_q, code_l, code_l2=2048, ncyc=11, ppc=3000,
-        deck=DECK, tag='bench', fw=None, resets=None, **extra):
+        deck=DECK, tag='bench', fw=None, resets=None, wide=0, **extra):
     """Simulate ncyc periods. Over the last eight the bp comparator's threshold
     steps through the four values the firmware asks for, two periods each."""
     fw = fw or firmware()
     T = period_ticks / F_TIM
     lvl = dac(code_l)
-    su = Setup(int(period_ticks), int(pulse_ticks) + RELEASE_EXTRA, lvl - VREF, 0, 0, 0)
-    fw.servo_thresholds(ctypes.byref(su))
+    # The level may be under the centre: then lp is put on the bottom of its
+    # swing instead of the top, everything is the same upside down, and the
+    # servo is handed the mirror image (thresholds on the other side, rising
+    # and falling edges exchanged).
+    sign = 1.0 if lvl >= VREF else -1.0
+    su = Setup(int(period_ticks), int(pulse_ticks) + RELEASE_EXTRA, abs(lvl - VREF), 0, 0, 0)
+    fw.servo_thresholds(ctypes.byref(su), int(wide))
     q = lambda v: dac(round(v / VREFP * 4096))          # thresholds come from a DAC too
     l2 = dac(code_l2)
-    thl = q(lvl - su.d_lp)
-    th = [q(l2 + su.d2), q(l2 + su.d1), q(l2 - su.d1), q(l2 - su.d2)]
+    thl = q(lvl - sign * su.d_lp)
+    th = [q(l2 + sign * su.d2), q(l2 + sign * su.d1), q(l2 - sign * su.d1), q(l2 - sign * su.d2)]
     k0 = ncyc - MEAS
+    if k0 >= 0:
+        ts = [(k0 + 2) * T, (k0 + 4) * T, (k0 + 6) * T]
+    else:                                   # too short to measure in: leave the threshold where it is
+        ts = [(ncyc + 1) * T, (ncyc + 2) * T, (ncyc + 3) * T]
     p = dict(fevent=F_TIM / period_ticks, twin=pulse_ticks / F_TIM, cvf=dac(code_f), cvq=dac(code_q),
              cvl=lvl, level2=l2, thl=thl, thb=th[0], thb1=th[1], thb3=th[2], thb4=th[3],
-             ts1=(k0 + 2) * T, ts2=(k0 + 4) * T, ts3=(k0 + 6) * T,
+             ts1=ts[0], ts2=ts[1], ts3=ts[2],
              vref=VREF, tstop=(ncyc + 0.02) * T, tstep=min(T / ppc, 6 * pulse_ticks / F_TIM))
     p.update(extra)
     raw = '%s_%d.raw' % (tag, os.getpid())
@@ -148,10 +159,10 @@ def run(period_ticks, pulse_ticks, code_f, code_q, code_l, code_l2=2048, ncyc=11
             if os.path.exists(fn):
                 os.unlink(fn)
     # what the firmware believes it set, after DAC rounding
-    su.d_lp = lvl - thl
-    su.d1 = 0.5 * (th[1] - th[2])
-    su.d2 = 0.5 * (th[0] - th[3])
-    d.update(_T=T, _ncyc=ncyc, _twin=pulse_ticks / F_TIM, _level=lvl - VREF,
+    su.d_lp = abs(lvl - thl)
+    su.d1 = 0.5 * abs(th[1] - th[2])
+    su.d2 = 0.5 * abs(th[0] - th[3])
+    d.update(_T=T, _ncyc=ncyc, _twin=pulse_ticks / F_TIM, _level=lvl - VREF, _sign=sign,
              _level2=l2 - VREF, _period=period_ticks, _pulse=pulse_ticks, _setup=su)
     return d
 
@@ -171,9 +182,10 @@ def captures(d):
     T, n = d['_T'], d['_ncyc']
     t = d['time']
     rel = d['_twin']
+    up = d.get('_sign', 1.0) > 0
     def pick(v, rising, k, lo, hi, last):
         ta = k * T
-        e = edges(t, v, rising)
+        e = edges(t, v, rising if up else not rising)
         e = e[(e > ta + lo) & (e < ta + hi)]
         if len(e) == 0:
             return 0
@@ -203,7 +215,7 @@ def referee(d):
     return core.measure(dd)
 
 
-def lock(note, code_f, code_q, code_l=3648, iters=12, verbose=True, fw=None,
+def lock(note, code_f, code_q, code_l=LEVEL_CODE, iters=12, verbose=True, fw=None,
          f_per_code=0.0025, q_per_code=-0.00031, **extra):
     """Close the firmware's servo around the circuit from the given starting
     codes. Returns the history: one row per correction."""
@@ -213,11 +225,11 @@ def lock(note, code_f, code_q, code_l=3648, iters=12, verbose=True, fw=None,
     fw.servo_init(ctypes.byref(st), code_f, code_q, f_per_code, q_per_code)
     hist = []
     for i in range(iters):
-        d = run(period, pulse, st.code_f, st.code_q, code_l, fw=fw, **extra)
+        d = run(period, pulse, st.code_f, st.code_q, code_l, fw=fw, wide=st.wide, **extra)
         su, c, r = setup(d), captures(d), Result()
         fw.servo_measure(ctypes.byref(su), ctypes.byref(c), ctypes.byref(r))
         ref = referee(d)
-        row = dict(i=i, code_f=st.code_f, code_q=st.code_q, est_detune=r.detune, est_damp=r.damp,
+        row = dict(i=i, code_f=st.code_f, code_q=st.code_q, wide=int(st.wide), est_detune=r.detune, est_damp=r.damp,
                    have_f=r.have_f, have_d=r.have_d, slow=r.slow, lossy=r.lossy, phi=r.phi,
                    true_detune=ref['detune'], true_damp=ref['damp'], thd=ref['thd'],
                    thd20k=ref['thd20k'],
@@ -226,8 +238,8 @@ def lock(note, code_f, code_q, code_l=3648, iters=12, verbose=True, fw=None,
                    fund=ref['fund'], ref=ref)
         hist.append(row)
         if verbose:
-            print('  %2d  codes f %4d q %4d | servo sees detune %s damp %s | bench: detune %+.3f %% damp %+.3f %% THD %.3f %%%s' % (
-                i, st.code_f, st.code_q,
+            print('  %2d  codes f %4d q %4d %s| servo sees detune %s damp %s | bench: detune %+.3f %% damp %+.3f %% THD %.3f %%%s' % (
+                i, row['code_f'], row['code_q'], 'wide ' if row['wide'] else 'close',
                 ('%+.3f %%' % (100 * r.detune)) if r.have_f else ('slow    ' if r.slow else '   -    '),
                 ('%+.3f %%' % (100 * r.damp)) if r.have_d else ('lossy   ' if r.lossy else '   -    '),
                 100 * ref['detune'], 100 * ref['damp'], ref['thd'], '  locked' if st.locked else ''))

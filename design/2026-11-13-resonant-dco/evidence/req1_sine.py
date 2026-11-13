@@ -17,7 +17,8 @@ column is what an audio analyser set to 20 kHz would read.
     python3 evidence/req1_sine.py                 13 notes across the keyboard, 27 C
     python3 evidence/req1_sine.py --all           all 128 notes
     python3 evidence/req1_sine.py --temps 0,50    other temperatures
-    python3 evidence/req1_sine.py --levels 0.2    other amplitudes (V)
+    python3 evidence/req1_sine.py --levels 0.8    other reset levels (V from the centre; the
+                                                  default is -0.8: lp put on the bottom of its swing)
 """
 import argparse, math, sys
 from common import *
@@ -55,7 +56,7 @@ def main():
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--notes', default='0,12,24,36,48,60,69,72,84,96,108,120,127')
     ap.add_argument('--temps', default='27')
-    ap.add_argument('--levels', default='0.8')
+    ap.add_argument('--levels', default='-0.8')
     ap.add_argument('--name', default='req1_sine')
     a = ap.parse_args()
     notes = list(range(128)) if a.all else [int(x) for x in a.notes.split(',')]

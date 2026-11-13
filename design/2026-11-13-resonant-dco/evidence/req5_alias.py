@@ -63,7 +63,7 @@ def job(a):
     T = period / bench.F_TIM
     n = SKIP + NPER + 1
     if mode == 'timer':
-        d = bench.run(period, pulse, cf, cq, 3648, ncyc=n, ppc=6000)
+        d = bench.run(period, pulse, cf, cq, bench.LEVEL_CODE, ncyc=n, ppc=6000)
         r = analyse(d, SKIP * T, NPER * T)
         r['periods'] = 'all %d ticks of 170 MHz' % period
     else:
@@ -73,7 +73,7 @@ def job(a):
         clk = 1e-6
         want = round(T / clk * 4) / 4.0
         times = [math.ceil(k * want - 1e-9) * clk for k in range(n + 1)]
-        d = bench.run(period, pulse, cf, cq, 3648, ncyc=n, ppc=6000, resets=times,
+        d = bench.run(period, pulse, cf, cq, bench.LEVEL_CODE, ncyc=n, ppc=6000, resets=times,
                       tstop=times[n] - 0.2 * T)
         r = analyse(d, times[SKIP], times[SKIP + NPER] - times[SKIP])
         gaps = sorted(set(int(round((b - a) / clk)) for a, b in zip(times, times[1:])))

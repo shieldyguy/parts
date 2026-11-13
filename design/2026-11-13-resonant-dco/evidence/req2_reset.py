@@ -6,7 +6,7 @@ The reset is the voice timer's pulse closing one analog switch on each
 integrator's capacitor; the levels are DAC voltages. This measures, on the
 complete voice (sim/bench.cir):
 
-  a. lp's reset level swept over its range: what the capacitor is actually
+  a. lp's reset level swept over its range (below the centre, as it is used): what the capacitor is actually
      left at, against what the DAC asked for;
   b. bp's reset level swept either side of centre, likewise;
   c. the hard case: the pair set ringing at 3.3 times the top note's pitch,
@@ -54,11 +54,11 @@ def main():
     cf, cq = h[-1]['code_f'], h[-1]['code_q']
     jobs = []
     for amp in (0.1, 0.2, 0.4, 0.6, 0.8):
-        jobs.append(('a', 69, cf, cq, int(round((bench.VREF + amp) / bench.VREFP * 4096)), 2048))
+        jobs.append(('a', 69, cf, cq, int(round((bench.VREF - amp) / bench.VREFP * 4096)), 2048))
     for l2 in (-0.3, -0.1, 0.1, 0.3):
-        jobs.append(('b', 69, cf, cq, 3648, int(round((bench.VREF + l2) / bench.VREFP * 4096))))
+        jobs.append(('b', 69, cf, cq, bench.LEVEL_CODE, int(round((bench.VREF + l2) / bench.VREFP * 4096))))
     for note in (127, 96):
-        jobs.append(('c', note, nominal_code(3.3 * rdco.midi_hz(note)), Q_ZERO - 160, 3648, 2048))
+        jobs.append(('c', note, nominal_code(3.3 * rdco.midi_hz(note)), Q_ZERO - 160, bench.LEVEL_CODE, 2048))
     rows = pmap(job, jobs)
 
     rep('a. lp reset level (A4, pair tuned): asked for -> capacitor at the end of the pulse -> after the switch opens')

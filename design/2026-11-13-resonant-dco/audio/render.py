@@ -69,6 +69,16 @@ def code_for_pitch(table, semis):
 
 
 # ---------------------------------------------------------- simulation
+# A track is simulated in pieces of at most CHUNK resets. Every reset puts both
+# integrators back on their levels, so a piece can start cold at any reset; it
+# is started one period early and that period thrown away, so that what is
+# kept began with a real reset (switch, charge injection and all) and not with
+# the simulator's starting values. Pieces run side by side and a piece that
+# will not simulate is retried alone.
+
+CHUNK = 250           # resets in a piece
+CHUNK_T = 0.20        # or this many seconds, whichever comes first
+
 
 def pwl(points):
     out, last = [], None
@@ -80,40 +90,73 @@ def pwl(points):
     return 'PWL(' + ' '.join(out) + ')'
 
 
-def simulate(resets, widths, cvf, cvq, cvl, tstop, tag):
-    """resets: reset times; widths: pulse width of each; cv*: lists of (time,
-    volts). Returns time and lp."""
+def pieces(recs, total):
+    """Split a track's resets into pieces: (first reset kept, one past the last)."""
+    out, i = [], 0
+    n = len(recs)
+    while i < n:
+        j = i + 1
+        while j < n and j - i < CHUNK and recs[j][0] - recs[i][0] < CHUNK_T:
+            j += 1
+        out.append((i, j))
+        i = j
+    return out
+
+
+def simulate_piece(a):
+    """One piece. Returns the output on the 1.536 MHz grid for the samples that
+    fall in the piece, as (first sample number, samples)."""
     import re
-    wmin = min(widths)
+    tag, recs, i, j, total = a
+    rdco.STALLS = rdco.SKIPS = 0
+    pre = max(i - 1, 0)                        # start one reset early
+    t_org = recs[pre][0]
+    t_keep = recs[i][0] if i > 0 else 0.0
+    t_end = recs[j][0] if j < len(recs) else total
+    part = recs[pre:j]
+    wmin = min(r[1] for r in part)
+    times = [r[0] - t_org for r in part]
+    cv = {k: [(0.0, bench.dac(part[0][2 + k]))] for k in range(3)}
+    for r in part[1:]:
+        for k in range(3):
+            v = bench.dac(r[2 + k])
+            if cv[k][-1][1] != v:
+                cv[k].append((r[0] - t_org + 0.2e-6, cv[k][-1][1]))
+                cv[k].append((r[0] - t_org + 1.2e-6, v))
+    tstop = t_end - t_org + 20e-6
+    for k in range(3):
+        cv[k].append((tstop + 1e-3, cv[k][-1][1]))
     edge = [5e-9]
+    step = [6 * wmin]
+
     def edit(text):
-        pts = []
-        e = edge[0]
-        for t, w in zip(resets, widths):
-            if t <= 0:
-                continue                # the deck starts on its reset levels; see rdco.reset_pwl
-            pts += ['%r 0' % t, '%r 3.3' % (t + e), '%r 3.3' % (t + e + w), '%r 0' % (t + 2 * e + w)]
-        text = re.sub(r'^VRST\s+reset\s+0\s+PULSE\(.*$', 'VRST reset 0 PWL(0 0 ' + ' '.join(pts) + ')',
-                      text, count=1, flags=re.M)
-        for name, pts in (('VCF dcf', cvf), ('VCQ dcq', cvq), ('VCL dcl', cvl)):
-            text = re.sub(r'^%s 0 \{\w+\}$' % name, '%s 0 %s' % (name, pwl(pts)), text, count=1, flags=re.M)
+        text = rdco.use_reset_times(text, times, wmin, 3.3, edge[0])
+        for name, k in (('VCF dcf', 0), ('VCQ dcq', 1), ('VCL dcl', 2)):
+            text = re.sub(r'^%s 0 \{\w+\}$' % name, '%s 0 %s' % (name, pwl(cv[k])), text, count=1, flags=re.M)
         return text.replace('write play.raw', 'write %s.raw' % tag)
-    step = 6 * wmin
+
     raw = os.path.join(ROOT, 'sim', tag + '.raw')
-    for attempt in range(12):
+    start = dict(cvf=cv[0][0][1], cvq=cv[1][0][1], cvl=cv[2][0][1])
+    for attempt in range(16):
         try:
-            rdco.run(DECK, dict(tstop=tstop, tstep=step), edit=edit, timeout=6 * 3600)
+            rdco.run(DECK, dict(tstop=tstop, tstep=step[0], **start), edit=edit, timeout=3600)
             d = rdco.read_raw(raw)
             os.unlink(raw)
-            rdco.check_reset_times(d['time'], d['v(reset)'], [r for r in resets if 0 < r < tstop - 5e-6], wmin)
-            return d['time'], d['v(lp)']
+            rdco.check_reset_times(d['time'], d['v(reset)'], [t for t in times if 0 < t < tstop - 5e-6], wmin)
+            break
         except rdco.SkippedReset:
             rdco.SKIPS += 1
-            step *= 0.5
+            step[0] *= 0.5
         except rdco.Stalled:
-            edge[0] *= 1.07         # see rdco.Stalled
-            step *= 0.93
-    raise RuntimeError('ngspice would not get through this track')
+            edge[0] *= 1.07                     # see rdco.Stalled
+            step[0] *= 0.93
+    else:
+        raise RuntimeError('ngspice would not get through %s' % tag)
+    fs = FS * OVER
+    n0 = int(math.ceil(t_keep * fs))
+    n1 = int(math.ceil(t_end * fs))
+    tt = np.arange(n0, n1) / fs - t_org
+    return n0, np.interp(tt, d['time'], d['v(lp)']).astype(np.float32), rdco.STALLS, rdco.SKIPS
 
 
 # ----------------------------------------------------------- recording
@@ -130,11 +173,9 @@ def lowpass_decimate(x, factor, taps_per=24, beta=12.0):
     return y[::factor]
 
 
-def record(t, v, t0, t1):
-    """lp from t0 to t1 as 48 kHz samples."""
-    n = int(round((t1 - t0) * FS * OVER))
-    tt = t0 + np.arange(n) / (FS * OVER)
-    x = np.interp(tt, t, v) - 1.024
+def record(x):
+    """The output on the 1.536 MHz grid, as 48 kHz samples."""
+    x = x.astype(np.float64) - 1.024
     x = lowpass_decimate(x, 4)
     x = lowpass_decimate(x, 8)
     # the output capacitor: 5 Hz high-pass
@@ -172,10 +213,11 @@ def seg(dur, pitch, ratio=1.0, damp=0.0, level=0.8):
 
 
 def build(track, table, clock=None):
-    """Turn a track into reset times and DAC voltages. clock=None: the voice
-    timer (whole 170 MHz ticks per period). clock=fs: a phase accumulator
-    running at fs, the control for the aliasing comparison."""
-    resets, widths, cvf, cvq, cvl = [], [], [], [], []
+    """Turn a track into a list of resets, each (time, pulse width, frequency
+    code, resonance code, level code) holding from that reset to the next.
+    clock=None: the voice timer (whole 170 MHz ticks per period). clock=fs: a
+    phase accumulator running at fs, the control for the aliasing comparison."""
+    recs = []
     t = 0.0
     phase_t = 0.0
     for s in track:
@@ -205,22 +247,13 @@ def build(track, table, clock=None):
                 near = min(table, key=lambda k: abs(k - pitch))
                 cq = table[near][1] + damp / Q_PER_CODE
             cf, cq = int(round(cf)), int(round(max(400, min(3695, cq))))
-            cl = int(round((bench.VREF + level) / bench.VREFP * 4096))
-            resets.append(tr)
-            widths.append(width)
-            for lst, code in ((cvf, cf), (cvq, cq), (cvl, cl)):
-                v = bench.dac(code)
-                if not lst:
-                    lst.append((0.0, v))
-                elif lst[-1][1] != v:
-                    lst.append((tr + 0.2e-6, lst[-1][1]))
-                    lst.append((tr + 1.2e-6, v))
+            cl = int(round((bench.VREF - level) / bench.VREFP * 4096))     # below the centre: see README
+            if recs and tr <= recs[-1][0]:
+                continue                        # two resets on one clock edge: the control only
+            recs.append((tr, width, cf, cq, cl))
         if clock:
             t = t_end
-    total = sum(s['dur'] for s in track)
-    for lst in (cvf, cvq, cvl):
-        lst.append((total + 1e-3, lst[-1][1]))
-    return resets, widths, cvf, cvq, cvl, total
+    return recs, sum(s['dur'] for s in track)
 
 
 def env(attack, hold_level, end_level):
@@ -259,36 +292,41 @@ TRACKS = {
 }
 
 
-def render_voice(a):
-    key, i, track, table = a
-    clock = 48000.0 if key == '6b' else None
-    resets, widths, cvf, cvq, cvl, total = build(track, table, clock)
-    t, v = simulate(resets, widths, cvf, cvq, cvl, total, 'play_%s_%d' % (key, i))
-    return record(t, v, 0.0, total)
-
-
 def main():
     keys = sys.argv[1:] or list(TRACKS)
     notes = set(range(24, 121, 6)) | set(CHORD) | set(ARP) | {45, 69}
     table = codes_for(notes)
     table = {int(k): v for k, v in table.items()}
-    jobs = []
+    jobs, spans = [], {}
     for key in keys:
         name, what, voices = TRACKS[key]
-        for i, track in enumerate(voices):
-            jobs.append((key, i, track, table))
-    outs = pmap(render_voice, jobs)
-    lines = []
+        for v, track in enumerate(voices):
+            recs, total = build(track, table, 48000.0 if key == '6b' else None)
+            spans[(key, v)] = total
+            for (i, j) in pieces(recs, total):
+                jobs.append(('play_%s_%d_%d' % (key, v, i), recs, i, j, total))
+    print('%d tracks, %d pieces to simulate' % (len(keys), len(jobs)), flush=True)
+    outs = pmap(simulate_piece, jobs)
+    stalls = sum(o[2] for o in outs)
+    skips = sum(o[3] for o in outs)
     for key in keys:
         name, what, voices = TRACKS[key]
-        ys = [y for (k, i, _, _), y in zip(jobs, outs) if k == key]
-        n = min(len(y) for y in ys)
-        y = sum(y[:n] for y in ys)
+        ys = []
+        for v in range(len(voices)):
+            n = int(math.ceil(spans[(key, v)] * FS * OVER))
+            x = np.full(n, 1.024, dtype=np.float32)
+            for job, (n0, seg_x, _, _) in zip(jobs, outs):
+                if job[0].startswith('play_%s_%d_' % (key, v)):
+                    k = min(len(seg_x), n - n0)
+                    if k > 0:
+                        x[n0:n0 + k] = seg_x[:k]
+            ys.append(record(x))
+        m = min(len(y) for y in ys)
+        y = sum(y[:m] for y in ys)
         gain = 0.5 / 0.8 if len(ys) == 1 else 0.5 / 0.8 / 3.0     # 0.8 V -> -6 dBFS; the chord sums eight
         write_wav(os.path.join(HERE, name), y, gain)
-        lines.append('%-32s %5.2f s  peak %.3f V  %s' % (name, n / FS, float(np.max(np.abs(y))), what))
-        print(lines[-1], flush=True)
-    print('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (rdco.STALLS, rdco.SKIPS))
+        print('%-32s %5.2f s  peak %.3f V  %s' % (name, m / FS, float(np.max(np.abs(y))), what), flush=True)
+    print('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (stalls, skips))
 
 
 if __name__ == '__main__':

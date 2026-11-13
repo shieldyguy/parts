@@ -21,13 +21,26 @@
 * tolerance.py sets them. e_* are fractional errors on the named part.
 * An amplifier's offset is put in as a shift of the reference end of the
 * resistor on its inverting input, which is the same thing at its pins.
-.param vos1=0 vos2=0 vos3=0      ; LM13700 input offset of each amplifier, V (0.4 mV typ, 4 mV max)
-.param e_r1=0 e_r2=0 e_r3=0 e_r4=0 e_r5=0 e_r6=0 e_r7=0 e_r8=0 e_r9=0 e_r10=0
-.param e_c1=0 e_c2=0
-.param sw_ron=7.8                ; reset switch on resistance, ohm (7.8 typ, 20 max)
-.param sw_qinj=5p                ; its charge injection, C (5 pC typ at 3.3 V)
-.param sw_ilk=0                  ; its off-state leakage out of the capacitor, A
-.param fol_vos1=0 fol_vos2=0     ; follower offsets, V (0.3 mV typ, 1.6 mV max)
+.param vos1=0       ; LM13700 input offset, integrator 1, V (0.4 mV typ, 4 mV max)
+.param vos2=0       ; integrator 2
+.param vos3=0       ; resonance amplifier
+.param e_r1=0
+.param e_r2=0
+.param e_r3=0
+.param e_r4=0
+.param e_r5=0
+.param e_r6=0
+.param e_r7=0
+.param e_r8=0
+.param e_r9=0
+.param e_r10=0
+.param e_c1=0
+.param e_c2=0
+.param sw_ron=7.8   ; reset switch on resistance, ohm (7.8 typ, 20 max)
+.param sw_qinj=5p   ; its charge injection, C (5 pC typ at 3.3 V)
+.param sw_ilk=0     ; its off-state leakage out of the capacitor, A
+.param fol_vos1=0   ; follower offsets, V (0.3 mV typ, 1.6 mV max)
+.param fol_vos2=0
 
 .subckt VOICE reset level level2 abc1 abc2 abc3 lp bp vref vp vn avdd
 + ra=22k rb=390 rfix=3e6 cint=2.2n

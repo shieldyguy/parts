@@ -232,7 +232,7 @@ ly = 690
 box(30, ly - 22, 1180, 78, '#d0d7de', '#fafbfc')
 text(44, ly - 2, 'd(bp)/dt = w·( −lp − (1/Q)·bp ),   d(lp)/dt = w·bp,   w = gm·k/C,   gm = Iabc/(2·VT),   k = R2/(R1+R2).   Signals swing about VREF = 1.024 V.', 12)
 text(44, ly + 18, 'U1, U2: LM13700 (on V+ ≈ +6.05 V, V− ≈ −5.5 V).   U3, U4: TLV9064 on 3.3 V.   CVF, CVQ, CVL each come from a DAC through a TMUX1308 channel onto a 33 nF hold capacitor.', 12, SOFT)
-text(44, ly + 38, 'RESET high closes S1 and S2 for 1 µs: lp is put on LEVEL (CVL), bp on LEVEL2 (one buffered DAC for all voices). Blue: from the microcontroller. Orange: not designed here.', 12, SOFT)
+text(44, ly + 38, 'RESET high closes S1 and S2 for 1 µs: lp is put on LEVEL (CVL, up to 0.8 V under VREF), bp on LEVEL2 (one buffered DAC for all voices, at VREF). Blue: from the MCU. Orange: not designed here.', 12, SOFT)
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" '
        'font-family="Helvetica, Arial, sans-serif">\n<rect width="%d" height="%d" fill="#ffffff"/>\n%s\n</svg>\n'

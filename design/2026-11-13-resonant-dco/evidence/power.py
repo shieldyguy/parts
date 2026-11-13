@@ -113,7 +113,7 @@ def ripple_job(rip):
     period, pulse = bench.note_timer(note)
     T = period / bench.F_TIM
     nper, skip, m = 32, 8, 2048
-    d = bench.run(period, pulse, h[-1]['code_f'], h[-1]['code_q'], 3648, ncyc=skip + nper + 1, ppc=6000,
+    d = bench.run(period, pulse, h[-1]['code_f'], h[-1]['code_q'], bench.LEVEL_CODE, ncyc=skip + nper + 1, ppc=6000,
                   rip=rip, frip=1.5e6, tstep=min(T / 6000, 0.1e-6) if rip else T / 6000)
     x = rdco.periods(d['time'], d['v(lp)'], skip * T, T, nper, m)
     s = rdco.spectrum(x)

@@ -7,48 +7,48 @@
 .param vrefp=2.048    ; VREF+ from the STM32's reference buffer
 .param level2=1.024   ; bp reset level, V (DAC4 through the MCU's op amp 4)
 .param tc=27
-.param tstop=50m
+.param tstop=55m
 .param tstep=5u
 .param f1=130.8       ; voice 1 timer rate, Hz
 .param w1=1u
 .param cvf1=1.0
 .param cvq1=1.7925
-.param cvl1=1.824
+.param cvl1=0.224
 .param f2=174.6       ; voice 2 timer rate, Hz
 .param w2=1u
 .param cvf2=1.0
 .param cvq2=1.7925
-.param cvl2=1.824
+.param cvl2=0.224
 .param f3=233.1       ; voice 3 timer rate, Hz
 .param w3=1u
 .param cvf3=1.0
 .param cvq3=1.7925
-.param cvl3=1.824
+.param cvl3=0.224
 .param f4=311.1       ; voice 4 timer rate, Hz
 .param w4=1u
 .param cvf4=1.0
 .param cvq4=1.7925
-.param cvl4=1.824
+.param cvl4=0.224
 .param f5=415.3       ; voice 5 timer rate, Hz
 .param w5=1u
 .param cvf5=1.0
 .param cvq5=1.7925
-.param cvl5=1.824
+.param cvl5=0.224
 .param f6=554.4       ; voice 6 timer rate, Hz
 .param w6=1u
 .param cvf6=1.0
 .param cvq6=1.7925
-.param cvl6=1.824
+.param cvl6=0.224
 .param f7=740       ; voice 7 timer rate, Hz
 .param w7=1u
 .param cvf7=1.0
 .param cvq7=1.7925
-.param cvl7=1.824
+.param cvl7=0.224
 .param f8=987.8       ; voice 8 timer rate, Hz
 .param w8=1u
 .param cvf8=1.0
 .param cvq8=1.7925
-.param cvl8=1.824
+.param cvl8=0.224
 .include expo.inc
 .include channel.inc
 * ---- supplies, each through the resistor that filters it on the board. The
@@ -182,7 +182,16 @@ XU10D vref mix mo avdd 0 TLV9064
 R48 mo mix 6.2k
 C40 mo mix 100p
 * (C41 10 uF and R49 100k, the output coupling, are left out here: nothing is measured after them)
-.ic v(level2)={level2} v(vp)={vpos} v(vn)={vneg} v(avdd)={avdd} v(vrh)={vrefp/2} v(vth)={vrefp*24/27.3} v(l2i)={level2} v(x1.xv.c1)={level2} v(x1.xv.c2)={cvl1} v(x1.level)={cvl1} v(cvf1)={cvf1} v(cvq1)={cvq1} v(cvl1)={cvl1} v(x2.xv.c1)={level2} v(x2.xv.c2)={cvl2} v(x2.level)={cvl2} v(cvf2)={cvf2} v(cvq2)={cvq2} v(cvl2)={cvl2} v(x3.xv.c1)={level2} v(x3.xv.c2)={cvl3} v(x3.level)={cvl3} v(cvf3)={cvf3} v(cvq3)={cvq3} v(cvl3)={cvl3} v(x4.xv.c1)={level2} v(x4.xv.c2)={cvl4} v(x4.level)={cvl4} v(cvf4)={cvf4} v(cvq4)={cvq4} v(cvl4)={cvl4} v(x5.xv.c1)={level2} v(x5.xv.c2)={cvl5} v(x5.level)={cvl5} v(cvf5)={cvf5} v(cvq5)={cvq5} v(cvl5)={cvl5} v(x6.xv.c1)={level2} v(x6.xv.c2)={cvl6} v(x6.level)={cvl6} v(cvf6)={cvf6} v(cvq6)={cvq6} v(cvl6)={cvl6} v(x7.xv.c1)={level2} v(x7.xv.c2)={cvl7} v(x7.level)={cvl7} v(cvf7)={cvf7} v(cvq7)={cvq7} v(cvl7)={cvl7} v(x8.xv.c1)={level2} v(x8.xv.c2)={cvl8} v(x8.level)={cvl8} v(cvf8)={cvf8} v(cvq8)={cvq8} v(cvl8)={cvl8}
+* every voice starts on its reset levels
+.ic v(level2)={level2} v(vp)={vpos} v(vn)={vneg} v(avdd)={avdd} v(vrh)={vrefp/2} v(vth)={vrefp*24/27.3} v(l2i)={level2}
+.ic v(x1.xv.c1)={level2} v(x1.xv.c2)={cvl1} v(x1.level)={cvl1} v(cvf1)={cvf1} v(cvq1)={cvq1} v(cvl1)={cvl1}
+.ic v(x2.xv.c1)={level2} v(x2.xv.c2)={cvl2} v(x2.level)={cvl2} v(cvf2)={cvf2} v(cvq2)={cvq2} v(cvl2)={cvl2}
+.ic v(x3.xv.c1)={level2} v(x3.xv.c2)={cvl3} v(x3.level)={cvl3} v(cvf3)={cvf3} v(cvq3)={cvq3} v(cvl3)={cvl3}
+.ic v(x4.xv.c1)={level2} v(x4.xv.c2)={cvl4} v(x4.level)={cvl4} v(cvf4)={cvf4} v(cvq4)={cvq4} v(cvl4)={cvl4}
+.ic v(x5.xv.c1)={level2} v(x5.xv.c2)={cvl5} v(x5.level)={cvl5} v(cvf5)={cvf5} v(cvq5)={cvq5} v(cvl5)={cvl5}
+.ic v(x6.xv.c1)={level2} v(x6.xv.c2)={cvl6} v(x6.level)={cvl6} v(cvf6)={cvf6} v(cvq6)={cvq6} v(cvl6)={cvl6}
+.ic v(x7.xv.c1)={level2} v(x7.xv.c2)={cvl7} v(x7.level)={cvl7} v(cvf7)={cvf7} v(cvq7)={cvq7} v(cvl7)={cvl7}
+.ic v(x8.xv.c1)={level2} v(x8.xv.c2)={cvl8} v(x8.level)={cvl8} v(cvf8)={cvf8} v(cvq8)={cvq8} v(cvl8)={cvl8}
 * (gmin 1e-10 S: 100 pA per volt, against a smallest signal current of 1.4 uA at these notes)
 .options reltol=3e-5 abstol=1e-11 vntol=1e-7 method=gear maxord=2 itl4=200 gmin=1e-10 trtol=10
 .temp {tc}
