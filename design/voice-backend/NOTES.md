@@ -61,7 +61,7 @@ Eleven blocks, each drawn by the placer with no hand moves:
 | DIRT | DIRT pot as a rheostat with 360 ohm | pot block |
 | IO | 7-pin header with 1k on LP_OUT and BP_OUT | |
 
-Parts removed since the first simulated version, and why:
+Parts removed since the first simulated version, and why (their numbers at the time; R35 and R36 name other parts now):
 
 - 10 ohm rail resistor (and the `rail-rc` block): simulated with and without, no change in
   cutoff, level, THD or VCA distortion. VCC is the cell behind the FET.
@@ -69,16 +69,13 @@ Parts removed since the first simulated version, and why:
 - R36, R45 (10k pulldowns on CUTOFF_CV and VCA_CV): an open CV input now reads as VREF
   (cutoff) or leaves the VCA partly on. Judged fine for a voice whose CVs are always driven.
 
-Numbers from the last quick run (`sim/bench.py`), 3.6 V, 27 C: pot 0 / 0.5 / 1 gives
-9.7 Hz / 384 Hz / 43 kHz; LP 0.19 % THD at mid; cell 2.4 mA. CUTOFF_CV about 3 octaves
-per volt.
+Numbers, 3.6 V, 27 C: pot 0 / 0.5 / 1 gives 9.7 Hz / 384 Hz / 43 kHz; LP 0.19 % THD at mid;
+cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per volt.
 
 ## What is not done
 
-1. **Full verification is stale.** `sim/results.md` and figures 07/08 predate: the pot
-   range change, R35/R36/R45 removal, the rail filter removal, parking the VCA chip's
-   unused half. Re-run `sim/verify.py` (check its pot fractions still bracket 20 Hz and
-   20 kHz: 20 Hz is near 10 % of travel, 20 kHz near 92 %).
+1. **Full verification: done 11/14** on the current circuit (`sim/results.md`, figures 07/08).
+   Every spec met in simulation; the README's table is from this run.
 2. **Rule findings: none.** All eleven tiles pass `sch rules` (11/14). The four that were open:
    DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
    to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
@@ -86,14 +83,18 @@ per volt.
 3. **Nothing is signed.** The drafter review has to run on Chris's machine (his prompt,
    KiCad's own renders). An earlier review pass here recorded two unsound signatures;
    do not trust `build/sch/review.txt` signatures from before 11/14.
-4. **Refdes numbers have gaps** from re-pasting (J5, Q7, C23, R56, U11...). Renumber.
-5. **README** still describes R35, R36, the old pot values and the rail filter in places.
+4. **Refdes renumbered 11/14** in block order (J1 Q1 C1 the cell, R1 U1 C2 the 2.5 V
+   reference, then VREF, VRS, CUTOFF, EXPO, SVF, RES, VCA, DIRT, IO). NULL is now RV3 and DIRT
+   RV4; the expo pair is Q2/Q3; the VCA's source is Q4. Older notes and commit messages use
+   the old numbers.
+5. **README** rewritten 11/14 against the renumbered circuit and the fresh results.
 6. **The three new library blocks are unsigned**, and vref/expo/svf in the tools branch
    were rebuilt locally against the TLV9002 supply unit, also unsigned.
 7. **PNP default reaches seven other library blocks** if they are rebuilt (expo-rail and
    its fixture, expo-single-supply, expo-ss-3v3, highside-50ma, powerin-protected-rail,
    svf-bjt-3v3). Chris has seen four of them small; svf-bjt-3v3 not looked at.
-8. SVF: the second integrator's feedback (C5/R40) runs in a lane far above the row.
+8. In this container 18 of the tools repo's `sch` tests fail (pcb, mcp server, status, frozen
+   parts); the same 18 fail on tools `main` here, so they are the container's, not the branch's.
 
 ## Placer changes on the tools branch, in order
 
@@ -116,6 +117,10 @@ Each was regressed with `sch regress`; unless noted, 143 of 143 library drawings
 - A follower that makes its rail (three-pin op-amp unit only) shows its loop.
 - A side pin tied to the part's own top or bottom pin (a rheostat's end on its wiper) rises
   from its tip and turns once onto that pin's wire.
+- Returns over the path share a lane's line when they never stand over the same stretch (the
+  second integrator's capacitor sits level with the first's, not two lanes up).
+- Checker: a second chain in parallel on an end pin is a tee beside the pin's column (expo-rail's
+  C3 across R1, once its PNP stands emitter up).
 - Checker: a pass element's bulk hangs from the element's row; an amplifier's own input on a
   reference is not on the hangs' ground baseline; a row running through series parts to a
   flag on the row counts as flagged.

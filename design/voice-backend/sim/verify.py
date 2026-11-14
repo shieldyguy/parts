@@ -54,7 +54,7 @@ for vbat in (3.0, 3.6, 4.2):
     say(f'| {vbat:.1f} V | {a["f"]:.1f} Hz | {a["amp"]*1e3:.0f} mV pk | {a["thd"]*100:.2f} % | {b["f"]:.0f} Hz | {b["thd"]*100:.2f} % |')
 
 say('\n## 4. Temperature\n')
-say('The only compensation is the two-transistor expo: Q3\'s Vbe cancels Q4\'s. Expo current against its 27 C value:\n')
+say('The only compensation is the two-transistor expo: Q2\'s Vbe cancels Q3\'s. Expo current against its 27 C value:\n')
 say('| CUTOFF pot | octaves from centre | 0 C | 50 C |')
 say('|---|---|---|---|')
 tc = {}
