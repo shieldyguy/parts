@@ -64,7 +64,8 @@ near U1B.7 R5.2 R6.1
 power VREF
 reference VREF down
 label EXPO_SUM SUM
-block EXPO U1B R3 R4 R5 R6 R7 Q1 R8 Q2 R9 R35 R36 RV1 R37 R38
+block EXPO U1B R3 R4 R5 R6 R7 Q1 R8 Q2 R9 R35 R36
+block CUTOFF RV1 R37 R38
 
 # ---- SVF: svf-lm13700-3v3 pasted from the library on 2026-11-13; State-variable filter, LM13700 and TLV9002
 part U3A LM13700MX/NOPB label=LM13700   # OTA 1, pins 12-16

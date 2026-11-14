@@ -10,21 +10,17 @@ erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pi
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U3 Pin 8 [Passive, Line]]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
 kicad:   ERC 9 findings, netlist agrees with the circuit on 51 nets
-claims: PORT4 overlaps PORT82
+claims: PORT4 overlaps PORT81
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
-vocab:   face: R38.2 at (28, -89) is on GND and points left; a part's rail pin points at its rail, down
-vocab:   face: R44 at (74, -264) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
-vocab:   room: Q3 stands in the three grids in front of U6A.1 at (55, -247)
-vocab:   room: R26 stands in the three grids in front of U6A.2 at (47, -246)
-vocab:   room: R38 stands in the three grids in front of RV1.1 at (35, -89)
-vocab:   room: R4 stands in the three grids in front of RV1.2 at (37, -91)
-vocab:   room: R43 stands in the three grids in front of U4B.7 at (124, -150)
-vocab:   room: R46 stands in the three grids in front of RV4.2 at (19, -207)
-vocab:   room: U6A stands in the three grids in front of Q3.1 at (57, -247)
-vocab:   clear: R16.1 at (85, -147) carries a junction on its tip; 1 grid of BP between a pin and any join
-vocab:   clear: R26.1 at (41, -246) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
-vocab:   clear: R34.2 at (66, -209) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
-vocab:   clear: R4.1 at (37, -94) carries a junction on its tip; 1 grid of POT_W between a pin and any join
+vocab:   face: R44 at (74, -265) sits across VRS and VREF with pin 2 pointing up; ground is the bottom: pin 2 down, pin 1 up
+vocab:   room: Q3 stands in the three grids in front of U6A.1 at (55, -248)
+vocab:   room: R26 stands in the three grids in front of U6A.2 at (47, -247)
+vocab:   room: R43 stands in the three grids in front of U4B.7 at (124, -151)
+vocab:   room: R46 stands in the three grids in front of RV4.2 at (19, -208)
+vocab:   room: U6A stands in the three grids in front of Q3.1 at (57, -248)
+vocab:   clear: R16.1 at (85, -148) carries a junction on its tip; 1 grid of BP between a pin and any join
+vocab:   clear: R26.1 at (41, -247) carries a junction on its tip; 1 grid of VCA_CV between a pin and any join
+vocab:   clear: R34.2 at (66, -210) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
 vocab:   template: R13 reads series-between from RV2.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 vocab:   template: R31 reads series-between from RV3.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 circuit: U3A pins not on any net: 15
@@ -35,21 +31,20 @@ circuit: U5A pins not on any net: 16, 12, 15
 circuit: U5C pins not on any net: 9
 circuit: block VREF at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
+circuit: block CUTOFF at (0, 0) grids
 circuit: block SVF at (0, 0) grids
 circuit: block VCA at (0, 0) grids
 circuit: block IO at (0, 0) grids
 circuit: block POWERIN at (0, 0) grids
 circuit: block REF2V5 at (0, 0) grids
-placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
-placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
+placer:  U1B.6: no clear column for the EXPO_SN bus; wired as the router finds
 placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
 placer:  C8.1: no room for a VCC port near the pin
 placer:  U11.2: no room for a REF port near the pin
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: flagged on the second pass
-placer:  U1B.7: no clear column for the EXPO_SUM bus; wired as the router finds
-placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
+placer:  U1B.6: no clear column for the EXPO_SN bus; wired as the router finds
 placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
 placer:  C8.1: no room for a VCC port near the pin
 placer:  U11.2: no room for a REF port near the pin
@@ -58,6 +53,6 @@ placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U4A.1: pinned BP port sits on something (free? beside tip R39 (SVF_X1))
-placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT227 (GND of C1.2) (GND), owner PORT227 (GND of C1.2), tip C1)
-overlap: text 'VREF' (PORT82) sits on PORT4
-score:   flags 29  joins 0  snakes 0  crossings 10  wire 802.7 grids  sheet 123.4 x 454.6 grids
+placer:  U1A.2: pinned VREF port sits on something (free? beside tip C1 (GND), beside tip PORT231 (GND of C1.2) (GND), owner PORT231 (GND of C1.2), tip C1)
+overlap: text 'VREF' (PORT81) sits on PORT4
+score:   flags 30  joins 0  snakes 0  crossings 9  wire 802.7 grids  sheet 123.4 x 457.4 grids
