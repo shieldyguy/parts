@@ -6,7 +6,7 @@
 # somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 # builder writing its own pass.
 
-tile block-CUTOFF 6a5b76e0
+tile block-CUTOFF 541c1ef0
   beautiful: 
   move first: 
   looked by: 
@@ -14,11 +14,11 @@ tile block-DIRT a83befa7
   beautiful: 
   move first: 
   looked by: 
-tile block-EXPO 8e8b95f9
-  beautiful: no. The top half is cramped, and R35's connection can't be read. (stale: e3031e69)
-  move first: R35. Its bottom lead lands on the vertical wire that carries R4/R5/R3 to U2B pin 6, with no junction. Move it to its own column and give it a clear dot on that wire. (stale: e3031e69)
-  looked by: drafter, by sch_review, round 4
-  note: ruled: RV1's pin 4 going right and then down to its own ground. It bends only once, and a hanging part can go down to its own ground.; R38's ground sitting out on its own. A part on a row goes down to ground wherever its column is. (stale: e3031e69)
+tile block-EXPO f509fdff
+  sealed: sealed by the library block expo-2t-3v3: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
 tile block-IO ccafff06
   beautiful: yes (stale: 3429922b)
   move first: nothing: ruled by pin-blocks.md: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths. (stale: 3429922b)
@@ -36,7 +36,7 @@ tile block-RES 9435699c
   beautiful: 
   move first: 
   looked by: 
-tile block-SVF 7b1485a2
+tile block-SVF ef344746
   beautiful: no. It's drawn too small with uneven space, and two labels are covered. (stale: 0c4d9d9f)
   move first: BP is drawn on top of RV2's wiper. Move the label off the wire. (stale: 0c4d9d9f)
   looked by: drafter, by sch_review, round 4
@@ -46,7 +46,7 @@ tile block-VCA ad4335b4
   move first: RV4. The wiper loops back into a box at the R40 node. Stand RV4 vertically under R40 so the wiper goes straight into the node. (stale: 033c9529)
   looked by: drafter, by sch_review, round 4
   note: ruled: RV3 and R38 near REF, and R38 going up to the rail. Going up to a rail is allowed, and the crossing at x=384 is free.; R25's long feedback loop. A part that needs a U goes in the outermost slot. (stale: 033c9529)
-tile block-VREF b808e5d8
+tile block-VREF 7ffaf7d4
   beautiful: yes: it's clean and readable. The R1/R2 divider, C3 and U2A follow a nice left-to-right flow. (stale: faeda7b8)
   move first: the feedback wire from U2A pin 1 to pin 2 rises far above the op amp, near y=655, and boxes in the U2A label. It should hug just above the triangle, and the label should move outside the loop. (stale: faeda7b8)
   looked by: drafter, by sch_review, round 4

@@ -24,7 +24,7 @@ say('|---|---|---|---|---|---|')
 rows = []; waves = {}
 i_per_hz = None
 for pot, ccv in ((0.0, 0), (0.1, 0), (0.2, 0), (0.35, 0), (0.5, 0), (0.65, 0), (0.8, 0), (0.93, 0), (1.0, 0), (0.1, 1.0), (0.1, 2.0), (0.1, 3.3)):
-    ia = -bench.op(['@q3[ic]'], pots={'RV1': pot}, c=str(ccv))[0]
+    ia = -bench.op(['@q6[ic]'], pots={'RV1': pot}, c=str(ccv))[0]
     fe = ia * (i_per_hz or 140e6)
     lp, bp, ic, d = bench.osc(pot, fe, ccv=ccv, ncyc=350, keep=True)
     i_per_hz = i_per_hz or lp['f'] / ia
@@ -59,8 +59,8 @@ say('| CUTOFF pot | octaves from centre | 0 C | 50 C |')
 say('|---|---|---|---|')
 tc = {}
 for pot in (0.1, 0.3, 0.5, 0.7, 0.93):
-    I = {T: -bench.op(['@q3[ic]'], pots={'RV1': pot}, temp=T)[0] for T in (0, 10, 20, 27, 35, 50)}
-    o = np.log2(I[27] / (-bench.op(['@q3[ic]'], pots={'RV1': 0.5})[0])); tc[o] = [100 * (I[T] / I[27] - 1) for T in I]
+    I = {T: -bench.op(['@q6[ic]'], pots={'RV1': pot}, temp=T)[0] for T in (0, 10, 20, 27, 35, 50)}
+    o = np.log2(I[27] / (-bench.op(['@q6[ic]'], pots={'RV1': 0.5})[0])); tc[o] = [100 * (I[T] / I[27] - 1) for T in I]
     say(f'| {pot*100:.0f} % | {o:+.1f} | {100*(I[0]/I[27]-1):+.0f} % | {100*(I[50]/I[27]-1):+.0f} % |')
 say('\nThe OTA\'s own gm also falls 0.33 %/K, so the cutoff itself:\n')
 say('| CUTOFF pot | 0 C | 27 C | 50 C | LP THD at 0 / 27 / 50 C | LP amplitude |')

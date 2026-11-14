@@ -6,65 +6,28 @@ plan state-variable filter and the LM13700 VCA. Everything that sets a frequency
 plan from REF, 2.5 V off a CJ431, so nothing moves as the cell discharges.
 
 # ---- VREF: vref-tlv9002-3v3 pasted from the library on 2026-11-13; Mid-rail reference, TLV9002 follower
-part U2A TLV9002IDDFR label=TLV9002   # follower
-part U2C TLV9002IDDFR label=TLV9002  # the package's supply pins
+part U7B TLV9002IDDFR label=TLV9002   # follower: the other half of the expo's package
 part R2 0603WAF1003T5E 100kΩ   # R2/R3: VREF = 2/3 REF, 1.67 V
 part R3 0603WAF2003T5E 200kΩ
 part C3 CL10A105KB8NNNC 1uF           # across R3: 3.2 Hz on the divider
-part C4 CC0603KRX7R9BB104 100nF       # op amp rail
-net VCC U2C.8 C4.1
-net GND R3.2 C3.2 U2C.4 C4.2 J2.1
-net VREF_MID R2.2 R3.1 C3.1 U2A.3
-net REF R2.1 R29.1 R33.1 R5.1 RV3.1
-net VREF U2A.1 U2A.2
+net GND R3.2 C3.2 J2.1
+net VREF_MID R2.2 R3.1 C3.1 U7B.5
+net REF R2.1 R29.1 R33.1 RV3.1 RV1.3
+net VREF U7B.7 U7B.6
 # lines of library block vref-tlv9002-3v3 (VREF), brought with the paste
-near U2A.3 C3.1 R3.1 R2.2
+near U7B.5 C3.1 R3.1 R2.2
 near R3.2 C3.2
-near U2C.8 C4.1
-near U2C.4 C4.2
-bypass C4 U2C.8
 power GND VCC REF
-block VREF U2A U2C R2 R3 C3 C4
+block VREF U7B R2 R3 C3
 block VRS R4 C5
 
-# ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-13; Two-transistor expo on one 3.3 V rail
-part U2B TLV9002IDDFR label=TLV9002   # the summer
-part R7 0603WAF1303T5E 130kΩ   # CV in: 0.34 V per octave
-part R8 0603WAF1202T5E 12kΩ   # the pot in
-part R9 0603WAF3602T5E 36kΩ   # summer feedback
-part R10 0603WAF1202T5E 12kΩ   # R10/R11: the summer onto Q2 base, 18 mV per octave
-part R11 0603WAF3001T5E 3kΩ
-part Q2 MMBT3904(RANGE:100-300) label=3904 kind=ic   # follower: its Vbe drop cancels Q3's rise
-part R12 0603WAF7502T5E 75kΩ   # Q2 current, 14 uA: sets the centre
-part Q3 MMBT3906 label=3906 kind=ic   # the expo transistor, emitter on VREF
-part R13 0603WAF100JT5E 10Ω            # the ceiling: 1.5 mA in the worst corner
 part RV1 RK09L1140A2U 10kΩ label=CUTOFF
-part R5 0603WAF5601T5E 5.6kΩ   # R5/R6: the pot spans 1.65 to 2.19 V, centred to cancel CV = 0
-part R6 0603WAF3002T5E 30kΩ
-net VCC Q2.C
-net GND R12.2
-net VREF U2B.5 R11.2 R13.1 R4.1
-net EXPO_SN R7.2 R8.2 R9.1 U2B.6
-net EXPO_SUM U2B.7 R9.2 R10.1
-net EXPO_VB2 R10.2 R11.1 Q2.B
-net EXPO_EB Q2.E R12.1 Q3.B
-net EXPO_E3 R13.2 Q3.E
-net ABC Q3.C
-net CUTOFF_CV R7.1 J2.3
-net POT_W R8.1 RV1.2
-# lines of library block expo-2t-3v3 (EXPO), brought with the paste
-face R13.1 up
-near Q2.2 Q3.1 R12.1
-near Q3.2 R13.2
-near Q2.1 R10.2 R11.1
-near R11.2 R13.1
-near U2B.6 R9.1 R7.2 R8.2
-near U2B.7 R9.2 R10.1
+net VREF R4.1
+net CUTOFF_CV J2.3
+net POT_W RV1.2
 power VREF
 reference VREF down
-label EXPO_SUM SUM
-block EXPO U2B R7 R8 R9 R10 R11 Q2 R12 Q3 R13
-block CUTOFF RV1 R5 R6
+block CUTOFF RV1
 
 # ---- SVF: svf-lm13700-3v3 pasted from the library on 2026-11-13; State-variable filter, LM13700 and TLV9002
 part U3A LM13700MX/NOPB label=LM13700   # OTA 1, pins 12-16
@@ -75,8 +38,8 @@ part U3E LM13700MX/NOPB label=LM13700  # supply pins
 part U4A TLV9002IDDFR label=TLV9002     # integrator 1, BP out
 part U4B TLV9002IDDFR label=TLV9002  # integrator 2, LP out
 part U4C TLV9002IDDFR label=TLV9002  # the package's supply pins
-part C6 GCM1885C2A221JA16D 220pF   # integrator 1: C0G
-part C7 GCM1885C2A221JA16D 220pF   # integrator 2: C0G
+part C6 CL10C470JB8NNNC 47pF   # integrator 1: C0G
+part C7 CL10C470JB8NNNC 47pF   # integrator 2: C0G
 part C8 CL10A105KB8NNNC 1uF             # input coupling
 part R14 0603WAF2202T5E 22kΩ             # R14 R15: IN 1:23 to the OTA
 part R15 0603WAF1001T5E 1kΩ
@@ -94,8 +57,8 @@ part D1 1N4148WS   # D1 D2: clamp to VRS; silicon, so the sine level holds over 
 part D2 1N4148WS
 part C9 CC0603KRX7R9BB104 100nF         # LM13700 rail
 part C10 CC0603KRX7R9BB104 100nF         # op amp rail
-part R26 0603WAF6800T5E 680Ω
-part R27 0603WAF6800T5E 680Ω
+part R26 0603WAF3301T5E 3.3kΩ
+part R27 0603WAF3301T5E 3.3kΩ
 part RV2 RK09L1140A2U 10kΩ label=RES
 part R28 0603WAF5600T5E 560Ω
 part R41 0603WAF1001T5E 1kΩ
@@ -179,7 +142,7 @@ part R39 0603WAF1003T5E 100kΩ
 part U5A LM13700MX/NOPB
 part U5C LM13700MX/NOPB
 net VCC U5E.11 U6C.8 C13.1 C14.1
-net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 RV1.4 R6.2 RV2.4 RV4.4 RV3.3 R39.2
+net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 RV1.4 RV1.1 RV2.4 RV4.4 RV3.3 R39.2
 net VCA_VR R29.2 R30.1 C11.1 U6A.3
 net VCA_SUM U6A.2 R31.2 R32.2
 net VCA_QB U6A.1 Q4.B
@@ -195,8 +158,6 @@ net VCA_BIN U5D.7 R36.1
 net VCA_DC U6B.7 R37.2 C15.2 C16.1
 net LP C12.1 R27.2 R42.1
 net VCA_CV R32.1 J2.4
-net POT_B RV1.1 R6.1
-net POT_T RV1.3 R5.2
 net SVF_RESB RV2.3 R28.1
 net BP_OUT R41.2 J2.7
 net LP_OUT R42.2 J2.6
@@ -262,3 +223,40 @@ net GND U1.3 C2.2
 near U1.2 U1.1 C2.1 R1.2
 near U1.3 C2.2
 block REF2V5 R1 U1 C2
+
+# ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-14; Two-transistor expo on one 3.3 V rail
+part U7A TLV9002IDDFR label=TLV9002   # the summer
+part U7C TLV9002IDDFR label=TLV9002  # the package's supply pins
+part R43 0603WAF3002T5E 30kΩ           # CV in: 0 to 3.3 V spans the range, like the pot
+part R44 0603WAF3002T5E 30kΩ           # the pot in
+part R45 0603WAF3002T5E 30kΩ          # summer feedback
+part R46 0603WAF3002T5E 30kΩ          # R46/R47: the summer's swing onto Q5's base, 74 mV per volt
+part R47 0603WAF2401T5E 2.4kΩ
+part Q5 MMBT3904(RANGE:100-300) label=3904 kind=ic   # follower: its Vbe drop cancels Q6's rise
+part R48 0603WAF6802T5E 68kΩ          # Q5's current, 16 uA: sets the range, carries Q6's base current
+part Q6 MMBT3906 label=3906 kind=ic   # the expo transistor, emitter on VREF
+part R49 0603WAF100JT5E 10Ω            # the ceiling: 1.5 mA in the worst corner
+part C17 CC0603KRX7R9BB104 100nF       # op amp rail
+net VCC U7C.8 C17.1 Q5.C
+net GND U7C.4 C17.2 R48.2
+net VREF U7A.3 R47.2 R49.1
+net EXPO_SN R43.2 R44.2 R45.1 U7A.2
+net EXPO_SUM U7A.1 R45.2 R46.1
+net EXPO_VB2 R46.2 R47.1 Q5.B
+net EXPO_EB Q5.E R48.1 Q6.B
+net EXPO_E3 R49.2 Q6.E
+net ABC Q6.C
+net CUTOFF_CV R43.1
+net POT_W R44.1
+# lines of library block expo-2t-3v3 (EXPO), brought with the paste
+face R49.1 up
+near Q5.2 Q6.1 R48.1
+near Q6.2 R49.2
+near Q5.1 R46.2 R47.1
+near R47.2 R49.1
+near U7A.2 R45.1 R43.2 R44.2
+near U7C.8 C17.1
+near U7C.4 C17.2
+near U7A.1 R45.2 R46.1
+bypass C17 U7C.8
+block EXPO U7A U7C R43 R44 R45 R46 R47 Q5 R48 Q6 R49 C17
