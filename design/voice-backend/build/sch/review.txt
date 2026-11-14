@@ -54,9 +54,9 @@ tile block-SVF cad7c836
   beautiful: no: R17's value "22kΩ" is crammed above its body right under the "R17" ref, and it breaks the value-below convention that R14 and R20 follow.
   move first: R17: put "R17" above the body and "22kΩ" below it, like R14 directly above it. The value then sits in the clear space under the RES_W line instead of between the ref and the wire.
   looked by: drafter, by sch_review, round 15
-tile block-VCA e04ce513
-  beautiful: no: U5B, the main OTA, has no part value and its reference is drawn in bold. Every other part in the block uses the regular label style. U6A and U6B are labelled "TLV9002", but you can't tell what U5 is.
-  move first: U5B should look like U6A and U6B: the reference "U5B" in the same regular weight, with the part value (e.g. "LM13700") on the line below it.
+tile block-VCA 657ff7d2
+  beautiful: no: U5B, the main OTA, has no part value and its reference is drawn in bold. Every other part in the block uses the regular label style. U6A and U6B are labelled "TLV9002", but you can't tell what U5 is. (stale: e04ce513)
+  move first: U5B should look like U6A and U6B: the reference "U5B" in the same regular weight, with the part value (e.g. "LM13700") on the line below it. (stale: e04ce513)
   looked by: drafter, by sch_review, round 15
 tile block-VREF 32cba7dd
   beautiful: almost: the circuit and its layout follow the house way, and only the crowded value text on the left spoils it.

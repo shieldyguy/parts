@@ -114,9 +114,9 @@ block SVF U3A U3B U3C U3D U3E U4A U4B U4C C6 C7 C8 R14 R15 R16 R17 R18 R19 R20 R
 block RES RV2 R28
 
 # ---- VCA: vca-lm13700-3v3 pasted from the library on 2026-11-13; Linear VCA, one LM13700 half on 3.3 V
-part U5B LM13700MX/NOPB                 # the OTA
-part U5D LM13700MX/NOPB                 # U5B's buffer, unused
-part U5E LM13700MX/NOPB                 # the package's supply pins
+part U5B LM13700MX/NOPB label=LM13700                 # the OTA
+part U5D LM13700MX/NOPB label=LM13700                 # U5B's buffer, unused
+part U5E LM13700MX/NOPB label=LM13700                 # the package's supply pins
 part U6A TLV9002IDDFR label=TLV9002     # bias servo
 part U6B TLV9002IDDFR                   # transimpedance output
 part U6C TLV9002IDDFR                   # the package's supply pins
@@ -143,8 +143,8 @@ part R38 0603WAF1003T5E 100kΩ
 part C15 CL10C101JB8NNNC 100pF
 part C16 CL10A105KB8NNNC 1uF
 part R39 0603WAF1003T5E 100kΩ
-part U5A LM13700MX/NOPB
-part U5C LM13700MX/NOPB
+part U5A LM13700MX/NOPB label=LM13700
+part U5C LM13700MX/NOPB label=LM13700
 net VCC U5E.11 U6C.8 C13.1 C14.1
 net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 R51.2 RV3.3 R39.2
 net VCA_VR R29.2 R30.1 C11.1 U6A.3
