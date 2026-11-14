@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..7fdf3b31 100644
+index 70000c51..cbc5edf6 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -514,8 +514,54 @@ index 70000c51..7fdf3b31 100644
              x0, y0, x1, y1 = x0, -y1, x1, -y0
              layout.placements[ic.ref] = Placement(ic.ref, snap(-x0), 0.0, math.pi, hflip=True)
      _align(layout, ic.ref)
+@@ -2286,10 +2653,45 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+     for ref in layout.placements:
+         place_ports(layout, ref)
+     install_wires(layout, phase="ports")
++    _follower_loop(layout, ic)
+     layout.as_drawing = True                     # blocks.build carries every port and wire, not just placements
+     return layout
+ 
+ 
++def _follower_loop(layout: Layout, ic: Part) -> None:
++    """A follower that makes its rail: the amplifier's output and one of its inputs on the same power
++    net. The input's own symbol goes and its wire becomes the loop: out a grid from the pin, up over the
++    unit, across, and down onto the output's run at its first corner. Two symbols hid the one wire that
++    says what the stage is (voice-backend's mid-rail buffer, 11/14); the rail keeps its one symbol, on
++    the output."""
++    from .route import _drop_port
++    circuit = layout.circuit
++    if ic.kind != "ic" or ic.ref not in layout.placements:
++        return
++    pins = ic.comp.symbol.pins
++    for q in pins:
++        n = circuit.net_of(ic.ref, q.number)
++        o = T.follower_out(circuit, ic.ref, q.number)        # the one test, the checker's too
++        pid = layout.port_for.get((ic.ref, q.number))
++        if o is None or pid is None:
++            continue
++        wi = next((w for w in layout.wires if w.net == n.name and ("pin", ic.ref, q.number) in (tuple(w.end1), tuple(w.end2))), None)
++        jo = next((j for j, w in enumerate(layout.wires) if w.net == n.name and tuple(w.end1) == ("pin", ic.ref, o) and len(w.points) >= 3), None)
++        it, ot = layout.pin_tip(ic.ref, q.number), layout.pin_tip(ic.ref, o)
++        if wi is None or jo is None or abs(layout.pin_dir(ic.ref, q.number)[1]) > 1e-6:
++            continue
++        corner = layout.wires[jo].points[1]
++        if abs(corner[1] - ot[1]) > 1e-6:
++            continue
++        dx = round(layout.pin_dir(ic.ref, q.number)[0]) * G
++        top = max(layout.pin_tip(ic.ref, x.number)[1] for x in pins) + 3 * G
++        _drop_port(layout, pid, (ic.ref, q.number))
++        wi.points = [(it[0], it[1]), (snap(it[0] + dx), it[1]), (snap(it[0] + dx), snap(top)), (corner[0], snap(top)), (corner[0], corner[1])]
++        wi.end1, wi.end2, wi.drawn = ("pin", ic.ref, q.number), ("wire", jo, 2), True
++        layout.claims.add_wire(n.name, wi.points, layout.wires.index(wi))
++        layout.warnings.append(f"draw: {ic.ref}: a follower on {n.name}, its input looped to its output")
++
++
+ def _feedback_rows(layout: Layout, ic: Part, flag_pins: set, placed: set) -> float | None:
+     """A unit's feedback network as two top-aligned stacks of rows over
+     (or under) the unit, the summing and output spines, the terminals at
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
-index 367880a1..049739c9 100644
+index 367880a1..eef3f4bd 100644
 --- a/sch/sch/pinrules.py
 +++ b/sch/sch/pinrules.py
 @@ -306,7 +306,8 @@ class Tile:
@@ -588,6 +634,17 @@ index 367880a1..049739c9 100644
              if not same(dts[0][1][0], ut[0]):
                  bad.append(f"not one column: {up} at x={g(ut[0])}, {dts[0][0]} at x={g(dts[0][1][0])}")
              if not (v.tip(up, m["up"][1])[1] > ut[1] > dts[0][1][1]):
+@@ -923,6 +961,10 @@ class Tile:
+         for num in side.rows:
+             net = v.net(side.anchor, num)
+             if self.T.kind(net) == "gnd":
++                # a follower's own input on the rail its output makes is looped to that output, not
++                # stood on the bus (pinblocks._follower_loop)
++                if self.T.follower_out(self.sub, side.anchor, num):
++                    continue
+                 downs.setdefault(net.name, []).append(num)
+         if not downs:
+             return
 diff --git a/sch/sch/place.py b/sch/sch/place.py
 index ffefed9a..f4d1da2d 100644
 --- a/sch/sch/place.py
@@ -664,10 +721,35 @@ index 12bf0193..72c52b38 100644
      d0 = BODY_DIR[po.kind]
      c, sn = math.cos(po.angle), math.sin(po.angle)
 diff --git a/sch/sch/templates.py b/sch/sch/templates.py
-index 424f7107..c15db43f 100644
+index 424f7107..5568b733 100644
 --- a/sch/sch/templates.py
 +++ b/sch/sch/templates.py
-@@ -467,6 +467,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
+@@ -361,6 +361,24 @@ def section_shape(circuit: Circuit, part: Part):
+     return (t[0], t[1]) if t is not None else None
+ 
+ 
++def follower_out(circuit: Circuit, ref: str, num: str):
++    """The output pin a follower's input is looped to, or None: the part is a three-pin amplifier unit
++    (two inputs, one output: an op amp's section, not a regulator, not a transistor), `num` is one of
++    its inputs, and that input's net is a power net its own output is on too (a buffer that makes its
++    rail). The placer loops the input to the output (pinblocks._follower_loop) and the checker asks no
++    symbol of it: one test, read in both places."""
++    part = circuit.parts.get(ref)
++    if part is None or part.kind != "ic" or len(part.comp.symbol.pins) != 3:
++        return None
++    shape = amp_shape(part)
++    if shape is None or num not in shape[0]:
++        return None
++    n = circuit.net_of(ref, num)
++    if n is None or not n.power or circuit.net_of(ref, shape[1]) is not n:
++        return None
++    return shape[1]
++
++
+ def amp_role(circuit: Circuit, pin: PinRef | None) -> str:
+     """'in', 'out' or '' for a pin of an amplifier-shaped unit."""
+     if pin is None:
+@@ -467,6 +485,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
      return paths
  
  
@@ -695,7 +777,7 @@ index 424f7107..c15db43f 100644
  def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
      """A two-pin part hangs from this pin's net to a rail of kind k ('vcc' or 'gnd')."""
      net = circuit.net_of(ref, num)
-@@ -483,7 +504,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
+@@ -483,7 +522,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
      return False
  
  
@@ -704,7 +786,7 @@ index 424f7107..c15db43f 100644
      """The rails a divider makes on the sheet: a reference net (a `reference`
      line: a power symbol's name) that is also the mid node between one
      two-pin part up to a supply and one or more two-pin parts down to
-@@ -491,27 +512,74 @@ def made_rails(circuit: Circuit) -> dict:
+@@ -491,27 +530,74 @@ def made_rails(circuit: Circuit) -> dict:
      (ref, rail pin, node pin), "down": [(ref, node pin, ground pin), ...]}}."""
      out: dict = {}
      for n in circuit.nets:
@@ -785,7 +867,7 @@ index 424f7107..c15db43f 100644
  def branches(circuit: Circuit, path: list, taken=()) -> list:
      """The branches off a signal path: a unit that is not on the path, taps
      the net of one of the path's outputs with one pin on its left, and has
-@@ -802,6 +870,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
+@@ -802,6 +888,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
      return (na if kind(na) == "vcc" else nb).name
  
  
