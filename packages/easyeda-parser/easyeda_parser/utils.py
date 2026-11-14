@@ -168,17 +168,5 @@ def seat_model_3d(model_3d: Model3D, step_text: str) -> bool:
     return True
 
 
-def safe_filename(name: str) -> str:
-    """Sanitize a string for use as a filename/directory name.
-
-    Strips to printable ASCII, replaces path separators and other
-    filesystem-hostile characters with underscores, and collapses runs
-    of underscores.  Falls back to "unnamed" if nothing survives.
-    """
-    # Keep only printable ASCII (0x20–0x7E)
-    ascii_only = name.encode("ascii", errors="ignore").decode("ascii")
-    # Replace characters that are problematic on any OS
-    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", ascii_only)
-    # Collapse repeated underscores and strip leading/trailing
-    cleaned = re.sub(r"_+", "_", cleaned).strip("_. ")
-    return cleaned or "unnamed"
+# one rule for a part's file and folder names, tools' (lcsc2kicad.part)
+from lcsc2kicad.part import safe_filename  # noqa: E402,F401
