@@ -56,9 +56,9 @@ tile block-SVF cad7c836
   move first: R17: the name and value are stacked above the body, and the value nearly touches the resistor. It should match R14 and R20, with "R17" above the body, "22kΩ" below it, and clear space between the text and the wire.
   looked by: drafter, by sch_review, round 19
   note: ruled: U3C and U3D tied to VRS. These two are unused sections under the signal path. The rules put such cells on one baseline, with the lowest reference symbol of each on one row, so their bases and R19/R23 can run long to reach that row. Each base wire bends only once, and a single bend isn't a fault. My "label them as unused" was a suggestion, not a fault, so I'm dropping it.; R18's return from LP to U3A pin 14. The rules call for a return that leaves toward where it's going, and crossings are free. The full-width run under everything is that rule at work, and I'd already said it reads fine.
-tile block-VCA 7614a85e
-  beautiful: no: R32's value label "1MΩ" sits right on the wire that runs from the R29/R30/C11 node to U6A pin 3. The label touches the line, so it looks like it belongs to the wire instead of to R32.
-  move first: R32's value label. Move "1MΩ" off the pin-3 wire to above R32, next to the R32 reference, so it clearly belongs to the resistor and touches no line.
+tile block-VCA a81371af
+  beautiful: no: R32's value label "1MΩ" sits right on the wire that runs from the R29/R30/C11 node to U6A pin 3. The label touches the line, so it looks like it belongs to the wire instead of to R32. (stale: 7614a85e)
+  move first: R32's value label. Move "1MΩ" off the pin-3 wire to above R32, next to the R32 reference, so it clearly belongs to the resistor and touches no line. (stale: 7614a85e)
   looked by: drafter, by sch_review, round 19
 tile block-VREF 32cba7dd
   beautiful: yes
