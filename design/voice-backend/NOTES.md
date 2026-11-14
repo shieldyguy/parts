@@ -1,0 +1,128 @@
+# Working notes: voice back end
+
+State as of 2026-11-14, written so a fresh session can pick this up. The README is
+behind these notes in places; where they disagree, these are right.
+
+## Where things live
+
+- Design: `parts` repo, branch `claude/gracious-lovelace-3fqy1m`, folder
+  `design/voice-backend/`. Circuit file `docs/voice-backend.txt` is the design.
+- Placer changes and new library blocks: `tools` repo, branch
+  `claude/voice-backend-library-local` (pushed). The same changes are kept here as
+  `docs/tools-placer.patch` (sch code) and `docs/tools-library-local.patch` (library).
+  `docs/tools-wip-rail-input.patch` is an unused rule, kept for reference only.
+- No pull request is open on either repo. Nothing is merged to either `main`.
+
+## Setting up a container to work on it
+
+    git clone parts, tools (branch above), lcsc2altium into /home/user
+    cd /home/user/tools && python3 -m venv --system-site-packages .venv
+    .venv/bin/pip install -q --no-deps --no-build-isolation -e sch -e sim \
+        -e ../lcsc2altium/packages/easyeda-parser -e ../lcsc2altium/packages/lcsc2diptrace \
+        -e ../lcsc2altium/packages/lcsc2kicad
+    bin/setup-kicad --no-apt        # the house KiCad build, 10.99.0
+    export PATH=/home/user/tools/bin:/home/user/tools/.venv/bin:$PATH TOOLS_VENV=/home/user/tools/.venv \
+           PARTS_REPO=/home/user/parts GS_LIB=/home/user/parts/kicad \
+           KICAD_CLI=/home/user/tools/vendor/kicad-install-linux/kicad-gs/kicad-cli KICAD11_CLI=$KICAD_CLI
+
+Two things the cloud container lacks, replaced by small stand-ins that were kept only in a
+scratch folder (rewrite them if needed): `rsvg-convert` (headless Chromium via Playwright;
+`sch` calls it as `rsvg-convert -b white [-z N] IN -o OUT` and `-f pdf IN -o OUT`) and
+`rsync` (`sch regress` calls `rsync -a --exclude X ... SRC/ DST/`).
+
+Commands used all the time:
+
+    sch build docs/voice-backend.txt --for kicad      # --force if it says the sheet changed
+    sch rebuild . --block NAME                         # one block redrawn by the placer
+    sch rules . --tile block-NAME                      # the placer's rule check on one tile
+    sch regress --base HEAD -j 4                       # every library circuit, old sch against new
+    (cd sim && python3 bench.py)                       # quick check; verify.py is the full run, ~15 min
+
+## The circuit now
+
+Eleven blocks, each drawn by the placer with no hand moves:
+
+| Block | What | From |
+|---|---|---|
+| POWERIN | cell connector, reverse-polarity P-FET on the row, 10 uF bulk | `powerin-lipo-pfet` (new) |
+| REF2V5 | CJ431 shunt, 470 ohm feed, 10 uF | `vref-cj431-2v5` (new) |
+| VREF | 2/3 REF divider and follower | `vref-tlv9002-3v3`, redrawn |
+| VRS | 100 ohm + 10 uF copy of VREF for the audio stages | made-rail row |
+| CUTOFF | cutoff pot, 5.6k to REF, 30k to ground | pot block |
+| EXPO | summer and two-transistor expo | `expo-2t-3v3`, redrawn |
+| SVF | LM13700 + TLV9002 state-variable filter | `svf-lm13700-3v3`, redrawn |
+| RES | resonance pot and its 560 ohm foot | pot block |
+| VCA | LM13700 half, servo, output stage, NULL trimmer | `vca-lm13700-3v3`, redrawn |
+| DIRT | DIRT pot as a rheostat with 360 ohm | pot block |
+| IO | 7-pin header with 1k on LP_OUT and BP_OUT | |
+
+Parts removed since the first simulated version, and why:
+
+- 10 ohm rail resistor (and the `rail-rc` block): simulated with and without, no change in
+  cutoff, level, THD or VCA distortion. VCC is the cell behind the FET.
+- R35 (68k offset from REF into the summer): folded into the pot's range resistors.
+- R36, R45 (10k pulldowns on CUTOFF_CV and VCA_CV): an open CV input now reads as VREF
+  (cutoff) or leaves the VCA partly on. Judged fine for a voice whose CVs are always driven.
+
+Numbers from the last quick run (`sim/bench.py`), 3.6 V, 27 C: pot 0 / 0.5 / 1 gives
+9.7 Hz / 384 Hz / 43 kHz; LP 0.19 % THD at mid; cell 2.4 mA. CUTOFF_CV about 3 octaves
+per volt.
+
+## What is not done
+
+1. **Full verification is stale.** `sim/results.md` and figures 07/08 predate: the pot
+   range change, R35/R36/R45 removal, the rail filter removal, parking the VCA chip's
+   unused half. Re-run `sim/verify.py` (check its pot fractions still bracket 20 Hz and
+   20 kHz: 20 Hz is near 10 % of travel, 20 kHz near 92 %).
+2. **Four rule findings** (`sch rules`), one per tile:
+   - POWERIN: the checker wants the bulk cap in the decoupling row; the placer hangs it
+     from the pass FET's row on purpose. The checker needs to learn that.
+   - SVF: R11 stands inside the column the resonance input row (R13) uses.
+   - VCA: U6B.5's VRS symbol and R50's ground are on different baselines.
+   - DIRT: RV3's tied pin 3 takes a half-grid jog (the pot symbol is off-grid).
+3. **Nothing is signed.** The drafter review has to run on Chris's machine (his prompt,
+   KiCad's own renders). An earlier review pass here recorded two unsound signatures;
+   do not trust `build/sch/review.txt` signatures from before 11/14.
+4. **Refdes numbers have gaps** from re-pasting (J5, Q7, C23, R56, U11...). Renumber.
+5. **README** still describes R35, R36, the old pot values and the rail filter in places.
+6. **The three new library blocks are unsigned**, and vref/expo/svf in the tools branch
+   were rebuilt locally against the TLV9002 supply unit, also unsigned.
+7. **PNP default reaches seven other library blocks** if they are rebuilt (expo-rail and
+   its fixture, expo-single-supply, expo-ss-3v3, highside-50ma, powerin-protected-rail,
+   svf-bjt-3v3). Chris has seen four of them small; svf-bjt-3v3 not looked at.
+8. SVF: the second integrator's feedback (C5/R40) runs in a lane far above the row.
+
+## Placer changes on the tools branch, in order
+
+Each was regressed with `sch regress`; unless noted, 143 of 143 library drawings identical.
+
+- A made rail may be the whole tile; drawn as a row for a series filter (supply left,
+  part lying, rail symbol over its capacitor) and as a column for a shunt reference
+  (supply, feed, node, shunt, ground; rail and capacitor in the next column). A three-pin
+  part on the node and ground only (a 431 with its reference tied) hangs as two terminals.
+- A whole-tile made rail may be fed from a reference (VRS from VREF).
+- A connector's pass element (FET, gate on ground) lies on the connector's row; the
+  rail's bulk hangs from that row.
+- An upward reference symbol's name stands past its triangle.
+- A PNP stands emitter up by default (yields to a `face` line or an emitter on plain
+  ground); a downward reference on an upward pin is turned over. Moves 8 library drawings.
+- Two-part feedback (C with R in series): no flag on the output it leaves; the link into
+  a bare input ends on the return's corner; a second riser stands two grids out; an outer
+  return tees off the riser already there; the output's flag stands in line past the
+  last riser.
+- A follower that makes its rail (three-pin op-amp unit only) shows its loop.
+
+## Things learned the hard way
+
+- Bring a library block in with `sch paste`, never by retyping it. After a parts-library
+  symbol change a block needs `sch build` then `sch pull` twice before it will paste.
+- When a tile looks wrong, `sch rebuild --block` with the current placer first; fix the
+  placer or the circuit, not coordinates. Pots drew best as their own small blocks.
+- Run `sch regress` after every placer change. It caught two real breaks.
+- `sch build` refuses when the sheet on disk differs from the layout; after restoring a
+  layout by hand use `--force`, or the committed sheet is the old one.
+- The simulation reads the circuit file directly (`sim/ckt.py`); it strips the pasted
+  blocks' net prefixes (SVF_, EXPO_, POWERIN_) and maps B/E/C pin names.
+- `claude -p` works in the cloud container, so the tool's drafter can run, but its
+  second "ruled" pass sees no picture and overruled every objection; treat it as
+  advisory.
