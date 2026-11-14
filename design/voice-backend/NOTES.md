@@ -85,8 +85,8 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    symbol by the pin; a row that runs through series parts to a flag is a flagged row).
 3. **Drafter review (sch_review, run here with `claude -p`), three rounds on 11/14.** Signed:
    EXPO (the library block's own signature), REF2V5, VRS. Open, in the drafter's words:
-   - CUTOFF, RES, DIRT: the pot's frame pin 4 and its no-connect crowd pin 3; hide it or give it
-     its own side. This is the RK09L1140A2U symbol in the parts library, shared with svf-bjt-3v3.
+   - CUTOFF, RES, DIRT: the pot's frame pin crowded pin 3. Fixed 11/14: the frame pin is hidden
+     in the RK09L1140A2U and RK09L1140A66 symbols (Chris: bogus for a schematic symbol).
    - SVF: R15 and R17's reference and value are drawn twice by KiCad's export (they look bold).
      The sheet holds one copy of each; cause not found.
    - VREF: the VREF symbol hangs down from the follower's output; it wants to leave to the right.

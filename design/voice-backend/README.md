@@ -59,7 +59,7 @@ Things that do not meet a spec, or meet it with a condition:
   for the expo pair's lot-to-lot spread.
 - **The sine level follows the clamp diodes:** 0.40-0.87 V peak across the range at 27 C,
   0.30-0.94 V over 0-50 C.
-- **The pots' metal frames are left open**, as the library's blocks leave them.
+- **The pots' metal frames are left open**; the frame pin is hidden in the symbol and its pads stay on the footprint.
 - **An open CV input is not pulled down.** CUTOFF_CV open reads as VREF; VCA_CV open leaves
   the VCA partly on. Both are meant to be driven.
 

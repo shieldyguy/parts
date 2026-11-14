@@ -6,13 +6,13 @@
 # somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 # builder writing its own pass.
 
-tile block-CUTOFF 6d1e5bb5
-  beautiful: no: RV1 is crowded. The pin 4 no-connect stub runs right under the zigzag and the pin 3 wire, so the "3" and "4" labels stack on top of each other and pinch the body.
-  move first: RV1 pin 4 (the X no-connect). It should come out on its own side, away from pin 3, for example straight down from the body or to the right below pin 1. Pin 3's wire and label should have clear space around them, and the "4" label shouldn't sit just under the "3".
+tile block-CUTOFF ef1d037b
+  beautiful: no: RV1 is crowded. The pin 4 no-connect stub runs right under the zigzag and the pin 3 wire, so the "3" and "4" labels stack on top of each other and pinch the body. (stale: 6d1e5bb5)
+  move first: RV1 pin 4 (the X no-connect). It should come out on its own side, away from pin 3, for example straight down from the body or to the right below pin 1. Pin 3's wire and label should have clear space around them, and the "4" label shouldn't sit just under the "3". (stale: 6d1e5bb5)
   looked by: drafter, by sch_review, round 4
-tile block-DIRT 63bdbf01
-  beautiful: no. RV4's pins are crowded together. The pin-3 loop, the pin-4 no-connect stub and the "3"/"4" pin numbers all sit stacked on the left end of the resistor zigzag.
-  move first: RV4 pin 4. Its no-connect stub runs left just below pin 3's wire, so the "4" sits almost on the "3" and both crowd the body. Pin 4 needs its own clear spot, either dropped further down or moved to the other side, with its × well away from the pin-3 loop. Then the left edge would show just one connection.
+tile block-DIRT 3c25c47d
+  beautiful: no. RV4's pins are crowded together. The pin-3 loop, the pin-4 no-connect stub and the "3"/"4" pin numbers all sit stacked on the left end of the resistor zigzag. (stale: 63bdbf01)
+  move first: RV4 pin 4. Its no-connect stub runs left just below pin 3's wire, so the "4" sits almost on the "3" and both crowd the body. Pin 4 needs its own clear spot, either dropped further down or moved to the other side, with its × well away from the pin-3 loop. Then the left edge would show just one connection. (stale: 63bdbf01)
   looked by: drafter, by sch_review, round 4
 tile block-EXPO 9258073e
   sealed: sealed by the library block expo-2t-3v3: its own drawing, signed in the library; the drafter does not look
@@ -37,11 +37,11 @@ tile block-REF2V5 c0bf2ecb
   move first: nothing: the feedback loop on U1 stands. It wraps out to the left, comes back into the ref pin with clean right angles, and stays clear of everything else, so "ref tied to cathode = 2.5 V shunt" is plain to see.
   looked by: drafter, by sch_review, round 1
   note: also: U1's shunt-regulator symbol is drawn inside a rectangle. A bare TL431 symbol with the ref pin meeting the diode would be lighter and more standard.; VCC uses a bar-style power symbol but REF uses a hollow triangle. If REF is meant to be a net label rather than a supply, that's fine. If it's a supply, the two should match.
-tile block-RES 0103ff98
-  beautiful: no: RV2's pin-4 stub sits right under pin 3, so the "3" and "4" numbers stack together and the no-connect X floats into the corner above R28.
-  move first: RV2 pin 4. Its no-connect stub is crowded in under pin 3 and almost touches the RV2 / 10kΩ text. Give it its own stub at least one grid step from the pin-3 wire, with the X well clear of the refdes. Or, if pin 4 is only the case or shield pin, use a 3-pin pot symbol so it isn't drawn at all.
+tile block-RES cfff14e9
+  beautiful: no: RV2's pin-4 stub sits right under pin 3, so the "3" and "4" numbers stack together and the no-connect X floats into the corner above R28. (stale: 0103ff98)
+  move first: RV2 pin 4. Its no-connect stub is crowded in under pin 3 and almost touches the RV2 / 10kΩ text. Give it its own stub at least one grid step from the pin-3 wire, with the X well clear of the refdes. Or, if pin 4 is only the case or shield pin, use a 3-pin pot symbol so it isn't drawn at all. (stale: 0103ff98)
   looked by: drafter, by sch_review, round 4
-  note: ruled: VRS drawn as a downward symbol. The rules say a reference named in a `reference NAME down` line is drawn as a downward symbol with its name. That makes it the block's quiet node, not GND, so it's the house way. (I haven't opened the block file to check that the line is there. If VRS has no `reference VRS down` line, this finding stands.)
+  note: ruled: VRS drawn as a downward symbol. The rules say a reference named in a `reference NAME down` line is drawn as a downward symbol with its name. That makes it the block's quiet node, not GND, so it's the house way. (I haven't opened the block file to check that the line is there. If VRS has no `reference VRS down` line, this finding stands.) (stale: 0103ff98)
 tile block-SVF 7b1485a2
   beautiful: no. R15 and R17 have bolder, larger labels than every other part on the sheet, so they stand out for no reason.
   move first: R15 and R17. Their reference and value text, including R17's "22kΩ", should use the same thin, small default font as R14, R16, R20 and the rest. Right now they look like overrides someone forgot to reset.
