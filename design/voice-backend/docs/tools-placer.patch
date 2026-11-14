@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..4dac1a8e 100644
+index 70000c51..c6e77bad 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -42,7 +42,21 @@ index 70000c51..4dac1a8e 100644
          if lay is not None:
              return lay
          return _stand_in(circuit)
-@@ -1906,15 +1912,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -796,7 +802,12 @@ def _place_many(circuit: Circuit, anchors: list) -> Layout:
+             if a.ref not in (la_, lb_):
+                 continue
+             net_ = next(n for n in circuit.nets if n.name == lname)
+-            tap = lname in terminals or any(_group_of(r) not in (la_, lb_) and branch_net.get(_group_of(r)) != lname for r, _n in net_.pins)
++            # a return's own parts are drawn with the section they come back to: a two-part feedback (an
++            # integrator's capacitor with a resistor in series) is no stranger on the link's net, and
++            # counting it one stood a flag on the output it leaves (voice-backend's SVF, 11/14)
++            ret_ = {r for c in chains if c["dest"] in (la_, lb_) for r, _nr, _fr in c["parts"]}
++            tap = lname in terminals or any(r not in ret_ and _group_of(r) not in (la_, lb_) and branch_net.get(_group_of(r)) != lname
++                                            for r, _n in net_.pins)
+             end_src = not _side_pin(circuit, tuple(la_pin))       # a transistor's output: the flag off its column becomes the link's wire
+             keep = {tuple(la_pin)} if (a.ref == la_ and (tap or end_src)) else set()
+             sub.flag_pins = [p for p in sub.flag_pins if circuit.net_of(*p).name != lname or tuple(p) in keep]
+@@ -1906,15 +1917,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
          ut = full.pin_tip(up, u_node)
          col = None
          prev = None
@@ -76,7 +90,7 @@ index 70000c51..4dac1a8e 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1944,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1922,12 +1949,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -367,7 +381,7 @@ index 70000c51..4dac1a8e 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
-@@ -2102,7 +2399,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2102,7 +2404,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
          dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
          ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
          hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)

@@ -13,8 +13,8 @@ vocab:   room: R26 stands in the three grids in front of U6A.2 at (47, -247)
 vocab:   room: R46 stands in the three grids in front of RV4.2 at (19, -208)
 vocab:   room: U6A stands in the three grids in front of Q3.1 at (57, -248)
 vocab:   clear: R34.2 at (66, -210) carries a junction on its tip; 1 grid of VCA_DC between a pin and any join
-vocab:   clear: U4A.2 at (137, -350) carries a junction on its tip; 1 grid of SVF_O1 between a pin and any join
-vocab:   clear: U4B.6 at (195, -353) carries a junction on its tip; 1 grid of SVF_O2 between a pin and any join
+vocab:   clear: U4A.2 at (57, -347) carries a junction on its tip; 1 grid of SVF_O1 between a pin and any join
+vocab:   clear: U4B.6 at (107, -350) carries a junction on its tip; 1 grid of SVF_O2 between a pin and any join
 vocab:   template: R31 reads series-between from RV3.2 but does not lie on that pin's axis past its tip; see docs/pin-blocks.md
 circuit: U3A pins not on any net: 15
 circuit: U3B pins not on any net: 2
@@ -32,19 +32,17 @@ circuit: block IO at (0, 0) grids
 circuit: block POWERIN at (0, 0) grids
 circuit: block REF2V5 at (0, 0) grids
 placer:  U1B.6: no clear column for the EXPO_SN bus; wired as the router finds
-placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
+placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U11.2: no room for a REF port near the pin
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: flagged on the second pass
 placer:  U1B.6: no clear column for the EXPO_SN bus; wired as the router finds
-placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
+placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  U11.2: no room for a REF port near the pin
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  C14.2: could not reach its VCA_DC port; pin left bare
 placer:  U6B.6: no clear column for the VCA_IOUT bus; wired as the router finds
 placer:  C10.1: pinned VRS port sits on something (free? owner R44)
-placer:  redrawn: VCA_CV wire 11: R45.1 is gone
-placer:  redrawn: GND wire 92: R45.2 is gone
-score:   flags 28  joins 0  snakes 0  crossings 9  wire 1052.5 grids  sheet 206.2 x 459.4 grids
+score:   flags 26  joins 0  snakes 0  crossings 9  wire 1006.5 grids  sheet 122.8 x 459.4 grids
