@@ -99,8 +99,8 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    What changed along the way: the pots stand (a placer rule), their frame pin is hidden and their
    symbols are boxes like the resistors (parts library), the VREF symbol leaves along the
    follower's output row, the header, output resistors and NULL trimmer are tiles of their own,
-   and the VCA servo's feedback runs straight onto the emitter's node, R33 lifted past it (a placer rule
-   from Chris's word on 11/14; it replaced the near-riser jog).
+   and the VCA servo's feedback runs straight onto the emitter's node, R33 lifted past it (tools
+   main's near-return rule of 11/14, which replaced the near-riser jog).
    The design was redrawn twice during the day to follow rules tools main added (bypass grounds
    level with their unit; a return rises at the near column).
 4. **Refdes renumbered 11/14** in block order (J1 Q1 C1 the cell, R1 U1 C2 the 2.5 V
