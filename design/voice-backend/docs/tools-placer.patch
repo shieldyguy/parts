@@ -12,7 +12,7 @@ index 8da113c3..56cae923 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 21e6b8b8..9a5f8b07 100644
+index 21e6b8b8..bc82bcad 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -71,7 +71,34 @@ index 21e6b8b8..9a5f8b07 100644
          # a branch off this output, when the path goes on past it: its tee stands in the gap too
          if a != order[-1]:
              for b in branches:
-@@ -1489,6 +1505,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1356,10 +1372,26 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
+         cur = c["lane"] - (LANE_PITCH + down) * G
+     low = cur
+     cur = top + LANE_FIRST * G
++    # a return shares a lane's line with one already there when the two never stand over the same
++    # stretch of the path and it needs no more room: stacked one a line regardless, the last
++    # integrator's own capacitor rode two lanes up, over nothing (voice-backend's C5, 11/14)
++    def span(c):
++        x0 = rel[c["dest"]][0] + subs[c["dest"]][1][0]
++        x1 = c.get("xr", rel[c["src"][0]][0] + subs[c["src"][0]][1][2])
++        return (min(x0, x1) - 2 * G, max(x0, x1) + 2 * G)
++    levels: list = []                            # [base y, lane y, grids up, [spans]]
+     for c in over:
+         down, up = _chain_reach(circuit, c)
++        sp = span(c)
++        lv = next((l for l in levels if up <= l[2] + 1e-6 and abs(snap(l[0] + max(0.0, down - LANE_FIRST + 2.0) * G) - l[1]) < 1e-6
++                   and all(sp[1] <= o[0] or sp[0] >= o[1] for o in l[3])), None)
++        if lv is not None:
++            c["lane"] = lv[1]
++            lv[3].append(sp)
++            continue
+         # a hang's symbol may stand level with the row's own top: it needs its text's room, not the lane's margin again
+         c["lane"] = snap(cur + max(0.0, down - LANE_FIRST + 2.0) * G)
++        levels.append([cur, c["lane"], up, [sp]])
+         cur = c["lane"] + (LANE_PITCH + up) * G
+     for c in shared:
+         c["lane"], c["xr"] = c["share"]["lane"], c["share"]["xr"]
+@@ -1489,6 +1521,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
      waits: dict = {}                             # a spined output pin -> its returns, drawn off its line once every chain is laid
      risers_of: dict = {}                         # an output pin -> [(wire, x, lane y)] of its returns' risers
      tee: dict = {}                               # an input pin -> (wire, vertex, y) of the corner the next return tees from
@@ -80,7 +107,7 @@ index 21e6b8b8..9a5f8b07 100644
      rise: dict = {}                              # an output pin -> (wire, vertex, x) of the corner the next riser tees from
      for c in plan["chains"]:
          dox, doy = offsets[c["dest"]]
-@@ -1595,6 +1613,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1595,6 +1629,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
                  kw.append({"net": net0, "points": [[tip[0], ypin], [xt, ypin], [xt, lane], [near0[0], lane]],
                             "end1": ["pin", c["pin"][0], c["pin"][1]], "end2": ["pin", c["parts"][0][0], c["parts"][0][1]]})
                  tee[c["pin"]] = (len(kw) - 1, 3, lane)
@@ -91,7 +118,7 @@ index 21e6b8b8..9a5f8b07 100644
              # else: a wire leaves the pin another way; the router joins the part to its node
          # the lane between each part and the next, its node's tees on it
          for i, nd in enumerate(c["nodes"]):
-@@ -1684,6 +1706,20 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1684,6 +1722,20 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              full.warnings.append(f"draw: {', '.join(p[0] for p in c['parts'])}: the return from {src[0]}.{src[1]} into "
                                   f"{c['pin'][0]}.{c['pin'][1]}, in a lane {'under' if c['under'] else 'over'} the row")
              continue
@@ -112,7 +139,7 @@ index 21e6b8b8..9a5f8b07 100644
          if src in rise:
              wi, vn, vx = rise[src]
              end2 = ["wire", wi, vn]
-@@ -1698,6 +1734,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1698,6 +1750,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
                     "end1": ["pin", last, lfar], "end2": end2})
          rise[src] = (len(kw) - 1, 3, xr)
          risers_of.setdefault(src, []).append((len(kw) - 1, xr, lane))
@@ -121,7 +148,7 @@ index 21e6b8b8..9a5f8b07 100644
          if c.get("refused"):
              full.warnings.append(f"draw: {c['refused']}")
          full.warnings.append(f"draw: {', '.join(p[0] for p in c['parts'])}: the return from {src[0]}.{src[1]} into "
-@@ -1722,6 +1760,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1722,6 +1776,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", ls_, ls_far]
          sp = spine_of(lb_, lb_pin)
          if sp is None:
@@ -131,7 +158,7 @@ index 21e6b8b8..9a5f8b07 100644
              t = subs[lb_][0].pin_tip(*lb_pin)
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", lb_pin[0], lb_pin[1]]
          head, foot, tip = sp
-@@ -1908,6 +1949,24 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1908,6 +1965,24 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              continue                             # no room for the step: the router's
          kw.append({"net": name, "points": [[vx, st[1]], [xs, st[1]], [xs, et[1]], [ex, et[1]]], "end1": end1, "end2": end2})
  
@@ -156,7 +183,7 @@ index 21e6b8b8..9a5f8b07 100644
  
  def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict) -> None:
      """Each rail a divider makes, as one column in the housekeeping row: the supply's symbol, the
-@@ -1936,15 +1995,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1936,15 +2011,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
          ut = full.pin_tip(up, u_node)
          col = None
          prev = None
@@ -190,7 +217,7 @@ index 21e6b8b8..9a5f8b07 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1952,12 +2027,289 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1952,12 +2043,289 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -483,7 +510,7 @@ index 21e6b8b8..9a5f8b07 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
-@@ -2132,7 +2484,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2132,7 +2500,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
          dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
          ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
          hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)
@@ -507,7 +534,7 @@ index 21e6b8b8..9a5f8b07 100644
              x0, y0, x1, y1 = x0, -y1, x1, -y0
              layout.placements[ic.ref] = Placement(ic.ref, snap(-x0), 0.0, math.pi, hflip=True)
      _align(layout, ic.ref)
-@@ -2316,10 +2683,88 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2316,10 +2699,88 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
      for ref in layout.placements:
          place_ports(layout, ref)
      install_wires(layout, phase="ports")
@@ -597,7 +624,7 @@ index 21e6b8b8..9a5f8b07 100644
      """A unit's feedback network as two top-aligned stacks of rows over
      (or under) the unit, the summing and output spines, the terminals at
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
-index f9b96190..c7a6034f 100644
+index f9b96190..b8802e21 100644
 --- a/sch/sch/pinrules.py
 +++ b/sch/sch/pinrules.py
 @@ -307,7 +307,8 @@ class Tile:
@@ -744,6 +771,20 @@ index f9b96190..c7a6034f 100644
              if not self.stands(ref):
                  bad.append("does not stand")
              if c.y < body[3] + (min(DECOUPLE_ABOVE, FB_DECOUPLE) - 1) * G - EPS:
+@@ -1972,6 +2052,13 @@ class Tile:
+                 po = v.ports.get((anchor, num))
+                 if po is None or not same(po.x, tip[0]):
+                     bad.append(f"its own symbol is not on the pin's column")
++            # one chain takes the pin's column; a second in parallel with it (a capacitor across the
++            # resistor, on a PNP's collector now that it points down, 11/14) tees off the pin's run into a
++            # column of its own, and is read as any tee is
++            on_col = [r for r, chain in col if all(same(v.tip(cr, q)[0], tip[0]) for cr, cn, cf in chain for q in (cn, cf))]
++            if on_col and len(col) > 1:
++                tees += [(r, chain) for r, chain in col if r not in on_col]
++                col = [(r, chain) for r, chain in col if r in on_col]
+             for r, chain in col:
+                 for cr, cn, cf in chain:
+                     for q in (cn, cf):
 diff --git a/sch/sch/place.py b/sch/sch/place.py
 index 0db864ce..6a4c8ff9 100644
 --- a/sch/sch/place.py
