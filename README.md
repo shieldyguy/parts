@@ -6,6 +6,8 @@ Plain git, everything committed, so one clone is the whole library, offline.
     parts/<MPN>/       part.json (JLC/EasyEDA record), pins.md (the electrical
                        envelope), datasheet.pdf, model/<MPN>.step, symbol/ and
                        footprint/ previews. The part folder is the source.
+    packages/          easyeda-parser: the filer (`lcsc-part`, which `parts get` runs)
+                       and the part.json models sch reads (11/13)
     kicad/             the KiCad library built from the parts:
       GS.kicad_sym     symbols
       GS.pretty/       footprints

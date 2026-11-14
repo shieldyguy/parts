@@ -1,0 +1,193 @@
+{
+ "lcsc_id": "C2906768",
+ "manufacturer": "Keystone",
+ "mpn": "5015",
+ "description": "Thimble/Copper Rod/Test Ring. 5015",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2906768",
+ "jlcpcb_basic_part": false,
+ "package": "TEST-SMD_L2.7-W1.0",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Thimble/Copper Rod/Test Ring",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -10.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": 0.0,
+    "y": -10.0,
+    "width": 20.0,
+    "height": 20.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "TEST-SMD_L2.7-W1.0",
+  "pads": [
+   {
+    "number": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 13.5039,
+    "height": 7.0079,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -7.75,
+    "y1": -4.5,
+    "x2": 7.75,
+    "y2": -4.5,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 7.75,
+    "y1": -4.5,
+    "x2": 7.75,
+    "y2": 4.5,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 7.75,
+    "y1": 4.5,
+    "x2": -7.75,
+    "y2": 4.5,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.75,
+    "y1": 4.5,
+    "x2": -7.75,
+    "y2": -4.5,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 5.255999999999858,
+    "cy": -2.007999999999811,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.255900000000111,
+      -2.0079000000000633
+     ],
+     [
+      5.255900000000111,
+      -2.0079000000000633
+     ],
+     [
+      5.255900000000111,
+      2.0079000000000633
+     ],
+     [
+      -5.255900000000111,
+      2.0079000000000633
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -5.255900000000111,
+      2.0079000000000633
+     ],
+     [
+      -5.255900000000111,
+      -2.007799999999861
+     ],
+     [
+      5.255900000000111,
+      -2.007799999999861
+     ],
+     [
+      5.255900000000111,
+      2.0079000000000633
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/81281eb29232457a940d4ddaa05136d7",
+  "step_file_path": "model/5015.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.019966702554093163,
+   "y": -0.7620127000000256,
+   "z": 0.7620000000000019
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": -1.2700000025678282e-05
+  },
+  "width": 2.665476,
+  "height": 1.016,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2906768",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Connector Type": "Ferrite Ring (SMD)",
+  "Plastic Color": "Non-Plastic",
+  "Board Space (Diameter \u03c6/ Length x Width)": "3.43mmx1.78mm"
+ },
+ "ratings": {}
+}

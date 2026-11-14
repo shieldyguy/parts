@@ -17,14 +17,14 @@
    {
     "number": "1",
     "name": "1",
-    "x": 20.0,
-    "y": -10.0,
+    "x": 40.0,
+    "y": 0.0,
     "length": 10.0,
     "orientation": "right",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    },
@@ -32,69 +32,69 @@
     "number": "2",
     "name": "2",
     "x": 0.0,
-    "y": -30.0,
+    "y": -20.0,
     "length": 10.0,
     "orientation": "up",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    },
    {
     "number": "3",
     "name": "3",
-    "x": -20.0,
-    "y": -10.0,
+    "x": -40.0,
+    "y": 0.0,
     "length": 10.0,
     "orientation": "left",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    },
    {
     "number": "5",
     "name": "5",
-    "x": 20.0,
-    "y": 0.0,
-    "length": 5.0,
+    "x": 40.0,
+    "y": 10.0,
+    "length": 10.0,
     "orientation": "right",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    },
    {
     "number": "4",
     "name": "4",
-    "x": -20.0,
-    "y": 0.0,
-    "length": 5.0,
+    "x": -40.0,
+    "y": 10.0,
+    "length": 10.0,
     "orientation": "left",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    },
    {
     "number": "L",
     "name": "L",
-    "x": -20.0,
-    "y": 10.0,
-    "length": 5.0,
+    "x": -40.0,
+    "y": 20.0,
+    "length": 10.0,
     "orientation": "left",
     "electrical_type": "passive",
     "is_hidden": false,
     "show_name": false,
-    "show_number": false,
+    "show_number": true,
     "owner_part_id": 1,
     "number_size": null
    }
@@ -102,9 +102,9 @@
   "rectangles": [
    {
     "x": -15.0,
-    "y": -25.0,
+    "y": -5.0,
     "width": 30.0,
-    "height": 40.0,
+    "height": 10.0,
     "line_width": 10.0,
     "owner_part_id": 1
    }
@@ -116,24 +116,26 @@
    {
     "points": [
      [
-      -10.0,
-      -15.0
+      -15.0,
+      0
      ],
      [
-      10.0,
-      -15.0
+      -30.0,
+      0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      15.0,
+      0
      ],
      [
-      10.0,
-      -5.0
-     ],
-     [
-      -10.0,
-      -5.0
-     ],
-     [
-      -10.0,
-      -15.0
+      30.0,
+      0
      ]
     ],
     "line_width": 10.0,
@@ -143,11 +145,15 @@
     "points": [
      [
       0.0,
-      -16.0
+      -10
      ],
      [
       0.0,
-      -21.0
+      -5
+     ],
+     [
+      1.0,
+      -9
      ]
     ],
     "line_width": 10.0,
@@ -157,15 +163,39 @@
     "points": [
      [
       0.0,
-      -15.0
+      -5
      ],
      [
-      -2.0,
-      -20.0
+      -1.0,
+      -9
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -30.0,
+      10
      ],
      [
-      2.0,
-      -20.0
+      30.0,
+      10
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -30.0,
+      20.0
+     ],
+     [
+      -20.0,
+      20.0
      ]
     ],
     "line_width": 10.0,
@@ -500,12 +530,13 @@
   "width": 74.99985,
   "height": 9.019971799999999,
   "seated": true,
-  "seat_note": null
+  "seat_note": "2026-11-13 review: EasyEDA's STEP draws the lever 1.8 mm thick where Alps draws 1.2; a slot measured off this model is 0.6 mm wide of the part."
  },
  "_filed": {
   "from": "C370993",
   "by": "parts get",
-  "converter": "lcsc-part"
+  "converter": "lcsc-part",
+  "symbol_redrawn": "2026-11-13: the house pot drawing (RK09K1130A70's body, pin places and lengths) in place of EasyEDA's, whose pin numbers sat on the wiper arrow and the body; pin numbers, names and the footprint untouched"
  },
  "specs": {
   "Resistance": "10k\u03a9",
@@ -524,13 +555,39 @@
   "resistance": 10000,
   "tolerance": 20,
   "power": 0.2,
+  "taper": "linear",
   "style": "slide",
   "mount": "tht",
-  "voltage_max": 10
+  "voltage_max": 10,
+  "temp": [
+   -10,
+   60
+  ],
+  "shaft_length": 60,
+  "gangs": 1,
+  "detents": 0,
+  "switch": false
  },
  "params_filed": {
-  "by": "opus-gaps-B",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "claude",
+  "from": "Alps RS6011_P Super P Fader sheet: product table and main specs p.408 (PDF p.1), rated power p.4 of the PDF",
+  "date": "2026-11-13"
+ },
+ "panel": {
+  "feature": "lever",
+  "at": [
+   0,
+   0
+  ],
+  "from": "Alps RS6011_P Super P Fader catalog p.408 (datasheet.pdf p.1), PC board mounting hole dimensions viewed from the mounting side: terminals 70 apart about the centre line, the two 2 mm holes (25) and 22.5 either side of it. The filed pads sit on those numbers, so the origin is already that centre line; the model's lever stands 30 mm from it, one end of the 60 mm travel, so the origin is the middle of the lever's travel",
+  "moved_by": [
+   0.0,
+   0.0
+  ],
+  "pad": [
+   "5",
+   22.5,
+   0.0
+  ]
  }
 }
