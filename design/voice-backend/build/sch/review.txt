@@ -10,6 +10,10 @@ tile block-CUTOFF 9fc2c32d
   beautiful: 
   move first: 
   looked by: 
+tile block-DIRT c8dcb71f
+  beautiful: 
+  move first: 
+  looked by: 
 tile block-EXPO 97510cbc
   beautiful: no. The top half is cramped, and R35's connection can't be read. (stale: e3031e69)
   move first: R35. Its bottom lead lands on the vertical wire that carries R4/R5/R3 to U1B pin 6, with no junction. Move it to its own column and give it a clear dot on that wire. (stale: e3031e69)
@@ -37,7 +41,7 @@ tile block-SVF 6e82245d
   move first: BP is drawn on top of RV2's wiper. Move the label off the wire. (stale: 0c4d9d9f)
   looked by: drafter, by sch_review, round 4
   note: ruled: R40/C5 wrapping around U4B. Feedback needs a U shape, so it takes the slot past everything else. LP on that same node is fine with one flag column a side.; U3C/U3D at the bottom with their outputs going down to R15/R19. Each output row goes down to its part.; U3E, U4C, C7 and C8 at different heights. Each power unit and its bypass cap sit on their own chip's ground baseline. (stale: 0c4d9d9f)
-tile block-VCA 023c58b4
+tile block-VCA 419b8813
   beautiful: no. RV3's wiper and the R44/C10 runs to VRS each bend more than once. (stale: 033c9529)
   move first: RV3. The wiper loops back into a box at the R31 node. Stand RV3 vertically under R31 so the wiper goes straight into the node. (stale: 033c9529)
   looked by: drafter, by sch_review, round 4
