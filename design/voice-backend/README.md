@@ -7,11 +7,11 @@ amps run straight from the cell, and everything that sets a frequency or a level
 from a 2.5 V reference.
 
 **Status: designed and simulated, not built; drawn by the placer, not signed.** The design
-is the circuit file `docs/voice-backend.txt`: twelve blocks, each drawn by `sch` with no
+is the circuit file `docs/voice-backend.txt`: thirteen blocks, each drawn by `sch` with no
 coordinate moves (tiles in `doc/`). The netlist agrees with the sheet on 51 nets, KiCad's ERC has
-5 findings of kinds the library's signed blocks also carry, and all twelve tiles pass the
-placer's rule check. The drafter has signed four tiles (EXPO as the library's sealed drawing, REF2V5, VRS, IO);
-eight are open with its findings, listed in `NOTES.md`. `NOTES.md` is the working
+5 findings of kinds the library's signed blocks also carry, and all thirteen tiles pass the
+placer's rule check. The drafter has signed eleven of the thirteen tiles; SVF and RES are open on label and spacing
+asks, listed in `NOTES.md`. `NOTES.md` is the working
 account: what changed, what is open, how to set up a container.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`, regenerated
