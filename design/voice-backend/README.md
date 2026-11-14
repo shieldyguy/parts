@@ -10,8 +10,8 @@ from a 2.5 V reference.
 is the circuit file `docs/voice-backend.txt`: twelve blocks, each drawn by `sch` with no
 coordinate moves (tiles in `doc/`). The netlist agrees with the sheet on 51 nets, KiCad's ERC has
 5 findings of kinds the library's signed blocks also carry, and all twelve tiles pass the
-placer's rule check. The drafter has signed three tiles (EXPO as the library's sealed drawing, REF2V5, VRS);
-nine are open with its findings, listed in `NOTES.md`. `NOTES.md` is the working
+placer's rule check. The drafter has signed four tiles (EXPO as the library's sealed drawing, REF2V5, VRS, IO);
+eight are open with its findings, listed in `NOTES.md`. `NOTES.md` is the working
 account: what changed, what is open, how to set up a container.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`, regenerated

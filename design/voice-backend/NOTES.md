@@ -83,10 +83,11 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
    to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
    symbol by the pin; a row that runs through series parts to a flag is a flagged row).
-3. **Drafter review (sch_review, run here with `claude -p`), three rounds on 11/14.** Signed:
-   EXPO (the library block's own signature), REF2V5, VRS. Open, in the drafter's words:
-   - CUTOFF, RES, DIRT: the pot's frame pin crowded pin 3. Fixed 11/14: the frame pin is hidden
-     in the RK09L1140A2U and RK09L1140A66 symbols (Chris: bogus for a schematic symbol).
+3. **Drafter review (sch_review, run here with `claude -p`), four rounds on 11/14.** Signed:
+   EXPO (the library block's own signature), REF2V5, VRS, IO. Open, in the drafter's words:
+   - CUTOFF, RES, DIRT: the frame pin is gone (hidden in the RK09L symbols, 11/14). The round after,
+     the drafter asked for the pot stood vertical in its column (CUTOFF, DIRT) and for one resistor
+     style on the sheet (RES: the pot is a zigzag, the resistors rectangles).
    - SVF: R15 and R17's reference and value are drawn twice by KiCad's export (they look bold).
      The sheet holds one copy of each; cause not found.
    - VREF: the VREF symbol hangs down from the follower's output; it wants to leave to the right.
