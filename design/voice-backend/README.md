@@ -23,7 +23,7 @@ Every number below is from SPICE runs of that circuit file (`sim/results.md`, re
 |---|---|---|
 | POWERIN | `powerin-lipo-pfet` (new, unsigned) | cell connector J1, reverse-polarity P-FET Q1, 10 uF bulk; VCC is the cell |
 | REF2V5 | `vref-cj431-2v5` (new, unsigned) | CJ431 shunt U1 fed through 470 ohm: REF, 2.5 V |
-| VREF | `vref-tlv9002-3v3` | VREF = 2/3 REF, buffered by U8B, the free half of the expo's op amp |
+| VREF | `vref-tlv9002-3v3` | VREF = 2/3 REF, buffered by U9B, the free half of the expo's op amp |
 | VRS | | 100 ohm / 10 uF copy of VREF for the audio stages |
 | CUTOFF, EXPO | `expo-2t-3v3` | the library's drawing, revalued so CUTOFF_CV = 0 V is no shift (a unipolar DAC drives it directly); the pot sits between two range resistors |
 | SVF, RES | `svf-lm13700-3v3` | silicon clamp diodes in place of Schottky; 680 ohm in series with each integrator capacitor |
@@ -70,7 +70,7 @@ Things that do not meet a spec, or meet it with a condition:
 470 ohm, and holds REF at 2.5 V down to a 3.0 V cell. It is most of the cell current at
 full charge.
 
-**Expo.** U8A sums the CUTOFF pot (R53) and CUTOFF_CV (R52) about VREF, and R55/R56 scale that
+**Expo.** U9A sums the CUTOFF pot (R53) and CUTOFF_CV (R52) about VREF, and R55/R56 scale that
 to 18 mV per octave on Q5's base. The pot runs between R50 from REF and R51 to ground, which
 centres it so that CUTOFF_CV at 0 V adds nothing and 0 to 3.3 V raises the cutoff 9.7 octaves.
 Q5 is an emitter follower at a fixed 14 uA; Q6's base sits on its emitter. Q6's collector

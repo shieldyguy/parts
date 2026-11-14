@@ -6,19 +6,19 @@ plan state-variable filter and the LM13700 VCA. Everything that sets a frequency
 plan from REF, 2.5 V off a CJ431, so nothing moves as the cell discharges.
 
 # ---- VREF: vref-tlv9002-3v3 pasted from the library on 2026-11-13; Mid-rail reference, TLV9002 follower
-part U8B TLV9002IDDFR label=TLV9002   # follower: the other half of the expo's package
+part U9B TLV9002IDDFR label=TLV9002   # follower: the other half of the expo's package
 part R2 0603WAF1003T5E 100kΩ   # R2/R3: VREF = 2/3 REF, 1.67 V
 part R3 0603WAF2003T5E 200kΩ
 part C3 CL10A105KB8NNNC 1uF           # across R3: 3.2 Hz on the divider
 net GND R3.2 C3.2 J2.1
-net VREF_MID R2.2 R3.1 C3.1 U8B.5
+net VREF_MID R2.2 R3.1 C3.1 U9B.5
 net REF R2.1 R29.1 R33.1 RV3.1 R50.1
-net VREF U8B.7 U8B.6
+net VREF U9B.7 U9B.6
 # lines of library block vref-tlv9002-3v3 (VREF), brought with the paste
-near U8B.5 C3.1 R3.1 R2.2
+near U9B.5 C3.1 R3.1 R2.2
 near R3.2 C3.2
 power GND VCC REF
-block VREF U8B R2 R3 C3
+block VREF U9B R2 R3 C3
 block VRS R4 C5
 
 part RV1 RK09L1140A2U 10kΩ label=CUTOFF
@@ -231,8 +231,8 @@ near U1.3 C2.2
 block REF2V5 R1 U1 C2
 
 # ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-14 and revalued (R52-R57) so CUTOFF_CV idles at 0 V
-part U8A TLV9002IDDFR label=TLV9002   # the summer
-part U8C TLV9002IDDFR                   # the package's supply pins
+part U9A TLV9002IDDFR label=TLV9002   # the summer
+part U9C TLV9002IDDFR                   # the package's supply pins
 part R52 0603WAF1303T5E 130kΩ   # CV in: 0.34 V per octave, 0 V is no shift
 part R53 0603WAF1202T5E 12kΩ   # the pot in
 part R54 0603WAF3602T5E 36kΩ   # summer feedback
@@ -243,11 +243,11 @@ part R57 0603WAF7502T5E 75kΩ   # Q5's current, 14 uA: sets the centre
 part Q6 MMBT3906 label=3906 kind=ic   # the expo transistor, emitter on VREF
 part R58 0603WAF100JT5E 10Ω            # the ceiling: 1.5 mA in the worst corner
 part C17 CC0603KRX7R9BB104 100nF       # op amp rail
-net VCC U8C.8 C17.1 Q5.C
-net GND U8C.4 C17.2 R57.2
-net VREF U8A.3 R56.2 R58.1
-net EXPO_SN R52.2 R53.2 R54.1 U8A.2
-net EXPO_SUM U8A.1 R54.2 R55.1
+net VCC U9C.8 C17.1 Q5.C
+net GND U9C.4 C17.2 R57.2
+net VREF U9A.3 R56.2 R58.1
+net EXPO_SN R52.2 R53.2 R54.1 U9A.2
+net EXPO_SUM U9A.1 R54.2 R55.1
 net EXPO_VB2 R55.2 R56.1 Q5.B
 net EXPO_EB Q5.E R57.1 Q6.B
 net EXPO_E3 R58.2 Q6.E
@@ -260,9 +260,9 @@ near Q5.2 Q6.1 R57.1
 near Q6.2 R58.2
 near Q5.1 R55.2 R56.1
 near R56.2 R58.1
-near U8A.2 R54.1 R52.2 R53.2
-near U8C.8 C17.1
-near U8C.4 C17.2
-near U8A.1 R54.2 R55.1
-bypass C17 U8C.8
-block EXPO U8A U8C R52 R53 R54 R55 R56 Q5 R57 Q6 R58 C17
+near U9A.2 R54.1 R52.2 R53.2
+near U9C.8 C17.1
+near U9C.4 C17.2
+near U9A.1 R54.2 R55.1
+bypass C17 U9C.8
+block EXPO U9A U9C R52 R53 R54 R55 R56 Q5 R57 Q6 R58 C17

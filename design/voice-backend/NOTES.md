@@ -48,10 +48,10 @@ Thirteen blocks, each drawn by the placer with no coordinate moves:
 |---|---|---|
 | POWERIN | cell connector J1, reverse-polarity P-FET Q1 on the row, 10 uF bulk | `powerin-lipo-pfet` (new) |
 | REF2V5 | CJ431 shunt U1, 470 ohm feed, 10 uF | `vref-cj431-2v5` (new) |
-| VREF | 2/3 REF divider and follower U8B (the expo package's free half) | `vref-tlv9002-3v3`, redrawn |
+| VREF | 2/3 REF divider and follower U9B (the expo package's free half) | `vref-tlv9002-3v3`, redrawn |
 | VRS | 100 ohm + 10 uF copy of VREF for the audio stages | made-rail row |
 | CUTOFF | cutoff pot between R50 5.6k to REF and R51 30k to ground | pot block |
-| EXPO | summer U8A and the two-transistor expo Q5/Q6 | `expo-2t-3v3` pasted as drawn, R52-R57 revalued |
+| EXPO | summer U9A and the two-transistor expo Q5/Q6 | `expo-2t-3v3` pasted as drawn, R52-R57 revalued |
 | SVF | LM13700 + TLV9002 state-variable filter | `svf-lm13700-3v3`, redrawn |
 | RES | resonance pot and its 560 ohm foot | pot block |
 | VCA | LM13700 half, servo, output stage, NULL trimmer | `vca-lm13700-3v3`, redrawn |
@@ -63,7 +63,7 @@ Thirteen blocks, each drawn by the placer with no coordinate moves:
 The expo on 11/14: the library's `expo-2t-3v3` was pasted with its own values and simulated
 (pot alone 19.6 Hz to 20.7 kHz with 47 pF integrators, CUTOFF_CV idling at VREF). Chris chose
 the revalued set back for the 0 V idle and the pot's spare octaves; the library's new drawing
-stays. The refdes are no longer in block order (U8, Q5/Q6, R50-R58, C17 are the paste's).
+stays. The refdes are no longer in block order (U9, Q5/Q6, R50-R58, C17 are the paste's).
 
 Parts removed since the first simulated version, and why (their numbers at the time):
 
