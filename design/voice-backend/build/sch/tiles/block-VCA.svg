@@ -182,7 +182,6 @@
 <polyline points="1132.8,635.0 1132.8,685.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VRS</title></polyline>
 <polyline points="650.2,2032.0 599.4,2032.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VRS</title></polyline>
 <polyline points="599.4,2032.0 599.4,2082.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VRS</title></polyline>
-<polyline points="370.8,355.6 294.6,355.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>LP</title></polyline>
 <polyline points="878.8,254.0 828.0,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_INN</title></polyline>
 <polyline points="828.0,254.0 828.0,381.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_INN</title></polyline>
 <polyline points="828.0,254.0 345.4,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_INN</title></polyline>
@@ -223,6 +222,7 @@
 <polyline points="1234.4,457.2 1158.2,457.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_IOUT</title></polyline>
 <polyline points="1158.2,584.2 1183.6,584.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_IOUT</title></polyline>
 <polyline points="1056.6,1625.6 1107.4,1625.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_QB</title></polyline>
+<polyline points="370.8,355.6 294.6,355.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>LP</title></polyline>
 <polyline points="904.2,2108.2 904.2,2057.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCC</title></polyline>
 <polyline points="904.2,2057.4 904.2,2006.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCC</title></polyline>
 <polyline points="904.2,2057.4 1056.6,2057.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCC</title></polyline>
@@ -416,8 +416,8 @@
 <circle cx="802.6" cy="1600.2" r="1.6" fill="#8b0000"/>
 <line x1="726.4" y1="1600.2" x2="701.0" y2="1600.2" stroke="#8b0000" stroke-width="1.2"/>
 <circle cx="701.0" cy="1600.2" r="1.6" fill="#8b0000"/>
-<text x="751.8" y="1569.8" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
-<text x="751.8" y="1641.8" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
+<text x="751.8" y="1566.4" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
+<text x="751.8" y="1582.9" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
 <line x1="482.6" y1="1727.2" x2="482.6" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="482.6" y1="1778.0" x2="462.3" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="462.3" y1="1778.0" x2="462.3" y2="1727.2" stroke="#8b0000" stroke-width="1.4"/>
@@ -753,4 +753,4 @@
 <line x1="167.6" y1="254.0" x2="167.6" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="167.6" cy="254.0" r="1.6" fill="#7a3e00"/>
 <text x="96.5" y="259.6" font-size="16.0" text-anchor="middle" fill="#111">VCA_NULL</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2388&quot; viewBox=&quot;0 0 1895 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2475.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 1b4c67ea: R31. By the house rule, a wire that bends more than once to reach its part is the finding. Its wire leaves the Q4/R33 node, goes right past Q4, up, back left above everything, then drops into U6A pin 2. That leaves a big empty box over the transistor. R31 should run straight across just above U6A, from the pin 2 junction to the Q4/R33 node, so the feedback stands over the op-amp it feeds back.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2388&quot; viewBox=&quot;0 0 1895 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2475.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 92a5baa5: R32: put the value above the resistor body, clear of the pin-3 wire. Or drop the pin-3 wire lower so the space under R32 is empty.</text></g></svg>
