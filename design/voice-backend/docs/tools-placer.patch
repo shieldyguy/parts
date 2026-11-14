@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..0d102890 100644
+index 70000c51..7fdf3b31 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -197,7 +197,7 @@ index 70000c51..0d102890 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1997,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1922,12 +1997,289 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -301,10 +301,12 @@ index 70000c51..0d102890 100644
 +    ties = m.get("ties", {})
 +    def pin_q(ref, num):
 +        return next(q for q in circuit.parts[ref].comp.symbol.pins if q.number == num)
-+    def port_at(pin, x, y):
++    def port_at(pin, x, y, over=False):
 +        net = circuit.net_of(*pin)
 +        po = pin_request(full, pin, 0, 0, kind=T.kind(net))
 +        po.x, po.y, po.dx, po.dy, po.drawn = round(x, 4), round(y, 4), None, None, True
++        if over and T.kind(net) == "gnd" and getattr(net, "reference", ""):
++            po.angle = math.pi               # a reference that points down, standing over the row: turned over
 +        full.pinned.append((pin, po))
 +        return po
 +    RAIL_UP = 2 * G                       # both rail symbols on one row, two grids over the part's row
@@ -312,7 +314,7 @@ index 70000c51..0d102890 100644
 +    lt, rt = full.pin_tip(up, u_rail), full.pin_tip(up, u_node)
 +    y = rt[1]
 +    # the supply: a grid out from the left end, then up
-+    po = port_at((up, u_rail), lt[0] - G, y + RAIL_UP)
++    po = port_at((up, u_rail), lt[0] - G, y + RAIL_UP, over=True)
 +    kw.append({"net": circuit.net_of(up, u_rail).name, "points": [[lt[0], lt[1]], [lt[0] - G, y], [lt[0] - G, y + RAIL_UP]],
 +               "end1": ["pin", up, u_rail], "end2": ["port", up, u_rail]})
 +    downs = m["down"]
@@ -357,7 +359,7 @@ index 70000c51..0d102890 100644
 +        port_at((d, d_gnd), gt[0], base)
 +        kw.append({"net": circuit.net_of(d, d_gnd).name, "points": [[gt[0], gt[1]], [gt[0], base]], "end1": ["pin", d, d_gnd], "end2": ["port", d, d_gnd]})
 +    # the rail's symbol: straight up from the row over the last column
-+    port_at((up, u_node), prev[2], y + RAIL_UP)
++    port_at((up, u_node), prev[2], y + RAIL_UP, over=True)
 +    kw.append({"net": name, "points": [[prev[2], y], [prev[2], y + RAIL_UP]], "end1": ["wire", prev[0], prev[1]], "end2": ["port", up, u_node]})
 +    full.warnings.append(f"draw: {name}: a rail made on the sheet, {up} on the row, {', '.join(d[0] for d in downs)} under it, its symbol over {downs[-1][0]}")
 +
@@ -488,7 +490,7 @@ index 70000c51..0d102890 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
-@@ -2102,7 +2452,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2102,7 +2454,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
          dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
          ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
          hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)
@@ -662,7 +664,7 @@ index 12bf0193..72c52b38 100644
      d0 = BODY_DIR[po.kind]
      c, sn = math.cos(po.angle), math.sin(po.angle)
 diff --git a/sch/sch/templates.py b/sch/sch/templates.py
-index 424f7107..c483a7aa 100644
+index 424f7107..c15db43f 100644
 --- a/sch/sch/templates.py
 +++ b/sch/sch/templates.py
 @@ -467,6 +467,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
@@ -702,7 +704,7 @@ index 424f7107..c483a7aa 100644
      """The rails a divider makes on the sheet: a reference net (a `reference`
      line: a power symbol's name) that is also the mid node between one
      two-pin part up to a supply and one or more two-pin parts down to
-@@ -491,12 +512,22 @@ def made_rails(circuit: Circuit) -> dict:
+@@ -491,27 +512,74 @@ def made_rails(circuit: Circuit) -> dict:
      (ref, rail pin, node pin), "down": [(ref, node pin, ground pin), ...]}}."""
      out: dict = {}
      for n in circuit.nets:
@@ -729,7 +731,19 @@ index 424f7107..c483a7aa 100644
                  continue
              a, b = two_pins(p, circuit)
              o = b.number if a.number == rn else a.number
-@@ -508,10 +539,40 @@ def made_rails(circuit: Circuit) -> dict:
+             far = circuit.net_of(r, o)
+-            if far is None or not far.power or far is n or getattr(far, "reference", ""):
++            if far is None or not far.power or far is n:
++                continue
++            if getattr(far, "reference", ""):
++                # a reference feeding the node is its supply when the made rail is the whole tile (a
++                # quiet copy of a reference: VRS from VREF through a resistor, a capacitor to ground),
++                # whichever way that reference points; inside an amplifier's tile it is as it was
++                if any_rail:
++                    ups.append((r, o, rn))
+                 continue
+             if kind(far) == "vcc":
+                 ups.append((r, o, rn))
              elif kind(far) == "gnd":
                  downs.append((r, rn, o))
          if len(ups) == 1 and downs:
@@ -771,7 +785,7 @@ index 424f7107..c483a7aa 100644
  def branches(circuit: Circuit, path: list, taken=()) -> list:
      """The branches off a signal path: a unit that is not on the path, taps
      the net of one of the path's outputs with one pin on its left, and has
-@@ -802,6 +863,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
+@@ -802,6 +870,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
      return (na if kind(na) == "vcc" else nb).name
  
  
