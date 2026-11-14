@@ -7,11 +7,11 @@ erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pi
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR11 Pin 1 [Power input, Line]]
 kicad:   ERC 5 findings, netlist agrees with the circuit on 51 nets
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
-vocab:   face: R4 at (71, -21) sits across VRS and VREF with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
-vocab:   room: C16 stands in the three grids in front of U6B.7 at (170, -82)
-vocab:   room: Q4 stands in the three grids in front of U6A.1 at (157, -122)
-vocab:   room: R32 stands in the three grids in front of U6A.2 at (149, -121)
-vocab:   room: U6A stands in the three grids in front of Q4.1 at (159, -122)
+vocab:   face: R4 at (71, -22) sits across VRS and VREF with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
+vocab:   room: C16 stands in the three grids in front of U6B.7 at (160, -259)
+vocab:   room: Q4 stands in the three grids in front of U6A.1 at (147, -299)
+vocab:   room: R32 stands in the three grids in front of U6A.2 at (139, -298)
+vocab:   room: U6A stands in the three grids in front of Q4.1 at (149, -299)
 circuit: RV1 pins not on any net: 4
 circuit: U3A pins not on any net: 15
 circuit: U3B pins not on any net: 2
@@ -27,6 +27,7 @@ circuit: block CUTOFF at (0, 0) grids
 circuit: block SVF at (0, 0) grids
 circuit: block RES at (0, 0) grids
 circuit: block VCA at (0, 0) grids
+circuit: block NULL at (0, 0) grids
 circuit: block DIRT at (0, 0) grids
 circuit: block IO at (0, 0) grids
 circuit: block OUTS at (0, 0) grids
@@ -34,9 +35,9 @@ circuit: block POWERIN at (0, 0) grids
 circuit: block REF2V5 at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
 placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
-placer:  U8A.2: no clear column for the EXPO_SN bus; wired as the router finds
+placer:  U8A.1: no clear column for the EXPO_SUM bus; wired as the router finds
 placer:  C5.1: no room for a VRS symbol near the pin
 placer:  U1.2: no room for a REF port near the pin
 placer:  C2.1: no room for a REF port near the pin
 placer:  U5B.3: pinned VCA_INP port sits on something (free? owner R34)
-score:   flags 29  joins 0  snakes 0  crossings 8  wire 899 grids  sheet 196.2 x 523.4 grids
+score:   flags 31  joins 0  snakes 0  crossings 8  wire 880 grids  sheet 196.2 x 522.6 grids
