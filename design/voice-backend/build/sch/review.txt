@@ -7,60 +7,58 @@
 # builder writing its own pass.
 
 tile block-CUTOFF 6d1e5bb5
-  beautiful: no. RV1's pin 4 is a bare line that runs out from under the resistor into empty space and doesn't look connected to anything. (stale: 541c1ef0)
-  move first: RV1 pin 4. The lead should visibly meet the part's body (or a shield or case marker). If pin 4 is only a mounting or shield tab, the symbol should be swapped for a 3-pin pot. (stale: 541c1ef0)
-  looked by: drafter, by sch_review, round 1
-  note: ruled: the two ground symbols. The rules give each side one ground bus down to one ground symbol on that side's baseline, and a cap's ground gets its own symbol. One ground per side is how we draw. Each side's baseline sets its height, so I can't ask for them to match.; the REF wire jogs left and then up to a triangle. That's one bend, and the rules only flag a wire that bends more than once. The flag sits in the side's one flag column, and a reference faced up stands up, so the triangle and where it sits are house style. (stale: 541c1ef0)
+  beautiful: no: RV1 is crowded. The pin 4 no-connect stub runs right under the zigzag and the pin 3 wire, so the "3" and "4" labels stack on top of each other and pinch the body.
+  move first: RV1 pin 4 (the X no-connect). It should come out on its own side, away from pin 3, for example straight down from the body or to the right below pin 1. Pin 3's wire and label should have clear space around them, and the "4" label shouldn't sit just under the "3".
+  looked by: drafter, by sch_review, round 4
 tile block-DIRT 63bdbf01
-  beautiful: no. RV4's pin 4 wire comes out from just under pin 3, so the bottom-left of the pot reads as a tangle instead of a clear part. (stale: a83befa7)
-  move first: The RV4 pin 4 wire to GND. It starts under the "3" label and runs left at almost the same height as the pin 3 wire, so you can't tell which wire goes to which pin. Give pin 4 its own exit point clearly apart from pin 3, for example straight down from under the body. Then run it to GND with enough space that nobody could read it as part of the pin 3 loop. (stale: a83befa7)
-  looked by: drafter, by sch_review, round 1
-  note: ruled: The GND and VRS symbols look different. VRS is a reference, and the rules draw a reference as a downward symbol with its name, so nobody mistakes it for ground. A ground symbol next to the open VRS triangle is how we draw that. (stale: a83befa7)
+  beautiful: no. RV4's pins are crowded together. The pin-3 loop, the pin-4 no-connect stub and the "3"/"4" pin numbers all sit stacked on the left end of the resistor zigzag.
+  move first: RV4 pin 4. Its no-connect stub runs left just below pin 3's wire, so the "4" sits almost on the "3" and both crowd the body. Pin 4 needs its own clear spot, either dropped further down or moved to the other side, with its × well away from the pin-3 loop. Then the left edge would show just one connection.
+  looked by: drafter, by sch_review, round 4
 tile block-EXPO 104b8a2d
   sealed: sealed by the library block expo-2t-3v3: its own drawing, signed in the library; the drafter does not look
   beautiful: 
   move first: 
   looked by: 
 tile block-IO 3429922b
-  beautiful: no: R42's labels sit on the neighbouring nets, and the LP and BP paths are staggered when they should line up. (stale: ccafff06)
-  move first: R42's labels. "R42" sits on the VCA_OUT wire and reads as part of that net, so put the name and the "1kΩ" value together beside R42's body, between the LP and BP rows. (stale: ccafff06)
-  looked by: drafter, by sch_review, round 4
-  note: ruled: J2 pin 1's ground wire runs down through the six signal wires to the GND symbol. That is how we draw ground: one bus in the first column, down to one symbol on the side's baseline, with the ground pin running straight over to join it. A crossing is free. My fix of a local ground stub at pin 1 would break that rule.; also: R42's labels sit across neighbouring nets. "R42" sits on the VCA_OUT wire and reads like part of that net, and "1kΩ" sits under the BP wire. Keep both labels next to R42's body, between the LP and BP rows.; R42 and R41 are staggered horizontally, so the LP and BP paths look different when they're really the same. If neither one blocks the other, the count should put them in the same column, so this is still a finding.; The LP_OUT and BP_OUT labels hang at two different depths, which looks like a staircase. Each side gets one flag column, so the two flags should share one column and line up.; The minimum pitch leaves no space for labels. Widening it a little would fix the R42 crowding. (stale: ccafff06)
+  beautiful: yes, nothing I named is left once the rules are applied.
+  move first: nothing: ruled by pin-blocks.md: the ground wire from pin 1 running down past the signal wires on pins 2–7. Ground is one vertical bus in the first column, going down to one ground symbol on the baseline. A crossing is free, and having no dots is right because these wires don't connect. My fix (a short stub with its own symbol, or a run up above AUDIO_IN) would go against the rules.; the ground symbol sitting far below the connector. It sits on the side's baseline, where the rules put it.; the pin 1 wire reaching farther left than the pin stubs. The ground bus stands `GND_OUT` (two grids) past the pin tips, so pin 1's wire runs straight over to join it.
+  looked by: drafter, by sch_review, round 7
+  note: ruled: the ground wire from pin 1 running down past the signal wires on pins 2–7. Ground is one vertical bus in the first column, going down to one ground symbol on the baseline. A crossing is free, and having no dots is right because these wires don't connect. My fix (a short stub with its own symbol, or a run up above AUDIO_IN) would go against the rules.; the ground symbol sitting far below the connector. It sits on the side's baseline, where the rules put it.; the pin 1 wire reaching farther left than the pin stubs. The ground bus stands `GND_OUT` (two grids) past the pin tips, so pin 1's wire runs straight over to join it.
 tile block-OUTS 5aa8589f
-  beautiful: 
-  move first: 
-  looked by: 
-tile block-POWERIN c1e740e0
-  beautiful: no. J1 is an empty rectangle with two wires stuck to its edge, so you can't tell which pin is + and which is −. This circuit exists to protect against reverse polarity, so that's the one fact the drawing has to show. (stale: 570bf8eb)
-  move first: J1. Draw short pin stubs labeled with numbers and names: `1 +` on the top wire going to Q1, and `2 −` on the lower wire going to the ground bus. Put "J1" and "BAT" together close to the body instead of one well above it and one well below. No rule covers connector pin labels, so this finding stands. (stale: 570bf8eb)
+  beautiful: no: The two output channels are parallel and the same, but R42's row sits about 70px to the right of R41's row. That puts the flags in two columns, and the side should have only one.
+  move first: Move R42's row (the LP label, R42 and LP_OUT) left so it uses the same column count as R41's row. Then LP sits over BP and R42 over R41, and both flags stand in the side's single flag column with their left ends together.
   looked by: drafter, by sch_review, round 1
-  note: ruled: J1's ground return runs right and then drops to its own ground symbol. The rules require this. Ground is one vertical bus in the first column, two grids past the pin tips (`GND_OUT`), and it goes down to one ground symbol on the side's baseline. Each ground pin runs straight over and joins the bus. That makes the empty space under J1 expected. The three grounds sit level because the rules put them all on the baseline, and C1 gets its own symbol because a cap's ground does. The wire lengths differ as a result of that, so they aren't a fault either. My earlier fix of moving the ground under the pin would break the rule, so I'm dropping it. (stale: 570bf8eb)
+tile block-POWERIN c1e740e0
+  beautiful: no: the layout follows the house way (J1 → Q1 → VCC along the row, ground in the first column past J1's pins, C1 hanging below to its own ground). Q1's symbol and the uneven ground baseline let it down.
+  move first: Q1 (AO3401A). The symbol is drawn too small for the grid, and the body diode is jammed against the "AO3401A" label. It's hard to tell source from drain or see which way the arrow points. It should be drawn at full size, with the body diode clear of the label, so it's obvious at a glance that this is a reverse-polarity P-FET with source toward VCC.
+  looked by: drafter, by sch_review, round 4
 tile block-REF2V5 c0bf2ecb
   beautiful: yes: it reads in one glance. VCC goes through R1 to a single node, U1's ref pin loops back to its own cathode, and C2 and the REF output hang off the same node. Both grounds sit at the same height, and each label sits neatly to the right of its part.
   move first: nothing: the feedback loop on U1 stands. It wraps out to the left, comes back into the ref pin with clean right angles, and stays clear of everything else, so "ref tied to cathode = 2.5 V shunt" is plain to see.
   looked by: drafter, by sch_review, round 1
   note: also: U1's shunt-regulator symbol is drawn inside a rectangle. A bare TL431 symbol with the ref pin meeting the diode would be lighter and more standard.; VCC uses a bar-style power symbol but REF uses a hollow triangle. If REF is meant to be a net label rather than a supply, that's fine. If it's a supply, the two should match.
 tile block-RES 0103ff98
-  beautiful: no. RV2's pin 4 wire starts at an empty spot beside the "4" label, not at the pot body, so the ground connection looks like it's floating. (stale: 9435699c)
-  move first: RV2 pin 4's start point. The wire should leave from a real pin end on the pot symbol and then run over to the ground bus as it does now. The route can stay; only the start needs to attach. (stale: 9435699c)
-  looked by: drafter, by sch_review, round 1
-  note: ruled: RV2 pin 4's wire going left and then down to ground. The rule is that a ground pin runs straight over and joins the vertical ground bus, which drops to the ground symbol. That is one bend, so it's allowed. My suggested fix, a drop straight down from under the body, would break that rule, so I'm taking it back.; The VRS open down-triangle. The rule is that a declared `reference NAME down` is drawn as a downward symbol with its name, and that it counts as the block's quiet node, not ground. This assumes VRS is declared that way in the file, which I haven't checked.; also: R28 is drawn as an IEC rectangle and RV2 as an ANSI zigzag. Pick one style for the sheet.; The pin labels "3" and "4" are stacked tight on the left side and read as one cramped cluster.; The open circle on pin 1 looks like an inversion bubble or a stray pin mark. On a pot it's visual noise.; The RV2 and 10kΩ text sits in the gap between the two wires coming off pin 4, so it reads as if it labels that wire rather than the pot. (stale: 9435699c)
+  beautiful: no: RV2's pin-4 stub sits right under pin 3, so the "3" and "4" numbers stack together and the no-connect X floats into the corner above R28.
+  move first: RV2 pin 4. Its no-connect stub is crowded in under pin 3 and almost touches the RV2 / 10kΩ text. Give it its own stub at least one grid step from the pin-3 wire, with the X well clear of the refdes. Or, if pin 4 is only the case or shield pin, use a 3-pin pot symbol so it isn't drawn at all.
+  looked by: drafter, by sch_review, round 4
+  note: ruled: VRS drawn as a downward symbol. The rules say a reference named in a `reference NAME down` line is drawn as a downward symbol with its name. That makes it the block's quiet node, not GND, so it's the house way. (I haven't opened the block file to check that the line is there. If VRS has no `reference VRS down` line, this finding stands.)
 tile block-SVF 7b1485a2
-  beautiful: no. The layout reads cleanly as a two-stage state-variable filter (U3A→U4A, then U3B→U4B, with R18 feeding back), but the R17 and R15 text looks double-printed and stands out right at the input. (stale: ef344746)
-  move first: R17 and R15. Their reference and value text ("R17 / 22kΩ" and "R15 / 1kΩ") looks bold or smeared, as if two copies of the text sit almost on top of each other. Every other label (R14, R16, R21, and so on) is normal weight. Each should show one copy of its text, at the same weight as R14 and R16 beside them. (stale: ef344746)
-  looked by: drafter, by sch_review, round 5
-  note: ruled: the BP flag on its own junction at U4A pin 1. The rule says: "Out from the pins: … then one flag column a side (never two), then every other column." The flag column comes before the columns the feedback parts stand in, so BP sits a step out from the pin and R24/R26 join farther out. Moving the flag onto the feedback junction would put it after those parts, which the order doesn't allow. Two dots is how we draw it here. (stale: ef344746)
+  beautiful: no. R15 and R17 have bolder, larger labels than every other part on the sheet, so they stand out for no reason.
+  move first: R15 and R17. Their reference and value text, including R17's "22kΩ", should use the same thin, small default font as R14, R16, R20 and the rest. Right now they look like overrides someone forgot to reset.
+  looked by: drafter, by sch_review, round 8
+  note: ruled: the ABC flag on U3A. A transistor output that leaves the block keeps its flag in line with the pin, pointing the way the pin does. That's the house way, so moving the flag up and to the left would break it.; the R18 return riser next to the R16 junction. The column count places each column, so nudging R18's riser a grid step over would go against the count.; the BP flag next to the U4A output. Each side gets one flag column, and its place comes from the count, so moving the flag to the R24/R26 node isn't an option.
 tile block-VCA 1b4c67ea
-  beautiful: no: the layout is mostly clean, but R32's value label "1MΩ" is crammed between R32 and the U6A + input wire. That is the wire from the R29/R30/C11 divider to pin 3, so "1MΩ" reads as if it labels that wire rather than R32. (stale: ad4335b4)
-  move first: R32's value "1MΩ" is about one text-height above the pin-3 wire and nearly touching it. It should go above R32 next to its reference, as "R32 / 1MΩ" stacked like R34's "51kΩ" and R38's "100kΩ", so nothing in the gap between the two input wires could be mistaken for a label. (stale: ad4335b4)
-  looked by: drafter, by sch_review, round 5
+  beautiful: no. R31's feedback wire loops wide around the U6A/Q4 group instead of lying on the signal row, and R32's text sits on its own wire.
+  move first: R31. Bring its feedback onto the signal row so it runs straight and close to R33 and Q4, with no loop over the amplifier.
+  looked by: drafter, by sch_review, round 8
+  note: ruled: R35 crossing the pin-3 wire. The rules say "A crossing is free." A crossing with no dot means the wires aren't connected, so the drawing is clear. R35 hangs straight down from the pin-4 node to VRS, which is how the rules say to draw it. This was my most confident finding, and it was wrong.
 tile block-VREF 6874b855
-  beautiful: yes: it reads clearly from left to right. The REF → R2/R3 divider drops straight down to a junction dot, and the line runs flat from that dot into U7B pin 5. C3 sits beside the divider, and its ground lines up with R3's ground. (stale: 7ffaf7d4)
-  move first: the VREF port. It hangs downward from the pin 7 junction, and the downward triangle looks like a power or ground symbol, so the left-to-right flow ends by pointing at the floor. The output should keep going right from the pin 7 dot to a VREF label or port pointing right, with the feedback wire still rising from the same dot. (stale: 7ffaf7d4)
-  looked by: drafter, by sch_review, round 5
-  note: also: the U7B reference sits inside the feedback loop, squeezed between the top wire and the op-amp body. It should go outside the loop or next to TLV9002 below the symbol.; the feedback loop is very tall compared to the op-amp. Bringing the top wire down closer to the triangle would tighten the block. (stale: 7ffaf7d4)
+  beautiful: yes: The REF→R2/R3 divider, C3 filter and U7B buffer read in one clean left-to-right pass. The divider stacks straight down. The pin 5 wire runs perfectly straight from the junction to "+". C3 and R3 sit on matching ground rails at the same height.
+  move first: The VREF output port. Right now it drops down from the pin 7 junction as a downward triangle, which reads like a ground or sink symbol, and it breaks the left-to-right flow just as the signal leaves. It should continue right from the pin 7 junction, ending in a right-pointing VREF port or label at the same height as the output. The feedback wire would still rise from that junction.
+  looked by: drafter, by sch_review, round 8
+  note: also: The feedback loop's top rail sits fairly high above the op-amp. Bringing it down closer to the body, about level with pin 6 plus one grid step, would make the loop tighter.; C3 is offset a long way left of the junction, so its wire makes a long jog. Moving it one grid step closer to R3 would tighten the divider and filter group.
 tile block-VRS 84b9cc86
-  beautiful: yes: it's a clean RC filter that reads left to right, from VREF through R4 to the VRS node. C5 hangs straight down from the junction dot to ground, and every label sits close to its part.
-  move first: the wire from C5 down to ground. It's about twice as long as C5's upper lead. The ground symbol should move up so the lead below C5 matches the one above it.
-  looked by: drafter, by sch_review, round 1
-  note: also: VREF's flag sits a little higher than R4's line calls for. Its wire drops about 100 px before it turns. Lowering the stub slightly would balance it against the VRS drop.
+  beautiful: yes: the R4/C5 RC filter reads cleanly. VREF comes in on the left, goes through R4 to the VRS junction, and C5 drops straight down to ground. Labels are tidy and nothing crosses or crowds.
+  move first: nothing: the junction dot under VRS stands. It joins R4, C5 and the VRS rail at one clear point, so the filtered node is obvious at a glance.
+  looked by: drafter, by sch_review, round 4
+  note: also: the wire from C5 down to ground is noticeably longer than the wire from the junction down to C5. Shortening it so the two leads match would make the column look balanced.

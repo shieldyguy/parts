@@ -7,14 +7,15 @@ amps run straight from the cell, and everything that sets a frequency or a level
 from a 2.5 V reference.
 
 **Status: designed and simulated, not built; drawn by the placer, not signed.** The design
-is the circuit file `docs/voice-backend.txt`: eleven blocks, each drawn by `sch` with no
-hand moves (tiles in `doc/`). The netlist agrees with the sheet on 51 nets, KiCad's ERC has
-5 findings of kinds the library's signed blocks also carry, and all eleven tiles pass the
-placer's rule check. No tile has had the drafter's review. `NOTES.md` is the working
+is the circuit file `docs/voice-backend.txt`: twelve blocks, each drawn by `sch` with no
+coordinate moves (tiles in `doc/`). The netlist agrees with the sheet on 51 nets, KiCad's ERC has
+5 findings of kinds the library's signed blocks also carry, and all twelve tiles pass the
+placer's rule check. The drafter has signed three tiles (EXPO as the library's sealed drawing, REF2V5, VRS);
+nine are open with its findings, listed in `NOTES.md`. `NOTES.md` is the working
 account: what changed, what is open, how to set up a container.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`, regenerated
-11/14 after the last circuit change). Nothing has been measured on hardware.
+11/14 on the circuit as it stands). Nothing has been measured on hardware.
 
 ## What it is built from
 
@@ -22,12 +23,12 @@ Every number below is from SPICE runs of that circuit file (`sim/results.md`, re
 |---|---|---|
 | POWERIN | `powerin-lipo-pfet` (new, unsigned) | cell connector J1, reverse-polarity P-FET Q1, 10 uF bulk; VCC is the cell |
 | REF2V5 | `vref-cj431-2v5` (new, unsigned) | CJ431 shunt U1 fed through 470 ohm: REF, 2.5 V |
-| VREF | `vref-tlv9002-3v3` | VREF = 2/3 REF, buffered by U2A |
+| VREF | `vref-tlv9002-3v3` | VREF = 2/3 REF, buffered by U7B, the free half of the expo's op amp |
 | VRS | | 100 ohm / 10 uF copy of VREF for the audio stages |
-| CUTOFF, EXPO | `expo-2t-3v3` | the NPN + PNP pair as is; the pot and CUTOFF_CV sum about VREF |
+| CUTOFF, EXPO | `expo-2t-3v3` | the library's drawing, revalued so CUTOFF_CV = 0 V is no shift (a unipolar DAC drives it directly); the pot sits between two range resistors |
 | SVF, RES | `svf-lm13700-3v3` | silicon clamp diodes in place of Schottky; 680 ohm in series with each integrator capacitor |
 | VCA, DIRT | `vca-lm13700-3v3` | DIRT pot in the input divider's foot; NULL trimmer on the - input |
-| IO | | 7-pin header, 1k in series with LP_OUT and BP_OUT |
+| IO, OUTS | | 7-pin header; 1k in series with LP_OUT and BP_OUT |
 
 6 ICs (2 x LM13700, 3 x TLV9002, CJ431; the reference buffer and the expo summer share one
 TLV9002), 1 P-FET, 3 transistors, 2 diodes, 3 pots, 1 trimmer, 42 resistors, 16 capacitors,
@@ -47,7 +48,7 @@ TLV9002), 1 P-FET, 3 transistors, 2 diodes, 3 pots, 1 trimmer, 42 resistors, 16 
 
 Things that do not meet a spec, or meet it with a condition:
 
-- **Temperature.** Q2's Vbe cancels Q3's, so the centre of the range holds: 384 Hz moves
+- **Temperature.** Q5's Vbe cancels Q6's, so the centre of the range holds: 384 Hz moves
   +/-1.5 % over 0-50 C. The kT/q scale is not compensated, so the ends move: 19 Hz becomes
   14.5 Hz at 0 C and 24 Hz at 50 C; 22 kHz becomes 31 kHz and 16.5 kHz. That is the trade made
   for dropping the compensating multiplier. The pot's spare octave at the top still reaches
@@ -58,6 +59,7 @@ Things that do not meet a spec, or meet it with a condition:
   for the expo pair's lot-to-lot spread.
 - **The sine level follows the clamp diodes:** 0.40-0.87 V peak across the range at 27 C,
   0.30-0.94 V over 0-50 C.
+- **The pots' metal frames are left open**, as the library's blocks leave them.
 - **An open CV input is not pulled down.** CUTOFF_CV open reads as VREF; VCA_CV open leaves
   the VCA partly on. Both are meant to be driven.
 
@@ -68,11 +70,13 @@ Things that do not meet a spec, or meet it with a condition:
 470 ohm, and holds REF at 2.5 V down to a 3.0 V cell. It is most of the cell current at
 full charge.
 
-**Expo.** U2B sums the CUTOFF pot (R8) and CUTOFF_CV (R7) about VREF, and R10/R11 scale that
-to 18 mV per octave on Q2's base. The pot runs between R5 from REF and R6 to ground, which
-centres it. Q2 is an emitter follower at a fixed 14 uA; Q3's base sits on its emitter. Q3's
-collector current is Q2's current times the exponential of the base drive, and it feeds both
-filter OTAs' bias pins.
+**Expo.** U7A sums the CUTOFF pot (R44) and CUTOFF_CV (R43) about VREF, and R46/R47 scale that
+to 18 mV per octave on Q5's base. The pot runs between R50 from REF and R51 to ground, which
+centres it so that CUTOFF_CV at 0 V adds nothing and 0 to 3.3 V raises the cutoff 9.7 octaves.
+Q5 is an emitter follower at a fixed 14 uA; Q6's base sits on its emitter. Q6's collector
+current is Q5's current times the exponential of the base drive, and it feeds both filter OTAs'
+bias pins. The library block's own values idle the CV at VREF and give the pot exactly ten
+octaves; they were tried on 11/14 and put back.
 
 **SVF.** The data sheet's state-variable loop, with each OTA output going into an op-amp
 integrator (U4A, U4B). The OTA outputs sit at VREF, so the low rail costs no swing. RES
