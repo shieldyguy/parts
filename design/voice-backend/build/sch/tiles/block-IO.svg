@@ -75,8 +75,8 @@
 <polyline points="233.7,228.6 182.9,228.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>LP</title></polyline>
 <polyline points="919.5,101.6 868.7,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 <polyline points="868.7,101.6 868.7,355.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-<polyline points="538.5,254.0 182.9,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="919.5,177.8 182.9,177.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_CV</title></polyline>
+<polyline points="538.5,254.0 182.9,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="919.5,152.4 182.9,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>CUTOFF_CV</title></polyline>
 <polyline points="919.5,127.0 182.9,127.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>AUDIO_IN</title></polyline>
 <circle cx="792.5" cy="254.0" r="6.0" fill="#1a5fb4"><title>BP_OUT</title></circle>
@@ -197,4 +197,4 @@
 <line x1="182.9" y1="127.0" x2="182.9" y2="127.0" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="182.9" cy="127.0" r="1.6" fill="#7a3e00"/>
 <text x="111.8" y="132.6" font-size="16.0" text-anchor="middle" fill="#111">AUDIO_IN</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1072&quot; height=&quot;457&quot; viewBox=&quot;0 0 1072 457&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="457" width="100%" height="72" fill="#b00" fill-opacity="0.92"/><text x="19" y="506.4" font-size="38" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 3429922b: nothing: ruled by pin-blocks.md: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1072&quot; height=&quot;457&quot; viewBox=&quot;0 0 1072 457&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="457" width="100%" height="72" fill="#b00" fill-opacity="0.92"/><text x="19" y="506.4" font-size="38" font-weight="bold" fill="#fff">NOT REVIEWED — open: R42's labels. "R42" sits on the VCA_OUT wire and reads as part of that net, so put the name and the "1kΩ" value together beside R42's body, between the LP and BP rows.</text></g></svg>

@@ -12,7 +12,7 @@ part R3 0603WAF2003T5E 200kΩ
 part C3 CL10A105KB8NNNC 1uF           # across R3: 3.2 Hz on the divider
 net GND R3.2 C3.2 J2.1
 net VREF_MID R2.2 R3.1 C3.1 U7B.5
-net REF R2.1 R29.1 R33.1 RV3.1 RV1.3
+net REF R2.1 R29.1 R33.1 RV3.1 R50.1
 net VREF U7B.7 U7B.6
 # lines of library block vref-tlv9002-3v3 (VREF), brought with the paste
 near U7B.5 C3.1 R3.1 R2.2
@@ -22,12 +22,16 @@ block VREF U7B R2 R3 C3
 block VRS R4 C5
 
 part RV1 RK09L1140A2U 10kΩ label=CUTOFF
+part R50 0603WAF5601T5E 5.6kΩ   # R50/R51: the pot spans 1.65 to 2.19 V, centred so CUTOFF_CV = 0 V is no shift
+part R51 0603WAF3002T5E 30kΩ
 net VREF R4.1
 net CUTOFF_CV J2.3
 net POT_W RV1.2
+net POT_T RV1.3 R50.2
+net POT_B RV1.1 R51.1
 power VREF
 reference VREF down
-block CUTOFF RV1
+block CUTOFF RV1 R50 R51
 
 # ---- SVF: svf-lm13700-3v3 pasted from the library on 2026-11-13; State-variable filter, LM13700 and TLV9002
 part U3A LM13700MX/NOPB label=LM13700   # OTA 1, pins 12-16
@@ -38,8 +42,8 @@ part U3E LM13700MX/NOPB label=LM13700  # supply pins
 part U4A TLV9002IDDFR label=TLV9002     # integrator 1, BP out
 part U4B TLV9002IDDFR label=TLV9002  # integrator 2, LP out
 part U4C TLV9002IDDFR label=TLV9002  # the package's supply pins
-part C6 CL10C470JB8NNNC 47pF   # integrator 1: C0G
-part C7 CL10C470JB8NNNC 47pF   # integrator 2: C0G
+part C6 GCM1885C2A221JA16D 220pF   # integrator 1: C0G
+part C7 GCM1885C2A221JA16D 220pF   # integrator 2: C0G
 part C8 CL10A105KB8NNNC 1uF             # input coupling
 part R14 0603WAF2202T5E 22kΩ             # R14 R15: IN 1:23 to the OTA
 part R15 0603WAF1001T5E 1kΩ
@@ -57,8 +61,8 @@ part D1 1N4148WS   # D1 D2: clamp to VRS; silicon, so the sine level holds over 
 part D2 1N4148WS
 part C9 CC0603KRX7R9BB104 100nF         # LM13700 rail
 part C10 CC0603KRX7R9BB104 100nF         # op amp rail
-part R26 0603WAF3301T5E 3.3kΩ
-part R27 0603WAF3301T5E 3.3kΩ
+part R26 0603WAF6800T5E 680Ω
+part R27 0603WAF6800T5E 680Ω
 part RV2 RK09L1140A2U 10kΩ label=RES
 part R28 0603WAF5600T5E 560Ω
 part R41 0603WAF1001T5E 1kΩ
@@ -142,7 +146,7 @@ part R39 0603WAF1003T5E 100kΩ
 part U5A LM13700MX/NOPB
 part U5C LM13700MX/NOPB
 net VCC U5E.11 U6C.8 C13.1 C14.1
-net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 RV1.1 RV3.3 R39.2
+net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 R51.2 RV3.3 R39.2
 net VCA_VR R29.2 R30.1 C11.1 U6A.3
 net VCA_SUM U6A.2 R31.2 R32.2
 net VCA_QB U6A.1 Q4.B
@@ -224,16 +228,16 @@ near U1.2 U1.1 C2.1 R1.2
 near U1.3 C2.2
 block REF2V5 R1 U1 C2
 
-# ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-14; Two-transistor expo on one 3.3 V rail
+# ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-14 and revalued (R43-R48) so CUTOFF_CV idles at 0 V
 part U7A TLV9002IDDFR label=TLV9002   # the summer
 part U7C TLV9002IDDFR label=TLV9002  # the package's supply pins
-part R43 0603WAF3002T5E 30kΩ           # CV in: 0 to 3.3 V spans the range, like the pot
-part R44 0603WAF3002T5E 30kΩ           # the pot in
-part R45 0603WAF3002T5E 30kΩ          # summer feedback
-part R46 0603WAF3002T5E 30kΩ          # R46/R47: the summer's swing onto Q5's base, 74 mV per volt
-part R47 0603WAF2401T5E 2.4kΩ
+part R43 0603WAF1303T5E 130kΩ   # CV in: 0.34 V per octave, 0 V is no shift
+part R44 0603WAF1202T5E 12kΩ   # the pot in
+part R45 0603WAF3602T5E 36kΩ   # summer feedback
+part R46 0603WAF1202T5E 12kΩ   # R46/R47: the summer onto Q5's base, 18 mV per octave
+part R47 0603WAF3001T5E 3kΩ
 part Q5 MMBT3904(RANGE:100-300) label=3904 kind=ic   # follower: its Vbe drop cancels Q6's rise
-part R48 0603WAF6802T5E 68kΩ          # Q5's current, 16 uA: sets the range, carries Q6's base current
+part R48 0603WAF7502T5E 75kΩ   # Q5's current, 14 uA: sets the centre
 part Q6 MMBT3906 label=3906 kind=ic   # the expo transistor, emitter on VREF
 part R49 0603WAF100JT5E 10Ω            # the ceiling: 1.5 mA in the worst corner
 part C17 CC0603KRX7R9BB104 100nF       # op amp rail

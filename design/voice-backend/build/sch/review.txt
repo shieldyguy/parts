@@ -6,17 +6,17 @@
 # somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 # builder writing its own pass.
 
-tile block-CUTOFF 541c1ef0
-  beautiful: no. RV1's pin 4 is a bare line that runs out from under the resistor into empty space and doesn't look connected to anything.
-  move first: RV1 pin 4. The lead should visibly meet the part's body (or a shield or case marker). If pin 4 is only a mounting or shield tab, the symbol should be swapped for a 3-pin pot.
+tile block-CUTOFF 6d1e5bb5
+  beautiful: no. RV1's pin 4 is a bare line that runs out from under the resistor into empty space and doesn't look connected to anything. (stale: 541c1ef0)
+  move first: RV1 pin 4. The lead should visibly meet the part's body (or a shield or case marker). If pin 4 is only a mounting or shield tab, the symbol should be swapped for a 3-pin pot. (stale: 541c1ef0)
   looked by: drafter, by sch_review, round 1
-  note: ruled: the two ground symbols. The rules give each side one ground bus down to one ground symbol on that side's baseline, and a cap's ground gets its own symbol. One ground per side is how we draw. Each side's baseline sets its height, so I can't ask for them to match.; the REF wire jogs left and then up to a triangle. That's one bend, and the rules only flag a wire that bends more than once. The flag sits in the side's one flag column, and a reference faced up stands up, so the triangle and where it sits are house style.
-tile block-DIRT a83befa7
-  beautiful: no. RV4's pin 4 wire comes out from just under pin 3, so the bottom-left of the pot reads as a tangle instead of a clear part.
-  move first: The RV4 pin 4 wire to GND. It starts under the "3" label and runs left at almost the same height as the pin 3 wire, so you can't tell which wire goes to which pin. Give pin 4 its own exit point clearly apart from pin 3, for example straight down from under the body. Then run it to GND with enough space that nobody could read it as part of the pin 3 loop.
+  note: ruled: the two ground symbols. The rules give each side one ground bus down to one ground symbol on that side's baseline, and a cap's ground gets its own symbol. One ground per side is how we draw. Each side's baseline sets its height, so I can't ask for them to match.; the REF wire jogs left and then up to a triangle. That's one bend, and the rules only flag a wire that bends more than once. The flag sits in the side's one flag column, and a reference faced up stands up, so the triangle and where it sits are house style. (stale: 541c1ef0)
+tile block-DIRT 63bdbf01
+  beautiful: no. RV4's pin 4 wire comes out from just under pin 3, so the bottom-left of the pot reads as a tangle instead of a clear part. (stale: a83befa7)
+  move first: The RV4 pin 4 wire to GND. It starts under the "3" label and runs left at almost the same height as the pin 3 wire, so you can't tell which wire goes to which pin. Give pin 4 its own exit point clearly apart from pin 3, for example straight down from under the body. Then run it to GND with enough space that nobody could read it as part of the pin 3 loop. (stale: a83befa7)
   looked by: drafter, by sch_review, round 1
-  note: ruled: The GND and VRS symbols look different. VRS is a reference, and the rules draw a reference as a downward symbol with its name, so nobody mistakes it for ground. A ground symbol next to the open VRS triangle is how we draw that.
-tile block-EXPO f509fdff
+  note: ruled: The GND and VRS symbols look different. VRS is a reference, and the rules draw a reference as a downward symbol with its name, so nobody mistakes it for ground. A ground symbol next to the open VRS triangle is how we draw that. (stale: a83befa7)
+tile block-EXPO 104b8a2d
   sealed: sealed by the library block expo-2t-3v3: its own drawing, signed in the library; the drafter does not look
   beautiful: 
   move first: 
@@ -36,16 +36,16 @@ tile block-REF2V5 c0bf2ecb
   move first: nothing: the feedback loop on U1 stands. It wraps out to the left, comes back into the ref pin with clean right angles, and stays clear of everything else, so "ref tied to cathode = 2.5 V shunt" is plain to see.
   looked by: drafter, by sch_review, round 1
   note: also: U1's shunt-regulator symbol is drawn inside a rectangle. A bare TL431 symbol with the ref pin meeting the diode would be lighter and more standard.; VCC uses a bar-style power symbol but REF uses a hollow triangle. If REF is meant to be a net label rather than a supply, that's fine. If it's a supply, the two should match.
-tile block-RES 9435699c
-  beautiful: no. RV2's pin 4 wire starts at an empty spot beside the "4" label, not at the pot body, so the ground connection looks like it's floating.
-  move first: RV2 pin 4's start point. The wire should leave from a real pin end on the pot symbol and then run over to the ground bus as it does now. The route can stay; only the start needs to attach.
+tile block-RES 0103ff98
+  beautiful: no. RV2's pin 4 wire starts at an empty spot beside the "4" label, not at the pot body, so the ground connection looks like it's floating. (stale: 9435699c)
+  move first: RV2 pin 4's start point. The wire should leave from a real pin end on the pot symbol and then run over to the ground bus as it does now. The route can stay; only the start needs to attach. (stale: 9435699c)
   looked by: drafter, by sch_review, round 1
-  note: ruled: RV2 pin 4's wire going left and then down to ground. The rule is that a ground pin runs straight over and joins the vertical ground bus, which drops to the ground symbol. That is one bend, so it's allowed. My suggested fix, a drop straight down from under the body, would break that rule, so I'm taking it back.; The VRS open down-triangle. The rule is that a declared `reference NAME down` is drawn as a downward symbol with its name, and that it counts as the block's quiet node, not ground. This assumes VRS is declared that way in the file, which I haven't checked.; also: R28 is drawn as an IEC rectangle and RV2 as an ANSI zigzag. Pick one style for the sheet.; The pin labels "3" and "4" are stacked tight on the left side and read as one cramped cluster.; The open circle on pin 1 looks like an inversion bubble or a stray pin mark. On a pot it's visual noise.; The RV2 and 10kΩ text sits in the gap between the two wires coming off pin 4, so it reads as if it labels that wire rather than the pot.
-tile block-SVF ef344746
-  beautiful: no. The layout reads cleanly as a two-stage state-variable filter (U3A→U4A, then U3B→U4B, with R18 feeding back), but the R17 and R15 text looks double-printed and stands out right at the input.
-  move first: R17 and R15. Their reference and value text ("R17 / 22kΩ" and "R15 / 1kΩ") looks bold or smeared, as if two copies of the text sit almost on top of each other. Every other label (R14, R16, R21, and so on) is normal weight. Each should show one copy of its text, at the same weight as R14 and R16 beside them.
+  note: ruled: RV2 pin 4's wire going left and then down to ground. The rule is that a ground pin runs straight over and joins the vertical ground bus, which drops to the ground symbol. That is one bend, so it's allowed. My suggested fix, a drop straight down from under the body, would break that rule, so I'm taking it back.; The VRS open down-triangle. The rule is that a declared `reference NAME down` is drawn as a downward symbol with its name, and that it counts as the block's quiet node, not ground. This assumes VRS is declared that way in the file, which I haven't checked.; also: R28 is drawn as an IEC rectangle and RV2 as an ANSI zigzag. Pick one style for the sheet.; The pin labels "3" and "4" are stacked tight on the left side and read as one cramped cluster.; The open circle on pin 1 looks like an inversion bubble or a stray pin mark. On a pot it's visual noise.; The RV2 and 10kΩ text sits in the gap between the two wires coming off pin 4, so it reads as if it labels that wire rather than the pot. (stale: 9435699c)
+tile block-SVF 7b1485a2
+  beautiful: no. The layout reads cleanly as a two-stage state-variable filter (U3A→U4A, then U3B→U4B, with R18 feeding back), but the R17 and R15 text looks double-printed and stands out right at the input. (stale: ef344746)
+  move first: R17 and R15. Their reference and value text ("R17 / 22kΩ" and "R15 / 1kΩ") looks bold or smeared, as if two copies of the text sit almost on top of each other. Every other label (R14, R16, R21, and so on) is normal weight. Each should show one copy of its text, at the same weight as R14 and R16 beside them. (stale: ef344746)
   looked by: drafter, by sch_review, round 5
-  note: ruled: the BP flag on its own junction at U4A pin 1. The rule says: "Out from the pins: … then one flag column a side (never two), then every other column." The flag column comes before the columns the feedback parts stand in, so BP sits a step out from the pin and R24/R26 join farther out. Moving the flag onto the feedback junction would put it after those parts, which the order doesn't allow. Two dots is how we draw it here.
+  note: ruled: the BP flag on its own junction at U4A pin 1. The rule says: "Out from the pins: … then one flag column a side (never two), then every other column." The flag column comes before the columns the feedback parts stand in, so BP sits a step out from the pin and R24/R26 join farther out. Moving the flag onto the feedback junction would put it after those parts, which the order doesn't allow. Two dots is how we draw it here. (stale: ef344746)
 tile block-VCA ad4335b4
   beautiful: no: the layout is mostly clean, but R32's value label "1MΩ" is crammed between R32 and the U6A + input wire. That is the wire from the R29/R30/C11 divider to pin 3, so "1MΩ" reads as if it labels that wire rather than R32.
   move first: R32's value "1MΩ" is about one text-height above the pin-3 wire and nearly touching it. It should go above R32 next to its reference, as "R32 / 1MΩ" stacked like R34's "51kΩ" and R38's "100kΩ", so nothing in the gap between the two input wires could be mistaken for a label.
