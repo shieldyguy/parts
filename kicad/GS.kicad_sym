@@ -99789,8 +99789,8 @@
 		)
 		(symbol "CMA51H-S-DC12V-C_0_1"
 			(rectangle
-				(start -5.08 5.08)
-				(end 7.62 -5.08)
+				(start -5.08 7.62)
+				(end 7.62 -7.62)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -99802,7 +99802,7 @@
 			(polyline
 				(pts
 					(xy -2.54 3.302)
-					(xy -2.54 5.08)
+					(xy -2.54 7.62)
 				)
 				(stroke
 					(width 0.254)
@@ -99815,7 +99815,7 @@
 			(polyline
 				(pts
 					(xy -2.54 -3.048)
-					(xy -2.54 -5.08)
+					(xy -2.54 -7.62)
 				)
 				(stroke
 					(width 0.254)
@@ -99827,8 +99827,8 @@
 			)
 			(polyline
 				(pts
-					(xy 7.62 2.54)
-					(xy 5.08 2.54)
+					(xy 7.62 5.08)
+					(xy 5.08 5.08)
 					(xy 5.08 1.524)
 				)
 				(stroke
@@ -99841,8 +99841,8 @@
 			)
 			(polyline
 				(pts
-					(xy 7.62 -2.54)
-					(xy 5.08 -2.54)
+					(xy 7.62 -5.08)
+					(xy 5.08 -5.08)
 					(xy 5.08 -1.524)
 				)
 				(stroke
@@ -99918,7 +99918,7 @@
 		)
 		(symbol "CMA51H-S-DC12V-C_1_1"
 			(pin passive line
-				(at -2.54 -7.62 90)
+				(at -2.54 -10.16 90)
 				(length 2.54)
 				(name ""
 					(effects
@@ -99936,7 +99936,7 @@
 				)
 			)
 			(pin passive line
-				(at -2.54 7.62 270)
+				(at -2.54 10.16 270)
 				(length 2.54)
 				(name ""
 					(effects
@@ -99972,7 +99972,7 @@
 				)
 			)
 			(pin passive line
-				(at 10.16 -2.54 180)
+				(at 10.16 -5.08 180)
 				(length 2.54)
 				(name ""
 					(effects
@@ -99990,7 +99990,7 @@
 				)
 			)
 			(pin passive line
-				(at 10.16 2.54 180)
+				(at 10.16 5.08 180)
 				(length 2.54)
 				(name ""
 					(effects
