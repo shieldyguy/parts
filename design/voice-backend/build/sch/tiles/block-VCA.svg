@@ -192,9 +192,9 @@
 <polyline points="1158.2,1320.8 1158.2,1270.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
 <polyline points="955.0,1320.8 1158.2,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
 <polyline points="853.4,1447.8 828.0,1447.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
-<polyline points="828.0,1447.8 802.6,1447.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
 <polyline points="828.0,1447.8 828.0,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
-<polyline points="828.0,1320.8 853.4,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
+<polyline points="828.0,1320.8 802.6,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
+<polyline points="853.4,1320.8 828.0,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
 <polyline points="853.4,1498.6 472.4,1498.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_VR</title></polyline>
 <polyline points="472.4,1498.6 472.4,1549.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_VR</title></polyline>
 <polyline points="472.4,1498.6 472.4,1422.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_VR</title></polyline>
@@ -234,7 +234,7 @@
 <polyline points="904.2,2108.2 904.2,2133.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 <polyline points="1412.2,2032.0 1412.2,2133.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 <polyline points="1259.8,2108.2 1259.8,2133.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-<polyline points="701.0,1447.8 675.6,1447.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_CV</title></polyline>
+<polyline points="701.0,1320.8 675.6,1320.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_CV</title></polyline>
 <polyline points="243.8,254.0 167.6,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_NULL</title></polyline>
 <polyline points="1158.2,1524.0 1158.2,1600.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_ABC</title></polyline>
 <polyline points="1031.2,228.6 1031.2,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_ABC</title></polyline>
@@ -242,7 +242,7 @@
 <circle cx="828.0" cy="254.0" r="6.0" fill="#1a5fb4"><title>VCA_INN</title></circle>
 <circle cx="726.4" cy="355.6" r="6.0" fill="#1a5fb4"><title>VCA_INP</title></circle>
 <circle cx="1158.2" cy="1320.8" r="6.0" fill="#1a5fb4"><title>VCA_E</title></circle>
-<circle cx="828.0" cy="1447.8" r="6.0" fill="#1a5fb4"><title>VCA_SUM</title></circle>
+<circle cx="828.0" cy="1320.8" r="6.0" fill="#1a5fb4"><title>VCA_SUM</title></circle>
 <circle cx="472.4" cy="1498.6" r="6.0" fill="#1a5fb4"><title>VCA_VR</title></circle>
 <circle cx="1412.2" cy="609.6" r="6.0" fill="#1a5fb4"><title>VCA_DC</title></circle>
 <circle cx="1412.2" cy="457.2" r="6.0" fill="#1a5fb4"><title>VCA_DC</title></circle>
@@ -403,18 +403,18 @@
 <text x="878.8" y="1513.8" font-size="11.9" text-anchor="middle" fill="#111">3</text>
 <text x="878.8" y="1463.0" font-size="11.9" text-anchor="middle" fill="#111">2</text>
 <text x="1031.2" y="1466.4" font-size="11.9" text-anchor="middle" fill="#111">1</text>
-<text x="955.0" y="1558.8" font-size="16.0" text-anchor="middle" fill="#111">U6A</text>
-<text x="955.0" y="1575.3" font-size="16.0" text-anchor="middle" fill="#111">TLV9002</text>
-<line x1="726.4" y1="1437.6" x2="777.2" y2="1437.6" stroke="#8b0000" stroke-width="1.4"/>
-<line x1="777.2" y1="1437.6" x2="777.2" y2="1458.0" stroke="#8b0000" stroke-width="1.4"/>
-<line x1="777.2" y1="1458.0" x2="726.4" y2="1458.0" stroke="#8b0000" stroke-width="1.4"/>
-<line x1="726.4" y1="1458.0" x2="726.4" y2="1437.6" stroke="#8b0000" stroke-width="1.4"/>
-<line x1="777.2" y1="1447.8" x2="802.6" y2="1447.8" stroke="#8b0000" stroke-width="1.2"/>
-<circle cx="802.6" cy="1447.8" r="1.6" fill="#8b0000"/>
-<line x1="726.4" y1="1447.8" x2="701.0" y2="1447.8" stroke="#8b0000" stroke-width="1.2"/>
-<circle cx="701.0" cy="1447.8" r="1.6" fill="#8b0000"/>
-<text x="751.8" y="1417.4" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
-<text x="751.8" y="1489.4" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
+<text x="955.0" y="1555.4" font-size="16.0" text-anchor="middle" fill="#111">U6A</text>
+<text x="955.0" y="1574.6" font-size="16.0" text-anchor="middle" fill="#111">TLV9002</text>
+<line x1="726.4" y1="1310.6" x2="777.2" y2="1310.6" stroke="#8b0000" stroke-width="1.4"/>
+<line x1="777.2" y1="1310.6" x2="777.2" y2="1331.0" stroke="#8b0000" stroke-width="1.4"/>
+<line x1="777.2" y1="1331.0" x2="726.4" y2="1331.0" stroke="#8b0000" stroke-width="1.4"/>
+<line x1="726.4" y1="1331.0" x2="726.4" y2="1310.6" stroke="#8b0000" stroke-width="1.4"/>
+<line x1="777.2" y1="1320.8" x2="802.6" y2="1320.8" stroke="#8b0000" stroke-width="1.2"/>
+<circle cx="802.6" cy="1320.8" r="1.6" fill="#8b0000"/>
+<line x1="726.4" y1="1320.8" x2="701.0" y2="1320.8" stroke="#8b0000" stroke-width="1.2"/>
+<circle cx="701.0" cy="1320.8" r="1.6" fill="#8b0000"/>
+<text x="751.8" y="1290.4" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
+<text x="751.8" y="1362.4" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
 <line x1="482.6" y1="1574.8" x2="482.6" y2="1625.6" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="482.6" y1="1625.6" x2="462.3" y2="1625.6" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="462.3" y1="1625.6" x2="462.3" y2="1574.8" stroke="#8b0000" stroke-width="1.4"/>
@@ -671,14 +671,14 @@
 <line x1="340.4" y1="1717.0" x2="350.5" y2="1717.0" stroke="#7a3e00" stroke-width="1.4"/>
 <line x1="345.4" y1="1701.8" x2="345.4" y2="1676.4" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="345.4" cy="1676.4" r="1.6" fill="#7a3e00"/>
-<line x1="675.6" y1="1437.6" x2="574.0" y2="1437.6" stroke="#7a3e00" stroke-width="1.4"/>
-<line x1="574.0" y1="1437.6" x2="563.9" y2="1447.8" stroke="#7a3e00" stroke-width="1.4"/>
-<line x1="563.9" y1="1447.8" x2="574.0" y2="1458.0" stroke="#7a3e00" stroke-width="1.4"/>
-<line x1="574.0" y1="1458.0" x2="675.6" y2="1458.0" stroke="#7a3e00" stroke-width="1.4"/>
-<line x1="675.6" y1="1458.0" x2="675.6" y2="1437.6" stroke="#7a3e00" stroke-width="1.4"/>
-<line x1="675.6" y1="1447.8" x2="675.6" y2="1447.8" stroke="#7a3e00" stroke-width="1.2"/>
-<circle cx="675.6" cy="1447.8" r="1.6" fill="#7a3e00"/>
-<text x="619.8" y="1453.4" font-size="16.0" text-anchor="middle" fill="#111">VCA_CV</text>
+<line x1="675.6" y1="1310.6" x2="574.0" y2="1310.6" stroke="#7a3e00" stroke-width="1.4"/>
+<line x1="574.0" y1="1310.6" x2="563.9" y2="1320.8" stroke="#7a3e00" stroke-width="1.4"/>
+<line x1="563.9" y1="1320.8" x2="574.0" y2="1331.0" stroke="#7a3e00" stroke-width="1.4"/>
+<line x1="574.0" y1="1331.0" x2="675.6" y2="1331.0" stroke="#7a3e00" stroke-width="1.4"/>
+<line x1="675.6" y1="1331.0" x2="675.6" y2="1310.6" stroke="#7a3e00" stroke-width="1.4"/>
+<line x1="675.6" y1="1320.8" x2="675.6" y2="1320.8" stroke="#7a3e00" stroke-width="1.2"/>
+<circle cx="675.6" cy="1320.8" r="1.6" fill="#7a3e00"/>
+<text x="619.8" y="1326.4" font-size="16.0" text-anchor="middle" fill="#111">VCA_CV</text>
 <line x1="1117.6" y1="711.2" x2="1148.1" y2="711.2" stroke="#7a3e00" stroke-width="1.4"/>
 <line x1="1148.1" y1="711.2" x2="1132.8" y2="729.0" stroke="#7a3e00" stroke-width="1.4"/>
 <line x1="1132.8" y1="729.0" x2="1117.6" y2="711.2" stroke="#7a3e00" stroke-width="1.4"/>
