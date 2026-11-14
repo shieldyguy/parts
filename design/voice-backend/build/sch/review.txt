@@ -15,11 +15,11 @@ tile block-EXPO 97510cbc
   move first: R35. Its bottom lead lands on the vertical wire that carries R4/R5/R3 to U1B pin 6, with no junction. Move it to its own column and give it a clear dot on that wire. (stale: e3031e69)
   looked by: drafter, by sch_review, round 4
   note: ruled: RV1's pin 4 going right and then down to its own ground. It bends only once, and a hanging part can go down to its own ground.; R38's ground sitting out on its own. A part on a row goes down to ground wherever its column is. (stale: e3031e69)
-tile block-IO 3429922b
-  beautiful: yes
-  move first: nothing: ruled by pin-blocks.md: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths.
+tile block-IO 38c686e1
+  beautiful: yes (stale: 3429922b)
+  move first: nothing: ruled by pin-blocks.md: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths. (stale: 3429922b)
   looked by: drafter, by sch_review, round 3
-  note: ruled: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths.
+  note: ruled: the J2 pin 1 ground wire. The rules call for one vertical ground bus down to one symbol on the baseline, and crossings are free. My fix (a GND symbol right at the pin) goes against that rule.; the uneven label edges. The flags share one flag column, so they line up where they attach. The far ends differ only because the names are different lengths. (stale: 3429922b)
 tile block-POWERIN 76aeba3e
   beautiful: 
   move first: 
@@ -32,7 +32,7 @@ tile block-RES 2e99cc83
   beautiful: 
   move first: 
   looked by: 
-tile block-SVF 8341b430
+tile block-SVF ca5373f9
   beautiful: no. It's drawn too small with uneven space, and two labels are covered. (stale: 0c4d9d9f)
   move first: BP is drawn on top of RV2's wiper. Move the label off the wire. (stale: 0c4d9d9f)
   looked by: drafter, by sch_review, round 4

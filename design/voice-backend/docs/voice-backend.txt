@@ -142,7 +142,7 @@ bypass C8 U4C.8
 power VRS
 reference VRS down
 label SVF_N1 N1
-block SVF U3A U3B U3C U3D U3E U4A U4B U4C C4 C5 C6 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R22 D1 D2 C7 C8 R39 R40 R42 R43
+block SVF U3A U3B U3C U3D U3E U4A U4B U4C C4 C5 C6 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R22 D1 D2 C7 C8 R39 R40
 block RES RV2 R41
 
 # ---- VCA: vca-lm13700-3v3 pasted from the library on 2026-11-13; Linear VCA, one LM13700 half on 3.3 V
@@ -224,7 +224,7 @@ block VCA U5B U5D U5E U6A U6B U6C Q3 R23 R24 C9 R25 R26 R27 C10 C11 R30 R31 R32 
 
 # ---- IO
 part J2 PZ254V-11-07P label=IO kind=connector   # 1 GND, 2 AUDIO_IN, 3 CUTOFF_CV, 4 VCA_CV, 5 VCA_OUT, 6 LP_OUT, 7 BP_OUT
-block IO J2
+block IO J2 R42 R43
 flag AUDIO_IN in "audio, AC coupled, about 1 Vpp"
 flag CUTOFF_CV in "0 to 3.3 V, 0.34 V per octave, adds to the CUTOFF pot"
 flag VCA_CV in "0 to 3.3 V linear; off below about 40 mV"

@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..eef9ddba 100644
+index 70000c51..21cea5e5 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -56,15 +56,38 @@ index 70000c51..eef9ddba 100644
              end_src = not _side_pin(circuit, tuple(la_pin))       # a transistor's output: the flag off its column becomes the link's wire
              keep = {tuple(la_pin)} if (a.ref == la_ and (tap or end_src)) else set()
              sub.flag_pins = [p for p in sub.flag_pins if circuit.net_of(*p).name != lname or tuple(p) in keep]
-@@ -1459,6 +1470,7 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1270,6 +1281,7 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
+     def risers(a: str) -> float:
+         right = x = rel[a][0] + subs[a][1][2]
+         foot_taken = False
++        in_gap = False
+         if any(line_pt(a, tuple(c["src"]))[1] for c in chains if c["src"][0] == a) or \
+                 any(l[0] == a and line_pt(a, tuple(l[1]))[1] for l in path):
+             # an op amp's line: its flag's stub stands two grids past the output spine's head
+@@ -1283,8 +1295,12 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
+                 c["xr"], c["foot"], foot_taken = rel[a][0] + hx, True, True
+                 continue
+             end = rel[c["dest"]][0] + c["x0"] + c["len"] + G       # a grid for the chain's start snapping onto the grid
+-            x = math.ceil((max(x + G, end + G)) / G - 1e-6) * G
++            # a second riser in the gap stands two grids past the first: each lands a junction on the
++            # output's row, and two junctions want two grids between them (voice-backend's SVF: an
++            # integrator's own two-part feedback and the clamp's return, both off BP, one grid apart)
++            x = math.ceil((max(x + (2 * G if in_gap else G), end + G)) / G - 1e-6) * G
+             c["xr"] = x
++            in_gap = True
+         # a branch off this output, when the path goes on past it: its tee stands in the gap too
+         if a != order[-1]:
+             for b in branches:
+@@ -1459,6 +1475,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
      waits: dict = {}                             # a spined output pin -> its returns, drawn off its line once every chain is laid
      risers_of: dict = {}                         # an output pin -> [(wire, x, lane y)] of its returns' risers
      tee: dict = {}                               # an input pin -> (wire, vertex, y) of the corner the next return tees from
 +    tee_corner: dict = {}                        # a bare input pin -> (wire, x, y) of its first return's corner off the tip
++    bare_out: set = set()                        # an output pin whose first wire is a return's riser
      rise: dict = {}                              # an output pin -> (wire, vertex, x) of the corner the next riser tees from
      for c in plan["chains"]:
          dox, doy = offsets[c["dest"]]
-@@ -1565,6 +1577,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1565,6 +1583,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
                  kw.append({"net": net0, "points": [[tip[0], ypin], [xt, ypin], [xt, lane], [near0[0], lane]],
                             "end1": ["pin", c["pin"][0], c["pin"][1]], "end2": ["pin", c["parts"][0][0], c["parts"][0][1]]})
                  tee[c["pin"]] = (len(kw) - 1, 3, lane)
@@ -75,7 +98,16 @@ index 70000c51..eef9ddba 100644
              # else: a wire leaves the pin another way; the router joins the part to its node
          # the lane between each part and the next, its node's tees on it
          for i, nd in enumerate(c["nodes"]):
-@@ -1692,6 +1708,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1668,6 +1690,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+                    "end1": ["pin", last, lfar], "end2": end2})
+         rise[src] = (len(kw) - 1, 3, xr)
+         risers_of.setdefault(src, []).append((len(kw) - 1, xr, lane))
++        if end2[0] == "pin":
++            bare_out.add(tuple(src))             # nothing had left the output yet: the riser is its run
+         if c.get("refused"):
+             full.warnings.append(f"draw: {c['refused']}")
+         full.warnings.append(f"draw: {', '.join(p[0] for p in c['parts'])}: the return from {src[0]}.{src[1]} into "
+@@ -1692,6 +1716,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", ls_, ls_far]
          sp = spine_of(lb_, lb_pin)
          if sp is None:
@@ -85,7 +117,32 @@ index 70000c51..eef9ddba 100644
              t = subs[lb_][0].pin_tip(*lb_pin)
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", lb_pin[0], lb_pin[1]]
          head, foot, tip = sp
-@@ -1906,15 +1925,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1878,6 +1905,24 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+             continue                             # no room for the step: the router's
+         kw.append({"net": name, "points": [[vx, st[1]], [xs, st[1]], [xs, et[1]], [ex, et[1]]], "end1": end1, "end2": end2})
+ 
++    # an output whose only wires are its returns' risers, and which carries the block's flag (the last
++    # section of a path: LP off the second integrator): the flag stands in line, two grids past the last
++    # riser, wired on from that riser's corner. Left to the router it ran from the pin's tip beside the
++    # first riser, two wires on one tip (voice-backend's SVF, 11/14)
++    flagged_ = {tuple(q) for q in getattr(circuit, "flag_pins", ()) or ()}
++    for src in sorted(bare_out):
++        if src not in flagged_ or src not in rise or any(tuple(pin_) == src for pin_, _po in full.pinned):
++            continue
++        st = subs[src[0]][0].pin_tip(*src)
++        st = (st[0] + offsets[src[0]][0], st[1] + offsets[src[0]][1])
++        wi, vn, xr = rise[src]
++        fx = round(xr + (2 * G if xr > st[0] else -2 * G), 4)
++        po = pin_request(full, src, 0, 0, kind="net")
++        po.x, po.y, po.dx, po.dy, po.drawn = fx, round(st[1], 4), None, None, True
++        full.pinned.append((src, po))
++        kw.append({"net": circuit.net_of(*src).name, "points": [[xr, st[1]], [fx, st[1]]],
++                   "end1": ["wire", wi, vn], "end2": ["port", src[0], src[1]]})
++
+ 
+ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict) -> None:
+     """Each rail a divider makes, as one column in the housekeeping row: the supply's symbol, the
+@@ -1906,15 +1951,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
          ut = full.pin_tip(up, u_node)
          col = None
          prev = None
@@ -119,7 +176,7 @@ index 70000c51..eef9ddba 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1957,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1922,12 +1983,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -410,7 +467,7 @@ index 70000c51..eef9ddba 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
-@@ -2102,7 +2412,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2102,7 +2438,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
          dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
          ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
          hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)
