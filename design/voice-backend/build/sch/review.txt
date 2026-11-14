@@ -50,9 +50,9 @@ tile block-RES 7b291be1
   move first: RV2's body. Redraw it as a rectangle with the wiper arrow pointing into it, so it matches R28. (Or switch R28 to a zigzag. Either way, pick one style for the whole sheet.) (stale: cfff14e9)
   looked by: drafter, by sch_review, round 5
   note: ruled: VRS drawn with the ground-triangle symbol. The rules say a `reference NAME down` line gets a downward symbol with its name, used the same way at every pin, and that it isn't mistaken for ground. A downward triangle labelled VRS is that symbol. I didn't open the block file to confirm VRS is declared `reference VRS down`, so this assumes it is.; also: the pin numbers "3", "2" and "1" on RV2 add clutter and should be hidden. The small dot at pin 1 is enough to show which end is clockwise.; the RES_W label has a plain box with no direction, while BP has an output arrow. RES_W should get an input arrow so the two labels match. (stale: cfff14e9)
-tile block-SVF 7b1485a2
-  beautiful: no: R17 and R15 have bold, bigger labels that stand out from every other label in the tile.
-  move first: R17 (and R15): their reference and value text ("R17 22kΩ", "R15 1kΩ") is bold and bigger. It should be the same thin, normal-size text as R14 "22kΩ" and R16 "1kΩ" next to them.
+tile block-SVF f8055612
+  beautiful: no: R17 and R15 have bold, bigger labels that stand out from every other label in the tile. (stale: 7b1485a2)
+  move first: R17 (and R15): their reference and value text ("R17 22kΩ", "R15 1kΩ") is bold and bigger. It should be the same thin, normal-size text as R14 "22kΩ" and R16 "1kΩ" next to them. (stale: 7b1485a2)
   looked by: drafter, by sch_review, round 9
 tile block-VCA 92a5baa5
   beautiful: no: it's close, but R31's feedback wire bends four times around Q4, and the LM13700 parts (U5B, U5A, U5E) show no part value while every U6 part says TLV9002. (stale: 1b4c67ea)
