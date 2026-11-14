@@ -14,7 +14,7 @@ say('|---|---|---|---|---|---|')
 OPA = 6 * 60e-6
 for vbat in (3.0, 3.6, 4.2):
     v = bench.op(['v(vcc)', 'v(ref)', 'v(vref)', 'i(vcell)'], vbat=vbat)
-    w = bench.op(['i(vcell)'], vbat=vbat, v='3.3', pots={'RV1': 0.93})
+    w = bench.op(['i(vcell)'], vbat=vbat, v='3.3', pots={'RV1': 1.0})
     say(f'| {vbat:.1f} V | {v[0]:.3f} V | {v[1]:.4f} V | {v[2]:.4f} V | {(-v[3]+OPA)*1e3:.2f} mA | {(-w[0]+OPA)*1e3:.2f} mA |')
 say('\nCell current includes 0.36 mA for the six TLV9002 halves, which the op-amp model does not draw. Most of the rest is the CJ431: (VBAT - 2.5 V) / 470 ohm.')
 
@@ -23,21 +23,22 @@ say('| CUTOFF pot | CUTOFF_CV | frequency | LP amplitude | LP THD | BP THD |')
 say('|---|---|---|---|---|---|')
 rows = []; waves = {}
 i_per_hz = None
-for pot, ccv in ((0.0, 0), (0.1, 0), (0.2, 0), (0.35, 0), (0.5, 0), (0.65, 0), (0.8, 0), (0.93, 0), (1.0, 0), (0.1, 1.0), (0.1, 2.0), (0.1, 3.3)):
+CV0 = 1.6667      # CUTOFF_CV idling at VREF, as the library expo expects; an open input reads the same
+for pot, ccv in ((0.0, CV0), (0.1, CV0), (0.25, CV0), (0.35, CV0), (0.5, CV0), (0.65, CV0), (0.8, CV0), (0.9, CV0), (1.0, CV0), (0.25, 1.0), (0.25, 2.5), (0.25, 3.3)):
     ia = -bench.op(['@q6[ic]'], pots={'RV1': pot}, c=str(ccv))[0]
-    fe = ia * (i_per_hz or 140e6)
+    fe = ia * (i_per_hz or 640e6)
     lp, bp, ic, d = bench.osc(pot, fe, ccv=ccv, ncyc=350, keep=True)
     i_per_hz = i_per_hz or lp['f'] / ia
     rows.append((pot, ccv, lp['f'], lp['amp'], lp['thd'], bp['thd'], ia)); waves[(pot, ccv)] = (d['time'], d['v(lp)'], d['v(bp)'], lp)
-    say(f'| {pot*100:.0f} % | {ccv:.1f} V | {lp["f"]:.1f} Hz | {lp["amp"]*1e3:.0f} mV pk | {lp["thd"]*100:.2f} % | {bp["thd"]*100:.2f} % |')
-potrows = [r for r in rows if r[1] == 0]
+    say(f'| {pot*100:.0f} % | {ccv:.2f} V | {lp["f"]:.1f} Hz | {lp["amp"]*1e3:.0f} mV pk | {lp["thd"]*100:.2f} % | {bp["thd"]*100:.2f} % |')
+potrows = [r for r in rows if r[1] == CV0]
 oc = np.log2([r[2] for r in potrows]); pp = np.array([r[0] for r in potrows]); fit = np.polyfit(pp[1:-1], oc[1:-1], 1)
 p20 = np.interp(np.log2(20), oc, pp); p20k = np.interp(np.log2(20e3), oc, pp)
-say(f'\nThe pot spans {oc[-1]-oc[0]:.1f} octaves, {potrows[0][2]:.0f} Hz to {potrows[-1][2]/1e3:.0f} kHz; 20 Hz sits at {p20*100:.0f} % of travel and 20 kHz at {p20k*100:.0f} %. The octaves beyond each end are the allowance for the expo pair\'s lot-to-lot spread: nothing trims the centre.')
-cvr = [r for r in rows if r[0] == 0.1]
-say(f'CUTOFF_CV: {np.log2(cvr[-1][2]/cvr[0][2])/3.3:.2f} octaves per volt ({3.3/np.log2(cvr[-1][2]/cvr[0][2]):.3f} V per octave), measured 0 to 3.3 V.')
+say(f'\nThe pot spans {oc[-1]-oc[0]:.1f} octaves, {potrows[0][2]:.0f} Hz to {potrows[-1][2]/1e3:.0f} kHz; 20 Hz sits at {p20*100:.0f} % of travel and 20 kHz at {p20k*100:.0f} %. The pot alone has no octave to spare for the expo pair\'s lot-to-lot spread, and nothing trims the centre; CUTOFF_CV moves the whole range either way.')
+cvr = sorted((r for r in rows if r[0] == 0.25 and 0.9 < r[1]), key=lambda r: r[1])
+say(f'CUTOFF_CV: {np.log2(cvr[-1][2]/cvr[0][2])/2.3:.2f} octaves per volt ({2.3/np.log2(cvr[-1][2]/cvr[0][2]):.3f} V per octave), measured 1.0 to 3.3 V with the pot at 25 %. The CV input idles at VREF (1.67 V): below it the cutoff falls, above it rises, and the summer runs out of swing when pot and CV together fall under about 2 V.')
 fig, ax = plt.subplots(2, 3, figsize=(13, 6))
-for k, key in enumerate(((0.1, 0), (0.5, 0), (0.93, 0))):
+for k, key in enumerate(((0.0, CV0), (0.5, CV0), (1.0, CV0))):
     t, lpw, bpw, h = waves[key]; n = int(3 / h['f'] / (t[1] - t[0])); tt = (t[:n] - t[0]) * h['f']
     ax[0, k].plot(tt, lpw[:n], label='LP', color='#d62728'); ax[0, k].plot(tt, bpw[:n], label='BP', color='#1f77b4', lw=1)
     ax[0, k].set_title(f'{h["f"]:.1f} Hz   LP THD {h["thd"]*100:.2f} %'); ax[0, k].set_xlabel('periods'); ax[0, k].grid(alpha=.3); ax[0, k].set_ylim(0.6, 2.8)
@@ -47,40 +48,40 @@ ax[0, 0].set_ylabel('V'); ax[0, 0].legend(); ax[1, 0].set_ylabel('LP spectrum (r
 fig.suptitle('Rebuilt on the library blocks: self-oscillation at 20 Hz, mid and 20 kHz'); plt.tight_layout(); plt.savefig(os.path.join(DOC, '07_rebuild_self_oscillation.png'), dpi=110); plt.close()
 
 say('\n## 3. Cell voltage (nothing adjusted)\n')
-say('| cell | frequency, pot 50 % | LP amplitude | LP THD | frequency, pot 93 % | LP THD |')
+say('| cell | frequency, pot 50 % | LP amplitude | LP THD | frequency, pot 100 % | LP THD |')
 say('|---|---|---|---|---|---|')
 for vbat in (3.0, 3.6, 4.2):
-    a, _, _ = bench.osc(0.5, 420, vbat=vbat); b, _, _ = bench.osc(0.93, 20000, vbat=vbat, ncyc=500)
+    a, _, _ = bench.osc(0.5, 730, vbat=vbat); b, _, _ = bench.osc(1.0, 20000, vbat=vbat, ncyc=500)
     say(f'| {vbat:.1f} V | {a["f"]:.1f} Hz | {a["amp"]*1e3:.0f} mV pk | {a["thd"]*100:.2f} % | {b["f"]:.0f} Hz | {b["thd"]*100:.2f} % |')
 
 say('\n## 4. Temperature\n')
-say('The only compensation is the two-transistor expo: Q2\'s Vbe cancels Q3\'s. Expo current against its 27 C value:\n')
+say('The only compensation is the two-transistor expo: Q5\'s Vbe cancels Q6\'s. Expo current against its 27 C value:\n')
 say('| CUTOFF pot | octaves from centre | 0 C | 50 C |')
 say('|---|---|---|---|')
 tc = {}
-for pot in (0.1, 0.3, 0.5, 0.7, 0.93):
+for pot in (0.0, 0.25, 0.5, 0.75, 1.0):
     I = {T: -bench.op(['@q6[ic]'], pots={'RV1': pot}, temp=T)[0] for T in (0, 10, 20, 27, 35, 50)}
     o = np.log2(I[27] / (-bench.op(['@q6[ic]'], pots={'RV1': 0.5})[0])); tc[o] = [100 * (I[T] / I[27] - 1) for T in I]
     say(f'| {pot*100:.0f} % | {o:+.1f} | {100*(I[0]/I[27]-1):+.0f} % | {100*(I[50]/I[27]-1):+.0f} % |')
 say('\nThe OTA\'s own gm also falls 0.33 %/K, so the cutoff itself:\n')
 say('| CUTOFF pot | 0 C | 27 C | 50 C | LP THD at 0 / 27 / 50 C | LP amplitude |')
 say('|---|---|---|---|---|---|')
-for pot, fe in ((0.1, 20), (0.5, 420), (0.93, 20000)):
+for pot, fe in ((0.0, 20), (0.5, 730), (1.0, 20000)):
     r = [bench.osc(pot, fe, temp=T, ncyc=450)[0] for T in (0, 27, 50)]
     say(f'| {pot*100:.0f} % | {r[0]["f"]:.1f} Hz | {r[1]["f"]:.1f} Hz | {r[2]["f"]:.1f} Hz | {r[0]["thd"]*100:.2f} / {r[1]["thd"]*100:.2f} / {r[2]["thd"]*100:.2f} % | {r[0]["amp"]*1e3:.0f} / {r[1]["amp"]*1e3:.0f} / {r[2]["amp"]*1e3:.0f} mV pk |')
 
 say('\n## 5. Filter tolerances\n')
-say('| case (pot 93 %, about 20 kHz) | frequency | LP THD | BP THD |')
+say('| case (pot 100 %, about 20 kHz) | frequency | LP THD | BP THD |')
 say('|---|---|---|---|')
 for name, kw in (('nominal', {}), ('op-amp GBW 0.7 MHz', dict(gbw=0.7e6)), ('op-amp GBW 1.3 MHz', dict(gbw=1.3e6)), ('U3 offsets +4 mV / +4 mV (data-sheet max)', dict(mismatch={'U3A': 1.17, 'U3B': 1.17})), ('U3 offsets +4 mV / -4 mV', dict(mismatch={'U3A': 1.17, 'U3B': 0.855}))):
-    lp, bp, _ = bench.osc(0.93, 20000, ncyc=500, **kw)
+    lp, bp, _ = bench.osc(1.0, 20000, ncyc=500, **kw)
     say(f'| {name} | {lp["f"]:.0f} Hz | {lp["thd"]*100:.2f} % | {bp["thd"]*100:.2f} % |')
-a = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 0.1}); b = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 0.93})
+a = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 0.0}); b = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 1.0})
 say(f'\nControl feedthrough, RES down, no input: sweeping the cutoff 20 Hz to 20 kHz moves LP by {1e3*(b[0]-a[0]):+.1f} mV and BP by {1e3*(b[1]-a[1]):+.1f} mV DC.')
 
 say('\n## 6. VCA (LP replaced by a 1.2 V p-p source)\n')
 def vca(amp=0.6, f=1000, vcv=3.3, dirt=0.0, null=0.5, ncyc=10, **kw):
-    body = f"VA audio_in 0 0\nVC cutoff_cv 0 0\nVV vca_cv 0 {vcv}\nVT lp 0 dc 1.667 sin(1.667 {amp} {f})\n" + f""".nodeset v(bp)=1.667 v(o1)=1.667 v(o2)=1.667 v(vrs)=1.667
+    body = f"VA audio_in 0 0\nVC cutoff_cv 0 1.6667\nVV vca_cv 0 {vcv}\nVT lp 0 dc 1.667 sin(1.667 {amp} {f})\n" + f""".nodeset v(bp)=1.667 v(o1)=1.667 v(o2)=1.667 v(vrs)=1.667
 .control
 set noaskquit
 tran {1/f/500} {(ncyc+80)/f} {80/f} {1/f/500}
