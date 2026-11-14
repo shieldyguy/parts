@@ -196,9 +196,9 @@
 <polyline points="497.8,355.6 472.4,355.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_INC</title></polyline>
 <polyline points="1158.2,1574.8 1158.2,1524.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
 <polyline points="1158.2,1524.0 1158.2,1473.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
-<polyline points="1285.2,1524.0 1158.2,1524.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
-<polyline points="955.0,1219.2 1285.2,1219.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
-<polyline points="1285.2,1219.2 1285.2,1524.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
+<polyline points="1107.4,1524.0 1158.2,1524.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
+<polyline points="955.0,1219.2 1107.4,1219.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
+<polyline points="1107.4,1219.2 1107.4,1524.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_E</title></polyline>
 <polyline points="853.4,1600.2 828.0,1600.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
 <polyline points="828.0,1600.2 802.6,1600.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
 <polyline points="828.0,1600.2 828.0,1219.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VCA_SUM</title></polyline>
@@ -761,4 +761,4 @@
 <line x1="167.6" y1="254.0" x2="167.6" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="167.6" cy="254.0" r="1.6" fill="#7a3e00"/>
 <text x="96.5" y="259.6" font-size="16.0" text-anchor="middle" fill="#111">VCA_NULL</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2438&quot; viewBox=&quot;0 0 1895 2438&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2438" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2525.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 657ff7d2: U6A. Its name sits above the op-amp body and "TLV9002" sits below, so the two labels are split. U6B has both lines stacked under the body. U6A should match it, with "U6A / TLV9002" together under the triangle. The rules don't say where part labels go, so this stays a finding.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2438&quot; viewBox=&quot;0 0 1895 2438&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2438" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2525.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for a7044085: The VCA_INP label hangs below the U5B + input on a short stub and looks like a loose tag. Put it inline on the wire between R34 and pin 3, or bring it straight down from the junction dot.</text></g></svg>
