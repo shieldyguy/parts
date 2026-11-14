@@ -332,8 +332,8 @@
 <circle cx="828.0" cy="482.6" r="1.6" fill="#8b0000"/>
 <line x1="828.0" y1="406.4" x2="828.0" y2="381.0" stroke="#8b0000" stroke-width="1.2"/>
 <circle cx="828.0" cy="381.0" r="1.6" fill="#8b0000"/>
-<text x="808.9" y="427.0" font-size="16.0" text-anchor="end" fill="#111">R35</text>
-<text x="808.9" y="447.8" font-size="16.0" text-anchor="end" fill="#111">470Ω</text>
+<text x="847.2" y="427.0" font-size="16.0" text-anchor="start" fill="#111">R35</text>
+<text x="847.2" y="447.8" font-size="16.0" text-anchor="start" fill="#111">470Ω</text>
 <line x1="523.2" y1="345.4" x2="574.0" y2="345.4" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="574.0" y1="345.4" x2="574.0" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="574.0" y1="365.8" x2="523.2" y2="365.8" stroke="#8b0000" stroke-width="1.4"/>
@@ -753,4 +753,4 @@
 <line x1="167.6" y1="254.0" x2="167.6" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="167.6" cy="254.0" r="1.6" fill="#7a3e00"/>
 <text x="96.5" y="259.6" font-size="16.0" text-anchor="middle" fill="#111">VCA_NULL</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2388&quot; viewBox=&quot;0 0 1895 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2475.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — open: the VCA_INP label pressed against "R35 470Ω" at the U5B + node. Separate the two pieces of text and leave the wires as they are.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2388&quot; viewBox=&quot;0 0 1895 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2475.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 32f56e74: the text collision at the U5B input. Keep VCA_INP where it is and give it a clear grid from R34's value and R35's reference. Moving the part labels to the other side of their bodies would do it, or so would spacing the flag column by text width instead of by symbol width.</text></g></svg>
