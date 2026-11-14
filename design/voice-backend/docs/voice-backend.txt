@@ -233,39 +233,31 @@ flag VCA_OUT out "AC coupled"
 flag LP_OUT out "low pass, about VRS (1.67 V); the sine when RES is fully up"
 flag BP_OUT out "band pass, about VRS (1.67 V)"
 
-power VCELL
 
 
 reference REF up
 
-# ---- POWERIN: powerin-lipo-pfet pasted from the library on 2026-11-13
-part J4 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
-part Q6 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
-net POWERIN_BAT J4.1 Q6.3
-net VCELL Q6.2
-net GND J4.2 Q6.1
+# ---- POWERIN: powerin-lipo-pfet pasted from the library on 2026-11-14
+part J5 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
+part Q7 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
+part C23 CL21A106KAYNNNE 10uF             # the rail's bulk
+net POWERIN_BAT J5.1 Q7.3
+net VCC Q7.2 C23.1
+net GND J5.2 Q7.1 C23.2
 # lines of library block powerin-lipo-pfet (POWERIN), brought with the paste
-near J4.1 Q6.3
-block POWERIN J4 Q6
+near J5.1 Q7.3
+near Q7.2 C23.1
+bypass C23 bulk
+block POWERIN J5 Q7 C23
 
-# ---- RAIL: rail-rc pasted from the library on 2026-11-13
-part R53 0603WAF100JT5E 10Ω               # the drop: 10 mV per mA
-part C20 CL21A106KAYNNNE 10uF             # with R53, 1.6 kHz
-net VCELL R53.1
-net VCC R53.2 C20.1
-net GND C20.2
-# lines of library block rail-rc (RAIL), brought with the paste
-near R53.2 C20.1
-block RAIL R53 C20
-
-# ---- REF2V5: vref-cj431-2v5 pasted from the library on 2026-11-13
-part R55 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
-part U10 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
-part C22 CL10A106KP8NNNC 10uF          # above the 431's unstable band
-net VCELL R55.1
-net REF R55.2 U10.1 U10.2 C22.1
-net GND U10.3 C22.2
+# ---- REF2V5: vref-cj431-2v5 pasted from the library on 2026-11-14
+part R56 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
+part U11 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
+part C24 CL10A106KP8NNNC 10uF          # above the 431's unstable band
+net VCC R56.1
+net REF R56.2 U11.1 U11.2 C24.1
+net GND U11.3 C24.2
 # lines of library block vref-cj431-2v5 (REF2V5), brought with the paste
-near U10.2 U10.1 C22.1 R55.2
-near U10.3 C22.2
-block REF2V5 R55 U10 C22
+near U11.2 U11.1 C24.1 R56.2
+near U11.3 C24.2
+block REF2V5 R56 U11 C24

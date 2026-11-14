@@ -6959,16 +6959,16 @@ index 00000000..78506bc3
 +!sim/report.txt
 diff --git a/library/blocks/powerin-lipo-pfet/build/sch/layout.json b/library/blocks/powerin-lipo-pfet/build/sch/layout.json
 new file mode 100644
-index 00000000..a01ed8bf
+index 00000000..ca0da1d5
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/build/sch/layout.json
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,357 @@
 +{
 + "circuit": "/home/user/tools/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt",
 + "target": "kicad",
 + "sheet_offset": [
-+  -22.86,
-+  15.24
++  -25.4,
++  17.78
 + ],
 + "kicad_frame": [
 +  33.019999999999996,
@@ -7033,12 +7033,50 @@ index 00000000..a01ed8bf
 +    90.0,
 +    false
 +   ]
++  },
++  "C1": {
++   "x": 40.64,
++   "y": -20.32,
++   "angle": 4.71238898038469,
++   "hflip": false,
++   "text_side": 1,
++   "texts": {
++    "Reference": [
++     2.932,
++     2.08,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Value": [
++     2.932,
++     -0.0,
++     90,
++     [
++      "left"
++     ]
++    ],
++    "Voltage": [
++     2.932,
++     -2.08,
++     90,
++     [
++      "left"
++     ]
++    ]
++   },
++   "absorbed": [
++    270.0,
++    false
++   ]
 +  }
 + },
 + "blocks": {
 +  "POWERIN": [
 +   "J1",
-+   "Q1"
++   "Q1",
++   "C1"
 +  ]
 + },
 + "pinned_ports": [
@@ -7049,11 +7087,24 @@ index 00000000..a01ed8bf
 +   ],
 +   "net": "VOUT",
 +   "kind": "vcc",
-+   "x": 38.10000000000001,
++   "x": 40.64,
 +   "y": -7.6200000000000045,
 +   "angle": 0.0,
-+   "dx": 1,
++   "dx": 2,
 +   "dy": 2
++  },
++  {
++   "pin": [
++    "C1",
++    "2"
++   ],
++   "net": "GND",
++   "kind": "gnd",
++   "x": 40.64,
++   "y": -27.940000000000005,
++   "angle": 0.0,
++   "dx": 0,
++   "dy": -1
 +  },
 +  {
 +   "pin": [
@@ -7063,10 +7114,10 @@ index 00000000..a01ed8bf
 +   "net": "GND",
 +   "kind": "gnd",
 +   "x": 30.480000000000004,
-+   "y": -22.86,
++   "y": -27.940000000000005,
 +   "angle": 0.0,
 +   "dx": 0,
-+   "dy": -1
++   "dy": -3
 +  },
 +  {
 +   "pin": [
@@ -7076,10 +7127,10 @@ index 00000000..a01ed8bf
 +   "net": "GND",
 +   "kind": "gnd",
 +   "x": 20.320000000000007,
-+   "y": -22.86,
++   "y": -27.940000000000005,
 +   "angle": 0.0,
 +   "dx": 2,
-+   "dy": -2
++   "dy": -4
 +  }
 + ],
 + "wires": [
@@ -7115,12 +7166,8 @@ index 00000000..a01ed8bf
 +     -12.700000000000003
 +    ],
 +    [
-+     38.10000000000001,
++     40.64,
 +     -12.700000000000003
-+    ],
-+    [
-+     38.10000000000001,
-+     -7.6200000000000045
 +    ]
 +   ],
 +   "end1": [
@@ -7129,8 +7176,60 @@ index 00000000..a01ed8bf
 +    "2"
 +   ],
 +   "end2": [
++    "wire",
++    2,
++    2
++   ],
++   "drawn": true
++  },
++  {
++   "net": "VOUT",
++   "points": [
++    [
++     40.64,
++     -7.6200000000000045
++    ],
++    [
++     40.64,
++     -12.700000000000003
++    ],
++    [
++     40.64,
++     -15.240000000000002
++    ]
++   ],
++   "end1": [
 +    "port",
 +    "Q1",
++    "2"
++   ],
++   "end2": [
++    "pin",
++    "C1",
++    "1"
++   ],
++   "drawn": true
++  },
++  {
++   "net": "GND",
++   "points": [
++    [
++     40.64,
++     -25.400000000000006
++    ],
++    [
++     40.64,
++     -27.940000000000005
++    ]
++   ],
++   "end1": [
++    "pin",
++    "C1",
++    "2"
++   ],
++   "end2": [
++    "port",
++    "C1",
 +    "2"
 +   ],
 +   "drawn": true
@@ -7144,7 +7243,7 @@ index 00000000..a01ed8bf
 +    ],
 +    [
 +     30.480000000000004,
-+     -22.86
++     -27.940000000000005
 +    ]
 +   ],
 +   "end1": [
@@ -7172,7 +7271,7 @@ index 00000000..a01ed8bf
 +    ],
 +    [
 +     20.320000000000007,
-+     -22.86
++     -27.940000000000005
 +    ]
 +   ],
 +   "end1": [
@@ -7194,7 +7293,7 @@ index 00000000..a01ed8bf
 +  "POWERIN": {
 +   "by": "pin-blocks",
 +   "how": "build",
-+   "when": "2026-11-13T19:46:20",
++   "when": "2026-11-14T04:50:35",
 +   "sch": "working tree",
 +   "moves": 0
 +  }
@@ -7202,16 +7301,16 @@ index 00000000..a01ed8bf
 + "draw_lines": [],
 + "synced": {
 +  "sheets": {
-+   "sch/powerin-lipo-pfet.kicad_sch": "56d88723a889f9c2",
-+   "powerin-lipo-pfet.kicad_sch": "56d88723a889f9c2"
++   "sch/powerin-lipo-pfet.kicad_sch": "90257e04dd4ebdde",
++   "powerin-lipo-pfet.kicad_sch": "90257e04dd4ebdde"
 +  },
-+  "circuit": "f780f5518367a3fc",
-+  "netlist": "32b4b3ded45ebf98",
-+  "when": "2026-11-13T19:46:29"
++  "circuit": "8fbae033cce4d645",
++  "netlist": "327d96b64e736094",
++  "when": "2026-11-14T04:51:15"
 + },
 + "pulled": {
 +  "sheet": "powerin-lipo-pfet.kicad_sch",
-+  "when": "2026-11-13T19:46:29",
++  "when": "2026-11-14T04:51:15",
 +  "signed": "no: the sheet is as sch last wrote it, not a person's save",
 +  "moved": {
 +   "parts": [],
@@ -7224,10 +7323,10 @@ index 00000000..a01ed8bf
 \ No newline at end of file
 diff --git a/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch b/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch
 new file mode 100644
-index 00000000..f58bf71d
+index 00000000..23ac238c
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/build/sch/powerin-lipo-pfet.kicad_sch
-@@ -0,0 +1,1213 @@
+@@ -0,0 +1,1613 @@
 +(kicad_sch
 +	(version 20250114)
 +	(generator "sch")
@@ -7235,7 +7334,7 @@ index 00000000..f58bf71d
 +	(uuid "b1d4bd82-3875-496c-8c6f-3dbe22beab50")
 +	(paper "A4")
 +	(title_block
-+		(title "Single-cell LiPo input with a reverse-polarity P-FET")
++		(title "Single-cell LiPo input: reverse-polarity P-FET and the rail's bulk")
 +	)
 +	(lib_symbols
 +		(symbol "powerin-lipo-pfet:AO3401A"
@@ -7675,6 +7774,180 @@ index 00000000..f58bf71d
 +						)
 +					)
 +					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++			)
++		)
++		(symbol "powerin-lipo-pfet:CL21A106KAYNNNE"
++			(pin_numbers
++				(hide yes)
++			)
++			(pin_names
++				(offset 0.254)
++				(hide yes)
++			)
++			(exclude_from_sim no)
++			(in_bom yes)
++			(on_board yes)
++			(property "Reference" "C"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Value" "10uF"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++				)
++			)
++			(property "Footprint" "GS:C0805"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Datasheet" ""
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 10uF 25V X5R +/-10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "LCSC" "C15850"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "MPN" "CL21A106KAYNNNE"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(property "ki_keywords" "C15850 CL21A106KAYNNNE"
++				(at 0 0 0)
++				(effects
++					(font
++						(size 1.27 1.27)
++					)
++					(hide yes)
++				)
++			)
++			(symbol "CL21A106KAYNNNE_0_1"
++				(polyline
++					(pts
++						(xy -0.508 0)
++						(xy -2.54 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 0.508 2.032)
++						(xy 0.508 -2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy 2.54 0)
++						(xy 0.508 0)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++				(polyline
++					(pts
++						(xy -0.508 -2.032)
++						(xy -0.508 2.032)
++					)
++					(stroke
++						(width 0.254)
++						(type default)
++					)
++					(fill
++						(type none)
++					)
++				)
++			)
++			(symbol "CL21A106KAYNNNE_1_1"
++				(pin passive line
++					(at 5.08 0 180)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "2"
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++				)
++				(pin passive line
++					(at -5.08 0 0)
++					(length 2.54)
++					(name ""
++						(effects
++							(font
++								(size 1.27 1.27)
++							)
++						)
++					)
++					(number "1"
 +						(effects
 +							(font
 +								(size 1.27 1.27)
@@ -8151,33 +8424,34 @@ index 00000000..f58bf71d
 +		)
 +	)
 +	(symbol
-+		(lib_id "powerin-lipo-pfet:PWR_VCC_VOUT")
-+		(at 71.12 35.56 0)
++		(lib_id "powerin-lipo-pfet:CL21A106KAYNNNE")
++		(at 73.66 48.26 270)
 +		(unit 1)
 +		(exclude_from_sim no)
-+		(in_bom no)
-+		(on_board no)
++		(in_bom yes)
++		(on_board yes)
 +		(dnp no)
 +		(uuid "3cb164dd-22d8-4d18-b3b7-5dad1ced6162")
-+		(property "Reference" "#PWR01"
-+			(at 71.12 35.56 0)
++		(property "Reference" "C1"
++			(at 76.592 46.18 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
 +				)
-+				(hide yes)
++				(justify left)
 +			)
 +		)
-+		(property "Value" "VOUT"
-+			(at 71.12 31.66 0)
++		(property "Value" "10uF"
++			(at 76.592 48.26 90)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
 +				)
++				(justify left)
 +			)
 +		)
-+		(property "Footprint" ""
-+			(at 71.12 35.56 0)
++		(property "Footprint" "GS:CL21A106KAYNNNE"
++			(at 73.66 48.26 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8186,7 +8460,138 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 71.12 35.56 0)
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 10uF 25V X5R +/-10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "LCSC" "C15850"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "MPN" "CL21A106KAYNNNE"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Block" "POWERIN"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Label" ""
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Voltage" "25V"
++			(at 76.592 50.34 90)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Tolerance" "±10%"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Tempco" "X5R"
++			(at 73.66 48.26 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "2"
++			(uuid "d014b0aa-8d73-4c17-9b10-ab95b4110029")
++		)
++		(pin "1"
++			(uuid "1dec49d4-d6cc-4d6f-832e-9878a39f2c96")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "C1")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:PWR_VCC_VOUT")
++		(at 73.66 35.56 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "bb1138ff-f089-4cbf-be10-eeabe2e1c4aa")
++		(property "Reference" "#PWR01"
++			(at 73.66 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "VOUT"
++			(at 73.66 31.66 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++			)
++		)
++		(property "Footprint" ""
++			(at 73.66 35.56 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 73.66 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8195,7 +8600,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Description" ""
-+			(at 71.12 35.56 0)
++			(at 73.66 35.56 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8204,7 +8609,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(pin "1"
-+			(uuid "d014b0aa-8d73-4c17-9b10-ab95b4110029")
++			(uuid "cb021ba7-ccce-4fbf-98f9-43cc3cc13446")
 +		)
 +		(instances
 +			(project "powerin-lipo-pfet"
@@ -8217,15 +8622,15 @@ index 00000000..f58bf71d
 +	)
 +	(symbol
 +		(lib_id "powerin-lipo-pfet:PWR_GND_GND")
-+		(at 63.5 50.8 0)
++		(at 73.66 55.88 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
 +		(on_board no)
 +		(dnp no)
-+		(uuid "1dec49d4-d6cc-4d6f-832e-9878a39f2c96")
++		(uuid "7bc97dca-aeeb-4a3b-b7f5-84735eca48a7")
 +		(property "Reference" "#PWR02"
-+			(at 63.5 50.8 0)
++			(at 73.66 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8234,7 +8639,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Value" "GND"
-+			(at 63.5 56.4 0)
++			(at 73.66 61.48 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8243,7 +8648,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 63.5 50.8 0)
++			(at 73.66 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8252,7 +8657,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 63.5 50.8 0)
++			(at 73.66 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8261,7 +8666,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Description" ""
-+			(at 63.5 50.8 0)
++			(at 73.66 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8270,7 +8675,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(pin "1"
-+			(uuid "bb1138ff-f089-4cbf-be10-eeabe2e1c4aa")
++			(uuid "ec5cc6fd-891a-462d-ba37-740b31719b9d")
 +		)
 +		(instances
 +			(project "powerin-lipo-pfet"
@@ -8283,15 +8688,15 @@ index 00000000..f58bf71d
 +	)
 +	(symbol
 +		(lib_id "powerin-lipo-pfet:PWR_GND_GND")
-+		(at 53.34 50.8 0)
++		(at 63.5 55.88 0)
 +		(unit 1)
 +		(exclude_from_sim no)
 +		(in_bom no)
 +		(on_board no)
 +		(dnp no)
-+		(uuid "cb021ba7-ccce-4fbf-98f9-43cc3cc13446")
++		(uuid "12230a25-99d3-4e27-b3dc-a44c783295a9")
 +		(property "Reference" "#PWR03"
-+			(at 53.34 50.8 0)
++			(at 63.5 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8300,7 +8705,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Value" "GND"
-+			(at 53.34 56.4 0)
++			(at 63.5 61.48 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8309,7 +8714,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Footprint" ""
-+			(at 53.34 50.8 0)
++			(at 63.5 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8318,7 +8723,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Datasheet" ""
-+			(at 53.34 50.8 0)
++			(at 63.5 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8327,7 +8732,7 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(property "Description" ""
-+			(at 53.34 50.8 0)
++			(at 63.5 55.88 0)
 +			(effects
 +				(font
 +					(size 1.27 1.27)
@@ -8336,12 +8741,78 @@ index 00000000..f58bf71d
 +			)
 +		)
 +		(pin "1"
-+			(uuid "7bc97dca-aeeb-4a3b-b7f5-84735eca48a7")
++			(uuid "0b46e705-44c3-4f7e-9587-33af855f9fab")
 +		)
 +		(instances
 +			(project "powerin-lipo-pfet"
 +				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
 +					(reference "#PWR03")
++					(unit 1)
++				)
++			)
++		)
++	)
++	(symbol
++		(lib_id "powerin-lipo-pfet:PWR_GND_GND")
++		(at 53.34 55.88 0)
++		(unit 1)
++		(exclude_from_sim no)
++		(in_bom no)
++		(on_board no)
++		(dnp no)
++		(uuid "778f7a84-de74-4516-895f-59713afab993")
++		(property "Reference" "#PWR04"
++			(at 53.34 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Value" "GND"
++			(at 53.34 61.48 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Footprint" ""
++			(at 53.34 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" ""
++			(at 53.34 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" ""
++			(at 53.34 55.88 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(pin "1"
++			(uuid "d321a868-8f61-4076-8bdd-6cb012c52907")
++		)
++		(instances
++			(project "powerin-lipo-pfet"
++				(path "/b1d4bd82-3875-496c-8c6f-3dbe22beab50"
++					(reference "#PWR04")
 +					(unit 1)
 +				)
 +			)
@@ -8366,7 +8837,7 @@ index 00000000..f58bf71d
 +			(justify left bottom)
 +			(hide yes)
 +		)
-+		(uuid "ec5cc6fd-891a-462d-ba37-740b31719b9d")
++		(uuid "e26fbc9e-d42a-45ca-9692-74cf50dabe2f")
 +	)
 +	(wire
 +		(pts
@@ -8377,40 +8848,62 @@ index 00000000..f58bf71d
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "12230a25-99d3-4e27-b3dc-a44c783295a9")
++		(uuid "5f607ef7-a779-48ff-a83d-210268f6b007")
 +	)
 +	(wire
 +		(pts
 +			(xy 68.58 40.64)
-+			(xy 71.12 40.64)
++			(xy 73.66 40.64)
 +		)
 +		(stroke
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "0b46e705-44c3-4f7e-9587-33af855f9fab")
++		(uuid "f79fedf4-60de-473f-b9d6-ae9911af613a")
 +	)
 +	(wire
 +		(pts
-+			(xy 71.12 40.64)
-+			(xy 71.12 35.56)
++			(xy 73.66 40.64)
++			(xy 73.66 43.18)
 +		)
 +		(stroke
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "778f7a84-de74-4516-895f-59713afab993")
++		(uuid "a2f85df9-1db7-49e2-87cb-fde0dba2bc94")
++	)
++	(wire
++		(pts
++			(xy 73.66 40.64)
++			(xy 73.66 35.56)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "d22d4586-3c94-4eb3-ba4d-95770006fbbf")
++	)
++	(wire
++		(pts
++			(xy 73.66 53.34)
++			(xy 73.66 55.88)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(uuid "fed7cbb7-d7b2-4883-a34c-530d85163f41")
 +	)
 +	(wire
 +		(pts
 +			(xy 63.5 48.26)
-+			(xy 63.5 50.8)
++			(xy 63.5 55.88)
 +		)
 +		(stroke
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "d321a868-8f61-4076-8bdd-6cb012c52907")
++		(uuid "d4d10aaa-430c-47a3-a998-d562f9ca0817")
 +	)
 +	(wire
 +		(pts
@@ -8421,18 +8914,24 @@ index 00000000..f58bf71d
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "e26fbc9e-d42a-45ca-9692-74cf50dabe2f")
++		(uuid "40ecaa15-6517-465f-bf59-6bfc92cb328e")
 +	)
 +	(wire
 +		(pts
 +			(xy 53.34 45.72)
-+			(xy 53.34 50.8)
++			(xy 53.34 55.88)
 +		)
 +		(stroke
 +			(width 0)
 +			(type default)
 +		)
-+		(uuid "5f607ef7-a779-48ff-a83d-210268f6b007")
++		(uuid "013917c5-90b4-4ce1-9a17-76b4132882b1")
++	)
++	(junction
++		(at 73.66 40.64)
++		(diameter 1.2)
++		(color 0 0 0 0)
++		(uuid "2562bbc8-8789-4231-a0dd-eeac9b20911b")
 +	)
 +	(sheet_instances
 +		(path "/"
@@ -8443,21 +8942,21 @@ index 00000000..f58bf71d
 +)
 diff --git a/library/blocks/powerin-lipo-pfet/build/sch/report.txt b/library/blocks/powerin-lipo-pfet/build/sch/report.txt
 new file mode 100644
-index 00000000..a26d1b89
+index 00000000..191f4425
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/build/sch/report.txt
 @@ -0,0 +1,8 @@
 +placer:  pin-blocks
-+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
 +erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
++erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
 +kicad:   ERC 2 findings, netlist agrees with the circuit on 3 nets
-+circuit: block POWERIN: 2 parts, 0 flags out, 0 bare, 16 x 10 grids
++circuit: block POWERIN: 3 parts, 0 flags out, 0 bare, 19 x 12 grids
 +circuit: block POWERIN at (4, -6) grids
 +draw:    Q1: a pass element on J1.1's row, its side pin down to ground
-+score:   flags 0  joins 0  snakes 0  crossings 0  wire 12 grids  sheet 14.6 x 8.6 grids
++score:   flags 0  joins 0  snakes 0  crossings 0  wire 19 grids  sheet 15.8 x 10.6 grids
 diff --git a/library/blocks/powerin-lipo-pfet/build/sch/review.txt b/library/blocks/powerin-lipo-pfet/build/sch/review.txt
 new file mode 100644
-index 00000000..85488154
+index 00000000..9cb8defc
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/build/sch/review.txt
 @@ -0,0 +1,12 @@
@@ -8469,60 +8968,69 @@ index 00000000..85488154
 +# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
 +# builder writing its own pass.
 +
-+tile block-POWERIN a70b4f49
++tile block-POWERIN 28f1c34c
 +  beautiful: 
 +  move first: 
 +  looked by: 
 diff --git a/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg b/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg
 new file mode 100644
-index 00000000..ee48c87b
+index 00000000..8e55d7c0
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/build/sch/tiles/block-POWERIN.svg
-@@ -0,0 +1,103 @@
-+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="388" viewBox="0 0 495 388" font-family="Helvetica, Arial, sans-serif">
+@@ -0,0 +1,128 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="592" height="445" viewBox="0 0 592 445" font-family="Helvetica, Arial, sans-serif">
 +<rect width="100%" height="100%" fill="white"/>
 +<text x="6" y="14" font-size="11" fill="#666">powerin-lipo-pfet</text>
-+<line x1="-12.7" y1="0" x2="-12.7" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="12.7" y1="0" x2="12.7" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="38.1" y1="0" x2="38.1" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="63.5" y1="0" x2="63.5" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="88.9" y1="0" x2="88.9" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="114.3" y1="0" x2="114.3" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="139.7" y1="0" x2="139.7" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="165.1" y1="0" x2="165.1" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="190.5" y1="0" x2="190.5" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="215.9" y1="0" x2="215.9" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="241.3" y1="0" x2="241.3" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="266.7" y1="0" x2="266.7" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="292.1" y1="0" x2="292.1" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="317.5" y1="0" x2="317.5" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="342.9" y1="0" x2="342.9" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="368.3" y1="0" x2="368.3" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="393.7" y1="0" x2="393.7" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="419.1" y1="0" x2="419.1" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="444.5" y1="0" x2="444.5" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="469.9" y1="0" x2="469.9" y2="356" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="355.6" x2="495" y2="355.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="330.2" x2="495" y2="330.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="304.8" x2="495" y2="304.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="279.4" x2="495" y2="279.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="254.0" x2="495" y2="254.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="228.6" x2="495" y2="228.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="203.2" x2="495" y2="203.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="177.8" x2="495" y2="177.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="152.4" x2="495" y2="152.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="127.0" x2="495" y2="127.0" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="101.6" x2="495" y2="101.6" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="76.2" x2="495" y2="76.2" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="50.8" x2="495" y2="50.8" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="25.4" x2="495" y2="25.4" stroke="#eef" stroke-width="0.5"/>
-+<line x1="0" y1="0.0" x2="495" y2="0.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="-12.7" y1="0" x2="-12.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="12.7" y1="0" x2="12.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="38.1" y1="0" x2="38.1" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="63.5" y1="0" x2="63.5" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="88.9" y1="0" x2="88.9" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="114.3" y1="0" x2="114.3" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="139.7" y1="0" x2="139.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="165.1" y1="0" x2="165.1" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="190.5" y1="0" x2="190.5" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="215.9" y1="0" x2="215.9" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="241.3" y1="0" x2="241.3" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="266.7" y1="0" x2="266.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="292.1" y1="0" x2="292.1" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="317.5" y1="0" x2="317.5" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="342.9" y1="0" x2="342.9" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="368.3" y1="0" x2="368.3" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="393.7" y1="0" x2="393.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="419.1" y1="0" x2="419.1" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="444.5" y1="0" x2="444.5" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="469.9" y1="0" x2="469.9" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="495.3" y1="0" x2="495.3" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="520.7" y1="0" x2="520.7" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="546.1" y1="0" x2="546.1" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="571.5" y1="0" x2="571.5" y2="406" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="406.4" x2="592" y2="406.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="381.0" x2="592" y2="381.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="355.6" x2="592" y2="355.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="330.2" x2="592" y2="330.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="304.8" x2="592" y2="304.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="279.4" x2="592" y2="279.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="254.0" x2="592" y2="254.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="228.6" x2="592" y2="228.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="203.2" x2="592" y2="203.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="177.8" x2="592" y2="177.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="152.4" x2="592" y2="152.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="127.0" x2="592" y2="127.0" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="101.6" x2="592" y2="101.6" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="76.2" x2="592" y2="76.2" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="50.8" x2="592" y2="50.8" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="25.4" x2="592" y2="25.4" stroke="#eef" stroke-width="0.5"/>
++<line x1="0" y1="0.0" x2="592" y2="0.0" stroke="#eef" stroke-width="0.5"/>
 +<polyline points="165.1,152.4 266.7,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BAT</title></polyline>
-+<polyline points="368.3,152.4 393.7,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
-+<polyline points="393.7,152.4 393.7,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
-+<polyline points="317.5,228.6 317.5,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="368.3,152.4 419.1,152.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="419.1,152.4 419.1,177.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="419.1,152.4 419.1,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>VOUT</title></polyline>
++<polyline points="419.1,279.4 419.1,304.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="317.5,228.6 317.5,304.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 +<polyline points="165.1,203.2 215.9,203.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-+<polyline points="215.9,203.2 215.9,254.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<polyline points="215.9,203.2 215.9,304.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
++<circle cx="419.1" cy="152.4" r="6.0" fill="#1a5fb4"><title>VOUT</title></circle>
 +<line x1="38.1" y1="127.0" x2="114.3" y2="127.0" stroke="#8b0000" stroke-width="1.4"/>
 +<line x1="114.3" y1="127.0" x2="114.3" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
 +<line x1="114.3" y1="228.6" x2="38.1" y2="228.6" stroke="#8b0000" stroke-width="1.4"/>
@@ -8567,48 +9075,68 @@ index 00000000..ee48c87b
 +<text x="355.6" y="145.6" font-size="11.9" text-anchor="middle" fill="#111">2</text>
 +<text x="317.5" y="93.0" font-size="16.0" text-anchor="middle" fill="#111">Q1</text>
 +<text x="317.5" y="112.2" font-size="16.0" text-anchor="middle" fill="#111">AO3401A</text>
-+<line x1="378.5" y1="76.2" x2="408.9" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="393.7" y1="76.2" x2="393.7" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="393.7" cy="101.6" r="1.6" fill="#7a3e00"/>
-+<text x="393.7" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VOUT</text>
-+<line x1="302.3" y1="279.4" x2="332.7" y2="279.4" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="307.3" y1="287.0" x2="327.7" y2="287.0" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="312.4" y1="294.6" x2="322.6" y2="294.6" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="317.5" y1="279.4" x2="317.5" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="317.5" cy="254.0" r="1.6" fill="#7a3e00"/>
-+<line x1="200.7" y1="279.4" x2="231.1" y2="279.4" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="205.7" y1="287.0" x2="226.1" y2="287.0" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="210.8" y1="294.6" x2="221.0" y2="294.6" stroke="#7a3e00" stroke-width="1.4"/>
-+<line x1="215.9" y1="279.4" x2="215.9" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
-+<circle cx="215.9" cy="254.0" r="1.6" fill="#7a3e00"/>
-+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;495&quot; height=&quot;356&quot; viewBox=&quot;0 0 495 356&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="356" width="100%" height="32" fill="#b00" fill-opacity="0.92"/><text x="8" y="378.1" font-size="17" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
++<line x1="419.1" y1="223.5" x2="419.1" y2="203.2" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="439.4" y1="233.7" x2="398.8" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="419.1" y1="254.0" x2="419.1" y2="233.7" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="398.8" y1="223.5" x2="439.4" y2="223.5" stroke="#8b0000" stroke-width="1.4"/>
++<line x1="419.1" y1="254.0" x2="419.1" y2="279.4" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="419.1" cy="279.4" r="1.6" fill="#8b0000"/>
++<line x1="419.1" y1="203.2" x2="419.1" y2="177.8" stroke="#8b0000" stroke-width="1.2"/>
++<circle cx="419.1" cy="177.8" r="1.6" fill="#8b0000"/>
++<text x="448.4" y="213.4" font-size="16.0" text-anchor="start" fill="#111">C1</text>
++<text x="448.4" y="234.2" font-size="16.0" text-anchor="start" fill="#111">10uF</text>
++<text x="448.4" y="255.0" font-size="16.0" text-anchor="start" fill="#111">25V</text>
++<line x1="403.9" y1="76.2" x2="434.3" y2="76.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="419.1" y1="76.2" x2="419.1" y2="101.6" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="419.1" cy="101.6" r="1.6" fill="#7a3e00"/>
++<text x="419.1" y="68.2" font-size="16.0" text-anchor="middle" fill="#111">VOUT</text>
++<line x1="403.9" y1="330.2" x2="434.3" y2="330.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="408.9" y1="337.8" x2="429.3" y2="337.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="414.0" y1="345.4" x2="424.2" y2="345.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="419.1" y1="330.2" x2="419.1" y2="304.8" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="419.1" cy="304.8" r="1.6" fill="#7a3e00"/>
++<line x1="302.3" y1="330.2" x2="332.7" y2="330.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="307.3" y1="337.8" x2="327.7" y2="337.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="312.4" y1="345.4" x2="322.6" y2="345.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="317.5" y1="330.2" x2="317.5" y2="304.8" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="317.5" cy="304.8" r="1.6" fill="#7a3e00"/>
++<line x1="200.7" y1="330.2" x2="231.1" y2="330.2" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="205.7" y1="337.8" x2="226.1" y2="337.8" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="210.8" y1="345.4" x2="221.0" y2="345.4" stroke="#7a3e00" stroke-width="1.4"/>
++<line x1="215.9" y1="330.2" x2="215.9" y2="304.8" stroke="#7a3e00" stroke-width="1.2"/>
++<circle cx="215.9" cy="304.8" r="1.6" fill="#7a3e00"/>
++<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;592&quot; height=&quot;406&quot; viewBox=&quot;0 0 592 406&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="406" width="100%" height="39" fill="#b00" fill-opacity="0.92"/><text x="10" y="433.3" font-size="21" font-weight="bold" fill="#fff">NOT REVIEWED — empty: unanswered</text></g></svg>
 \ No newline at end of file
 diff --git a/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt b/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt
 new file mode 100644
-index 00000000..c82b21cb
+index 00000000..97c528c0
 --- /dev/null
 +++ b/library/blocks/powerin-lipo-pfet/docs/powerin-lipo-pfet.txt
-@@ -0,0 +1,17 @@
-+title Single-cell LiPo input with a reverse-polarity P-FET
+@@ -0,0 +1,21 @@
++title Single-cell LiPo input: reverse-polarity P-FET and the rail's bulk
 +
 +plan The cell comes in on J1. Q1 blocks a reversed cell: its drain is on the connector, its
 +plan source on the load, its gate on ground. A cell the right way round reaches the source
 +plan through the body diode, the gate is then below the source by the cell voltage, and the
 +plan channel closes over the diode. A reversed cell puts the gate above the source and the FET
 +plan stays off. At 3.0 V the AO3401A is on at about 60 milliohm; its gate rating is 12 V, so
-+plan this is for one cell, not for a higher rail. VOUT is the cell behind the FET.
++plan this is for one cell, not for a higher rail. VOUT is the cell behind the FET. C1 is the
++plan rail's bulk at the point the cell's leads end: the leads' inductance stops there.
 +part J1 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
 +part Q1 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
++part C1 CL21A106KAYNNNE 10uF             # the rail's bulk
 +net BAT J1.1 Q1.3
-+net VOUT Q1.2
-+net GND J1.2 Q1.1
++net VOUT Q1.2 C1.1
++net GND J1.2 Q1.1 C1.2
 +power VOUT GND
-+block POWERIN J1 Q1
++block POWERIN J1 Q1 C1
 +flag VOUT out "the cell behind the FET: 3.0 to 4.2 V"
 +near J1.1 Q1.3
++near Q1.2 C1.1
++bypass C1 bulk
 diff --git a/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf b/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf
 new file mode 100644
-index 00000000..885132f6
+index 00000000..8a68ef7a
 Binary files /dev/null and b/library/blocks/powerin-lipo-pfet/powerin-lipo-pfet.pdf differ
 diff --git a/library/blocks/rail-rc/build/.gitignore b/library/blocks/rail-rc/build/.gitignore
 new file mode 100644

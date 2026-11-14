@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..b3340e96 100644
+index 70000c51..e54b999c 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -76,7 +76,7 @@ index 70000c51..b3340e96 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1944,264 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1922,12 +1944,287 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -288,15 +288,38 @@ index 70000c51..b3340e96 100644
 +    qt = full.pin_tip(Q, qi)
 +    name = circuit.net_of(J, jp).name
 +    kw.append({"net": name, "points": [[jt[0], jt[1]], [qt[0], qt[1]]], "end1": ["pin", J, jp], "end2": ["pin", Q, qi]})
-+    # the far end: a grid out, then up to its rail
 +    ot = full.pin_tip(Q, pb["out"])
-+    port_at((Q, pb["out"]), ot[0] + G, ot[1] + 2 * G)
-+    kw.append({"net": circuit.net_of(Q, pb["out"]).name, "points": [[ot[0], ot[1]], [ot[0] + G, ot[1]], [ot[0] + G, ot[1] + 2 * G]],
-+               "end1": ["pin", Q, pb["out"]], "end2": ["port", Q, pb["out"]]})
++    rail = circuit.net_of(Q, pb["out"]).name
++    hung = pb.get("hung", [])
++    if not hung:
++        # the far end: a grid out, then up to its rail
++        port_at((Q, pb["out"]), ot[0] + G, ot[1] + 2 * G)
++        kw.append({"net": rail, "points": [[ot[0], ot[1]], [ot[0] + G, ot[1]], [ot[0] + G, ot[1] + 2 * G]],
++                   "end1": ["pin", Q, pb["out"]], "end2": ["port", Q, pb["out"]]})
++    else:
++        # the rail's bulk hangs from the row past the element, a column each, and the rail's symbol stands
++        # over the last of them (the made row's rule: a rail over its capacitor)
++        prev = None
++        for i, (c, c_rail, _c_gnd) in enumerate(hung):
++            x = snap(ot[0] + 2 * G + i * HANG_PITCH * G)
++            q = next(k for k in circuit.parts[c].comp.symbol.pins if k.number == c_rail)
++            _place_vertical(full, circuit.parts[c], x, ot[1], up_pin=q, centered=False, anchor_up=True, offset=G)
++            ct = full.pin_tip(c, c_rail)
++            if i == 0:
++                kw.append({"net": rail, "points": [[ot[0], ot[1]], [x, ot[1]], [ct[0], ct[1]]], "end1": ["pin", Q, pb["out"]], "end2": ["pin", c, c_rail]})
++            else:
++                kw.append({"net": rail, "points": [[prev[2], ot[1]], [x, ot[1]], [ct[0], ct[1]]], "end1": ["wire", prev[0], prev[1]], "end2": ["pin", c, c_rail]})
++            prev = (len(kw) - 1, 2, x)
++        port_at((Q, pb["out"]), prev[2], ot[1] + 2 * G)
++        kw.append({"net": rail, "points": [[prev[2], ot[1]], [prev[2], ot[1] + 2 * G]], "end1": ["wire", prev[0], prev[1]], "end2": ["port", Q, pb["out"]]})
 +    # the grounds on one baseline
 +    st = full.pin_tip(Q, pb["side"])
 +    gnds = [q.number for q in circuit.parts[J].comp.symbol.pins if q.number != jp]
-+    base = min([st[1] - G] + [full.pin_tip(J, n)[1] - 2 * G for n in gnds])
++    base = min([st[1] - G] + [full.pin_tip(J, n)[1] - 2 * G for n in gnds] + [full.pin_tip(c, g)[1] - G for c, _r, g in hung])
++    for c, _r, c_gnd in hung:
++        gt = full.pin_tip(c, c_gnd)
++        port_at((c, c_gnd), gt[0], base)
++        kw.append({"net": circuit.net_of(c, c_gnd).name, "points": [[gt[0], gt[1]], [gt[0], base]], "end1": ["pin", c, c_gnd], "end2": ["port", c, c_gnd]})
 +    port_at((Q, pb["side"]), st[0], base)
 +    kw.append({"net": circuit.net_of(Q, pb["side"]).name, "points": [[st[0], st[1]], [st[0], base]], "end1": ["pin", Q, pb["side"]], "end2": ["port", Q, pb["side"]]})
 +    for k, n in enumerate(gnds):
@@ -472,7 +495,7 @@ index 12bf0193..72c52b38 100644
      d0 = BODY_DIR[po.kind]
      c, sn = math.cos(po.angle), math.sin(po.angle)
 diff --git a/sch/sch/templates.py b/sch/sch/templates.py
-index 424f7107..0635ac34 100644
+index 424f7107..be692b7e 100644
 --- a/sch/sch/templates.py
 +++ b/sch/sch/templates.py
 @@ -483,7 +483,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
@@ -553,7 +576,7 @@ index 424f7107..0635ac34 100644
  def branches(circuit: Circuit, path: list, taken=()) -> list:
      """The branches off a signal path: a unit that is not on the path, taps
      the net of one of the path's outputs with one pin on its left, and has
-@@ -802,6 +842,64 @@ def rail_name(circuit: Circuit, ref: str) -> str:
+@@ -802,6 +842,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
      return (na if kind(na) == "vcc" else nb).name
  
  
@@ -577,8 +600,8 @@ index 424f7107..0635ac34 100644
 +
 +
 +def pass_block(circuit: Circuit, refs=None):
-+    """A connector and one pass element and nothing else (a cell's connector
-+    and its reverse-polarity FET): the element is a three-pin part with a pin
++    """A connector, one pass element and at most the bulk on its output (a
++    cell's connector, its reverse-polarity FET, the rail's capacitor): the element is a three-pin part with a pin
 +    at each end and one on its side; one end is wired to a connector pin and
 +    to nothing else, the side pin is on ground, the other end is on a supply,
 +    and the connector's other pins are on ground. {"conn": ref, "pass": ref,
@@ -586,12 +609,12 @@ index 424f7107..0635ac34 100644
 +    lays the element on the connector pin's row (pinblocks._pass_block); the
 +    checker reads the tile by its ordinary rules, which that drawing meets."""
 +    parts = [circuit.parts[r] for r in (refs if refs is not None else circuit.parts) if r in circuit.parts]
-+    if len(parts) != 2:
-+        return None
 +    conn = next((p for p in parts if p.kind == "connector"), None)
-+    el = next((p for p in parts if p is not conn), None)
-+    if conn is None or el is None or el.kind == "connector" or len(el.comp.symbol.pins) != 3:
++    els = [p for p in parts if p is not conn and len(p.comp.symbol.pins) == 3]
++    caps = [p for p in parts if p is not conn and p not in els]
++    if conn is None or len(els) != 1 or els[0].kind == "connector":
 +        return None
++    el = els[0]
 +    nets = {q.number: circuit.net_of(el.ref, q.number) for q in el.comp.symbol.pins}
 +    if any(v is None for v in nets.values()):
 +        return None
@@ -612,7 +635,22 @@ index 424f7107..0635ac34 100644
 +        n = circuit.net_of(conn.ref, q.number)
 +        if n is None or not n.power or kind(n) != "gnd":
 +            return None
-+    return {"conn": conn.ref, "pass": el.ref, "in": (link[0][1], i.number), "side": side[0].number, "out": o.number}
++    # what else stands on the tile: two-pin parts from the element's supply to ground (its bulk), each
++    # hung from the row past the element
++    hung = []
++    for c in caps:
++        if c.kind != "passive" or len(c.comp.symbol.pins) != 2:
++            return None
++        a, b = c.comp.symbol.pins
++        na, nb = circuit.net_of(c.ref, a.number), circuit.net_of(c.ref, b.number)
++        if na is nets[o.number] and nb is not None and nb.power and kind(nb) == "gnd":
++            hung.append((c.ref, a.number, b.number))
++        elif nb is nets[o.number] and na is not None and na.power and kind(na) == "gnd":
++            hung.append((c.ref, b.number, a.number))
++        else:
++            return None
++    return {"conn": conn.ref, "pass": el.ref, "in": (link[0][1], i.number), "side": side[0].number, "out": o.number,
++            "hung": sorted(hung)}
 +
 +
  def chain_block(circuit: Circuit, refs=None) -> list:
