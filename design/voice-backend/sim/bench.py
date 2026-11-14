@@ -22,7 +22,7 @@ write _osc.raw v(lp) v(bp) i(vcell) v(vref) v(abc) v(n1)
     return (lp, bp, -d['i(vcell)'].mean(), d) if keep else (lp, bp, -d['i(vcell)'].mean())
 if __name__ == '__main__':
     print('op:', dict(zip(['vref','sum','vb2','abc','bp','lp','i'], op(['v(vref)','v(sum)','v(vb2)','v(abc)','v(bp)','v(lp)','i(vcell)']))))
-    print('expo current uA at pot 0/0.5/1:', [round(-1e6*op(['@q2[ic]'], pots={'RV1': p})[0], 3) for p in (0, 0.5, 1)])
+    print('expo current uA at pot 0/0.5/1:', [round(-1e6*op(['@q3[ic]'], pots={'RV1': p})[0], 3) for p in (0, 0.5, 1)])
     for pot, fe in ((0.5, 600), (0.0, 20), (1.0, 20000)):
         lp, bp, i = osc(pot, fe)
         print(f"pot {pot}: f={lp['f']:9.1f} Hz LP {lp['amp']*1e3:4.0f} mVpk THD {lp['thd']*100:5.2f}% {[round(x*100,2) for x in lp['h'][:2]]} | BP {bp['amp']*1e3:4.0f} mV THD {bp['thd']*100:5.2f}% | cell {i*1e3:.2f} mA")

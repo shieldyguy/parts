@@ -26,7 +26,7 @@ def parse(path=CIRCUIT):
     return parts, pin
 
 def deck(pots=None, vbat=3.6, temp=27, mismatch=None, gbw=1e6, edits=None):
-    parts, pin = parse(); pots = dict({'RV1': 0.5, 'RV2': 0.0, 'RV3': 0.0, 'RV4': 0.5}, **(pots or {})); mismatch = mismatch or {}
+    parts, pin = parse(); pots = dict({'RV1': 0.5, 'RV2': 0.0, 'RV4': 0.0, 'RV3': 0.5}, **(pots or {})); mismatch = mismatch or {}
     N = lambda r, p: '0' if pin.get((r, str(p))) == 'gnd0' else pin.get((r, str(p)), f'nc_{r}_{p}')
     o = ['* voice back end, from docs/voice-backend.txt', '.include models.lib', f'.temp {temp}', f'VCELL bat 0 {vbat}']
     done = set()

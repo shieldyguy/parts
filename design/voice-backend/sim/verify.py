@@ -24,7 +24,7 @@ say('|---|---|---|---|---|---|')
 rows = []; waves = {}
 i_per_hz = None
 for pot, ccv in ((0.0, 0), (0.1, 0), (0.2, 0), (0.35, 0), (0.5, 0), (0.65, 0), (0.8, 0), (0.93, 0), (1.0, 0), (0.1, 1.0), (0.1, 2.0), (0.1, 3.3)):
-    ia = -bench.op(['@q2[ic]'], pots={'RV1': pot}, c=str(ccv))[0]
+    ia = -bench.op(['@q3[ic]'], pots={'RV1': pot}, c=str(ccv))[0]
     fe = ia * (i_per_hz or 140e6)
     lp, bp, ic, d = bench.osc(pot, fe, ccv=ccv, ncyc=350, keep=True)
     i_per_hz = i_per_hz or lp['f'] / ia
@@ -54,13 +54,13 @@ for vbat in (3.0, 3.6, 4.2):
     say(f'| {vbat:.1f} V | {a["f"]:.1f} Hz | {a["amp"]*1e3:.0f} mV pk | {a["thd"]*100:.2f} % | {b["f"]:.0f} Hz | {b["thd"]*100:.2f} % |')
 
 say('\n## 4. Temperature\n')
-say('The only compensation is the two-transistor expo: Q2\'s Vbe cancels Q3\'s. Expo current against its 27 C value:\n')
+say('The only compensation is the two-transistor expo: Q3\'s Vbe cancels Q4\'s. Expo current against its 27 C value:\n')
 say('| CUTOFF pot | octaves from centre | 0 C | 50 C |')
 say('|---|---|---|---|')
 tc = {}
 for pot in (0.1, 0.3, 0.5, 0.7, 0.93):
-    I = {T: -bench.op(['@q2[ic]'], pots={'RV1': pot}, temp=T)[0] for T in (0, 10, 20, 27, 35, 50)}
-    o = np.log2(I[27] / (-bench.op(['@q2[ic]'], pots={'RV1': 0.5})[0])); tc[o] = [100 * (I[T] / I[27] - 1) for T in I]
+    I = {T: -bench.op(['@q3[ic]'], pots={'RV1': pot}, temp=T)[0] for T in (0, 10, 20, 27, 35, 50)}
+    o = np.log2(I[27] / (-bench.op(['@q3[ic]'], pots={'RV1': 0.5})[0])); tc[o] = [100 * (I[T] / I[27] - 1) for T in I]
     say(f'| {pot*100:.0f} % | {o:+.1f} | {100*(I[0]/I[27]-1):+.0f} % | {100*(I[50]/I[27]-1):+.0f} % |')
 say('\nThe OTA\'s own gm also falls 0.33 %/K, so the cutoff itself:\n')
 say('| CUTOFF pot | 0 C | 27 C | 50 C | LP THD at 0 / 27 / 50 C | LP amplitude |')
@@ -87,7 +87,7 @@ tran {1/f/500} {(ncyc+80)/f} {80/f} {1/f/500}
 set filetype=binary
 write _v.raw v(vca_dc) v(inp) v(inn) v(lp)
 .endc"""
-    bench.run(body, name='v', pots={'RV1': 0.5, 'RV2': 0.0, 'RV3': dirt, 'RV4': null}, **kw)
+    bench.run(body, name='v', pots={'RV1': 0.5, 'RV2': 0.0, 'RV4': dirt, 'RV3': null}, **kw)
     d = vb.readraw('_v.raw'); return vb.harmonics(d['time'], d['v(vca_dc)']), d
 def step(null, **kw):
     return vca(amp=0, vcv=3.3, null=null, ncyc=2, **kw)[1]['v(vca_dc)'].mean() - vca(amp=0, vcv=0, null=null, ncyc=2, **kw)[1]['v(vca_dc)'].mean()   # a flat line: its mean, not a harmonic fit
@@ -99,11 +99,11 @@ def find_null(**kw):
         else: hi = mid
     return (lo + hi) / 2
 n0 = find_null()
-say(f'RV4 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: {n0*100:.0f} % of travel.\n')
+say(f'RV3 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: {n0*100:.0f} % of travel.\n')
 say('| condition | output | THD | 2nd | 3rd |')
 say('|---|---|---|---|---|')
 for name, kw in (('1.2 V p-p in, 1 kHz, CV 3.3 V, DIRT down', {}), ('20 Hz', dict(f=20, ncyc=4)), ('10 kHz', dict(f=10000)), ('CV 1.0 V', dict(vcv=1.0)), ('CV 0.2 V', dict(vcv=0.2)), ('CV 0 V', dict(vcv=0)),
-                 ('0 C', dict(temp=0)), ('50 C', dict(temp=50)), ('cell 3.0 V', dict(vbat=3.0)), ('cell 4.2 V', dict(vbat=4.2)), ('RV4 left at mid travel (no null)', dict(null=0.5))):
+                 ('0 C', dict(temp=0)), ('50 C', dict(temp=50)), ('cell 3.0 V', dict(vbat=3.0)), ('cell 4.2 V', dict(vbat=4.2)), ('RV3 left at mid travel (no null)', dict(null=0.5))):
     h, d = vca(**dict(dict(null=n0), **kw))
     say(f'| {name} | {2*h["amp"]*1e3:.1f} mV p-p | {h["thd"]*100:.3f} % | {h["h"][0]*100:.3f} % | {h["h"][1]*100:.3f} % |')
 say('\n| case | DC step for VCA_CV 0 to 3.3 V | THD |')
@@ -111,7 +111,7 @@ say('|---|---|---|')
 for name, mm in (('nominal, nulled', {}), ('U5B offset 2 mV, re-nulled', {'U5B': 1.08}), ('U5B offset 4 mV (max), re-nulled', {'U5B': 1.17})):
     n = find_null(mismatch=mm); h, _ = vca(null=n, mismatch=mm)
     say(f'| {name} | {step(n, mismatch=mm)*1e3:+.2f} mV | {h["thd"]*100:.3f} % |')
-h, _ = vca(null=n0 + 0.01); say(f'| nominal, RV4 1 % of travel off | {step(n0+0.01)*1e3:+.2f} mV | {h["thd"]*100:.3f} % |')
+h, _ = vca(null=n0 + 0.01); say(f'| nominal, RV3 1 % of travel off | {step(n0+0.01)*1e3:+.2f} mV | {h["thd"]*100:.3f} % |')
 say('\nDIRT, 1.2 V p-p in, 1 kHz, CV 3.3 V:\n')
 say('| DIRT pot | at the OTA | output | THD |')
 say('|---|---|---|---|')
