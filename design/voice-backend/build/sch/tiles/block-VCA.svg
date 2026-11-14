@@ -84,7 +84,6 @@
 <line x1="2006.6" y1="0" x2="2006.6" y2="2388" stroke="#eef" stroke-width="0.5"/>
 <line x1="2032.0" y1="0" x2="2032.0" y2="2388" stroke="#eef" stroke-width="0.5"/>
 <line x1="2057.4" y1="0" x2="2057.4" y2="2388" stroke="#eef" stroke-width="0.5"/>
-<line x1="0" y1="2413.0" x2="2083" y2="2413.0" stroke="#eef" stroke-width="0.5"/>
 <line x1="0" y1="2387.6" x2="2083" y2="2387.6" stroke="#eef" stroke-width="0.5"/>
 <line x1="0" y1="2362.2" x2="2083" y2="2362.2" stroke="#eef" stroke-width="0.5"/>
 <line x1="0" y1="2336.8" x2="2083" y2="2336.8" stroke="#eef" stroke-width="0.5"/>
@@ -453,8 +452,8 @@
 <circle cx="990.6" cy="1600.2" r="1.6" fill="#8b0000"/>
 <line x1="914.4" y1="1600.2" x2="889.0" y2="1600.2" stroke="#8b0000" stroke-width="1.2"/>
 <circle cx="889.0" cy="1600.2" r="1.6" fill="#8b0000"/>
-<text x="939.8" y="1569.8" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
-<text x="939.8" y="1641.8" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
+<text x="939.8" y="1566.4" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
+<text x="939.8" y="1582.9" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
 <line x1="670.6" y1="1727.2" x2="670.6" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="670.6" y1="1778.0" x2="650.2" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="650.2" y1="1778.0" x2="650.2" y2="1727.2" stroke="#8b0000" stroke-width="1.4"/>
@@ -793,4 +792,4 @@
 <line x1="482.6" y1="355.6" x2="482.6" y2="355.6" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="482.6" cy="355.6" r="1.6" fill="#7a3e00"/>
 <text x="457.2" y="361.2" font-size="16.0" text-anchor="middle" fill="#111">LP</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2083&quot; height=&quot;2388&quot; viewBox=&quot;0 0 2083 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="140" fill="#b00" fill-opacity="0.92"/><text x="37" y="2484.2" font-size="74" font-weight="bold" fill="#fff">NOT REVIEWED — open: R32's value "1MΩ" is about one text-height above the pin-3 wire and nearly touching it. It should go above R32 next to its reference, as "R32 / 1MΩ" stacked like R34's "51kΩ" and R38's "100kΩ", so nothing in the gap between the two input wires could be mistaken for a label.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2083&quot; height=&quot;2388&quot; viewBox=&quot;0 0 2083 2388&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2388" width="100%" height="140" fill="#b00" fill-opacity="0.92"/><text x="37" y="2484.2" font-size="74" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for ad4335b4: R32's value "1MΩ" is about one text-height above the pin-3 wire and nearly touching it. It should go above R32 next to its reference, as "R32 / 1MΩ" stacked like R34's "51kΩ" and R38's "100kΩ", so nothing in the gap between the two input wires could be mistaken for a label.</text></g></svg>

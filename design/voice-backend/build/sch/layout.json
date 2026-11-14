@@ -7,11 +7,11 @@
  ],
  "kicad_frame": [
   86.36,
-  2.539999999999999,
+  5.079999999999998,
   [
    "User",
    558.8,
-   1376.68
+   1379.22
   ]
  ],
  "placements": {
@@ -20,7 +20,21 @@
    "y": -50.8,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     -8.001,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     -9.652,
+     0,
+     []
+    ]
+   }
   },
   "R3": {
    "x": 210.82,
@@ -370,7 +384,21 @@
    "y": -297.18,
    "angle": 0.0,
    "hflip": false,
-   "text_side": 1
+   "text_side": 1,
+   "texts": {
+    "Reference": [
+     0.0,
+     3.937,
+     0,
+     []
+    ],
+    "Value": [
+     0.0,
+     2.286,
+     0,
+     []
+    ]
+   }
   },
   "R30": {
    "x": 254.0,
@@ -499,22 +527,22 @@
    "text_side": 1
   },
   "J2": {
-   "x": 279.4,
-   "y": -693.42,
-   "angle": 0.0,
-   "hflip": false,
-   "text_side": 1
-  },
-  "R41": {
-   "x": 241.3,
-   "y": -701.04,
+   "x": 309.88,
+   "y": -38.1,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
   },
   "R42": {
-   "x": 210.82,
-   "y": -698.5,
+   "x": 144.78,
+   "y": -101.6,
+   "angle": 0.0,
+   "hflip": false,
+   "text_side": 1
+  },
+  "R41": {
+   "x": 139.7,
+   "y": -116.84,
    "angle": 0.0,
    "hflip": false,
    "text_side": 1
@@ -527,20 +555,16 @@
    "text_side": 1,
    "texts": {
     "Reference": [
-     1.27,
-     7.66,
+     0.15,
+     8.001,
      0,
-     [
-      "right"
-     ]
+     []
     ],
     "Value": [
-     1.27,
-     -7.66,
+     0.15,
+     6.35,
      0,
-     [
-      "right"
-     ]
+     []
     ]
    },
    "absorbed": [
@@ -963,9 +987,11 @@
    "R40"
   ],
   "IO": [
-   "J2",
-   "R41",
-   "R42"
+   "J2"
+  ],
+  "OUTS": [
+   "R42",
+   "R41"
   ],
   "POWERIN": [
    "J1",
@@ -1512,141 +1538,6 @@
    "kind": "net",
    "x": 236.22,
    "y": -172.72,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "1"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 269.24,
-   "y": -711.2,
-   "angle": 0.0,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "7"
-   ],
-   "net": "BP_OUT",
-   "kind": "net",
-   "x": 259.08,
-   "y": -706.12,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "6"
-   ],
-   "net": "LP_OUT",
-   "kind": "net",
-   "x": 228.6,
-   "y": -703.58,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R41",
-    "1"
-   ],
-   "net": "BP",
-   "kind": "net",
-   "x": 200.66,
-   "y": -701.04,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "R42",
-    "1"
-   ],
-   "net": "LP",
-   "kind": "net",
-   "x": 200.66,
-   "y": -698.5,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "5"
-   ],
-   "net": "VCA_OUT",
-   "kind": "net",
-   "x": 200.66,
-   "y": -695.96,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "4"
-   ],
-   "net": "VCA_CV",
-   "kind": "net",
-   "x": 200.66,
-   "y": -693.42,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "3"
-   ],
-   "net": "CUTOFF_CV",
-   "kind": "net",
-   "x": 200.66,
-   "y": -690.88,
-   "angle": 3.141593,
-   "dx": null,
-   "dy": null,
-   "island": false,
-   "drawn": true
-  },
-  {
-   "pin": [
-    "J2",
-    "2"
-   ],
-   "net": "AUDIO_IN",
-   "kind": "net",
-   "x": 200.66,
-   "y": -688.34,
    "angle": 3.141593,
    "dx": null,
    "dy": null,
@@ -2357,6 +2248,171 @@
    "dy": null,
    "island": false,
    "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "1"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 299.72,
+   "y": -55.88,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "7"
+   ],
+   "net": "BP_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -45.72,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "6"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -43.18,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "5"
+   ],
+   "net": "VCA_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -40.64,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "4"
+   ],
+   "net": "VCA_CV",
+   "kind": "net",
+   "x": 294.64,
+   "y": -38.1,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "3"
+   ],
+   "net": "CUTOFF_CV",
+   "kind": "net",
+   "x": 294.64,
+   "y": -35.56,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "J2",
+    "2"
+   ],
+   "net": "AUDIO_IN",
+   "kind": "net",
+   "x": 294.64,
+   "y": -33.02,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R42",
+    "1"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 134.62,
+   "y": -101.6,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R42",
+    "2"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 154.94,
+   "y": -101.6,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R41",
+    "1"
+   ],
+   "net": "BP",
+   "kind": "net",
+   "x": 127.0,
+   "y": -116.84,
+   "angle": 3.141593,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
+  },
+  {
+   "pin": [
+    "R41",
+    "2"
+   ],
+   "net": "BP_OUT",
+   "kind": "net",
+   "x": 152.4,
+   "y": -116.84,
+   "angle": 0.0,
+   "dx": null,
+   "dy": null,
+   "island": false,
+   "drawn": true
   }
  ],
  "wires": [
@@ -2772,62 +2828,6 @@
    "end2": [
     "pin",
     "RV3",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BP_OUT",
-   "points": [
-    [
-     274.32,
-     -701.04
-    ],
-    [
-     261.62,
-     -701.04
-    ],
-    [
-     246.38,
-     -701.04
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "7"
-   ],
-   "end2": [
-    "pin",
-    "R41",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP_OUT",
-   "points": [
-    [
-     274.32,
-     -698.5
-    ],
-    [
-     231.14,
-     -698.5
-    ],
-    [
-     215.9,
-     -698.5
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "6"
-   ],
-   "end2": [
-    "pin",
-    "R42",
     "2"
    ],
    "drawn": true
@@ -3706,7 +3706,7 @@
    ],
    "end1": [
     "wire",
-    17,
+    15,
     2
    ],
    "end2": [
@@ -3739,7 +3739,7 @@
    ],
    "end2": [
     "wire",
-    20,
+    18,
     2
    ],
    "drawn": true
@@ -3766,7 +3766,7 @@
    ],
    "end1": [
     "wire",
-    21,
+    19,
     2
    ],
    "end2": [
@@ -3790,7 +3790,7 @@
    ],
    "end1": [
     "wire",
-    18,
+    16,
     2
    ],
    "end2": [
@@ -3814,7 +3814,7 @@
    ],
    "end1": [
     "wire",
-    22,
+    20,
     2
    ],
    "end2": [
@@ -3842,7 +3842,7 @@
    ],
    "end1": [
     "wire",
-    22,
+    20,
     2
    ],
    "end2": [
@@ -3866,7 +3866,7 @@
    ],
    "end1": [
     "wire",
-    25,
+    23,
     3
    ],
    "end2": [
@@ -3890,7 +3890,7 @@
    ],
    "end1": [
     "wire",
-    26,
+    24,
     3
    ],
    "end2": [
@@ -3914,7 +3914,7 @@
    ],
    "end1": [
     "wire",
-    29,
+    27,
     2
    ],
    "end2": [
@@ -3942,7 +3942,7 @@
    ],
    "end1": [
     "wire",
-    25,
+    23,
     2
    ],
    "end2": [
@@ -3970,7 +3970,7 @@
    ],
    "end1": [
     "wire",
-    26,
+    24,
     2
    ],
    "end2": [
@@ -3994,7 +3994,7 @@
    ],
    "end1": [
     "wire",
-    35,
+    33,
     2
    ],
    "end2": [
@@ -4018,7 +4018,7 @@
    ],
    "end1": [
     "wire",
-    35,
+    33,
     3
    ],
    "end2": [
@@ -4055,7 +4055,7 @@
    ],
    "end2": [
     "wire",
-    32,
+    30,
     3
    ],
    "drawn": true
@@ -4079,7 +4079,7 @@
    ],
    "end2": [
     "wire",
-    33,
+    31,
     2
    ],
    "drawn": true
@@ -4103,7 +4103,7 @@
    ],
    "end2": [
     "wire",
-    36,
+    34,
     2
    ],
    "drawn": true
@@ -4131,7 +4131,7 @@
    ],
    "end2": [
     "wire",
-    39,
+    37,
     2
    ],
    "drawn": true
@@ -4155,7 +4155,7 @@
    ],
    "end2": [
     "wire",
-    47,
+    45,
     3
    ],
    "drawn": true
@@ -4179,7 +4179,7 @@
    ],
    "end2": [
     "wire",
-    50,
+    48,
     2
    ],
    "drawn": true
@@ -4203,7 +4203,7 @@
    ],
    "end2": [
     "wire",
-    68,
+    66,
     3
    ],
    "drawn": true
@@ -4231,7 +4231,7 @@
    ],
    "end2": [
     "wire",
-    67,
+    65,
     2
    ],
    "drawn": true
@@ -5129,234 +5129,6 @@
    "drawn": true
   },
   {
-   "net": "GND",
-   "points": [
-    [
-     274.32,
-     -685.8
-    ],
-    [
-     269.24,
-     -685.8
-    ],
-    [
-     269.24,
-     -711.2
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BP_OUT",
-   "points": [
-    [
-     261.62,
-     -701.04
-    ],
-    [
-     261.62,
-     -706.12
-    ],
-    [
-     259.08,
-     -706.12
-    ]
-   ],
-   "end1": [
-    "wire",
-    15,
-    2
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "7"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP_OUT",
-   "points": [
-    [
-     231.14,
-     -698.5
-    ],
-    [
-     231.14,
-     -703.58
-    ],
-    [
-     228.6,
-     -703.58
-    ]
-   ],
-   "end1": [
-    "wire",
-    16,
-    2
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "6"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "BP",
-   "points": [
-    [
-     236.22,
-     -701.04
-    ],
-    [
-     200.66,
-     -701.04
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R41",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R41",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "LP",
-   "points": [
-    [
-     205.74,
-     -698.5
-    ],
-    [
-     200.66,
-     -698.5
-    ]
-   ],
-   "end1": [
-    "pin",
-    "R42",
-    "1"
-   ],
-   "end2": [
-    "port",
-    "R42",
-    "1"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCA_OUT",
-   "points": [
-    [
-     274.32,
-     -695.96
-    ],
-    [
-     200.66,
-     -695.96
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "5"
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "5"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "VCA_CV",
-   "points": [
-    [
-     274.32,
-     -693.42
-    ],
-    [
-     200.66,
-     -693.42
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "4"
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "4"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "CUTOFF_CV",
-   "points": [
-    [
-     274.32,
-     -690.88
-    ],
-    [
-     200.66,
-     -690.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "3"
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "3"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "AUDIO_IN",
-   "points": [
-    [
-     274.32,
-     -688.34
-    ],
-    [
-     200.66,
-     -688.34
-    ]
-   ],
-   "end1": [
-    "pin",
-    "J2",
-    "2"
-   ],
-   "end2": [
-    "port",
-    "J2",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
    "net": "VREF",
    "points": [
     [
@@ -6230,7 +6002,7 @@
    ],
    "end1": [
     "wire",
-    61,
+    59,
     3
    ],
    "end2": [
@@ -6533,6 +6305,274 @@
    "drawn": true
   },
   {
+   "net": "GND",
+   "points": [
+    [
+     304.8,
+     -30.48
+    ],
+    [
+     299.72,
+     -30.48
+    ],
+    [
+     299.72,
+     -55.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BP_OUT",
+   "points": [
+    [
+     304.8,
+     -45.72
+    ],
+    [
+     294.64,
+     -45.72
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "7"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "7"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "LP_OUT",
+   "points": [
+    [
+     304.8,
+     -43.18
+    ],
+    [
+     294.64,
+     -43.18
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "6"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "6"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_OUT",
+   "points": [
+    [
+     304.8,
+     -40.64
+    ],
+    [
+     294.64,
+     -40.64
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "5"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "5"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "VCA_CV",
+   "points": [
+    [
+     304.8,
+     -38.1
+    ],
+    [
+     294.64,
+     -38.1
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "4"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "4"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "CUTOFF_CV",
+   "points": [
+    [
+     304.8,
+     -35.56
+    ],
+    [
+     294.64,
+     -35.56
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "3"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "3"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "AUDIO_IN",
+   "points": [
+    [
+     304.8,
+     -33.02
+    ],
+    [
+     294.64,
+     -33.02
+    ]
+   ],
+   "end1": [
+    "pin",
+    "J2",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "J2",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "LP",
+   "points": [
+    [
+     139.7,
+     -101.6
+    ],
+    [
+     134.62,
+     -101.6
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R42",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R42",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "LP_OUT",
+   "points": [
+    [
+     149.86,
+     -101.6
+    ],
+    [
+     154.94,
+     -101.6
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R42",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R42",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BP",
+   "points": [
+    [
+     134.62,
+     -116.84
+    ],
+    [
+     127.0,
+     -116.84
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R41",
+    "1"
+   ],
+   "end2": [
+    "port",
+    "R41",
+    "1"
+   ],
+   "drawn": true
+  },
+  {
+   "net": "BP_OUT",
+   "points": [
+    [
+     144.78,
+     -116.84
+    ],
+    [
+     152.4,
+     -116.84
+    ]
+   ],
+   "end1": [
+    "pin",
+    "R41",
+    "2"
+   ],
+   "end2": [
+    "port",
+    "R41",
+    "2"
+   ],
+   "drawn": true
+  },
+  {
    "net": "VCC",
    "points": [
     [
@@ -6551,7 +6591,7 @@
    ],
    "end2": [
     "wire",
-    69,
+    67,
     2
    ],
    "drawn": true
@@ -6575,7 +6615,7 @@
    ],
    "end2": [
     "wire",
-    73,
+    71,
     2
    ],
    "drawn": true
@@ -6599,7 +6639,7 @@
    ],
    "end2": [
     "wire",
-    80,
+    78,
     3
    ],
    "drawn": true
@@ -6622,7 +6662,7 @@
    ],
    "end1": [
     "wire",
-    95,
+    93,
     2
    ],
    "end2": [
@@ -6650,7 +6690,7 @@
    ],
    "end1": [
     "wire",
-    97,
+    95,
     2
    ],
    "end2": [
@@ -6678,7 +6718,7 @@
    ],
    "end1": [
     "wire",
-    116,
+    105,
     2
    ],
    "end2": [
@@ -6719,7 +6759,7 @@
    ],
    "end2": [
     "wire",
-    127,
+    116,
     2
    ],
    "drawn": true
@@ -6742,7 +6782,7 @@
    ],
    "end1": [
     "wire",
-    142,
+    131,
     2
    ],
    "end2": [
@@ -6770,7 +6810,7 @@
    ],
    "end1": [
     "wire",
-    144,
+    133,
     2
    ],
    "end2": [
@@ -6807,7 +6847,7 @@
    ],
    "end2": [
     "wire",
-    137,
+    126,
     2
    ],
    "drawn": true
@@ -7388,105 +7428,6 @@
   },
   {
    "pin": [
-    "J2",
-    "1"
-   ],
-   "net": "GND",
-   "kind": "gnd",
-   "x": 269.24,
-   "y": -711.2,
-   "angle": 0.0
-  },
-  {
-   "pin": [
-    "J2",
-    "7"
-   ],
-   "net": "BP_OUT",
-   "kind": "net",
-   "x": 259.08,
-   "y": -706.12,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "J2",
-    "6"
-   ],
-   "net": "LP_OUT",
-   "kind": "net",
-   "x": 228.6,
-   "y": -703.58,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "R41",
-    "1"
-   ],
-   "net": "BP",
-   "kind": "net",
-   "x": 200.66,
-   "y": -701.04,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "R42",
-    "1"
-   ],
-   "net": "LP",
-   "kind": "net",
-   "x": 200.66,
-   "y": -698.5,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "J2",
-    "5"
-   ],
-   "net": "VCA_OUT",
-   "kind": "net",
-   "x": 200.66,
-   "y": -695.96,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "J2",
-    "4"
-   ],
-   "net": "VCA_CV",
-   "kind": "net",
-   "x": 200.66,
-   "y": -693.42,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "J2",
-    "3"
-   ],
-   "net": "CUTOFF_CV",
-   "kind": "net",
-   "x": 200.66,
-   "y": -690.88,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
-    "J2",
-    "2"
-   ],
-   "net": "AUDIO_IN",
-   "kind": "net",
-   "x": 200.66,
-   "y": -688.34,
-   "angle": 3.141593
-  },
-  {
-   "pin": [
     "R47",
     "2"
    ],
@@ -8001,6 +7942,127 @@
    "x": 396.24,
    "y": -33.02,
    "angle": 1.570796
+  },
+  {
+   "pin": [
+    "J2",
+    "1"
+   ],
+   "net": "GND",
+   "kind": "gnd",
+   "x": 299.72,
+   "y": -55.88,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "J2",
+    "7"
+   ],
+   "net": "BP_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -45.72,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "J2",
+    "6"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -43.18,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "J2",
+    "5"
+   ],
+   "net": "VCA_OUT",
+   "kind": "net",
+   "x": 294.64,
+   "y": -40.64,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "J2",
+    "4"
+   ],
+   "net": "VCA_CV",
+   "kind": "net",
+   "x": 294.64,
+   "y": -38.1,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "J2",
+    "3"
+   ],
+   "net": "CUTOFF_CV",
+   "kind": "net",
+   "x": 294.64,
+   "y": -35.56,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "J2",
+    "2"
+   ],
+   "net": "AUDIO_IN",
+   "kind": "net",
+   "x": 294.64,
+   "y": -33.02,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R42",
+    "1"
+   ],
+   "net": "LP",
+   "kind": "net",
+   "x": 134.62,
+   "y": -101.6,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R42",
+    "2"
+   ],
+   "net": "LP_OUT",
+   "kind": "net",
+   "x": 154.94,
+   "y": -101.6,
+   "angle": 0.0
+  },
+  {
+   "pin": [
+    "R41",
+    "1"
+   ],
+   "net": "BP",
+   "kind": "net",
+   "x": 127.0,
+   "y": -116.84,
+   "angle": 3.141593
+  },
+  {
+   "pin": [
+    "R41",
+    "2"
+   ],
+   "net": "BP_OUT",
+   "kind": "net",
+   "x": 152.4,
+   "y": -116.84,
+   "angle": 0.0
   }
  ],
  "drawn": {
@@ -8009,7 +8071,7 @@
    "how": "rebuild",
    "when": "2026-11-14T16:32:48",
    "sch": "working tree",
-   "moves": 0
+   "moves": 1
   },
   "VRS": {
    "by": "pin-blocks",
@@ -8044,7 +8106,7 @@
    "how": "rebuild",
    "when": "2026-11-14T07:07:48",
    "sch": "0dc2a4e2",
-   "moves": 0
+   "moves": 1
   },
   "DIRT": {
    "by": "pin-blocks",
@@ -8056,8 +8118,15 @@
   "IO": {
    "by": "pin-blocks",
    "how": "rebuild",
-   "when": "2026-11-14T07:08:54",
-   "sch": "0dc2a4e2",
+   "when": "2026-11-14T17:10:16",
+   "sch": "working tree",
+   "moves": 0
+  },
+  "OUTS": {
+   "by": "pin-blocks",
+   "how": "rebuild",
+   "when": "2026-11-14T17:11:02",
+   "sch": "working tree",
    "moves": 0
   },
   "POWERIN": {
@@ -8065,7 +8134,7 @@
    "how": "paste",
    "when": "2026-11-14T07:03:33",
    "sch": "0dc2a4e2",
-   "moves": 0
+   "moves": 4
   },
   "REF2V5": {
    "by": "paste:vref-cj431-2v5",
@@ -8089,15 +8158,22 @@
   },
   "Q6": {
    "numbers": false
+  },
+  "J1": {
+   "numbers": true,
+   "names": true
+  },
+  "Q1": {
+   "numbers": false
   }
  },
  "synced": {
   "sheets": {
-   "sch/voice-backend.kicad_sch": "fcb2b57028bda84f",
-   "voice-backend.kicad_sch": "fcb2b57028bda84f"
+   "sch/voice-backend.kicad_sch": "a927392f9b97569e",
+   "voice-backend.kicad_sch": "a927392f9b97569e"
   },
-  "circuit": "ba5bacdf4b37fd75",
-  "netlist": "41cff5cdc46060e5",
-  "when": "2026-11-14T16:52:13"
+  "circuit": "6ddd6864e555d013",
+  "netlist": "580181f54bc4aa83",
+  "when": "2026-11-14T17:12:38"
  }
 }

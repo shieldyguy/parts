@@ -191,7 +191,8 @@ block DIRT RV4 R40
 
 # ---- IO
 part J2 PZ254V-11-07P label=IO kind=connector   # 1 GND, 2 AUDIO_IN, 3 CUTOFF_CV, 4 VCA_CV, 5 VCA_OUT, 6 LP_OUT, 7 BP_OUT
-block IO J2 R41 R42
+block IO J2
+block OUTS R42 R41
 flag AUDIO_IN in "audio, AC coupled, about 1 Vpp"
 flag CUTOFF_CV in "0 to 3.3 V, 0.34 V per octave, adds to the CUTOFF pot"
 flag VCA_CV in "0 to 3.3 V linear; off below about 40 mV"

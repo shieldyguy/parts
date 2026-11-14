@@ -42,7 +42,7 @@ CUTOFF_CV: 2.95 octaves per volt (0.339 V per octave), measured 0 to 3.3 V.
 
 ## 4. Temperature
 
-The only compensation is the two-transistor expo: Q2's Vbe cancels Q3's. Expo current against its 27 C value:
+The only compensation is the two-transistor expo: Q5's Vbe cancels Q6's. Expo current against its 27 C value:
 
 | CUTOFF pot | octaves from centre | 0 C | 50 C |
 |---|---|---|---|
@@ -79,7 +79,7 @@ RV3 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: 30 %
 | condition | output | THD | 2nd | 3rd |
 |---|---|---|---|---|
 | 1.2 V p-p in, 1 kHz, CV 3.3 V, DIRT down | 220.5 mV p-p | 0.057 % | 0.016 % | 0.055 % |
-| 20 Hz | 224.1 mV p-p | 0.047 % | 0.019 % | 0.042 % |
+| 20 Hz | 224.1 mV p-p | 0.046 % | 0.019 % | 0.041 % |
 | 10 kHz | 218.2 mV p-p | 0.052 % | 0.015 % | 0.050 % |
 | CV 1.0 V | 65.1 mV p-p | 0.058 % | 0.016 % | 0.056 % |
 | CV 0.2 V | 10.9 mV p-p | 0.064 % | 0.017 % | 0.062 % |
