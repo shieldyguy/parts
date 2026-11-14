@@ -1,15 +1,8 @@
 diff --git a/sch/sch/kicad_out.py b/sch/sch/kicad_out.py
-index f20105db..0a9d0c0b 100644
+index 8da113c3..56cae923 100644
 --- a/sch/sch/kicad_out.py
 +++ b/sch/sch/kicad_out.py
-@@ -1015,13 +1015,13 @@ def write(layout: Layout, out: Path) -> None:
-             if name not in libs:
-                 libs[name] = _power_symbol(name, po.kind, po.net, 0.0, project, ref)
-             npwr += 1
--            nx, ny, _ = name_offset_mm(po.kind, po.net)
-+            nx, ny, _ = name_offset_mm(po.kind, po.net, reference=ref)
-             if q == 2:
-                 # turned over, the name goes beyond the body the way the scene
+@@ -1023,7 +1023,7 @@ def write(layout: Layout, out: Path) -> None:
                  # draws it; left where it was, VREF pointed up over a PNP's
                  # emitter resistor wrote its name on the wire (expo-2t-3v3, 9/21)
                  from .scene import port_name_pos
@@ -19,7 +12,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..cbc5edf6 100644
+index 21e6b8b8..278ab2d6 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -42,7 +35,7 @@ index 70000c51..cbc5edf6 100644
          if lay is not None:
              return lay
          return _stand_in(circuit)
-@@ -796,7 +802,12 @@ def _place_many(circuit: Circuit, anchors: list) -> Layout:
+@@ -800,7 +806,12 @@ def _place_many(circuit: Circuit, anchors: list) -> Layout:
              if a.ref not in (la_, lb_):
                  continue
              net_ = next(n for n in circuit.nets if n.name == lname)
@@ -56,7 +49,7 @@ index 70000c51..cbc5edf6 100644
              end_src = not _side_pin(circuit, tuple(la_pin))       # a transistor's output: the flag off its column becomes the link's wire
              keep = {tuple(la_pin)} if (a.ref == la_ and (tap or end_src)) else set()
              sub.flag_pins = [p for p in sub.flag_pins if circuit.net_of(*p).name != lname or tuple(p) in keep]
-@@ -1270,6 +1281,7 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
+@@ -1288,6 +1299,7 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
      def risers(a: str) -> float:
          right = x = rel[a][0] + subs[a][1][2]
          foot_taken = False
@@ -64,7 +57,7 @@ index 70000c51..cbc5edf6 100644
          if any(line_pt(a, tuple(c["src"]))[1] for c in chains if c["src"][0] == a) or \
                  any(l[0] == a and line_pt(a, tuple(l[1]))[1] for l in path):
              # an op amp's line: its flag's stub stands two grids past the output spine's head
-@@ -1283,8 +1295,12 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
+@@ -1313,8 +1325,12 @@ def _plan_returns(circuit: Circuit, path: list, chains: list, subs: dict, branch
                  c["xr"], c["foot"], foot_taken = rel[a][0] + hx, True, True
                  continue
              end = rel[c["dest"]][0] + c["x0"] + c["len"] + G       # a grid for the chain's start snapping onto the grid
@@ -78,7 +71,7 @@ index 70000c51..cbc5edf6 100644
          # a branch off this output, when the path goes on past it: its tee stands in the gap too
          if a != order[-1]:
              for b in branches:
-@@ -1459,6 +1475,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1489,6 +1505,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
      waits: dict = {}                             # a spined output pin -> its returns, drawn off its line once every chain is laid
      risers_of: dict = {}                         # an output pin -> [(wire, x, lane y)] of its returns' risers
      tee: dict = {}                               # an input pin -> (wire, vertex, y) of the corner the next return tees from
@@ -87,7 +80,7 @@ index 70000c51..cbc5edf6 100644
      rise: dict = {}                              # an output pin -> (wire, vertex, x) of the corner the next riser tees from
      for c in plan["chains"]:
          dox, doy = offsets[c["dest"]]
-@@ -1565,6 +1583,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1595,6 +1613,10 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
                  kw.append({"net": net0, "points": [[tip[0], ypin], [xt, ypin], [xt, lane], [near0[0], lane]],
                             "end1": ["pin", c["pin"][0], c["pin"][1]], "end2": ["pin", c["parts"][0][0], c["parts"][0][1]]})
                  tee[c["pin"]] = (len(kw) - 1, 3, lane)
@@ -98,7 +91,7 @@ index 70000c51..cbc5edf6 100644
              # else: a wire leaves the pin another way; the router joins the part to its node
          # the lane between each part and the next, its node's tees on it
          for i, nd in enumerate(c["nodes"]):
-@@ -1654,6 +1676,20 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1684,6 +1706,20 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              full.warnings.append(f"draw: {', '.join(p[0] for p in c['parts'])}: the return from {src[0]}.{src[1]} into "
                                   f"{c['pin'][0]}.{c['pin'][1]}, in a lane {'under' if c['under'] else 'over'} the row")
              continue
@@ -119,7 +112,7 @@ index 70000c51..cbc5edf6 100644
          if src in rise:
              wi, vn, vx = rise[src]
              end2 = ["wire", wi, vn]
-@@ -1668,6 +1704,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1698,6 +1734,8 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
                     "end1": ["pin", last, lfar], "end2": end2})
          rise[src] = (len(kw) - 1, 3, xr)
          risers_of.setdefault(src, []).append((len(kw) - 1, xr, lane))
@@ -128,7 +121,7 @@ index 70000c51..cbc5edf6 100644
          if c.get("refused"):
              full.warnings.append(f"draw: {c['refused']}")
          full.warnings.append(f"draw: {', '.join(p[0] for p in c['parts'])}: the return from {src[0]}.{src[1]} into "
-@@ -1692,6 +1730,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1722,6 +1760,9 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", ls_, ls_far]
          sp = spine_of(lb_, lb_pin)
          if sp is None:
@@ -138,7 +131,7 @@ index 70000c51..cbc5edf6 100644
              t = subs[lb_][0].pin_tip(*lb_pin)
              return [[t[0] + offsets[lb_][0], t[1] + offsets[lb_][1]]], ["pin", lb_pin[0], lb_pin[1]]
          head, foot, tip = sp
-@@ -1878,6 +1919,24 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
+@@ -1908,6 +1949,24 @@ def _draw_returns(full: Layout, circuit: Circuit, plan: dict, subs: dict, offset
              continue                             # no room for the step: the router's
          kw.append({"net": name, "points": [[vx, st[1]], [xs, st[1]], [xs, et[1]], [ex, et[1]]], "end1": end1, "end2": end2})
  
@@ -163,7 +156,7 @@ index 70000c51..cbc5edf6 100644
  
  def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict) -> None:
      """Each rail a divider makes, as one column in the housekeeping row: the supply's symbol, the
-@@ -1906,15 +1965,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1936,15 +1995,31 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
          ut = full.pin_tip(up, u_node)
          col = None
          prev = None
@@ -197,7 +190,7 @@ index 70000c51..cbc5edf6 100644
              else:
                  kw.append({"net": name, "points": [[prev[2], y_node], [dt[0], y_node], [dt[0], dt[1]]],
                             "end1": ["wire", prev[0], prev[1]], "end2": ["pin", d, d_node]})
-@@ -1922,12 +1997,289 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
+@@ -1952,12 +2027,289 @@ def _draw_made_rails(full: Layout, circuit: Circuit, plan: dict, offsets: dict)
              symbol(d, d_gnd, -1)
          net = circuit.net_of(up, u_node)
          po = pin_request(full, (up, u_node), 0, 0, kind=T.kind(net))
@@ -490,7 +483,7 @@ index 70000c51..cbc5edf6 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
-@@ -2102,7 +2454,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2132,7 +2484,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
          dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
          ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
          hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)
@@ -514,7 +507,7 @@ index 70000c51..cbc5edf6 100644
              x0, y0, x1, y1 = x0, -y1, x1, -y0
              layout.placements[ic.ref] = Placement(ic.ref, snap(-x0), 0.0, math.pi, hflip=True)
      _align(layout, ic.ref)
-@@ -2286,10 +2653,45 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2316,10 +2683,45 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
      for ref in layout.placements:
          place_ports(layout, ref)
      install_wires(layout, phase="ports")
@@ -561,10 +554,10 @@ index 70000c51..cbc5edf6 100644
      """A unit's feedback network as two top-aligned stacks of rows over
      (or under) the unit, the summing and output spines, the terminals at
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
-index 367880a1..eef3f4bd 100644
+index f9b96190..dc80caca 100644
 --- a/sch/sch/pinrules.py
 +++ b/sch/sch/pinrules.py
-@@ -306,7 +306,8 @@ class Tile:
+@@ -307,7 +307,8 @@ class Tile:
          self.anchors = [r for r in self.refs if circuit.parts[r].kind in ("ic", "connector")]
          self.stand_in = None
          self.chain_block = self.chain_block_of()         # passives alone in one run from a rail to ground (pinblocks._chain_block)
@@ -574,7 +567,7 @@ index 367880a1..eef3f4bd 100644
              # passives alone: the part that stood in for the chip (pinblocks._stand_in)
              passives = [circuit.parts[r] for r in self.refs if circuit.parts[r].kind == "passive"]
              if len(passives) > 1:
-@@ -323,7 +324,8 @@ class Tile:
+@@ -324,7 +325,8 @@ class Tile:
          # a rail a divider makes on a tile with a signal path is one column of its own (made-rail):
          # its parts are no anchor's, and no template of theirs is asked of them
          owner_ = {r: (p[0] if p else None) for r, (_t, p) in self.survey.items()}
@@ -584,7 +577,7 @@ index 367880a1..eef3f4bd 100644
          self.made_parts = {m["up"][0] for m in self.made.values()} | {d[0] for m in self.made.values() for d in m["down"]}
          for r in self.made_parts:
              self.survey[r] = (T.LOOSE, None)
-@@ -535,6 +537,10 @@ class Tile:
+@@ -536,6 +538,10 @@ class Tile:
              self.chain_column()
              self.own_symbols()
              return self.out
@@ -595,7 +588,7 @@ index 367880a1..eef3f4bd 100644
          for side in self.sides.values():
              self.ground_bus(side)
              self.rail_height(side)
-@@ -631,6 +637,38 @@ class Tile:
+@@ -663,6 +669,38 @@ class Tile:
              ut = v.tip(up, u_node)
              dts = [(d[0], v.tip(d[0], d[1])) for d in m["down"]]
              bad = []
@@ -634,7 +627,7 @@ index 367880a1..eef3f4bd 100644
              if not same(dts[0][1][0], ut[0]):
                  bad.append(f"not one column: {up} at x={g(ut[0])}, {dts[0][0]} at x={g(dts[0][1][0])}")
              if not (v.tip(up, m["up"][1])[1] > ut[1] > dts[0][1][1]):
-@@ -923,6 +961,10 @@ class Tile:
+@@ -956,6 +994,10 @@ class Tile:
          for num in side.rows:
              net = v.net(side.anchor, num)
              if self.T.kind(net) == "gnd":
@@ -646,7 +639,7 @@ index 367880a1..eef3f4bd 100644
          if not downs:
              return
 diff --git a/sch/sch/place.py b/sch/sch/place.py
-index ffefed9a..f4d1da2d 100644
+index 0db864ce..6a4c8ff9 100644
 --- a/sch/sch/place.py
 +++ b/sch/sch/place.py
 @@ -180,6 +180,17 @@ def place_ports(layout: Layout, ref: str) -> None:
@@ -667,64 +660,11 @@ index ffefed9a..f4d1da2d 100644
          pid = claim_port(layout, n, kind, (ref, q.number))
          if pid is None:
              layout.warnings.append(f"{ref}.{q.number}: no room for a {n.name} {'symbol' if kind == 'gnd' else 'port'} near the pin")
-diff --git a/sch/sch/ports.py b/sch/sch/ports.py
-index 4551ab17..273f820f 100644
---- a/sch/sch/ports.py
-+++ b/sch/sch/ports.py
-@@ -140,7 +140,7 @@ def label_text(net: str, angle: float) -> tuple[float, float, str, float]:
-     return -(LABEL_LIFT + LABEL_H / 2), LABEL_GAP * by, ("start" if by > 0 else "end"), 90.0
- 
- 
--def name_offset_mm(kind: str, net: str, angle: float = 0.0) -> tuple[float, float, str]:
-+def name_offset_mm(kind: str, net: str, angle: float = 0.0, reference: str = "") -> tuple[float, float, str]:
-     """Where the net name text sits relative to the port origin (mm, Y up),
-     and its horizontal anchor: inside the box for a flag, whichever way
-     its pin runs."""
-@@ -148,7 +148,9 @@ def name_offset_mm(kind: str, net: str, angle: float = 0.0) -> tuple[float, floa
-         x, y, a, _ = label_text(net, angle)
-         return x, y, {"start": "Left", "end": "Right"}[a]
-     if kind == "vcc":
--        return 0.0, 3.9, "Center"
-+        # a reference standing up is a triangle 4.3 mm tall where a rail is a bar at 2.5: its name goes
-+        # past the point, not across it (vref-cj431-2v5, 11/13: REF written over its own triangle)
-+        return (0.0, 6.0, "Center") if reference == "up" else (0.0, 3.9, "Center")
-     if kind == "gnd":
-         return 0.0, -5.6, "Center"
-     _, _, (cx, cy) = _flag_box(net, flag_body(angle))
-diff --git a/sch/sch/scene.py b/sch/sch/scene.py
-index 12bf0193..72c52b38 100644
---- a/sch/sch/scene.py
-+++ b/sch/sch/scene.py
-@@ -431,7 +431,7 @@ def port_item(po, reference: str = "") -> Item:
-         tx, ty, anchor, ang = label_text(po.net, po.angle)
-         it.texts.append(Text(po.net, po.x + tx, po.y + ty, LABEL_H, anchor, po.id, ang))
-     elif po.kind != "gnd" or kind_of_name(po.net) != "gnd":      # GND's shape is its name; VREF drawn as ground is not
--        ox, oy, horz = port_name_pos(po)
-+        ox, oy, horz = port_name_pos(po, reference or getattr(po, "reference", ""))
-         # a flag whose pin runs up or down is drawn as a standing box, and
-         # its name stands with it. Written flat it ran six millimetres out
-         # of a two-millimetre-wide box: three of the four overlaps in the
-@@ -446,13 +446,13 @@ def port_item(po, reference: str = "") -> Item:
-     return it
- 
- 
--def port_name_pos(po) -> tuple[float, float, str]:
-+def port_name_pos(po, reference: str = "") -> tuple[float, float, str]:
-     """Name position relative to the port origin (sheet mm) and anchor:
-     inside a flag's box; beyond a standing supply bar, above a lying one."""
-     from .ports import BODY_DIR, name_offset_mm
-     if po.kind == "net":
-         return name_offset_mm(po.kind, po.net, po.angle)
--    ox, oy, horz = name_offset_mm(po.kind, po.net)
-+    ox, oy, horz = name_offset_mm(po.kind, po.net, reference=reference)
-     rx, ry = _xf(ox, oy, 0, 0, po.angle, False)
-     d0 = BODY_DIR[po.kind]
-     c, sn = math.cos(po.angle), math.sin(po.angle)
 diff --git a/sch/sch/templates.py b/sch/sch/templates.py
-index 424f7107..5568b733 100644
+index 36639f39..6aeb416e 100644
 --- a/sch/sch/templates.py
 +++ b/sch/sch/templates.py
-@@ -361,6 +361,24 @@ def section_shape(circuit: Circuit, part: Part):
+@@ -491,6 +491,24 @@ def section_shape(circuit: Circuit, part: Part):
      return (t[0], t[1]) if t is not None else None
  
  
@@ -749,7 +689,7 @@ index 424f7107..5568b733 100644
  def amp_role(circuit: Circuit, pin: PinRef | None) -> str:
      """'in', 'out' or '' for a pin of an amplifier-shaped unit."""
      if pin is None:
-@@ -467,6 +485,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
+@@ -597,6 +615,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
      return paths
  
  
@@ -777,7 +717,7 @@ index 424f7107..5568b733 100644
  def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
      """A two-pin part hangs from this pin's net to a rail of kind k ('vcc' or 'gnd')."""
      net = circuit.net_of(ref, num)
-@@ -483,7 +522,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
+@@ -614,7 +653,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
      return False
  
  
@@ -786,7 +726,7 @@ index 424f7107..5568b733 100644
      """The rails a divider makes on the sheet: a reference net (a `reference`
      line: a power symbol's name) that is also the mid node between one
      two-pin part up to a supply and one or more two-pin parts down to
-@@ -491,27 +530,74 @@ def made_rails(circuit: Circuit) -> dict:
+@@ -622,27 +661,74 @@ def made_rails(circuit: Circuit) -> dict:
      (ref, rail pin, node pin), "down": [(ref, node pin, ground pin), ...]}}."""
      out: dict = {}
      for n in circuit.nets:
@@ -867,7 +807,7 @@ index 424f7107..5568b733 100644
  def branches(circuit: Circuit, path: list, taken=()) -> list:
      """The branches off a signal path: a unit that is not on the path, taps
      the net of one of the path's outputs with one pin on its left, and has
-@@ -802,6 +888,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
+@@ -933,6 +1019,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
      return (na if kind(na) == "vcc" else nb).name
  
  

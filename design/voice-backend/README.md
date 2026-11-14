@@ -6,32 +6,15 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built; the drawing is unsigned.** The design is
-the circuit file `docs/voice-backend.txt`. It was made by `sch paste` of the four library
-blocks, then revalued and extended with `sch add`, so the library's drawings carry over
-(`build/sch/`, tiles in `doc/09`-`14`). **No tile is signed.** An earlier review pass in this folder recorded two signatures that
-were not sound (a hand-placed tile, and one re-asked until it passed); that hand-placed
-power tile is gone. Power is now three small library blocks pasted in, each drawn by the
-placer with no hand moves: `powerin-lipo-pfet` (cell connector and reverse-polarity FET),
-`rail-rc` (the 10 ohm / 10 uF rail filter) and `vref-cj431-2v5` (the 2.5 V shunt
-reference). `sch regress` over the library against tools main: 140 of 143 drawings
-identical, the three that moved are these blocks. All three needed placer work, kept as `docs/tools-placer.patch` and pushed as the
-`claude/voice-backend-library-local` branch of tools: a made rail that is a whole tile is
-drawn as a row when it is a series filter (supply at the left, the part lying, the rail's
-symbol over its capacitor) and as a column when it is a shunt reference (supply, feed,
-node, shunt, ground, with the rail and its capacitor in the next column),
-and a connector's pass FET lies on the connector's row with its gate down to ground
-(`doc/17_power_blocks.png`). Still to do in the drawing: EXPO, SVF and VCA carry the small
-items listed in `build/sch/review.txt`, and the refdes numbers have gaps from re-pasting.
-
-KiCad's ERC runs on the house KiCad build (10.99.0, release
-build-cc03ecfd7dfe): the netlist agrees with the circuit file on all 52 nets, and 10 findings
-remain, all of kinds the signed library blocks carry too (six rails with no power-output
-pin, four off-grid ends at the LM13700's buffer pins).
-
-To paste, three library blocks (vref, expo, svf) had to be rebuilt and pulled locally
-against the TLV9002's new supply unit; that change is not in the tools repository. The
-tile PNGs were rendered through a stand-in for `rsvg-convert` (headless Chromium).
+**Status: designed and simulated, not built; drawn by the placer, not signed.** The design
+is the circuit file `docs/voice-backend.txt`: eleven blocks, each drawn by `sch` with no
+hand moves (tiles in `doc/`). **`NOTES.md` is the current account** of the circuit, what
+changed, what is open and how to set up a container; parts of this README below predate
+the latest changes (the 10 ohm rail filter, R35, R36 and R45 are gone; the cutoff pot's
+range resistors are 5.6k and 30k). The netlist agrees with the sheet on 51 nets and KiCad's
+ERC has 5 findings of kinds the library's signed blocks also carry. Four placer rule
+findings remain, one each on POWERIN, SVF, VCA and DIRT. `sim/results.md` is from before
+those changes and needs re-running.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing
 has been measured on hardware.

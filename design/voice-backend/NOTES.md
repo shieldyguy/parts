@@ -11,7 +11,12 @@ behind these notes in places; where they disagree, these are right.
   `claude/voice-backend-library-local` (pushed). The same changes are kept here as
   `docs/tools-placer.patch` (sch code) and `docs/tools-library-local.patch` (library).
   `docs/tools-wip-rail-input.patch` is an unused rule, kept for reference only.
-- No pull request is open on either repo. Nothing is merged to either `main`.
+- Both branches have their repo's `main` merged in as of 11/14 (tools main at c699c083,
+  the amp-entry change; two conflicts in `ports.py` / `scene.py`, both main's version of
+  the reference-name fix, taken). No pull request is open on either repo, and neither
+  branch has been merged into `main`: that is Chris's call.
+- `sch regress --base origin/main` on the merged tools branch: 133 of 143 identical. The
+  10 that move are the three new blocks and the seven PNP-default blocks listed below.
 
 ## Setting up a container to work on it
 
