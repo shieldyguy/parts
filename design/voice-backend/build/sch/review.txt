@@ -28,12 +28,16 @@ tile block-REF2V5 04156af1
   beautiful: 
   move first: 
   looked by: 
-tile block-SVF 0c4d9d9f
-  beautiful: no. It's drawn too small with uneven space, and two labels are covered.
-  move first: BP is drawn on top of RV2's wiper. Move the label off the wire.
+tile block-RES 2e99cc83
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-SVF b0277f03
+  beautiful: no. It's drawn too small with uneven space, and two labels are covered. (stale: 0c4d9d9f)
+  move first: BP is drawn on top of RV2's wiper. Move the label off the wire. (stale: 0c4d9d9f)
   looked by: drafter, by sch_review, round 4
-  note: ruled: R40/C5 wrapping around U4B. Feedback needs a U shape, so it takes the slot past everything else. LP on that same node is fine with one flag column a side.; U3C/U3D at the bottom with their outputs going down to R15/R19. Each output row goes down to its part.; U3E, U4C, C7 and C8 at different heights. Each power unit and its bypass cap sit on their own chip's ground baseline.
-tile block-VCA e44a073c
+  note: ruled: R40/C5 wrapping around U4B. Feedback needs a U shape, so it takes the slot past everything else. LP on that same node is fine with one flag column a side.; U3C/U3D at the bottom with their outputs going down to R15/R19. Each output row goes down to its part.; U3E, U4C, C7 and C8 at different heights. Each power unit and its bypass cap sit on their own chip's ground baseline. (stale: 0c4d9d9f)
+tile block-VCA 38d3b32f
   beautiful: no. RV3's wiper and the R44/C10 runs to VRS each bend more than once. (stale: 033c9529)
   move first: RV3. The wiper loops back into a box at the R31 node. Stand RV3 vertically under R31 so the wiper goes straight into the node. (stale: 033c9529)
   looked by: drafter, by sch_review, round 4
