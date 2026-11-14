@@ -57,10 +57,10 @@ tile block-SVF 63e171f6
   looked by: drafter, by sch_review, round 20
   note: also: The BP label sits on a short jog above the U4A output, but LP sits right on the line at U4B. Putting BP on the line too would make them match.; On U3A's + input (pin 14), the R16 junction and the junction where R18 comes up are very close together. It's a bit crowded; moving the R18 junction left or right a little would help.; U3C and U3D (the unused buffer sections tied to VRS through R19 and R23) look stranded in the bottom row with no label saying what they are. A short note like "unused buffers" would explain them.
 tile block-VCA b25f7795
-  beautiful: no: the signal path reads well (LP → C12 → R34 → U5B → U6B → C16 → VCA_OUT, left to right), but the `VCA_INP` label next to R34 looks like an afterthought. (stale: cd92af45)
-  move first: VCA_INP: it hangs under the R34/pin-3 junction on a short wire that drops and then turns left. That puts it right under R34's "51kΩ" value, and the two crowd each other. It should leave the junction on a straight wire into the side's flag column, with clear space around it. (stale: cd92af45)
-  looked by: drafter, by sch_review, round 20
-  note: ruled: C11. This is how we draw. The R29/R30 node is a row, and each part on it goes out along the row into its own column. A column holds at most one part going down. R30 already holds that column, so C11 takes the next one along the wire, with its own ground symbol. The "extra wire" is just the row, and C11 already stands next to R30 with its ground roughly level. (stale: cd92af45)
+  beautiful: yes
+  move first: nothing: ruled by pin-blocks.md: R35's lead crossing the U5B pin 3 net with no dot. "A crossing is free." R35 hangs straight down off pin 4 to its symbol, which is how a part on a pin's row should go. It doesn't bend even once to reach its part, so the rules have nothing against it.
+  looked by: drafter, by sch_review, round 21
+  note: ruled: R35's lead crossing the U5B pin 3 net with no dot. "A crossing is free." R35 hangs straight down off pin 4 to its symbol, which is how a part on a pin's row should go. It doesn't bend even once to reach its part, so the rules have nothing against it.
 tile block-VREF 32cba7dd
   beautiful: yes
   move first: none

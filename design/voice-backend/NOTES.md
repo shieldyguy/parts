@@ -84,25 +84,20 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
    to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
    symbol by the pin; a row that runs through series parts to a flag is a flagged row).
-3. **Drafter review (sch_review, run here with `claude -p`), fourteen rounds on 11/14.** Signed,
-   10 of 13: POWERIN, REF2V5, VREF, VRS, CUTOFF, EXPO (the library block's own signature), NULL,
-   DIRT, IO, OUTS. Open, none a rule failure:
-   - SVF: R17's value below the part like R14's. Drawn that way its label box overlaps R15's and
-     KiCad's export draws both parts' text twice (it looks bold), so the labels are stacked above.
-     The placer lets two parts' label boxes overlap and the checker has no rule for it;
-     `sch edit "text REF DX DY"` records nothing on a placer-drawn passive.
-   - RES: the wire between the pot and R28 is longer than the others; it wants R28 moved up. The
-     placer hangs R28 to the ground baseline; no verb shortens it.
-   - VCA: R32's value. Asked above the part in one round, below in the next, above again in the
-     one after; left as the placer draws it (below). The VCA_INP flag on its short hook was the
-     ask in between.
-   What changed along the way: the pots stand (a placer rule), their frame pin is hidden and their
-   symbols are boxes like the resistors (parts library), the VREF symbol leaves along the
-   follower's output row, the header, output resistors and NULL trimmer are tiles of their own,
-   and the VCA servo's feedback runs straight onto the emitter's node, R33 lifted past it (tools
-   main's near-return rule of 11/14, which replaced the near-riser jog).
-   The design was redrawn twice during the day to follow rules tools main added (bypass grounds
-   level with their unit; a return rises at the near column).
+3. **Drafter review: all thirteen tiles signed on 11/14** (sch_review, run here with `claude -p`;
+   EXPO rides on the library block's signature). The sheet is promoted to `kicad/`; `sch status`
+   says the next step is `pcb seed kicad/voice-backend.kicad_sch`. What it took, beyond label
+   sides and pin numbers:
+   - the pots stand (a placer rule), their frame pin is hidden and their symbols are boxes like
+     the resistors (parts library);
+   - the VREF symbol leaves along the follower's output row;
+   - the header, the output resistors and the NULL trimmer are tiles of their own;
+   - the VCA servo is drawn as one inverting stage: R32 and R31 on one row, U6A under it, R33
+     lifted over the emitter node (templates.loop_through with tools main's near-return);
+   - a tapped flag's room is counted from where it tees off (VCA_INP against R34);
+   - KiCad's export drew a part's labels twice when two symbols' boxes overlapped; the tile
+     pictures now show one copy (kicad_cli.drop_repeated_text), so SVF's labels are the default.
+   The design was redrawn three times during the day to follow rules tools main added.
 4. **Refdes renumbered 11/14** in block order (J1 Q1 C1 the cell, R1 U1 C2 the 2.5 V
    reference, then VREF, VRS, CUTOFF, EXPO, SVF, RES, VCA, DIRT, IO). NULL is now RV3 and DIRT
    RV4; the expo pair is Q2/Q3; the VCA's source is Q4. Older notes and commit messages use

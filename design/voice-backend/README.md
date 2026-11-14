@@ -6,12 +6,12 @@ with a DIRT control. There is no boost converter and no regulator: the LM13700s 
 amps run straight from the cell, and everything that sets a frequency or a level hangs
 from a 2.5 V reference.
 
-**Status: designed and simulated, not built; drawn by the placer, not signed.** The design
+**Status: designed and simulated, not built; schematic drawn by the placer and signed.** The design
 is the circuit file `docs/voice-backend.txt`: thirteen blocks, each drawn by `sch` with no
 coordinate moves (tiles in `doc/`). The netlist agrees with the sheet on 51 nets, KiCad's ERC has
 5 findings of kinds the library's signed blocks also carry, and all thirteen tiles pass the
-placer's rule check. The drafter has signed ten of the thirteen tiles; SVF, RES and VCA are open on label and
-spacing asks, listed in `NOTES.md`. `NOTES.md` is the working
+placer's rule check. The drafter has signed all thirteen tiles and the sheet is promoted to `kicad/`. The circuit
+review and the board are next. `NOTES.md` is the working
 account: what changed, what is open, how to set up a container.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`, regenerated
