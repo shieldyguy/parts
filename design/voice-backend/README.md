@@ -12,8 +12,8 @@ hand moves (tiles in `doc/`). **`NOTES.md` is the current account** of the circu
 changed, what is open and how to set up a container; parts of this README below predate
 the latest changes (the 10 ohm rail filter, R35, R36 and R45 are gone; the cutoff pot's
 range resistors are 5.6k and 30k). The netlist agrees with the sheet on 51 nets and KiCad's
-ERC has 5 findings of kinds the library's signed blocks also carry. Four placer rule
-findings remain, one each on POWERIN, SVF, VCA and DIRT. `sim/results.md` is from before
+ERC has 5 findings of kinds the library's signed blocks also carry. All eleven tiles pass
+the placer's rule check. `sim/results.md` is from before
 those changes and needs re-running.
 
 Every number below is from SPICE runs of that circuit file (`sim/results.md`). Nothing

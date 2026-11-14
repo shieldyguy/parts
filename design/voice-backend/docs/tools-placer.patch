@@ -12,7 +12,7 @@ index 8da113c3..56cae923 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 21e6b8b8..278ab2d6 100644
+index 21e6b8b8..9a5f8b07 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -507,15 +507,58 @@ index 21e6b8b8..278ab2d6 100644
              x0, y0, x1, y1 = x0, -y1, x1, -y0
              layout.placements[ic.ref] = Placement(ic.ref, snap(-x0), 0.0, math.pi, hflip=True)
      _align(layout, ic.ref)
-@@ -2316,10 +2683,45 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+@@ -2316,10 +2683,88 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
      for ref in layout.placements:
          place_ports(layout, ref)
      install_wires(layout, phase="ports")
 +    _follower_loop(layout, ic)
++    _end_tie(layout, ic)
      layout.as_drawing = True                     # blocks.build carries every port and wire, not just placements
      return layout
  
  
++def _end_tie(layout: Layout, ic: Part) -> None:
++    """A side pin tied to the part's own top or bottom pin (a pot's end on its wiper, a rheostat): the
++    tie rises from the side pin's tip and turns once onto the other pin's wire, a grid past that pin.
++    Left to the router it stepped half a grid out first and bent twice (voice-backend's DIRT pot,
++    11/14)."""
++    from .route import _add_wire, _drop_port, _insert_vertex
++    circuit = layout.circuit
++    if ic.ref not in layout.placements:
++        return
++    pins = ic.comp.symbol.pins
++    for q in pins:
++        n = circuit.net_of(ic.ref, q.number)
++        if n is None or T.kind(n) != "sig" or abs(layout.pin_dir(ic.ref, q.number)[1]) > 1e-6:
++            continue
++        me = ("pin", ic.ref, q.number)
++        if any(me in (tuple(w.end1), tuple(w.end2)) for w in layout.wires):
++            continue
++        it = layout.pin_tip(ic.ref, q.number)
++        for o in pins:
++            if o is q or circuit.net_of(ic.ref, o.number) is not n:
++                continue
++            dy = round(layout.pin_dir(ic.ref, o.number)[1])
++            ot = layout.pin_tip(ic.ref, o.number)
++            jo = next((j for j, w in enumerate(layout.wires) if w.net == n.name and tuple(w.end1) == ("pin", ic.ref, o.number)
++                       and len(w.points) >= 2 and abs(w.points[1][0] - ot[0]) < 1e-6
++                       and (w.points[1][1] - ot[1]) * dy > G + 1e-6), None)
++            if not dy or jo is None:
++                continue
++            yj = snap(ot[1] + dy * G)
++            if (yj - it[1]) * dy < G - 1e-6:
++                continue
++            vn = _insert_vertex(layout, jo, (ot[0], yj))
++            if vn is None:
++                continue
++            pid = layout.port_for.get((ic.ref, q.number))
++            if pid is not None:
++                _drop_port(layout, pid, (ic.ref, q.number))
++            _add_wire(layout, n.name, [(it[0], it[1]), (it[0], yj), (ot[0], yj)], me, ("wire", jo, vn), True)
++            layout.warnings.append(f"draw: {ic.ref}.{q.number} tied to {ic.ref}.{o.number}, one bend onto its wire")
++            break
++
++
 +def _follower_loop(layout: Layout, ic: Part) -> None:
 +    """A follower that makes its rail: the amplifier's output and one of its inputs on the same power
 +    net. The input's own symbol goes and its wire becomes the loop: out a grid from the pin, up over the
@@ -554,7 +597,7 @@ index 21e6b8b8..278ab2d6 100644
      """A unit's feedback network as two top-aligned stacks of rows over
      (or under) the unit, the summing and output spines, the terminals at
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
-index f9b96190..dc80caca 100644
+index f9b96190..c7a6034f 100644
 --- a/sch/sch/pinrules.py
 +++ b/sch/sch/pinrules.py
 @@ -307,7 +307,8 @@ class Tile:
@@ -638,6 +681,69 @@ index f9b96190..dc80caca 100644
                  downs.setdefault(net.name, []).append(num)
          if not downs:
              return
+@@ -1037,6 +1079,12 @@ class Tile:
+                          key=lambda nm: (kind_of_name(nm) != "gnd", nm))
+         primary = grounds[0] if grounds else None
+         side_pins = {n for n in v.pins(anchor) if round(v.dir(anchor, n)[0]) != 0}
++        # an amplifier's own input on a reference (not ground itself) keeps its symbol by the pin: it is
++        # the unit's reference, not a hang's ground, and dropped to a hang's baseline it trailed nine
++        # grids of bare wire under the unit (voice-backend's VCA output stage, 11/14)
++        shape = self.T.amp_shape(self.sub.parts[anchor])
++        if shape is not None and primary is not None and kind_of_name(primary) != "gnd":
++            side_pins -= set(shape[0])
+         syms = [(pin, po) for pin, po in v.ports.items() if po.kind == "gnd" and po.y < body[1] - EPS
+                 and (pin[0] in mine or (pin[0] == anchor and po.net == primary and pin[1] in side_pins))]
+         if len(syms) < 2:
+@@ -1200,10 +1248,23 @@ class Tile:
+         # runs on past the column: its hang is placed like an unflagged
+         # row's, past the flags (the PMOS's SRC row out to D1, 11/4)
+         flagged = {p[1] for p in flags}
++        # a row that runs out through its series parts to a flag lying on it is a flagged row too, its
++        # flag only further out: the divider's foot at an amplifier's input stands by the pin, inside,
++        # as the other input's does (voice-backend's R11 beside R12, the audio row over the resonance row, 11/14)
++        through: set = set()
++        for ref in self.parts_of_side[(a, sgn)]:
++            t_, pin_ = self.survey[ref]
++            if pin_ is None or pin_[0] != a or pin_[1] not in side.rows or not self.lies(ref):
++                continue
++            row_ = side.rows[pin_[1]]
++            if any(po.kind == "net" and p_[0] == ref and same(po.y, row_) and side.out(po.x) > 0 for p_, po in v.ports.items()):
++                flagged.add(pin_[1]); through.add(pin_[1])
+         for ref in self.parts_of_side[(a, sgn)]:
+             t, pin = self.survey[ref]
+             if self.via(ref):
+                 continue
++            if pin[1] in through and self.lies(ref):
++                continue                         # the run itself: its flag is its own, past the side's column
+             near, far = self.near_far(ref, pin)
+             nt, ft = v.tip(ref, near), v.tip(ref, far)
+             if t == self.T.BRIDGE:
+@@ -1540,6 +1601,25 @@ class Tile:
+             c = v.layout.placements[ref]
+             what = f"{ref} ({'bulk' if ref in said else 'no bypass line'})"
+             bad = []
++            pb = self.T.pass_block(self.sub, self.refs)
++            hung = next((h for h in (pb or {}).get("hung", ()) if h[0] == ref), None)
++            if hung:
++                # a pass element's bulk hangs from the element's row, past its output, under the rail's
++                # symbol (pinblocks._pass_block): the row is the rail, so there is no row over a chip to stand in
++                ot, ct = v.tip(pb["pass"], pb["out"]), v.tip(ref, hung[1])
++                if not self.stands(ref):
++                    bad.append("does not stand")
++                net = v.net(ref, hung[1]).name
++                if not any(w.net == net and any(same(q[0], ct[0]) and same(q[1], ot[1]) for q in w.points) for w in v.wires):
++                    bad.append(f"its column x={g(ct[0])} does not meet the pass element's row y={g(ot[1])}")
++                if not any(po.net == net and po.kind == "vcc" and same(po.x, ct[0]) and po.y > ot[1] - EPS for po in v.ports.values()):
++                    bad.append(f"no {net} symbol stands over its column")
++                gp = v.ports.get((ref, hung[2]))
++                if gp is None or gp.kind != "gnd" or not same(gp.x, ct[0]):
++                    bad.append("no ground symbol under it")
++                self.say("decoupling-row", not bad, what, "; ".join(bad) if bad else
++                         f"hangs from {pb['pass']}'s row at {at(c.x, c.y)}, the rail's symbol over it and ground under")
++                continue
+             if not self.stands(ref):
+                 bad.append("does not stand")
+             if c.y < body[3] + (min(DECOUPLE_ABOVE, FB_DECOUPLE) - 1) * G - EPS:
 diff --git a/sch/sch/place.py b/sch/sch/place.py
 index 0db864ce..6a4c8ff9 100644
 --- a/sch/sch/place.py

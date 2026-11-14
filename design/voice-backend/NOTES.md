@@ -79,12 +79,10 @@ per volt.
    range change, R35/R36/R45 removal, the rail filter removal, parking the VCA chip's
    unused half. Re-run `sim/verify.py` (check its pot fractions still bracket 20 Hz and
    20 kHz: 20 Hz is near 10 % of travel, 20 kHz near 92 %).
-2. **Four rule findings** (`sch rules`), one per tile:
-   - POWERIN: the checker wants the bulk cap in the decoupling row; the placer hangs it
-     from the pass FET's row on purpose. The checker needs to learn that.
-   - SVF: R11 stands inside the column the resonance input row (R13) uses.
-   - VCA: U6B.5's VRS symbol and R50's ground are on different baselines.
-   - DIRT: RV3's tied pin 3 takes a half-grid jog (the pot symbol is off-grid).
+2. **Rule findings: none.** All eleven tiles pass `sch rules` (11/14). The four that were open:
+   DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
+   to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
+   symbol by the pin; a row that runs through series parts to a flag is a flagged row).
 3. **Nothing is signed.** The drafter review has to run on Chris's machine (his prompt,
    KiCad's own renders). An earlier review pass here recorded two unsound signatures;
    do not trust `build/sch/review.txt` signatures from before 11/14.
@@ -116,6 +114,11 @@ Each was regressed with `sch regress`; unless noted, 143 of 143 library drawings
   return tees off the riser already there; the output's flag stands in line past the
   last riser.
 - A follower that makes its rail (three-pin op-amp unit only) shows its loop.
+- A side pin tied to the part's own top or bottom pin (a rheostat's end on its wiper) rises
+  from its tip and turns once onto that pin's wire.
+- Checker: a pass element's bulk hangs from the element's row; an amplifier's own input on a
+  reference is not on the hangs' ground baseline; a row running through series parts to a
+  flag on the row counts as flagged.
 
 ## Things learned the hard way
 
