@@ -250,7 +250,6 @@
 <polyline points="228.6,635.0 203.2,635.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>AUDIO_IN</title></polyline>
 <polyline points="965.2,609.6 965.2,533.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
 <polyline points="2032.0,685.8 2032.0,609.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
-<polyline points="482.6,736.6 406.4,736.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>RES_W</title></polyline>
 <polyline points="1320.8,711.2 1371.6,711.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1371.6,711.2 1371.6,660.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1498.6,711.2 1371.6,711.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
@@ -260,6 +259,7 @@
 <polyline points="1498.6,101.6 1498.6,381.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1498.6,711.2 1574.8,711.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1295.4,101.6 1498.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
+<polyline points="482.6,736.6 406.4,736.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>RES_W</title></polyline>
 <circle cx="787.4" cy="736.6" r="6.0" fill="#1a5fb4"><title>SVF_P1</title></circle>
 <circle cx="736.6" cy="736.6" r="6.0" fill="#1a5fb4"><title>SVF_P1</title></circle>
 <circle cx="762.0" cy="635.0" r="6.0" fill="#1a5fb4"><title>SVF_N1</title></circle>
@@ -807,4 +807,4 @@
 <line x1="406.4" y1="736.6" x2="406.4" y2="736.6" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="406.4" cy="736.6" r="1.6" fill="#7a3e00"/>
 <text x="358.1" y="742.2" font-size="16.0" text-anchor="middle" fill="#111">RES_W</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2642&quot; height=&quot;1803&quot; viewBox=&quot;0 0 2642 1803&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="1803" width="100%" height="178" fill="#b00" fill-opacity="0.92"/><text x="47" y="1925.2" font-size="94" font-weight="bold" fill="#fff">NOT REVIEWED — open: R17: "22kΩ" sits directly above the body under "R17" and almost touches it. It should go below the body, as with R14 (name above, "22kΩ" below), so the two input resistors line up as a matched pair.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2642&quot; height=&quot;1803&quot; viewBox=&quot;0 0 2642 1803&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="1803" width="100%" height="178" fill="#b00" fill-opacity="0.92"/><text x="47" y="1925.2" font-size="94" font-weight="bold" fill="#fff">NOT REVIEWED — open: R17: its ref is above the body, but "22kΩ" sits right on top of the body and nearly touches it, crowding the RES_W wire. Keep "R17" above the body and move "22kΩ" below it, matching R14 (22kΩ) and R20 (47kΩ).</text></g></svg>
