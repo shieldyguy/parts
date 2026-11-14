@@ -84,24 +84,24 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
    to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
    symbol by the pin; a row that runs through series parts to a flag is a flagged row).
-3. **Drafter review (sch_review, run here with `claude -p`), twelve rounds on 11/14.** Signed, 9 of
-   13: POWERIN, REF2V5, VRS, CUTOFF, EXPO (the library block's own signature), NULL, DIRT, IO, OUTS.
-   VREF and VCA were signed too, then redrawn for a rule tools main added the same day (a bypass
-   cap's ground level with its supply unit's) and came back with new asks. Open, last words:
+3. **Drafter review (sch_review, run here with `claude -p`), fourteen rounds on 11/14.** Signed,
+   10 of 13: POWERIN, REF2V5, VREF, VRS, CUTOFF, EXPO (the library block's own signature), NULL,
+   DIRT, IO, OUTS. Open, none a rule failure:
    - SVF: R17's value below the part like R14's. Drawn that way its label box overlaps R15's and
      KiCad's export draws both parts' text twice (it looks bold), so the labels are stacked above.
      The placer lets two parts' label boxes overlap and the checker has no rule for it;
      `sch edit "text REF DX DY"` records nothing on a placer-drawn passive.
-   - RES: the wire between the pot and R28 is twice the others; it wants R28 moved up.
-   - VCA: the VCA_INP flag hangs on a short hook under U5B's + input; inline or straight down.
-   - VREF: C3 leaves the divider's tap to the left instead of standing beside R3. (The round
-     before it asked for the VREF symbol in line on the output row; a reference symbol hangs.)
-   Each round the first ask was applied where a verb or a placer rule could, and the drafter then
-   named another; none of these four is a rule failure.
+   - RES: the wire between the pot and R28 is longer than the others; it wants R28 moved up. The
+     placer hangs R28 to the ground baseline; no verb shortens it.
+   - VCA: R32's value. Asked above the part in one round, below in the next, above again in the
+     one after; left as the placer draws it (below). The VCA_INP flag on its short hook was the
+     ask in between.
    What changed along the way: the pots stand (a placer rule), their frame pin is hidden and their
    symbols are boxes like the resistors (parts library), the VREF symbol leaves along the
-   follower's output row, the header, output resistors and NULL trimmer are tiles of their own.
-   The VCA servo's feedback (R31 off Q4's emitter) is drawn by the rule tools main added on 11/14.
+   follower's output row, the header, output resistors and NULL trimmer are tiles of their own,
+   and the VCA servo's feedback rises before its transistor (tools main's near-riser rule).
+   The design was redrawn twice during the day to follow rules tools main added (bypass grounds
+   level with their unit; a return rises at the near column).
 4. **Refdes renumbered 11/14** in block order (J1 Q1 C1 the cell, R1 U1 C2 the 2.5 V
    reference, then VREF, VRS, CUTOFF, EXPO, SVF, RES, VCA, DIRT, IO). NULL is now RV3 and DIRT
    RV4; the expo pair is Q2/Q3; the VCA's source is Q4. Older notes and commit messages use

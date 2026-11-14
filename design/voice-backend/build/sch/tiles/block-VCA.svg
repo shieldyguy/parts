@@ -421,8 +421,8 @@
 <circle cx="802.6" cy="1600.2" r="1.6" fill="#8b0000"/>
 <line x1="726.4" y1="1600.2" x2="701.0" y2="1600.2" stroke="#8b0000" stroke-width="1.2"/>
 <circle cx="701.0" cy="1600.2" r="1.6" fill="#8b0000"/>
-<text x="751.8" y="1566.4" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
-<text x="751.8" y="1582.9" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
+<text x="751.8" y="1569.8" font-size="16.0" text-anchor="middle" fill="#111">R32</text>
+<text x="751.8" y="1641.8" font-size="16.0" text-anchor="middle" fill="#111">1MΩ</text>
 <line x1="482.6" y1="1727.2" x2="482.6" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="482.6" y1="1778.0" x2="462.3" y2="1778.0" stroke="#8b0000" stroke-width="1.4"/>
 <line x1="462.3" y1="1778.0" x2="462.3" y2="1727.2" stroke="#8b0000" stroke-width="1.4"/>
@@ -761,4 +761,4 @@
 <line x1="167.6" y1="254.0" x2="167.6" y2="254.0" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="167.6" cy="254.0" r="1.6" fill="#7a3e00"/>
 <text x="96.5" y="259.6" font-size="16.0" text-anchor="middle" fill="#111">VCA_NULL</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2438&quot; viewBox=&quot;0 0 1895 2438&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2438" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2525.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for a7044085: The VCA_INP label hangs below the U5B + input on a short stub and looks like a loose tag. Put it inline on the wire between R34 and pin 3, or bring it straight down from the junction dot.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1895&quot; height=&quot;2438&quot; viewBox=&quot;0 0 1895 2438&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="2438" width="100%" height="127" fill="#b00" fill-opacity="0.92"/><text x="33" y="2525.1" font-size="67" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for 8c1c92a4: R32: its reference "R32" and value "1MΩ" are stacked together above the body and squeezed against the VCA_CV wire. Every other horizontal resistor (R38, R34, R31, R37) puts the reference above and the value below. R32 should do the same, with "1MΩ" moved under the resistor.</text></g></svg>
