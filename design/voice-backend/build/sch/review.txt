@@ -14,7 +14,7 @@ tile block-DIRT 63bdbf01
   beautiful: no. RV4's pins are crowded together. The pin-3 loop, the pin-4 no-connect stub and the "3"/"4" pin numbers all sit stacked on the left end of the resistor zigzag.
   move first: RV4 pin 4. Its no-connect stub runs left just below pin 3's wire, so the "4" sits almost on the "3" and both crowd the body. Pin 4 needs its own clear spot, either dropped further down or moved to the other side, with its × well away from the pin-3 loop. Then the left edge would show just one connection.
   looked by: drafter, by sch_review, round 4
-tile block-EXPO 104b8a2d
+tile block-EXPO 9258073e
   sealed: sealed by the library block expo-2t-3v3: its own drawing, signed in the library; the drafter does not look
   beautiful: 
   move first: 
@@ -52,11 +52,11 @@ tile block-VCA 1b4c67ea
   move first: R31. Bring its feedback onto the signal row so it runs straight and close to R33 and Q4, with no loop over the amplifier.
   looked by: drafter, by sch_review, round 8
   note: ruled: R35 crossing the pin-3 wire. The rules say "A crossing is free." A crossing with no dot means the wires aren't connected, so the drawing is clear. R35 hangs straight down from the pin-4 node to VRS, which is how the rules say to draw it. This was my most confident finding, and it was wrong.
-tile block-VREF 6874b855
-  beautiful: yes: The REF→R2/R3 divider, C3 filter and U7B buffer read in one clean left-to-right pass. The divider stacks straight down. The pin 5 wire runs perfectly straight from the junction to "+". C3 and R3 sit on matching ground rails at the same height.
-  move first: The VREF output port. Right now it drops down from the pin 7 junction as a downward triangle, which reads like a ground or sink symbol, and it breaks the left-to-right flow just as the signal leaves. It should continue right from the pin 7 junction, ending in a right-pointing VREF port or label at the same height as the output. The feedback wire would still rise from that junction.
+tile block-VREF adc5938b
+  beautiful: yes: The REF→R2/R3 divider, C3 filter and U7B buffer read in one clean left-to-right pass. The divider stacks straight down. The pin 5 wire runs perfectly straight from the junction to "+". C3 and R3 sit on matching ground rails at the same height. (stale: 6874b855)
+  move first: The VREF output port. Right now it drops down from the pin 7 junction as a downward triangle, which reads like a ground or sink symbol, and it breaks the left-to-right flow just as the signal leaves. It should continue right from the pin 7 junction, ending in a right-pointing VREF port or label at the same height as the output. The feedback wire would still rise from that junction. (stale: 6874b855)
   looked by: drafter, by sch_review, round 8
-  note: also: The feedback loop's top rail sits fairly high above the op-amp. Bringing it down closer to the body, about level with pin 6 plus one grid step, would make the loop tighter.; C3 is offset a long way left of the junction, so its wire makes a long jog. Moving it one grid step closer to R3 would tighten the divider and filter group.
+  note: also: The feedback loop's top rail sits fairly high above the op-amp. Bringing it down closer to the body, about level with pin 6 plus one grid step, would make the loop tighter.; C3 is offset a long way left of the junction, so its wire makes a long jog. Moving it one grid step closer to R3 would tighten the divider and filter group. (stale: 6874b855)
 tile block-VRS 84b9cc86
   beautiful: yes: the R4/C5 RC filter reads cleanly. VREF comes in on the left, goes through R4 to the VRS junction, and C5 drops straight down to ground. Labels are tidy and nothing crosses or crowds.
   move first: nothing: the junction dot under VRS stands. It joins R4, C5 and the VRS rail at one clear point, so the filtered node is obvious at a glance.

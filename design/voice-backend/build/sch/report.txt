@@ -33,9 +33,10 @@ circuit: block OUTS at (0, 0) grids
 circuit: block POWERIN at (0, 0) grids
 circuit: block REF2V5 at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
-placer:  U7A.2: no clear column for the EXPO_SN bus; wired as the router finds
+placer:  U6B.7: no clear column for the VCA_DC bus; wired as the router finds
+placer:  U8A.2: no clear column for the EXPO_SN bus; wired as the router finds
 placer:  C5.1: no room for a VRS symbol near the pin
 placer:  U1.2: no room for a REF port near the pin
 placer:  C2.1: no room for a REF port near the pin
 placer:  U5B.3: pinned VCA_INP port sits on something (free? owner R34)
-score:   flags 29  joins 0  snakes 0  crossings 8  wire 897 grids  sheet 196.2 x 521.6 grids
+score:   flags 29  joins 0  snakes 0  crossings 8  wire 899 grids  sheet 196.2 x 521.6 grids

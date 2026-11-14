@@ -246,8 +246,6 @@
 <polyline points="609.6,1549.4 609.6,1574.8" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 <polyline points="101.6,1625.6 101.6,1651.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
 <polyline points="457.2,1625.6 457.2,1651.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>GND</title></polyline>
-<polyline points="965.2,609.6 965.2,533.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
-<polyline points="2032.0,685.8 2032.0,609.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
 <polyline points="228.6,635.0 203.2,635.0" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>AUDIO_IN</title></polyline>
 <polyline points="1320.8,711.2 1371.6,711.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1371.6,711.2 1371.6,660.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
@@ -259,6 +257,8 @@
 <polyline points="1498.6,711.2 1574.8,711.2" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="1295.4,101.6 1498.6,101.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>BP</title></polyline>
 <polyline points="482.6,736.6 406.4,736.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>RES_W</title></polyline>
+<polyline points="965.2,609.6 965.2,533.4" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
+<polyline points="2032.0,685.8 2032.0,609.6" fill="none" stroke="#1a5fb4" stroke-width="1.6"><title>ABC</title></polyline>
 <circle cx="787.4" cy="736.6" r="6.0" fill="#1a5fb4"><title>SVF_P1</title></circle>
 <circle cx="736.6" cy="736.6" r="6.0" fill="#1a5fb4"><title>SVF_P1</title></circle>
 <circle cx="762.0" cy="635.0" r="6.0" fill="#1a5fb4"><title>SVF_N1</title></circle>
@@ -806,4 +806,4 @@
 <line x1="406.4" y1="736.6" x2="406.4" y2="736.6" stroke="#7a3e00" stroke-width="1.2"/>
 <circle cx="406.4" cy="736.6" r="1.6" fill="#7a3e00"/>
 <text x="358.1" y="742.2" font-size="16.0" text-anchor="middle" fill="#111">RES_W</text>
-<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2642&quot; height=&quot;1803&quot; viewBox=&quot;0 0 2642 1803&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="1803" width="100%" height="178" fill="#b00" fill-opacity="0.92"/><text x="47" y="1925.2" font-size="94" font-weight="bold" fill="#fff">NOT REVIEWED — stale: answers were for ef344746: R17 and R15. Their reference and value text ("R17 / 22kΩ" and "R15 / 1kΩ") looks bold or smeared, as if two copies of the text sit almost on top of each other. Every other label (R14, R16, R21, and so on) is normal weight. Each should show one copy of its text, at the same weight as R14 and R16 beside them.</text></g></svg>
+<g id="unreviewed" data-svg="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2642&quot; height=&quot;1803&quot; viewBox=&quot;0 0 2642 1803&quot; font-family=&quot;Helvetica, Arial, sans-serif&quot;&gt;"><rect x="0" y="1803" width="100%" height="178" fill="#b00" fill-opacity="0.92"/><text x="47" y="1925.2" font-size="94" font-weight="bold" fill="#fff">NOT REVIEWED — open: R15 and R17. Their reference and value text, including R17's "22kΩ", should use the same thin, small default font as R14, R16, R20 and the rest. Right now they look like overrides someone forgot to reset.</text></g></svg>
