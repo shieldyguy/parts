@@ -1,8 +1,14 @@
 # easyeda-parser
 
 Fetch and parse LCSC/EasyEDA component data into structured ComponentData: the filer behind
-`parts get` and the part.json models every tool reads. Lives in the parts repo, beside the
-data it writes, since 11/13 (before that, in the lcsc2altium repo, which still holds its own copy).
+`parts get`. Lives in the parts repo, beside the data it writes, since 11/13 (before that, in
+the lcsc2altium repo, which still holds its own copy).
+
+The part record itself, part.json's models, is tools' since 11/14: `lcsc2kicad.part`
+(github.com/shieldyguy/tools, packages/lcsc2kicad). `easyeda_parser.models` re-exports it, so
+there is one copy; part.json on disk is the contract between the two repos. Install tools'
+lcsc2kicad first (tools' `bin/setup-python` does, then this package), or `pip install
+'.[record]'` into an empty venv.
 
 ## Filing a part: `file_part` and `lcsc-part` (8/30)
 

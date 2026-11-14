@@ -19,6 +19,11 @@ dependencies = [
 lcsc-part = "easyeda_parser.cli:main"
 
 [project.optional-dependencies]
+# The part record (part.json's models: easyeda_parser.models re-exports them) is tools':
+# lcsc2kicad.part, packages/lcsc2kicad in github.com/shieldyguy/tools (11/14). Required to
+# import this package, and an extra rather than a dependency so the editable install
+# tools' setup-python makes is never replaced by a resolver; an empty venv installs `.[record]`.
+record = ["lcsc2kicad @ git+https://github.com/shieldyguy/tools.git#subdirectory=packages/lcsc2kicad"]
 dev = [
     "pytest>=7.0",
     "pytest-mock>=3.0",
