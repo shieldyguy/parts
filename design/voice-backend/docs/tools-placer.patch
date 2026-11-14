@@ -19,7 +19,7 @@ index f20105db..0a9d0c0b 100644
                       _property("Value", po.net, SX(po.x + nx), SY(po.y + ny), hide=(po.kind == "gnd" and kind_of_name(po.net) == "gnd")),
                       _property("Footprint", "", SX(po.x), SY(po.y), hide=True),
 diff --git a/sch/sch/pinblocks.py b/sch/sch/pinblocks.py
-index 70000c51..e54b999c 100644
+index 70000c51..4dac1a8e 100644
 --- a/sch/sch/pinblocks.py
 +++ b/sch/sch/pinblocks.py
 @@ -61,6 +61,9 @@ def place(circuit: Circuit, slack: int = 0, order: int = 0) -> Layout:
@@ -367,6 +367,30 @@ index 70000c51..e54b999c 100644
  def _ref_order(ref: str) -> tuple:
      """A refdes in number order: RV2 before RV10."""
      m = re.match(r"([A-Za-z_#]*)(\d*)(.*)", ref)
+@@ -2102,7 +2399,22 @@ def _place_one(circuit: Circuit, ic: Part, short_ground: bool = False) -> Layout
+         dirs3 = {q.number: layout.pin_dir(ic.ref, q.number) for q in live}
+         ends3 = {round(d[1]): n for n, d in dirs3.items() if round(d[0]) == 0}
+         hangs_to = lambda num, k: T.hangs_to(circuit, ic.ref, num, k)
+-        if set(ends3) == {1, -1} and hangs_to(ends3[-1], "vcc") and not hangs_to(ends3[1], "vcc") and not hangs_to(ends3[-1], "gnd"):
++        up_rail = set(ends3) == {1, -1} and hangs_to(ends3[-1], "vcc") and not hangs_to(ends3[1], "vcc") and not hangs_to(ends3[-1], "gnd")
++        # a PNP is drawn emitter up by default (Chris, 11/14: "PNPs drawn upside down ... a default"): current
++        # runs down the page through it, whatever its emitter hangs on, a reference that points down included.
++        # A `face` line on one of its pins, or an emitter on plain ground, leaves it as filed
++        pnp_up = False
++        if set(ends3) == {1, -1} and not up_rail and T.polarity(ic) == "pnp":
++            e_num = next((q.number for q in live if (q.name or "").upper() in ("E", "EMITTER")), None)
++            e_net = circuit.net_of(ic.ref, e_num) if e_num else None
++            said_ = _faces_said(circuit)
++            plain_gnd = lambda n: n is not None and n.power and T.kind(n) == "gnd" and not getattr(n, "reference", "")
++            hung_gnd = e_net is not None and not e_net.power and any(
++                plain_gnd(circuit.net_of(r, o.number)) for r, rn in e_net.pins if r != ic.ref and circuit.parts[r].kind == "passive"
++                and len(circuit.parts[r].comp.symbol.pins) == 2 for o in circuit.parts[r].comp.symbol.pins if o.number != rn)
++            pnp_up = (e_num == ends3[-1] and not plain_gnd(e_net) and not hung_gnd
++                      and not any((ic.ref, q.number) in said_ for q in live))
++        if up_rail or pnp_up:
+             x0, y0, x1, y1 = x0, -y1, x1, -y0
+             layout.placements[ic.ref] = Placement(ic.ref, snap(-x0), 0.0, math.pi, hflip=True)
+     _align(layout, ic.ref)
 diff --git a/sch/sch/pinrules.py b/sch/sch/pinrules.py
 index 367880a1..049739c9 100644
 --- a/sch/sch/pinrules.py
@@ -441,6 +465,28 @@ index 367880a1..049739c9 100644
              if not same(dts[0][1][0], ut[0]):
                  bad.append(f"not one column: {up} at x={g(ut[0])}, {dts[0][0]} at x={g(dts[0][1][0])}")
              if not (v.tip(up, m["up"][1])[1] > ut[1] > dts[0][1][1]):
+diff --git a/sch/sch/place.py b/sch/sch/place.py
+index ffefed9a..f4d1da2d 100644
+--- a/sch/sch/place.py
++++ b/sch/sch/place.py
+@@ -180,6 +180,17 @@ def place_ports(layout: Layout, ref: str) -> None:
+             if n.name in done:
+                 continue
+             done.add(n.name)
++        if kind == "gnd" and getattr(n, "reference", "") and round(layout.pin_dir(ref, q.number)[1]) == 1 \
++                and abs(layout.pin_dir(ref, q.number)[0]) < 1e-6:
++            # a reference that points down, on a pin that points up (the top of a PNP's emitter resistor to
++            # VREF): its symbol turned over, straight above the pin. A down symbol there stood beside the
++            # column on a hook over its top (Chris, 11/14: "VREF up and I out down")
++            import math as _m
++            po = pin_request(layout, (ref, q.number), 0, 1, kind=kind)
++            po.angle = _m.pi
++            if _pin_port(layout, (ref, q.number), po) is not None:
++                layout.pinned = getattr(layout, "pinned", []) + [((ref, q.number), po)]
++                continue
+         pid = claim_port(layout, n, kind, (ref, q.number))
+         if pid is None:
+             layout.warnings.append(f"{ref}.{q.number}: no room for a {n.name} {'symbol' if kind == 'gnd' else 'port'} near the pin")
 diff --git a/sch/sch/ports.py b/sch/sch/ports.py
 index 4551ab17..273f820f 100644
 --- a/sch/sch/ports.py
@@ -495,10 +541,38 @@ index 12bf0193..72c52b38 100644
      d0 = BODY_DIR[po.kind]
      c, sn = math.cos(po.angle), math.sin(po.angle)
 diff --git a/sch/sch/templates.py b/sch/sch/templates.py
-index 424f7107..be692b7e 100644
+index 424f7107..c483a7aa 100644
 --- a/sch/sch/templates.py
 +++ b/sch/sch/templates.py
-@@ -483,7 +483,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
+@@ -467,6 +467,27 @@ def signal_paths(circuit: Circuit, survey, owner: dict) -> list:
+     return paths
+ 
+ 
++_POLARITY: dict = {}
++
++
++def polarity(part: Part) -> str:
++    """'pnp', 'npn', 'p', 'n' or '' from the filed part's params (part.json `params.polarity` or `.channel`)."""
++    key = (part.ident or "").upper()
++    if key not in _POLARITY:
++        got = ""
++        try:
++            import json
++            from .library import _index
++            path = _index().get(key)
++            if path is not None:
++                pr = json.loads(path.read_text()).get("params") or {}
++                got = str(pr.get("polarity") or pr.get("channel") or "").lower()
++        except Exception:
++            got = ""
++        _POLARITY[key] = got
++    return _POLARITY[key]
++
++
+ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
+     """A two-pin part hangs from this pin's net to a rail of kind k ('vcc' or 'gnd')."""
+     net = circuit.net_of(ref, num)
+@@ -483,7 +504,7 @@ def hangs_to(circuit: Circuit, ref: str, num: str, k: str) -> bool:
      return False
  
  
@@ -507,7 +581,7 @@ index 424f7107..be692b7e 100644
      """The rails a divider makes on the sheet: a reference net (a `reference`
      line: a power symbol's name) that is also the mid node between one
      two-pin part up to a supply and one or more two-pin parts down to
-@@ -491,12 +491,22 @@ def made_rails(circuit: Circuit) -> dict:
+@@ -491,12 +512,22 @@ def made_rails(circuit: Circuit) -> dict:
      (ref, rail pin, node pin), "down": [(ref, node pin, ground pin), ...]}}."""
      out: dict = {}
      for n in circuit.nets:
@@ -534,7 +608,7 @@ index 424f7107..be692b7e 100644
                  continue
              a, b = two_pins(p, circuit)
              o = b.number if a.number == rn else a.number
-@@ -508,10 +518,40 @@ def made_rails(circuit: Circuit) -> dict:
+@@ -508,10 +539,40 @@ def made_rails(circuit: Circuit) -> dict:
              elif kind(far) == "gnd":
                  downs.append((r, rn, o))
          if len(ups) == 1 and downs:
@@ -576,7 +650,7 @@ index 424f7107..be692b7e 100644
  def branches(circuit: Circuit, path: list, taken=()) -> list:
      """The branches off a signal path: a unit that is not on the path, taps
      the net of one of the path's outputs with one pin on its left, and has
-@@ -802,6 +842,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
+@@ -802,6 +863,79 @@ def rail_name(circuit: Circuit, ref: str) -> str:
      return (na if kind(na) == "vcc" else nb).name
  
  
