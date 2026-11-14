@@ -3191,54 +3191,6 @@
    "drawn": true
   },
   {
-   "net": "SVF_O1",
-   "points": [
-    [
-     50.8,
-     -817.88
-    ],
-    [
-     60.96,
-     -817.88
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3A",
-    "12"
-   ],
-   "end2": [
-    "pin",
-    "U4A",
-    "2"
-   ],
-   "drawn": true
-  },
-  {
-   "net": "SVF_O2",
-   "points": [
-    [
-     175.26,
-     -825.5
-    ],
-    [
-     187.96,
-     -825.5
-    ]
-   ],
-   "end1": [
-    "pin",
-    "U3B",
-    "5"
-   ],
-   "end2": [
-    "pin",
-    "U4B",
-    "6"
-   ],
-   "drawn": true
-  },
-  {
    "net": "VCA_INP",
    "points": [
     [
@@ -3856,6 +3808,54 @@
    "drawn": true
   },
   {
+   "net": "SVF_O1",
+   "points": [
+    [
+     50.8,
+     -817.88
+    ],
+    [
+     58.42,
+     -817.88
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3A",
+    "12"
+   ],
+   "end2": [
+    "wire",
+    32,
+    2
+   ],
+   "drawn": true
+  },
+  {
+   "net": "SVF_O2",
+   "points": [
+    [
+     175.26,
+     -825.5
+    ],
+    [
+     185.42,
+     -825.5
+    ]
+   ],
+   "end1": [
+    "pin",
+    "U3B",
+    "5"
+   ],
+   "end2": [
+    "wire",
+    35,
+    2
+   ],
+   "drawn": true
+  },
+  {
    "net": "LP",
    "points": [
     [
@@ -3882,7 +3882,7 @@
    ],
    "end2": [
     "wire",
-    59,
+    57,
     3
    ],
    "drawn": true
@@ -6683,7 +6683,7 @@
    ],
    "end2": [
     "wire",
-    59,
+    57,
     4
    ]
   }
@@ -7878,8 +7878,8 @@
   "SVF": {
    "by": "pin-blocks",
    "how": "rebuild",
-   "when": "2026-11-14T06:13:34",
-   "sch": "7bc756cc",
+   "when": "2026-11-14T06:17:00",
+   "sch": "working tree",
    "moves": 0
   },
   "RES": {
@@ -7921,11 +7921,11 @@
  "draw_lines": [],
  "synced": {
   "sheets": {
-   "sch/voice-backend.kicad_sch": "2837a11c9cd1b13c",
-   "voice-backend.kicad_sch": "2837a11c9cd1b13c"
+   "sch/voice-backend.kicad_sch": "1bd95f96c41a9bc2",
+   "voice-backend.kicad_sch": "1bd95f96c41a9bc2"
   },
   "circuit": "7c257e73dceddad3",
   "netlist": "9d9abdbae0f4b0aa",
-  "when": "2026-11-14T06:14:25"
+  "when": "2026-11-14T06:21:12"
  }
 }
