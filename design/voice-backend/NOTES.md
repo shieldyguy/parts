@@ -5,22 +5,19 @@ behind these notes in places; where they disagree, these are right.
 
 ## Where things live
 
-- Design: `parts` repo, branch `claude/gracious-lovelace-3fqy1m`, folder
-  `design/voice-backend/`. Circuit file `docs/voice-backend.txt` is the design.
-- Placer changes and new library blocks: `tools` repo, branch
-  `claude/voice-backend-library-local` (pushed). The same changes are kept here as
-  `docs/tools-placer.patch` (sch code) and `docs/tools-library-local.patch` (library).
-  `docs/tools-wip-rail-input.patch` is an unused rule, kept for reference only.
-- Both branches have their repo's `main` merged in as of 11/14 (tools main at c699c083,
-  the amp-entry change; two conflicts in `ports.py` / `scene.py`, both main's version of
-  the reference-name fix, taken). No pull request is open on either repo, and neither
-  branch has been merged into `main`: that is Chris's call.
-- `sch regress --base origin/main` on the merged tools branch: 133 of 143 identical. The
-  10 that move are the three new blocks and the seven PNP-default blocks listed below.
+- Design: `parts` repo, folder `design/voice-backend/`. Circuit file `docs/voice-backend.txt`
+  is the design. Merged to `main` on 11/14.
+- Placer and checker changes, and the two new library blocks (`powerin-lipo-pfet`,
+  `vref-cj431-2v5`): `tools` repo, merged to `main` on 11/14. The patch copies that used to
+  sit in `docs/` are gone; the history is in `tools`.
+- `sch regress` of that merge against the main before it: 137 of 143 library drawings
+  identical. The six that move are the new blocks and, from the PNP default, highside-50ma,
+  powerin-protected-rail and svf-bjt-3v3 (their stored, signed drawings are untouched until
+  someone rebuilds them).
 
 ## Setting up a container to work on it
 
-    git clone parts, tools (branch above), lcsc2altium into /home/user
+    git clone parts, tools, lcsc2altium into /home/user    (or: bash ~/tools/cloud/bootstrap.sh)
     cd /home/user/tools && python3 -m venv --system-site-packages .venv
     .venv/bin/pip install -q --no-deps --no-build-isolation -e sch -e sim \
         -e ../lcsc2altium/packages/easyeda-parser -e ../lcsc2altium/packages/lcsc2diptrace \
