@@ -32,13 +32,13 @@
         "nonmirrored_text_on_back_layer": "ignore"
       },
       "rules": {
-        "min_clearance": 0.15,
-        "min_track_width": 0.1778,
-        "min_connection": 0.15,
-        "min_via_diameter": 0.45,
-        "min_via_annular_width": 0.125,
-        "min_through_hole_diameter": 0.2,
-        "min_hole_clearance": 0.15,
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_connection": 0.127,
+        "min_via_diameter": 0.6,
+        "min_via_annular_width": 0.1,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_clearance": 0.127,
         "min_hole_to_hole": 0.25,
         "min_copper_edge_clearance": 0.3,
         "min_resolved_spokes": 1,
@@ -69,11 +69,76 @@
         "diff_pair_gap": 0.1778,
         "diff_pair_width": 0.2,
         "diff_pair_via_gap": 0.1778
+      },
+      {
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "clearance": 0.127,
+        "track_width": 0.508,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_gap": 0.1778,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.1778,
+        "name": "PWR"
+      },
+      {
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "clearance": 0.127,
+        "track_width": 0.3048,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_gap": 0.1778,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.1778,
+        "name": "AN"
       }
     ],
     "meta": {
       "version": 4
     },
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "PWR",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "BAT"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "VBOOST"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "BOOST_SW"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "CELL_*"
+      },
+      {
+        "netclass": "AN",
+        "pattern": "+3V3A"
+      }
+    ]
   }
 }

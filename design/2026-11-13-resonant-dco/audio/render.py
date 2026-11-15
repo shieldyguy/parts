@@ -25,11 +25,15 @@ import bench, rdco
 from common import pmap, OUT
 from req1_sine import nominal_code, Q_ZERO
 
-DECK = os.path.join(ROOT, 'sim', 'play.cir')
+C33 = bench.CORE33                 # RDCO_CORE=33: the board's voice (sim/play33.cir), files in audio/core33
+DECK = os.path.join(ROOT, 'sim', 'play33.cir' if C33 else 'play.cir')
+DEST = os.path.join(HERE, 'core33') if C33 else HERE
+LEAD = 1.2e-3 if C33 else 0.0      # the 3.3 V deck does not start settled (tools/bench.py): every piece is run
+                                   # this much longer at the front and that stretch thrown away
 FS = 48000
 OVER = 32                       # the simulation is first laid on a 1.536 MHz grid
 CODES = os.path.join(OUT, 'codes.json')
-Q_PER_CODE = -0.0003            # 1/Q per resonance DAC code (evidence/req3_control.py)
+Q_PER_CODE = bench.Q_PER_CODE if C33 else -0.0003      # 1/Q per resonance DAC code (evidence/req3_control.py)
 
 
 # ------------------------------------------------------------ DAC codes
@@ -110,10 +114,17 @@ def simulate_piece(a):
     tag, recs, i, j, total = a
     rdco.STALLS = rdco.SKIPS = 0
     pre = max(i - 1, 0)                        # start one reset early
-    t_org = recs[pre][0]
+    while pre > 0 and recs[i][0] - recs[pre][0] < LEAD:
+        pre -= 1
     t_keep = recs[i][0] if i > 0 else 0.0
     t_end = recs[j][0] if j < len(recs) else total
-    part = recs[pre:j]
+    part = list(recs[pre:j])
+    if LEAD and recs[i][0] - recs[pre][0] < LEAD:
+        # the track's own start: the first reset's settings repeated before time zero
+        per = max(recs[pre + 1][0] - recs[pre][0], 20e-6) if pre + 1 < len(recs) else 1e-3
+        k = int(math.ceil((LEAD - (recs[i][0] - recs[pre][0])) / per))
+        part = [(recs[pre][0] - m * per,) + tuple(recs[pre][1:]) for m in range(k, 0, -1)] + part
+    t_org = part[0][0]
     wmin = min(r[1] for r in part)
     times = [r[0] - t_org for r in part]
     cv = {k: [(0.0, bench.dac(part[0][2 + k]))] for k in range(3)}
@@ -175,7 +186,7 @@ def lowpass_decimate(x, factor, taps_per=24, beta=12.0):
 
 def record(x):
     """The output on the 1.536 MHz grid, as 48 kHz samples."""
-    x = x.astype(np.float64) - 1.024
+    x = x.astype(np.float64) - bench.VREF
     x = lowpass_decimate(x, 4)
     x = lowpass_decimate(x, 8)
     # the output capacitor: 5 Hz high-pass
@@ -247,7 +258,8 @@ def build(track, table, clock=None):
                 near = min(table, key=lambda k: abs(k - pitch))
                 cq = table[near][1] + damp / Q_PER_CODE
             cf, cq = int(round(cf)), int(round(max(400, min(3695, cq))))
-            cl = int(round((bench.VREF - level) / bench.VREFP * 4096))     # below the centre: see README
+            # below the centre on the 11/13 core (see README); above it on the 3.3 V core
+            cl = int(round((bench.VREF + (level if C33 else -level)) / bench.VREFP * 4096))
             if recs and tr <= recs[-1][0]:
                 continue                        # two resets on one clock edge: the control only
             recs.append((tr, width, cf, cq, cl))
@@ -314,7 +326,7 @@ def main():
         ys = []
         for v in range(len(voices)):
             n = int(math.ceil(spans[(key, v)] * FS * OVER))
-            x = np.full(n, 1.024, dtype=np.float32)
+            x = np.full(n, bench.VREF, dtype=np.float32)
             for job, (n0, seg_x, _, _) in zip(jobs, outs):
                 if job[0].startswith('play_%s_%d_' % (key, v)):
                     k = min(len(seg_x), n - n0)
@@ -324,7 +336,8 @@ def main():
         m = min(len(y) for y in ys)
         y = sum(y[:m] for y in ys)
         gain = 0.5 / 0.8 if len(ys) == 1 else 0.5 / 0.8 / 3.0     # 0.8 V -> -6 dBFS; the chord sums eight
-        write_wav(os.path.join(HERE, name), y, gain)
+        os.makedirs(DEST, exist_ok=True)
+        write_wav(os.path.join(DEST, name), y, gain)
         print('%-32s %5.2f s  peak %.3f V  %s' % (name, m / FS, float(np.max(np.abs(y))), what), flush=True)
     print('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (stalls, skips))
 

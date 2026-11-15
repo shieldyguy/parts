@@ -138,6 +138,14 @@ def run(period_ticks, pulse_ticks, code_f, code_q, code_l, code_l2=2048, ncyc=11
              cvl=lvl, level2=l2, thl=thl, thb=th[0], thb1=th[1], thb3=th[2], thb4=th[3],
              ts1=ts[0], ts2=ts[1], ts3=ts[2],
              vref=VREF, tstop=(ncyc + 0.02) * T, tstep=min(T / ppc, 6 * pulse_ticks / F_TIM))
+    rail = extra.pop('rail', None)
+    if rail is not None:
+        # the 3.3 V core: the DACs, VREF and VTOP are all fractions of the rail, so a rail that is off
+        # moves every one of them together and the firmware, which thinks in fractions, is not told
+        k = rail / VREFP
+        for name in ('cvf', 'cvq', 'cvl', 'level2', 'thl', 'thb', 'thb1', 'thb3', 'thb4', 'vref'):
+            p[name] *= k
+        p.update(vpos=rail, avdd=rail, vtop=2.9 * k * (1 + extra.pop('e_vtop', 0.0)))
     p.update(extra)
     raw = '%s_%d.raw' % (tag, os.getpid())
     with open(deck) as f:

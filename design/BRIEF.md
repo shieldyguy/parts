@@ -2,6 +2,28 @@
 
 The name is a placeholder; Chris names it.
 
+**State (11/15, late: placement; the newest entry, the ones below are older).**
+- The board is 210 x 100 mm (was 180: a voice drafts to 34 x 38 mm), four layers, M3 ears left
+  and right. Odd voices in the bottom row, even voices in the top row turned 180 degrees, so
+  each pair faces the resonance LM13700 it shares, in the band between the rows.
+- Voice 1 was drafted once (`pcb propose --block V1`, about its TLV9064) and its arrangement
+  copied onto the other seven with `2026-11-15-rdco/docs/repeat.py` (poses turned with each
+  root; `pcb propose` drafts in words that do not turn). The eight are the same part for part.
+  The four RES blocks the same way from RESA.
+- dsp-g474 side: CN2, J3 and H1 where that board has them. J1 on the left edge, U3, the CC
+  resistors, the VBUS diode and the sense divider seated beside it by hand: the USB block's draft
+  takes U3 as its root and pulled J1 inboard.
+- Every other block drafted by `pcb propose --block`, one at a time.
+- Tools findings, not fixed here (tools is Chris's): `pcb put "lock J1"` raises StopIteration on
+  this KiCad's board file (footprints carry `transform`, the lock code looks for `at`); `pcb put
+  --lines` and propose's take run about 15 s a line on this board (4 MB, 531 parts), so a
+  44-part block takes 12 minutes to take.
+- Simulation, on the 3.3 V core (`RDCO_CORE=33`): requirement 3 (6.7 Hz to 16.3 kHz, 1/Q from
+  -0.008 to 0.73 with the resonance source's resistor at 10k, was 20k: 0.36); requirement 4
+  (`sim/system33.cir`, the board's shared VREF follower, VRS, VTOP, LEVEL2 and two mixers: worst
+  voice 0.221 % THD, the other voices 74 dB or more under a voice's own fundamental); the timers
+  at the board layer's 160 MHz (`mcu/note_table_dsp.h`, worst case 0.12 cents).
+
 **State (11/15).** No sheet yet. The circuit is proven in simulation on ±6 V
 rails with a stand-in exponential converter (`2026-11-13-resonant-dco/`: README,
 WALKTHROUGH, `sh run_all.sh`). The cloud session now has tools, kicad (Braid

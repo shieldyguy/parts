@@ -19,6 +19,9 @@ power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT
 reference VREF down
 reference VRS down
 reference VTOP up
+# the cell, the boost and the 5 V rails carry up to half an amp: 20 mil. The analog rail 12.
+class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*
+class AN 12 +3V3A
 
 class Default 8 clearance=5 via=23.622/11.811   # 0.127 the JLC floor the house 2-layer chain routes at (10/6); the brief asked 0.15 unless the board says otherwise
 
@@ -328,18 +331,18 @@ bypass C29 U11C.8
 bypass C35 U12C.8
 near U5A.12 U6A.2 C20.1
 near U6A.1 C20.2
-near U5B.5 U6B.6 C21.1
+near U6B.6 C21.1    # U5B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U6B.7 C21.2
 near U6A.2 U8.1
 near U8.4 C22.2
 near C22.1 U7.4
-near U7.1 U6A.1
-near U6B.6 U10.1
+# near U7.1 U6A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U6B.6 U10.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U10.4 C23.2
 near C23.1 U9.4
 near U9.1 U6B.7
 near U5A.13 R15.1 R16.2
-near U5A.14 R14.1 R13.2
+# near U5A.14 R14.1 R13.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R15.2 R14.2
 near U5B.4 R18.1 R17.2
 near U5B.3 R19.1
@@ -358,9 +361,9 @@ near U6C.10 C31.1
 near U12B.7 R29.1
 near R29.2 C33.1 U9.3
 near U6C.9 C34.2 R31.2 Q2.2
-near U6C.8 C34.1 R30.1
+# near U6C.8 C34.1 R30.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R30.2 Q2.1
-near U5C.9 R20.1
+# near U5C.9 R20.1    # cut 11/15: a parked buffer's 1 M
 near U5D.8 R21.1
 label V1_ABC ABC
 label V1_BPT BPT
@@ -504,18 +507,18 @@ bypass C45 U19C.8
 bypass C51 U20C.8
 near U13A.12 U14A.2 C36.1
 near U14A.1 C36.2
-near U13B.5 U14B.6 C37.1
+near U14B.6 C37.1    # U13B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U14B.7 C37.2
 near U14A.2 U16.1
 near U16.4 C38.2
 near C38.1 U15.4
-near U15.1 U14A.1
-near U14B.6 U18.1
+# near U15.1 U14A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U14B.6 U18.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U18.4 C39.2
 near C39.1 U17.4
 near U17.1 U14B.7
 near U13A.13 R36.1 R37.2
-near U13A.14 R35.1 R34.2
+# near U13A.14 R35.1 R34.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R36.2 R35.2
 near U13B.4 R39.1 R38.2
 near U13B.3 R40.1
@@ -534,9 +537,9 @@ near U14C.10 C47.1
 near U20B.7 R50.1
 near R50.2 C49.1 U17.3
 near U14C.9 C50.2 R52.2 Q4.2
-near U14C.8 C50.1 R51.1
+# near U14C.8 C50.1 R51.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R51.2 Q4.1
-near U13C.9 R41.1
+# near U13C.9 R41.1    # cut 11/15: a parked buffer's 1 M
 near U13D.8 R42.1
 block V2 U13A U13B U13C U13D U13E U14A U14B U15 U16 U17 U18 C36 C37 C38 C39 R34 R35 R36 R37 R38 R39 R40 R41 R42 C40 C41 C42 C43 U19A U19B U19C Q3A Q3B R43 R44 C44 R45 R46 R47 R48 R49 C45 U20A U20B U20C U14C U14D Q4 C46 C47 C48 R50 C49 R51 C50 R52 C51 R53 R54
 
@@ -671,18 +674,18 @@ bypass C61 U27C.8
 bypass C67 U28C.8
 near U21A.12 U22A.2 C52.1
 near U22A.1 C52.2
-near U21B.5 U22B.6 C53.1
+near U22B.6 C53.1    # U21B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U22B.7 C53.2
 near U22A.2 U24.1
 near U24.4 C54.2
 near C54.1 U23.4
-near U23.1 U22A.1
-near U22B.6 U26.1
+# near U23.1 U22A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U22B.6 U26.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U26.4 C55.2
 near C55.1 U25.4
 near U25.1 U22B.7
 near U21A.13 R57.1 R58.2
-near U21A.14 R56.1 R55.2
+# near U21A.14 R56.1 R55.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R57.2 R56.2
 near U21B.4 R60.1 R59.2
 near U21B.3 R61.1
@@ -701,9 +704,9 @@ near U22C.10 C63.1
 near U28B.7 R71.1
 near R71.2 C65.1 U25.3
 near U22C.9 C66.2 R73.2 Q6.2
-near U22C.8 C66.1 R72.1
+# near U22C.8 C66.1 R72.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R72.2 Q6.1
-near U21C.9 R62.1
+# near U21C.9 R62.1    # cut 11/15: a parked buffer's 1 M
 near U21D.8 R63.1
 block V3 U21A U21B U21C U21D U21E U22A U22B U23 U24 U25 U26 C52 C53 C54 C55 R55 R56 R57 R58 R59 R60 R61 R62 R63 C56 C57 C58 C59 U27A U27B U27C Q5A Q5B R64 R65 C60 R66 R67 R68 R69 R70 C61 U28A U28B U28C U22C U22D Q6 C62 C63 C64 R71 C65 R72 C66 R73 C67 R74 R75
 
@@ -838,18 +841,18 @@ bypass C77 U35C.8
 bypass C83 U36C.8
 near U29A.12 U30A.2 C68.1
 near U30A.1 C68.2
-near U29B.5 U30B.6 C69.1
+near U30B.6 C69.1    # U29B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U30B.7 C69.2
 near U30A.2 U32.1
 near U32.4 C70.2
 near C70.1 U31.4
-near U31.1 U30A.1
-near U30B.6 U34.1
+# near U31.1 U30A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U30B.6 U34.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U34.4 C71.2
 near C71.1 U33.4
 near U33.1 U30B.7
 near U29A.13 R78.1 R79.2
-near U29A.14 R77.1 R76.2
+# near U29A.14 R77.1 R76.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R78.2 R77.2
 near U29B.4 R81.1 R80.2
 near U29B.3 R82.1
@@ -868,9 +871,9 @@ near U30C.10 C79.1
 near U36B.7 R92.1
 near R92.2 C81.1 U33.3
 near U30C.9 C82.2 R94.2 Q8.2
-near U30C.8 C82.1 R93.1
+# near U30C.8 C82.1 R93.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R93.2 Q8.1
-near U29C.9 R83.1
+# near U29C.9 R83.1    # cut 11/15: a parked buffer's 1 M
 near U29D.8 R84.1
 block V4 U29A U29B U29C U29D U29E U30A U30B U31 U32 U33 U34 C68 C69 C70 C71 R76 R77 R78 R79 R80 R81 R82 R83 R84 C72 C73 C74 C75 U35A U35B U35C Q7A Q7B R85 R86 C76 R87 R88 R89 R90 R91 C77 U36A U36B U36C U30C U30D Q8 C78 C79 C80 R92 C81 R93 C82 R94 C83 R95 R96
 
@@ -1005,18 +1008,18 @@ bypass C93 U43C.8
 bypass C99 U44C.8
 near U37A.12 U38A.2 C84.1
 near U38A.1 C84.2
-near U37B.5 U38B.6 C85.1
+near U38B.6 C85.1    # U37B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U38B.7 C85.2
 near U38A.2 U40.1
 near U40.4 C86.2
 near C86.1 U39.4
-near U39.1 U38A.1
-near U38B.6 U42.1
+# near U39.1 U38A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U38B.6 U42.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U42.4 C87.2
 near C87.1 U41.4
 near U41.1 U38B.7
 near U37A.13 R99.1 R100.2
-near U37A.14 R98.1 R97.2
+# near U37A.14 R98.1 R97.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R99.2 R98.2
 near U37B.4 R102.1 R101.2
 near U37B.3 R103.1
@@ -1035,9 +1038,9 @@ near U38C.10 C95.1
 near U44B.7 R113.1
 near R113.2 C97.1 U41.3
 near U38C.9 C98.2 R115.2 Q10.2
-near U38C.8 C98.1 R114.1
+# near U38C.8 C98.1 R114.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R114.2 Q10.1
-near U37C.9 R104.1
+# near U37C.9 R104.1    # cut 11/15: a parked buffer's 1 M
 near U37D.8 R105.1
 block V5 U37A U37B U37C U37D U37E U38A U38B U39 U40 U41 U42 C84 C85 C86 C87 R97 R98 R99 R100 R101 R102 R103 R104 R105 C88 C89 C90 C91 U43A U43B U43C Q9A Q9B R106 R107 C92 R108 R109 R110 R111 R112 C93 U44A U44B U44C U38C U38D Q10 C94 C95 C96 R113 C97 R114 C98 R115 C99 R116 R117
 
@@ -1172,18 +1175,18 @@ bypass C109 U51C.8
 bypass C115 U52C.8
 near U45A.12 U46A.2 C100.1
 near U46A.1 C100.2
-near U45B.5 U46B.6 C101.1
+near U46B.6 C101.1    # U45B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U46B.7 C101.2
 near U46A.2 U48.1
 near U48.4 C102.2
 near C102.1 U47.4
-near U47.1 U46A.1
-near U46B.6 U50.1
+# near U47.1 U46A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U46B.6 U50.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U50.4 C103.2
 near C103.1 U49.4
 near U49.1 U46B.7
 near U45A.13 R120.1 R121.2
-near U45A.14 R119.1 R118.2
+# near U45A.14 R119.1 R118.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R120.2 R119.2
 near U45B.4 R123.1 R122.2
 near U45B.3 R124.1
@@ -1202,9 +1205,9 @@ near U46C.10 C111.1
 near U52B.7 R134.1
 near R134.2 C113.1 U49.3
 near U46C.9 C114.2 R136.2 Q12.2
-near U46C.8 C114.1 R135.1
+# near U46C.8 C114.1 R135.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R135.2 Q12.1
-near U45C.9 R125.1
+# near U45C.9 R125.1    # cut 11/15: a parked buffer's 1 M
 near U45D.8 R126.1
 block V6 U45A U45B U45C U45D U45E U46A U46B U47 U48 U49 U50 C100 C101 C102 C103 R118 R119 R120 R121 R122 R123 R124 R125 R126 C104 C105 C106 C107 U51A U51B U51C Q11A Q11B R127 R128 C108 R129 R130 R131 R132 R133 C109 U52A U52B U52C U46C U46D Q12 C110 C111 C112 R134 C113 R135 C114 R136 C115 R137 R138
 
@@ -1339,18 +1342,18 @@ bypass C125 U59C.8
 bypass C131 U60C.8
 near U53A.12 U54A.2 C116.1
 near U54A.1 C116.2
-near U53B.5 U54B.6 C117.1
+near U54B.6 C117.1    # U53B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U54B.7 C117.2
 near U54A.2 U56.1
 near U56.4 C118.2
 near C118.1 U55.4
-near U55.1 U54A.1
-near U54B.6 U58.1
+# near U55.1 U54A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U54B.6 U58.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U58.4 C119.2
 near C119.1 U57.4
 near U57.1 U54B.7
 near U53A.13 R141.1 R142.2
-near U53A.14 R140.1 R139.2
+# near U53A.14 R140.1 R139.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R141.2 R140.2
 near U53B.4 R144.1 R143.2
 near U53B.3 R145.1
@@ -1369,9 +1372,9 @@ near U54C.10 C127.1
 near U60B.7 R155.1
 near R155.2 C129.1 U57.3
 near U54C.9 C130.2 R157.2 Q14.2
-near U54C.8 C130.1 R156.1
+# near U54C.8 C130.1 R156.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R156.2 Q14.1
-near U53C.9 R146.1
+# near U53C.9 R146.1    # cut 11/15: a parked buffer's 1 M
 near U53D.8 R147.1
 block V7 U53A U53B U53C U53D U53E U54A U54B U55 U56 U57 U58 C116 C117 C118 C119 R139 R140 R141 R142 R143 R144 R145 R146 R147 C120 C121 C122 C123 U59A U59B U59C Q13A Q13B R148 R149 C124 R150 R151 R152 R153 R154 C125 U60A U60B U60C U54C U54D Q14 C126 C127 C128 R155 C129 R156 C130 R157 C131 R158 R159
 
@@ -1506,18 +1509,18 @@ bypass C141 U67C.8
 bypass C147 U68C.8
 near U61A.12 U62A.2 C132.1
 near U62A.1 C132.2
-near U61B.5 U62B.6 C133.1
+near U62B.6 C133.1    # U61B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U62B.7 C133.2
 near U62A.2 U64.1
 near U64.4 C134.2
 near C134.1 U63.4
-near U63.1 U62A.1
-near U62B.6 U66.1
+# near U63.1 U62A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U62B.6 U66.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U66.4 C135.2
 near C135.1 U65.4
 near U65.1 U62B.7
 near U61A.13 R162.1 R163.2
-near U61A.14 R161.1 R160.2
+# near U61A.14 R161.1 R160.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R162.2 R161.2
 near U61B.4 R165.1 R164.2
 near U61B.3 R166.1
@@ -1536,9 +1539,9 @@ near U62C.10 C143.1
 near U68B.7 R176.1
 near R176.2 C145.1 U65.3
 near U62C.9 C146.2 R178.2 Q16.2
-near U62C.8 C146.1 R177.1
+# near U62C.8 C146.1 R177.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R177.2 Q16.1
-near U61C.9 R167.1
+# near U61C.9 R167.1    # cut 11/15: a parked buffer's 1 M
 near U61D.8 R168.1
 block V8 U61A U61B U61C U61D U61E U62A U62B U63 U64 U65 U66 C132 C133 C134 C135 R160 R161 R162 R163 R164 R165 R166 R167 R168 C136 C137 C138 C139 U67A U67B U67C Q15A Q15B R169 R170 C140 R171 R172 R173 R174 R175 C141 U68A U68B U68C U62C U62D Q16 C142 C143 C144 R176 C145 R177 C146 R178 C147 R179 R180
 

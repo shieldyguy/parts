@@ -24,36 +24,48 @@
 .param vos3=0      ; resonance amplifier
 .param cres=1u     ; each reset reservoir, F: the level is short by 2.2 nF / cres of the jump (0.22 %)
 .param rser=1m     ; in series with each integrator capacitor, ohm (not fitted: 1 m)
-.param int_vos1=0
+.param int_vos1=0  ; integrator op amp offsets, V (TLV9064: 0.3 mV typ, 1.6 mV max)
 .param int_vos2=0
+.param e_r1=0
+.param e_r2=0
+.param e_r3=0
+.param e_r4=0
+.param e_r5=0
+.param e_r6=0
+.param e_r7=0
+.param e_r8=0
+.param e_r9=0
+.param e_r10=0
+.param e_c1=0     ; integrator capacitors, fraction off nominal
+.param e_c2=0
 .param csn=1p      ; from each summing node to VREF: NOT FITTED (1 pF here). 2.2 nF cut the switches' 280 mV, 50 ns kick to 24 mV
 *                    but loads the op amp: a hard reset then rings and stops 30 to 54 mV short. Without it: 1 mV.
 .subckt VOICE33 reset levl levl2 abc abc3 lp bp vref vrs vcc
 + ra=22k rb=390 rfix=3e6 cint=2.2n cres={cres} csn={csn}
 * ---- integrator 1 makes bp: U1A into the summing node s1, C1 round the op amp
 XO1 abc n1p n1m s1 vcc 0 vref o1b o1d OTA13700D
-R1  lp  n1p {ra}
-R3  n1p vref {rb}
-R2  n1m v1r {rb}
+R1  lp  n1p {ra*(1+e_r1)}
+R3  n1p vref {rb*(1+e_r3)}
+R2  n1m v1r {rb*(1+e_r2)}
 Vos1 v1r vref {vos1*(1+rb/rfix)}
-R4  bp  n1m {rfix}
-C1  s1 c1x {cint}
+R4  bp  n1m {rfix*(1+e_r4)}
+C1  s1 c1x {cint*(1+e_c1)}
 Rs1 c1x bp {rser}
 XI1 vref s1 bp vcc 0 TLV9064 vos={int_vos1}
 * ---- integrator 2 makes lp
 XO2 abc n2p n2m s2 vcc 0 vref o2b o2d OTA13700D
-R5  bp  n2m {ra}
-R7  n2m vref {rb}
-R6  n2p v2r {rb}
+R5  bp  n2m {ra*(1+e_r5)}
+R7  n2m vref {rb*(1+e_r7)}
+R6  n2p v2r {rb*(1+e_r6)}
 Vos2 v2r vref {vos2}
-C2  s2 c2x {cint}
+C2  s2 c2x {cint*(1+e_c2)}
 Rs2 c2x lp {rser}
 XI2 vref s2 lp vcc 0 TLV9064 vos={int_vos2}
 * ---- resonance: U2A turns bp into a current in R3, which is damping
 XO3 abc3 n3p n3m n1p vcc 0 vref o3b o3d OTA13700D
-R8  bp  n3p {ra}
-R9  n3p vref {rb}
-R10 n3m v3r {rb}
+R8  bp  n3p {ra*(1+e_r8)}
+R9  n3p vref {rb*(1+e_r9)}
+R10 n3m v3r {rb*(1+e_r10)}
 Vos3 v3r vref {vos3}
 * ---- the resets: a flying reservoir on each integrator
 XS1 bp levl2 p1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}

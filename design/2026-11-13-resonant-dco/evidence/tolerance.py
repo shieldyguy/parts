@@ -25,6 +25,30 @@ from req1_sine import nominal_code, Q_ZERO
 NOTES = (24, 69, 120)
 
 
+def draw33(rng):
+    """A unit of the board's voice (sim/voice33.inc, channel33.inc)."""
+    u = lambda lo, hi: float(rng.uniform(lo, hi))
+    p = {}
+    for i in range(1, 11):
+        p['e_r%d' % i] = u(-0.01, 0.01)              # 1 % resistors
+    p['e_c1'], p['e_c2'] = u(-0.05, 0.05), u(-0.05, 0.05)     # 5 % C0G
+    for k in (1, 2, 3):                               # LM13700 VOS: 0.4 mV typ, 4 mV max
+        p['vos%d' % k] = float(np.clip(rng.normal(0, 0.6e-3), -4e-3, 4e-3))
+    p['int_vos1'], p['int_vos2'] = u(-1.6e-3, 1.6e-3), u(-1.6e-3, 1.6e-3)   # TLV9064 max
+    p['sw_ron'] = u(6.0, 20.0)                        # 7.8 typ, 20 max
+    p['sw_qinj'] = u(2.5e-12, 7.5e-12)                # 5 pC typ
+    p['cmp_vos_l'], p['cmp_vos_b'] = u(-9e-3, 3e-3), u(-9e-3, 3e-3)     # STM32 comparator
+    p['tc'] = u(0.0, 50.0)
+    p['rail'] = u(3.2, 3.4)                           # the LDO's 3.3 V, 3 % either way
+    p['e_vtop'] = u(-0.01, 0.01)                      # VTOP's divider
+    p['e_rq'] = u(-0.01, 0.01)
+    # Chris's converter: its current at CV = VREF is VREF / R1 through a matched pair (DMMT3906W, 2 mV:
+    # 8 %), so 10 % either way; its scale is two 1 % resistors, 2 % either way
+    p['ex_r1'] = 62e3 * (1 + u(-0.10, 0.10))
+    p['ex_r11'] = 470.0 * (1 + u(-0.02, 0.02))
+    return p
+
+
 def draw(rng):
     u = lambda lo, hi: float(rng.uniform(lo, hi))
     p = {}
@@ -54,7 +78,7 @@ def converter_spread(rng):
 
 def job(a):
     tag, note, params = a[:3]
-    level = a[3] if len(a) > 3 else -0.8
+    level = a[3] if len(a) > 3 else (0.8 if bench.CORE33 else -0.8)
     f = rdco.midi_hz(note)
     try:
         h = bench.lock(note, nominal_code(f), Q_ZERO, iters=24, verbose=False,
@@ -79,12 +103,16 @@ def main():
     rng = np.random.default_rng(a.seed)
     jobs = []
     for u in range(a.units):
-        p = draw(rng)
-        p.update(converter_spread(rng))
+        if bench.CORE33:
+            p = draw33(rng)
+        else:
+            p = draw(rng)
+            p.update(converter_spread(rng))
         for n in NOTES:
             jobs.append(('unit %d' % (u + 1), n, p))
     rows = pmap(job, jobs)
-    rep('1. %d units, every part drawn from its tolerance, three notes each, servo from nominal codes, level -0.8 V' % a.units)
+    rep('1. %d units, every part drawn from its tolerance, three notes each, servo from nominal codes, level %s V' % (
+        a.units, '+0.8' if bench.CORE33 else '-0.8'))
     rep('unit     T C   VOS mV (int1, int2, res)   | THD %% at lock, notes %s | lp centre mV, swing V' % (NOTES,))
     for u in range(a.units):
         rr = [r for r in rows if r['tag'] == 'unit %d' % (u + 1)]
@@ -98,6 +126,11 @@ def main():
     rep('   (* = the servo had not reported lock when the run stopped)')
     rep.check(len(ok) == len(rows), 'the servo locked in %d of %d cases' % (len(ok), len(rows)))
     rep.check(worst['thd'] < 1.0, 'worst THD %.3f %% (%s, note %d)' % (worst['thd'], worst['tag'], worst['note']))
+    if bench.CORE33:
+        rep('')
+        rep('The LM13700 offset walked to its limit on this core: evidence/offset33.py.')
+        save('tolerance.json', dict(units=rows))
+        return rep.close()
 
     rep('')
     rep('2. LM13700 input offset walked to its maximum, one amplifier at a time (A4, all else nominal).')

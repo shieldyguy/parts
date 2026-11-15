@@ -67,7 +67,9 @@ def main():
             'plan pitch; a cell, its charger and a 4.4 V boost stand under the dsp-g474\'s +5V rail. Rebuilt by compose.py.\n')
     i = s.index('plan ')
     s = s[:i] + plan + s[i:]
-    s = s.replace('power GND +5V VBUS +3V3', 'power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT\nreference VREF down\nreference VRS down\nreference VTOP up', 1)
+    s = s.replace('power GND +5V VBUS +3V3', 'power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT\nreference VREF down\nreference VRS down\nreference VTOP up\n'
+                  '# the cell, the boost and the 5 V rails carry up to half an amp: 20 mil. The analog rail 12.\n'
+                  'class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*\nclass AN 12 +3V3A', 1)
     # the review (11/15, finding 7): the DACs are the control voltages now, so VDDA and VREF+ leave the digital rail
     a = 'net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 U1.28 U1.29 C1.1 C2.1 C3.1 C4.1 C5.1 C6.1'
     assert a in s

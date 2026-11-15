@@ -188,20 +188,20 @@ flag BP out "BP itself, for this voice's resonance OTA: a short run, nothing els
 # the integrators: each OTA's output into its op amp's inverting pin, the C0G across that pin and the output
 near U1A.12 U3A.2 C1.1
 near U3A.1 C1.2
-near U1B.5 U3B.6 C2.1
+near U3B.6 C2.1    # U1B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
 near U3B.7 C2.2
 # the reset: each summing-node switch on its summing node, the reservoir between the pair, the other switch on the output
 near U3A.2 U5.1
 near U5.4 C5.2
 near C5.1 U4.4
-near U4.1 U3A.1
-near U3B.6 U7.1
+# near U4.1 U3A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U3B.6 U7.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U7.4 C6.2
 near C6.1 U6.4
 near U6.1 U3B.7
 # the OTA inputs, millivolts: each pin's network at it, the pair's VREF ends together
 near U1A.13 R2.1 R4.2
-near U1A.14 R3.1 R1.2
+# near U1A.14 R3.1 R1.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R2.2 R3.2
 near U1B.4 R7.1 R5.2
 near U1B.3 R6.1
@@ -223,8 +223,8 @@ near U9B.7 R22.1
 near R22.2 C15.1 U6.3
 # the resonance source round its amplifier
 near U3C.9 C17.2 R24.2 Q2.2
-near U3C.8 C17.1 R23.1
+# near U3C.8 C17.1 R23.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R23.2 Q2.1
 # parked buffers' pulldowns
-near U1C.9 R11.1
+# near U1C.9 R11.1    # cut 11/15: a parked buffer's 1 M
 near U1D.8 R12.1
