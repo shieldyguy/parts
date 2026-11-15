@@ -98,10 +98,87 @@ bypass C9 U3A.4
 bypass C10 U4.5
 bypass C11 U6.5
 
-flag ABC in "frequency: one sourced current into both OTAs, 23.2 Hz per uA each"
-flag ABC3 in "resonance: sourced current, 0.74 % of 1/Q per uA; zero loss near 1 uA"
 flag RESET in "the voice timer's pulse, 3.3 V logic, high for 1 us"
-flag LEVEL in "what LP is reset to: a stiff voltage, VREF +-0.8 V"
 flag LEVEL2 in "what BP is reset to: a stiff voltage, normally VREF"
 flag LP out "the sine, 0.8 V peak about VREF"
 flag BP out "a quarter turn ahead of LP"
+
+# ---- EXPO: expo-ss-3v3 pasted from the library on 2026-11-15; Single-supply expo current source on one 3.3 V rail
+part U8A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U8B TLV9002IDDFR label=TLV9002
+part U8C TLV9002IDDFR                   # the package's supply pins
+part Q1A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q1B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R15 0603WAF6202T5E 62kΩ         # Iref = VREF / R15, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R16 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C12 0603CG300J500NT 30pF        # servo compensation
+part R17 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R18 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R19 0603WAF3002T5E 30kΩ        # summer feedback
+part R20 0603WAF3901T5E 3.9kΩ       # R20/R21: the summer's swing onto Q1B's base
+part R21 0603WAF4220T5E 422Ω
+part C13 CC0603KRX7R9BB104 100nF     # U1 rail
+net VCC U8C.8 C13.1
+net GND U8C.4 C13.2 R15.1
+net VREF Q1A.2 U8B.5 U8A.3 R21.1
+net EXPO_RCA Q1A.3 R15.2 C12.2 U8B.6
+net EXPO_SERVO U8B.7 C12.1 R16.1
+net EXPO_EM R16.2 Q1A.4 Q1B.5
+net EXPO_SN R17.2 R18.2 R19.2 U8A.2
+net EXPO_SUM U8A.1 R19.1 R20.2
+net EXPO_VB2 R20.1 R21.2 Q1B.1
+net ABC Q1B.6
+net CVF R17.1
+net VREF R18.1
+# lines of library block expo-ss-3v3 (EXPO), brought with the paste
+near Q1A.3 U8B.6 R15.2 C12.2
+near U8B.7 C12.1 R16.1
+near Q1A.4 Q1B.5 R16.2
+near Q1B.1 R21.2 R20.1
+near Q1A.2 R21.1
+near U8A.2 R19.2 R17.2 R18.2
+near U8C.8 C13.1
+near U8C.4 C13.2
+near U8A.1 R19.1 R20.2
+bypass C13 U8C.8
+block EXPO U8A U8B U8C Q1A Q1B R15 R16 C12 R17 R18 R19 R20 R21 C13
+
+# ---- what sets the voice: three held control voltages from the board's multiplexers
+part U3C TLV9064IDR                     # level hold: follows CVL
+part U3D TLV9064IDR                     # resonance hold, with Q2 and R24: Iq = (VTOP - CVQ) / R24
+part U9 TLV9061IDBVR label=TLV9061      # frequency hold: follows CVF_IN into the converter's 36.5k
+part Q2 BC856B kind=ic                  # the resonance current source
+part C14 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C16 C2012C0G1H333JT000N 33nF
+part C18 C2012C0G1H333JT000N 33nF
+part R22 0603WAF470JT5E 47Ω             # R22 C15: a stiff LEVEL for the reservoir to charge from
+part C15 CL10A105KB8NNNC 1uF
+part R23 0603WAF1002T5E 10kΩ            # Q2's base
+part C17 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R24 0603WAF2002T5E 20kΩ            # sets the resonance current: 0.03 % of 1/Q a DAC code
+part C19 CC0603KRX7R9BB104 100nF        # U9 rail
+
+net VCC U9.5 C19.1
+net GND U9.2 C19.2 C14.2 C16.2 C18.2 C15.2
+net CVL U3C.10 C14.1
+net HL U3C.8 U3C.9 R22.1
+net LEVEL R22.2 C15.1
+net CVQ U3D.12 C16.1
+net QE U3D.13 C17.2 R24.2 Q2.2
+net QO U3D.14 C17.1 R23.1
+net QB R23.2 Q2.1
+net ABC3 Q2.3
+net VTOP R24.1
+net CVF_IN U9.3 C18.1
+net CVF U9.1 U9.4
+
+block LVL U3C C14 R22 C15
+block QSRC U3D Q2 C16 R23 C17 R24
+block FHOLD U9 C18 C19
+bypass C19 U9.5
+
+flag CVF_IN in "frequency: held control voltage, 0.43 to 2.91 V across the keyboard, 291 DAC codes an octave"
+flag CVQ in "resonance: held control voltage; zero loss near 2.88 V, lower is more loss"
+flag CVL in "level: held control voltage, what LP is reset to"
+flag VTOP in "2.9 V, a fraction of the rail: the top of the resonance source"
+

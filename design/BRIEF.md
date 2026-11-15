@@ -11,6 +11,33 @@ circuit's pieces as 3.3 V blocks, and the exponential converter is one of them.
 Next: Open 1 and 2 from Chris; meanwhile the firmware's servo and the real
 converter closed around the new core, then the sheet.
 
+**State (11/15, night).** Chris: "carry on!" (the brief's two opens stand as I
+read them). Since the entry below:
+- The pin map that keeps the dsp-g474's twenty pins passes its check
+  (`2026-11-13-resonant-dco/mcu/pins_dsp.py`): 47 of 52 used, five free.
+- One voice is a circuit file and a staged sheet: `2026-11-15-rdco-voice/`
+  (`docs/rdco-voice.txt`, 68 part lines; `sch build` draws it and its netlist
+  agrees with the circuit on 41 nets). Blocks: CORE, RES, the four reset
+  switches, EXPO (pasted `expo-ss-3v3`, R15 62k and R16 470), LVL, QSRC, FHOLD.
+  No tile is reviewed; the reset tiles are cramped and two labels overlap.
+- `parts` main is merged into the work branch: the block library needs its
+  newer part records (TLV9002's supply unit).
+- Evidence on the 3.3 V core, rerun after a fault in my own decks (they did not
+  start settled; `tools/bench.py` now cuts a pre-roll): requirement 1 on 13
+  notes and on all 128, requirement 6 (output period equals the timer's to
+  0.0002 cents). **Not met on this core:** the reset of a resonant wave. With
+  the pair ringing far from the pitch the reset stops 30 to 54 mV short at the
+  end of the 1 us pulse (the old core: 4.9 mV), because the op amp loop rings
+  while the reservoir is across the capacitor, and the alias search of a
+  resonant wave then shows a -81 dB line while that memory dies away. The sine
+  is not affected. **And a risk the simulation cannot settle:** C3/C4 put about
+  1.1 nF of load on each integrator's output, and my op amp model has an ideal
+  output; a real TLV9064 may not be stable into that. Needs TI's model or a
+  bench before copper. `voice-backend` on main puts 680 ohm in series with
+  each integrator capacitor; that is the first thing to try.
+- Still not rerun on this core: requirements 3 and 4, tolerances, temperature,
+  leakage, the sound files.
+
 **State (11/15, later).** The voice is on the house core and Chris's converter
 in simulation, with the firmware's servo closed around it unchanged
 (`RDCO_CORE=33` runs the 11/13 scripts on it; reports in
