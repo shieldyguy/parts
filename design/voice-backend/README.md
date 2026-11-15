@@ -39,11 +39,11 @@ TLV9002), 1 P-FET, 3 transistors, 2 diodes, 3 pots, 1 trimmer, 42 resistors, 16 
 | Asked for | Result | Figure |
 |---|---|---|
 | SVF covers 20 Hz-20 kHz | CUTOFF pot spans 10 Hz-43 kHz; 20 Hz at 10 % of travel, 20 kHz at 92 % | |
-| Analog circuit <= 10 mA | 1.4 mA at 3.0 V, 2.7 mA at 3.6 V, 4.0 mA at 4.2 V; 4.4 mA worst case | |
+| Analog circuit <= 10 mA | 1.8 mA at 3.0 V, 3.4 mA at 3.6 V, 5.1 mA at 4.2 V with the cutoff at mid; 9.1 mA worst case (4.2 V, pot at the top, CUTOFF_CV 3.3 V, VCA open: the expo transistor saturated at 2 mA, far past the audio band) | |
 | Self-oscillates over the range, sine <= 1 % THD | LP 0.11-0.29 % at 27 C, 0.37 % worst over 0-50 C; 0.56 % with both OTA offsets at the 4 mV data-sheet limit | `doc/07_rebuild_self_oscillation.png` |
 | Exponential cutoff, 1st-order temperature compensation, common parts | 0.34 V per octave; compensation is the matched-pair cancellation only (see below) | |
-| VCA <= 0.1 % THD, optional dirt | 0.06 % nulled, 0.09 % with the NULL trimmer left at centre; DIRT takes it to 17 % | `doc/08_rebuild_vca_dirt.png` |
-| Control feedthrough minimized | VCA: nulled to 0.01 mV for a full CV step, 1.5 mV with the trimmer 1 % off; SVF: LP moves 11 mV DC over the whole sweep | |
+| VCA <= 0.1 % THD, optional dirt | 0.05 % nulled at the filter's own level (2.1 V p-p), 0.06 % at 0 C, 0.08 % with the NULL trimmer left at centre; DIRT takes it to 17 % | `doc/08_rebuild_vca_dirt.png` |
+| Control feedthrough minimized | VCA: nulled to under 0.01 mV for a full CV step in the model; the LM13700 data sheet's offset change with bias current puts a real part nearer 3 mV typical, up to 80 mV (review F1/Q1). SVF: LP moves 11 mV DC over the whole sweep in the model, up to 150 mV by the data sheet (review F7) | |
 | Holds over 4.2-3.0 V | cutoff moves 1.3 %; sine level, THD and VCA gain do not move | |
 
 Things that do not meet a spec, or meet it with a condition:
@@ -67,7 +67,7 @@ Things that do not meet a spec, or meet it with a condition:
 
 **Rails.** Q1 blocks a reversed cell; VCC is the cell behind it, with no series resistor
 (simulated with and without 10 ohm: no difference). The CJ431 runs from VCC through R1,
-470 ohm, and holds REF at 2.5 V down to a 3.0 V cell. It is most of the cell current at
+360 ohm, and holds REF at 2.5 V down to a 3.0 V cell (1.2 mA through the 431 there, above its 1 mA minimum). It is most of the cell current at
 full charge.
 
 **Expo.** U9A sums the CUTOFF pot (R53) and CUTOFF_CV (R52) about VREF, and R55/R56 scale that
@@ -85,7 +85,7 @@ the RES pot's foot (R28) leaves as damping, so with RES fully up the loop oscill
 clamp sets the level. R26/R27, in series with the integrator capacitors, cancel the op amps'
 phase lag, which would otherwise damp the loop at 20 kHz.
 
-**VCA.** One LM13700 half without its linearizing diodes, fed 4 mV, into a transimpedance
+**VCA.** One LM13700 half without its linearizing diodes, fed 4 mV at the filter's 1 V peak (R34 100k over R35/R40), into a transimpedance
 stage (U6B, R37). U6A and Q4 turn VCA_CV into bias current, referenced to REF. DIRT raises
 the input divider's foot, up to 100 mV at the OTA, which drives it into its tanh. The output
 cannot exceed bias current x R37, so the level CV still bounds the loudness. The chip's
@@ -103,6 +103,11 @@ other half is parked on VRS.
   lead resistors the loop would not hold its oscillation up to 20 kHz.
 
 ## Before building
+
+- The circuit review, `review-2026-11-15-opus.md`: its two blocking findings (R34, R1) and R38 are
+  applied. Open from it: how much VCA control feedthrough is acceptable; the level wanted at
+  VCA_OUT (about 200 mV p-p now); that the header carries no supply pin; a bench check of the
+  cutoff at a 3.3, 3.1 and 3.0 V cell (the TLV9002's input stage hands over near there).
 
 - The drafter's review of every tile, on a machine with the house review set up; then the
   circuit review and the board (`NOTES.md`).

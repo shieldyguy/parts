@@ -76,6 +76,16 @@ Parts removed since the first simulated version, and why (their numbers at the t
 Numbers, 3.6 V, 27 C: pot 0 / 0.5 / 1 gives 9.7 Hz / 384 Hz / 43 kHz; LP 0.19 % THD at mid;
 cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per volt from 0 V.
 
+## The circuit review, 11/15
+
+`review-2026-11-15-opus.md`. Applied: R34 51k to 100k (F1), R1 470 to 360 ohm (F2), R38 100k to
+75k (F3), the README's current figures (F4). Two of its findings were misses in my verification:
+the VCA had been fed 1.2 V p-p, not the 2.1 V p-p the filter delivers, and the worst-case current
+had CUTOFF_CV at 0 V. verify.py now does both properly and isolates the VCA from the filter's
+loop (forcing LP otherwise overdrives the first integrator through R18 at low frequency).
+Not applied, for Chris: the three questions at the top of the review; F5-F7 need a bench; F8 (a
+basic-part MMBT3906, pins.md for seven parts).
+
 ## What is not done
 
 1. **Full verification: done 11/14** on the current circuit (`sim/results.md`, figures 07/08).

@@ -78,24 +78,24 @@ RV3 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: 30 %
 
 | condition | output | THD | 2nd | 3rd |
 |---|---|---|---|---|
-| 2.14 V p-p in, 1 kHz, CV 3.3 V, DIRT down | 200.7 mV p-p | 0.050 % | 0.014 % | 0.048 % |
-| 20 Hz | 214.9 mV p-p | 0.550 % | 0.039 % | 0.546 % |
+| 2.14 V p-p in, 1 kHz, CV 3.3 V, DIRT down | 202.0 mV p-p | 0.048 % | 0.014 % | 0.046 % |
+| 20 Hz | 199.3 mV p-p | 0.048 % | 0.014 % | 0.046 % |
 | 10 kHz | 199.2 mV p-p | 0.044 % | 0.014 % | 0.041 % |
-| CV 1.0 V | 58.8 mV p-p | 0.057 % | 0.013 % | 0.055 % |
-| CV 0.2 V | 9.3 mV p-p | 0.125 % | 0.004 % | 0.124 % |
-| CV 0 V | 1.3 mV p-p | 0.644 % | 0.088 % | 0.632 % |
-| 0 C | 217.7 mV p-p | 0.059 % | 0.017 % | 0.056 % |
-| 50 C | 186.8 mV p-p | 0.047 % | 0.011 % | 0.045 % |
-| cell 3.0 V | 200.5 mV p-p | 0.050 % | 0.014 % | 0.048 % |
-| cell 4.2 V | 200.8 mV p-p | 0.050 % | 0.014 % | 0.048 % |
-| RV3 left at mid travel (no null) | 200.6 mV p-p | 0.085 % | 0.071 % | 0.048 % |
+| CV 1.0 V | 60.1 mV p-p | 0.048 % | 0.015 % | 0.046 % |
+| CV 0.2 V | 10.6 mV p-p | 0.048 % | 0.015 % | 0.046 % |
+| CV 0 V | 0.3 mV p-p | 0.000 % | 0.000 % | 0.000 % |
+| 0 C | 218.9 mV p-p | 0.058 % | 0.017 % | 0.055 % |
+| 50 C | 188.2 mV p-p | 0.041 % | 0.012 % | 0.040 % |
+| cell 3.0 V | 201.8 mV p-p | 0.048 % | 0.014 % | 0.046 % |
+| cell 4.2 V | 202.1 mV p-p | 0.048 % | 0.014 % | 0.046 % |
+| RV3 left at mid travel (no null) | 201.9 mV p-p | 0.083 % | 0.070 % | 0.046 % |
 
 | case | DC step for VCA_CV 0 to 3.3 V | THD |
 |---|---|---|
-| nominal, nulled | +0.00 mV | 0.050 % |
-| U5B offset 2 mV, re-nulled | -0.00 mV | 0.050 % |
-| U5B offset 4 mV (max), re-nulled | +0.00 mV | 0.050 % |
-| nominal, RV3 1 % of travel off | -1.74 mV | 0.049 % |
+| nominal, nulled | +0.00 mV | 0.048 % |
+| U5B offset 2 mV, re-nulled | -0.00 mV | 0.048 % |
+| U5B offset 4 mV (max), re-nulled | +0.00 mV | 0.048 % |
+| nominal, RV3 1 % of travel off | -1.74 mV | 0.047 % |
 
 DIRT, 2.14 V p-p in, 1 kHz, CV 3.3 V:
 
@@ -103,7 +103,7 @@ DIRT, 2.14 V p-p in, 1 kHz, CV 3.3 V:
 |---|---|---|---|
 | 0 % | 4 mV pk | 0.20 V p-p | 0.05 % |
 | 10 % | 14 mV pk | 0.74 V p-p | 0.63 % |
-| 25 % | 30 mV pk | 1.44 V p-p | 2.52 % |
-| 50 % | 54 mV pk | 2.27 V p-p | 7.18 % |
-| 75 % | 78 mV pk | 2.75 V p-p | 12.15 % |
+| 25 % | 30 mV pk | 1.45 V p-p | 2.52 % |
+| 50 % | 54 mV pk | 2.28 V p-p | 7.18 % |
+| 75 % | 78 mV pk | 2.75 V p-p | 12.16 % |
 | 100 % | 100 mV pk | 3.01 V p-p | 16.57 % |
