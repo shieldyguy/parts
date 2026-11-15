@@ -89,7 +89,7 @@
 		(layer "F.Cu")
 		(uuid "00b70772-015d-455a-a5c2-57f1cd56625c")
 		(transform
-			(translate 117.3925 112.63)
+			(translate 47.7506 30.504)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -473,13 +473,13 @@
 		(layer "F.Cu")
 		(uuid "022c5c11-916b-46e0-a343-87080de21db5")
 		(transform
-			(translate 122.4725 136.76)
-			(rotate 0)
+			(translate 56.7677 36.0776)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R32"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "a31feea1-2542-4012-b6f8-8410075b91a0")
 			(effects
@@ -490,7 +490,7 @@
 			)
 		)
 		(property "Value" "1MΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "5fbd8e1d-8d31-48ac-ad1b-7bfbeb5512ba")
 			(effects
@@ -501,7 +501,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -514,7 +514,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 1Mohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -527,7 +527,7 @@
 			)
 		)
 		(property "LCSC" "C22935"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -540,7 +540,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1004T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -553,7 +553,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -566,7 +566,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -579,7 +579,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -592,7 +592,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -605,7 +605,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -825,7 +825,7 @@
 			(uuid "001b256b-9507-4468-9b93-e053b8c176dd")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_CV")
@@ -833,7 +833,7 @@
 			(uuid "d28bf2fb-d804-4c83-9c0a-2b3b2c34c367")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_SUM")
@@ -857,8 +857,8 @@
 		(layer "F.Cu")
 		(uuid "0484a6f9-d72b-4f41-9b61-f51a7608a2c1")
 		(transform
-			(translate 133.2675 68.815)
-			(rotate -90)
+			(translate 25.6278 31.7773)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
@@ -1239,13 +1239,13 @@
 		(layer "F.Cu")
 		(uuid "0509c911-60b4-4f91-9ff9-041681aef24a")
 		(transform
-			(translate 142.1575 118.98)
-			(rotate 0)
+			(translate 47.6864 39.7564)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C16"
-			(at 0 -1.91 0)
+			(at 0 -1.91 180)
 			(layer "F.SilkS")
 			(uuid "2867ac3b-01d4-4877-b40e-33f2da770cc3")
 			(effects
@@ -1256,7 +1256,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.91 0)
+			(at 0 1.91 180)
 			(layer "F.Fab")
 			(uuid "5edce9f0-cd8d-4fa6-afee-88e96f48813f")
 			(effects
@@ -1267,7 +1267,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1280,7 +1280,7 @@
 			)
 		)
 		(property "Description" "1uF (105) ±10% 50V"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1293,7 +1293,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1306,7 +1306,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1319,7 +1319,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1332,7 +1332,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1345,7 +1345,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1358,7 +1358,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1371,7 +1371,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1589,7 +1589,7 @@
 			(uuid "a4b197bf-4530-4ff7-b351-15b892c76f49")
 		)
 		(pad "1" smd rect
-			(at -0.7 0)
+			(at -0.7 0 180)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_DC")
@@ -1597,7 +1597,7 @@
 			(uuid "04268d3f-e1df-4fa9-b051-03647b5f5cc4")
 		)
 		(pad "2" smd rect
-			(at 0.7 0)
+			(at 0.7 0 180)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_OUT")
@@ -1621,13 +1621,13 @@
 		(layer "F.Cu")
 		(uuid "07eeae7b-7ccb-4592-8008-235b8e3ec333")
 		(transform
-			(translate 81.1975 48.495)
-			(rotate -90)
+			(translate 17.4461 26.9751)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C3"
-			(at 0 -1.91 270)
+			(at 0 -1.91 0)
 			(layer "F.SilkS")
 			(uuid "aeaf1cf9-51bd-492f-8ec0-35aab3912103")
 			(effects
@@ -1638,7 +1638,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.91 270)
+			(at 0 1.91 0)
 			(layer "F.Fab")
 			(uuid "728ffd4d-e550-4dfb-9053-4917974b3621")
 			(effects
@@ -1649,7 +1649,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1662,7 +1662,7 @@
 			)
 		)
 		(property "Description" "1uF (105) ±10% 50V"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1675,7 +1675,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1688,7 +1688,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1701,7 +1701,7 @@
 			)
 		)
 		(property "Block" "VREF"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1714,7 +1714,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1727,7 +1727,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1740,7 +1740,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1753,7 +1753,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1971,7 +1971,7 @@
 			(uuid "57507a17-697c-4d8d-94cc-be592910522f")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 0)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VREF_MID")
@@ -1979,7 +1979,7 @@
 			(uuid "6da92857-ddab-4cbf-bd9e-a069c66dec30")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 0)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -2003,13 +2003,13 @@
 		(layer "F.Cu")
 		(uuid "09cededb-7de3-40fd-8095-823027e0c4aa")
 		(transform
-			(translate 135.1725 61.195)
-			(rotate 180)
+			(translate 22.016 19.2251)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R24"
-			(at 0 -1.861 180)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "7523e407-f261-4e2c-86ea-dc6a8125a772")
 			(effects
@@ -2020,7 +2020,7 @@
 			)
 		)
 		(property "Value" "4.7kΩ"
-			(at 0 1.861 180)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "dacaaa13-2c2b-4c06-b96d-56b42a373f73")
 			(effects
@@ -2031,7 +2031,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2044,7 +2044,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 4.7kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2057,7 +2057,7 @@
 			)
 		)
 		(property "LCSC" "C23162"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2070,7 +2070,7 @@
 			)
 		)
 		(property "MPN" "0603WAF4701T5E"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2083,7 +2083,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2096,7 +2096,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2109,7 +2109,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2122,7 +2122,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2135,7 +2135,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2355,7 +2355,7 @@
 			(uuid "af9f8bfc-1816-4371-87f9-8acf78605f69")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 180)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BP")
@@ -2363,7 +2363,7 @@
 			(uuid "0a96d4e6-1bc2-4958-99a0-8de605699982")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 180)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_W")
@@ -2387,13 +2387,13 @@
 		(layer "F.Cu")
 		(uuid "0a3128c7-5ef8-48ff-8ea7-c84574f7fde8")
 		(transform
-			(translate 137.0775 68.815)
-			(rotate 0)
+			(translate 21.4859 31.7239)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R26"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "467f8d6a-cc12-4d07-9159-8e747281ad4f")
 			(effects
@@ -2404,7 +2404,7 @@
 			)
 		)
 		(property "Value" "680Ω"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "39672676-7475-4e10-b0f4-ddfa3a3ef627")
 			(effects
@@ -2415,7 +2415,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2428,7 +2428,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 680ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2441,7 +2441,7 @@
 			)
 		)
 		(property "LCSC" "C23228"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2454,7 +2454,7 @@
 			)
 		)
 		(property "MPN" "0603WAF6800T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2467,7 +2467,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2480,7 +2480,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2493,7 +2493,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2506,7 +2506,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2519,7 +2519,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2739,7 +2739,7 @@
 			(uuid "bb14deab-2c80-48f7-88a2-6b3fbff37b72")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_X1")
@@ -2747,7 +2747,7 @@
 			(uuid "eb5a2f5c-0997-4911-bdec-af5162a5c81f")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BP")
@@ -2771,13 +2771,13 @@
 		(layer "F.Cu")
 		(uuid "0ff91f35-6bd0-4927-8eda-1a9b81961104")
 		(transform
-			(translate 110.4075 94.215)
-			(rotate -90)
+			(translate 28.6499 15.3044)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C9"
-			(at 0 -1.91 270)
+			(at 0 -1.91 90)
 			(layer "F.SilkS")
 			(uuid "9d29bfa6-bbaf-44f4-b735-ff2030a6c6a2")
 			(effects
@@ -2788,7 +2788,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.91 270)
+			(at 0 1.91 90)
 			(layer "F.Fab")
 			(uuid "ce2892a8-9f46-4f08-93a5-d7c39848b238")
 			(effects
@@ -2799,7 +2799,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2812,7 +2812,7 @@
 			)
 		)
 		(property "Description" "100nF (104) ±10% 50V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2825,7 +2825,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2838,7 +2838,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2851,7 +2851,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2864,7 +2864,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2877,7 +2877,7 @@
 			)
 		)
 		(property "Tempco" "X7R"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2890,7 +2890,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2903,7 +2903,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3121,7 +3121,7 @@
 			(uuid "22c029e3-a6e4-4339-b6fc-b61fc535deb3")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCC")
@@ -3129,7 +3129,7 @@
 			(uuid "286b6491-ed22-44d6-953f-f83a69687a3f")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -3153,13 +3153,13 @@
 		(layer "F.Cu")
 		(uuid "0fff43c8-6f19-43a7-8e92-c1f561bc042d")
 		(transform
-			(translate 130.7275 63.1)
-			(rotate -90)
+			(translate 23.4537 15.1525)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "SOD-323_L1.8-W1.3-LS2.5-RD")
 		(property "Reference" "D2"
-			(at 0 -1.926 270)
+			(at 0 -1.926 90)
 			(layer "F.SilkS")
 			(uuid "1500f6df-e7a9-43cd-9deb-af0d151388aa")
 			(effects
@@ -3170,7 +3170,7 @@
 			)
 		)
 		(property "Value" "1N4148WS"
-			(at 0 1.926 270)
+			(at 0 1.926 90)
 			(layer "F.Fab")
 			(uuid "1f678a6a-6239-49e5-9e66-c58deff78fd6")
 			(effects
@@ -3181,7 +3181,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3194,7 +3194,7 @@
 			)
 		)
 		(property "Description" "Switching Diode. 1.25V@150mA 100V 150mA 1uA@75V 200mW 2A 4ns Independent SOD-323 Switching Diodes ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3207,7 +3207,7 @@
 			)
 		)
 		(property "LCSC" "C2128"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3220,7 +3220,7 @@
 			)
 		)
 		(property "MPN" "1N4148WS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3233,7 +3233,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3246,7 +3246,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3259,7 +3259,7 @@
 			)
 		)
 		(property "Power" "200mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -3528,7 +3528,7 @@
 			(uuid "b96ec935-fac5-4390-ac7e-4781d97f5e73")
 		)
 		(pad "1" smd rect
-			(at -1.1725 0 270)
+			(at -1.1725 0 90)
 			(size 1 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_W")
@@ -3536,7 +3536,7 @@
 			(uuid "1ab7b078-ba78-4318-8363-d87b807a432d")
 		)
 		(pad "2" smd rect
-			(at 1.1725 0 270)
+			(at 1.1725 0 90)
 			(size 1 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -4052,7 +4052,7 @@
 		(layer "F.Cu")
 		(uuid "11b6ea9b-1ee3-48f8-b03a-e8c61f9eb1c8")
 		(transform
-			(translate 56 9)
+			(translate 60.6749 8.1999)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -4614,13 +4614,13 @@
 		(layer "F.Cu")
 		(uuid "187aa93c-88b3-44e5-a078-94bdf7e24b75")
 		(transform
-			(translate 111.0425 110.09)
-			(rotate 0)
+			(translate 65.2465 34.3739)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R38"
-			(at 0 -1.861 0)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "addb6d1f-4b60-47c9-9810-71d59e8896db")
 			(effects
@@ -4631,7 +4631,7 @@
 			)
 		)
 		(property "Value" "75kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "54d9dfda-bc43-48bb-8127-fd364e991d22")
 			(effects
@@ -4642,7 +4642,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4655,7 +4655,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 75V 75kohm Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4668,7 +4668,7 @@
 			)
 		)
 		(property "LCSC" "C23242"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4681,7 +4681,7 @@
 			)
 		)
 		(property "MPN" "0603WAF7502T5E"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4694,7 +4694,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4707,7 +4707,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4720,7 +4720,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4733,7 +4733,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4746,7 +4746,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -4966,7 +4966,7 @@
 			(uuid "27f26cfd-eac2-4bc7-9812-86de393b2347")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_NULL")
@@ -4974,7 +4974,7 @@
 			(uuid "7941a4f5-f2b1-4475-8e1f-8cb77a2d334a")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_INN")
@@ -4998,7 +4998,7 @@
 		(layer "F.Cu")
 		(uuid "1cf5f8a8-e142-48fe-a73e-796a3f3c8326")
 		(transform
-			(translate 57.7025 28.175)
+			(translate 47 19)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -5382,7 +5382,7 @@
 		(layer "F.Cu")
 		(uuid "1e2d6516-8d83-4bd2-8234-8f0332a009bf")
 		(transform
-			(translate 111.0425 71.355)
+			(translate 26.0598 15.9844)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -5764,13 +5764,13 @@
 		(layer "F.Cu")
 		(uuid "2486d8a6-0be7-47a5-ab4b-b12f0e59565d")
 		(transform
-			(translate 47.5425 332.975)
-			(rotate 0)
+			(translate 6.5448 22.7648)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
 		(property "Reference" "Q5"
-			(at 0 -2.726 0)
+			(at 0 -2.726 90)
 			(layer "F.SilkS")
 			(uuid "b6ddf474-684f-440d-a257-cf010e5910bf")
 			(effects
@@ -5781,7 +5781,7 @@
 			)
 		)
 		(property "Value" "3904"
-			(at 0 2.726 0)
+			(at 0 2.726 90)
 			(layer "F.Fab")
 			(uuid "f82dfec9-3537-462e-aab3-bee4359697c3")
 			(effects
@@ -5792,7 +5792,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5805,7 +5805,7 @@
 			)
 		)
 		(property "Description" "MMBT3904 1AM 100-300"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5818,7 +5818,7 @@
 			)
 		)
 		(property "LCSC" "C20526"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5831,7 +5831,7 @@
 			)
 		)
 		(property "MPN" "MMBT3904(RANGE:100-300)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5844,7 +5844,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5857,7 +5857,7 @@
 			)
 		)
 		(property "Label" "3904"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5870,7 +5870,7 @@
 			)
 		)
 		(property "Power" "200mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6105,7 +6105,7 @@
 			(uuid "af584e50-3125-4dff-80ae-06c18686a469")
 		)
 		(pad "1" smd rect
-			(at 1 0.95)
+			(at 1 0.95 90)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_VB2")
@@ -6113,7 +6113,7 @@
 			(uuid "59edcf71-0ad3-48cd-b219-4d0d40892b11")
 		)
 		(pad "2" smd rect
-			(at 1 -0.95)
+			(at 1 -0.95 90)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_EB")
@@ -6121,7 +6121,7 @@
 			(uuid "f867d46b-e92e-46b6-8488-55b38678ad56")
 		)
 		(pad "3" smd rect
-			(at -1 0)
+			(at -1 0 90)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCC")
@@ -6145,13 +6145,13 @@
 		(layer "F.Cu")
 		(uuid "296680ab-61ef-497c-8e9f-3aa7c6e3fa14")
 		(transform
-			(translate 31.0325 319.005)
-			(rotate -90)
+			(translate 23.7441 36.0739)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C2"
-			(at 0 -1.91 270)
+			(at 0 -1.91 90)
 			(layer "F.SilkS")
 			(uuid "ca3ddb07-f755-4a0a-8dcc-f514d626bc6c")
 			(effects
@@ -6162,7 +6162,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 0 1.91 270)
+			(at 0 1.91 90)
 			(layer "F.Fab")
 			(uuid "419efeb0-e92b-47ca-bac6-3bdb8441a7de")
 			(effects
@@ -6173,7 +6173,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6186,7 +6186,7 @@
 			)
 		)
 		(property "Description" "CL10A106KP8NNNC"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6199,7 +6199,7 @@
 			)
 		)
 		(property "LCSC" "C19702"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6212,7 +6212,7 @@
 			)
 		)
 		(property "MPN" "CL10A106KP8NNNC"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6225,7 +6225,7 @@
 			)
 		)
 		(property "Block" "REF2V5"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6238,7 +6238,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6251,7 +6251,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6264,7 +6264,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6277,7 +6277,7 @@
 			)
 		)
 		(property "Voltage" "10V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6495,7 +6495,7 @@
 			(uuid "ce3b0cec-0c58-41a4-ac6c-ad275efd7f92")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "REF")
@@ -6503,7 +6503,7 @@
 			(uuid "b5912e05-2447-41f8-b80b-698f776ef256")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -6527,13 +6527,13 @@
 		(layer "F.Cu")
 		(uuid "2978218b-4dbe-4f97-a54e-117e6cc8b341")
 		(transform
-			(translate 84.3725 48.495)
-			(rotate -90)
+			(translate 15.9927 28.8362)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R3"
-			(at 0 -1.861 270)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "3afacb41-84c0-48ee-bcd3-8f1dcc332ce8")
 			(effects
@@ -6544,7 +6544,7 @@
 			)
 		)
 		(property "Value" "200kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "10f40f6d-d949-464a-b277-30a5842eb17f")
 			(effects
@@ -6555,7 +6555,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6568,7 +6568,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 200kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6581,7 +6581,7 @@
 			)
 		)
 		(property "LCSC" "C25811"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6594,7 +6594,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2003T5E"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6607,7 +6607,7 @@
 			)
 		)
 		(property "Block" "VREF"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6620,7 +6620,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6633,7 +6633,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6646,7 +6646,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6659,7 +6659,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6879,7 +6879,7 @@
 			(uuid "270d1d6f-93f0-466a-ae9c-a8fa332fbf07")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VREF_MID")
@@ -6887,7 +6887,7 @@
 			(uuid "9e8b6ac4-200b-4c4a-a32a-b9290d571558")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -6911,13 +6911,13 @@
 		(layer "F.Cu")
 		(uuid "2c4dc7c7-f897-4f58-bebc-70297c8e67c3")
 		(transform
-			(translate 144.0625 124.695)
-			(rotate -90)
+			(translate 44.4213 39.7564)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R39"
-			(at 0 -1.861 270)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "aa71a78e-d301-471c-91b3-bce9de7276ed")
 			(effects
@@ -6928,7 +6928,7 @@
 			)
 		)
 		(property "Value" "100kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "1e181699-9655-4c76-84e3-4a5d6558c263")
 			(effects
@@ -6939,7 +6939,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6952,7 +6952,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100kohm 100mW 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6965,7 +6965,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6978,7 +6978,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1003T5E"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6991,7 +6991,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7004,7 +7004,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7017,7 +7017,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7030,7 +7030,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7043,7 +7043,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7263,7 +7263,7 @@
 			(uuid "7bfc562d-dd61-4536-bcde-f2a7958240e4")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_OUT")
@@ -7271,7 +7271,7 @@
 			(uuid "0190581d-86ee-40c8-ba3e-12ebedc68b0c")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -7295,13 +7295,13 @@
 		(layer "F.Cu")
 		(uuid "3150d4a5-649f-4917-95a4-00f930cacfd9")
 		(transform
-			(translate 117.3925 73.895)
-			(rotate 180)
+			(translate 36.1771 20.0259)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R17"
-			(at 0 -1.861 180)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "276d6404-1ba6-445c-a9be-79a4d379e222")
 			(effects
@@ -7312,7 +7312,7 @@
 			)
 		)
 		(property "Value" "22kΩ"
-			(at 0 1.861 180)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "0790f82f-7e55-4b69-9ec6-b8ca1f9f11ee")
 			(effects
@@ -7323,7 +7323,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7336,7 +7336,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 22kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7349,7 +7349,7 @@
 			)
 		)
 		(property "LCSC" "C31850"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7362,7 +7362,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2202T5E"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7375,7 +7375,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7388,7 +7388,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7401,7 +7401,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7414,7 +7414,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7427,7 +7427,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 180)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7647,7 +7647,7 @@
 			(uuid "043afbb4-9d23-4cf1-a523-36eb337581fd")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 180)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_P1")
@@ -7655,7 +7655,7 @@
 			(uuid "420920f8-01f6-450f-8789-147652134b5d")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 180)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "RES_W")
@@ -9114,8 +9114,8 @@
 		(layer "F.Cu")
 		(uuid "49c27c0d-8f63-4ca2-ba8e-370e70c1b3cb")
 		(transform
-			(translate 112.3125 143.745)
-			(rotate -90)
+			(translate 58.6288 33.4572)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
@@ -9496,13 +9496,13 @@
 		(layer "F.Cu")
 		(uuid "4dbe7737-9e00-49fb-942d-0ceed5da8265")
 		(transform
-			(translate 43.0975 332.975)
-			(rotate 0)
+			(translate 9.2219 22.5182)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R55"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "47a2b63c-0afc-4079-809a-a53fa8b2c990")
 			(effects
@@ -9513,7 +9513,7 @@
 			)
 		)
 		(property "Value" "12kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "a1d4e4f7-6685-45c1-9e1d-25de3fff0060")
 			(effects
@@ -9524,7 +9524,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9537,7 +9537,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 12kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9550,7 +9550,7 @@
 			)
 		)
 		(property "LCSC" "C22790"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9563,7 +9563,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1202T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9576,7 +9576,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9589,7 +9589,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9602,7 +9602,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9615,7 +9615,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9628,7 +9628,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9848,7 +9848,7 @@
 			(uuid "306b5ea7-2626-40b1-a335-547374e58840")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_SUM")
@@ -9856,7 +9856,7 @@
 			(uuid "39e09df8-83ee-4789-975a-2ed52b69573e")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_VB2")
@@ -9880,13 +9880,13 @@
 		(layer "F.Cu")
 		(uuid "55d318c8-d3d2-40b0-afda-ffb765d3a19f")
 		(transform
-			(translate 28.4925 348.85)
-			(rotate -90)
+			(translate 17.4461 25.0249)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C17"
-			(at 0 -1.91 270)
+			(at 0 -1.91 0)
 			(layer "F.SilkS")
 			(uuid "a9c229d4-f8b2-4ad2-9305-23f958810953")
 			(effects
@@ -9897,7 +9897,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.91 270)
+			(at 0 1.91 0)
 			(layer "F.Fab")
 			(uuid "e5473375-eda6-4761-9e88-8661bc315f27")
 			(effects
@@ -9908,7 +9908,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9921,7 +9921,7 @@
 			)
 		)
 		(property "Description" "100nF (104) ±10% 50V"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9934,7 +9934,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9947,7 +9947,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9960,7 +9960,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9973,7 +9973,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9986,7 +9986,7 @@
 			)
 		)
 		(property "Tempco" "X7R"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9999,7 +9999,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10012,7 +10012,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10230,7 +10230,7 @@
 			(uuid "82a77cd9-6eba-4744-b2e9-544a1e621bd0")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 0)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCC")
@@ -10238,7 +10238,7 @@
 			(uuid "15f1dc84-2f58-4810-a8a3-c310803b6f3e")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 0)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -10262,13 +10262,13 @@
 		(layer "F.Cu")
 		(uuid "567396c5-df6c-455f-99b0-9d0bf0c75067")
 		(transform
-			(translate 93.8975 28.175)
-			(rotate 0)
+			(translate 40.0411 40.2466)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R41"
-			(at 0 -1.861 0)
+			(at 0 -1.861 270)
 			(layer "F.SilkS")
 			(uuid "e6ae3318-8b74-4f91-870f-10b76c955192")
 			(effects
@@ -10279,7 +10279,7 @@
 			)
 		)
 		(property "Value" "1kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 270)
 			(layer "F.Fab")
 			(uuid "2270ad8c-834c-4730-b4a4-4e06de730471")
 			(effects
@@ -10290,7 +10290,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10303,7 +10303,7 @@
 			)
 		)
 		(property "Description" "1KΩ (1001) ±1%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10316,7 +10316,7 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10329,7 +10329,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1001T5E"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10342,7 +10342,7 @@
 			)
 		)
 		(property "Block" "OUTS"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10355,7 +10355,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10368,7 +10368,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10381,7 +10381,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10394,7 +10394,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10614,7 +10614,7 @@
 			(uuid "49ecb7b0-6350-4045-9d2f-a6e4800cc56f")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BP")
@@ -10622,7 +10622,7 @@
 			(uuid "d05fe82e-af0a-45d7-80f9-7d98871f34ff")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BP_OUT")
@@ -10646,13 +10646,13 @@
 		(layer "F.Cu")
 		(uuid "5807929c-ed6f-4592-98ed-25f5c3f0d2e2")
 		(transform
-			(translate 114.2175 112.63)
-			(rotate 0)
+			(translate 45.1655 29.804)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C12"
-			(at 0 -1.91 0)
+			(at 0 -1.91 270)
 			(layer "F.SilkS")
 			(uuid "af9b35bd-cd7f-4db7-9dbe-105e2666aaa8")
 			(effects
@@ -10663,7 +10663,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.91 0)
+			(at 0 1.91 270)
 			(layer "F.Fab")
 			(uuid "f5b3ce3a-6e72-44f1-b249-8e2aec4fe2ce")
 			(effects
@@ -10674,7 +10674,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10687,7 +10687,7 @@
 			)
 		)
 		(property "Description" "1uF (105) ±10% 50V"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10700,7 +10700,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10713,7 +10713,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10726,7 +10726,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10739,7 +10739,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10752,7 +10752,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10765,7 +10765,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10778,7 +10778,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -10996,7 +10996,7 @@
 			(uuid "ebf9018c-2e09-40c2-8e18-e6041c850c46")
 		)
 		(pad "1" smd rect
-			(at -0.7 0)
+			(at -0.7 0 270)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LP")
@@ -11004,7 +11004,7 @@
 			(uuid "458948c1-98bd-4e8d-9c59-6e445b529296")
 		)
 		(pad "2" smd rect
-			(at 0.7 0)
+			(at 0.7 0 270)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_INC")
@@ -11028,13 +11028,13 @@
 		(layer "F.Cu")
 		(uuid "58c4e436-71b0-48b7-8c85-c84bfb91f079")
 		(transform
-			(translate 125.6475 82.785)
-			(rotate 0)
+			(translate 36.1771 23.286)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R18"
-			(at 0 -1.861 0)
+			(at 0 -1.861 270)
 			(layer "F.SilkS")
 			(uuid "b41d9f73-d935-40d5-8e17-748ce82fa785")
 			(effects
@@ -11045,7 +11045,7 @@
 			)
 		)
 		(property "Value" "47kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 270)
 			(layer "F.Fab")
 			(uuid "0d376ab4-5da1-4ade-a313-6873c584cd5c")
 			(effects
@@ -11056,7 +11056,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11069,7 +11069,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 47kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11082,7 +11082,7 @@
 			)
 		)
 		(property "LCSC" "C25819"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11095,7 +11095,7 @@
 			)
 		)
 		(property "MPN" "0603WAF4702T5E"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11108,7 +11108,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11121,7 +11121,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11134,7 +11134,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11147,7 +11147,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11160,7 +11160,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11380,7 +11380,7 @@
 			(uuid "b0d0dc5e-fcfa-4bd6-9412-58672d573b9b")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_P1")
@@ -11388,7 +11388,7 @@
 			(uuid "ffe9db06-dcc2-4368-961b-49c053070f3d")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LP")
@@ -11412,13 +11412,13 @@
 		(layer "F.Cu")
 		(uuid "5e0e12aa-cc90-4bc1-88c2-9c90d602b6f0")
 		(transform
-			(translate 126.2825 136.76)
-			(rotate 180)
+			(translate 54.2316 35.3242)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R31"
-			(at 0 -1.861 180)
+			(at 0 -1.861 0)
 			(layer "F.SilkS")
 			(uuid "8325979a-dc51-4eeb-aed1-2b49052c9106")
 			(effects
@@ -11429,7 +11429,7 @@
 			)
 		)
 		(property "Value" "300kΩ"
-			(at 0 1.861 180)
+			(at 0 1.861 0)
 			(layer "F.Fab")
 			(uuid "068c3121-b60c-43b0-9be5-a0076cab4abe")
 			(effects
@@ -11440,7 +11440,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11453,7 +11453,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 300kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11466,7 +11466,7 @@
 			)
 		)
 		(property "LCSC" "C23024"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11479,7 +11479,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3003T5E"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11492,7 +11492,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11505,7 +11505,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11518,7 +11518,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11531,7 +11531,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11544,7 +11544,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -11764,7 +11764,7 @@
 			(uuid "8732d66d-c5d1-4e02-b964-a0a8934ff14b")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 180)
+			(at -0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_E")
@@ -11772,7 +11772,7 @@
 			(uuid "21003621-14cd-4f05-b0e9-cc5f59dcc7c6")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 180)
+			(at 0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_SUM")
@@ -11796,7 +11796,7 @@
 		(layer "F.Cu")
 		(uuid "5f086c1b-26c4-4050-a383-d2b0d3328367")
 		(transform
-			(translate 42 27)
+			(translate 29.4239 31.4022)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -12355,13 +12355,13 @@
 		(layer "F.Cu")
 		(uuid "5f7c6824-7bb4-4112-801c-ee445d624842")
 		(transform
-			(translate 65 27)
-			(rotate 0)
+			(translate 55.3099 31.5461)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "TSOT-23-8_L2.9-W1.6-P0.65-LS2.8-TL")
 		(property "Reference" "U6"
-			(at 0 -2.786 0)
+			(at 0 -2.786 90)
 			(layer "F.SilkS")
 			(uuid "e03dd370-b276-4632-82cb-edf61cb1c464")
 			(effects
@@ -12372,7 +12372,7 @@
 			)
 		)
 		(property "Value" "TLV9002"
-			(at 0 2.786 0)
+			(at 0 2.786 90)
 			(layer "F.Fab")
 			(uuid "94a3abe7-78b2-40ee-b532-a76f17a8806c")
 			(effects
@@ -12383,7 +12383,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12396,7 +12396,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -2.75V~-900mV900mV~2.75V -40C~+125C 1.8V~5.5V 1MHz 2 27nV/Hz@1kHz 2V/us 2pA 400uV 40mA 5pA 600nV/C 60uA 77dB EMI filtering/RF suppression Rail-to-Rail Input, Rail-to-Rail Output TSOT-23-8 Operational Amplifier ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12409,7 +12409,7 @@
 			)
 		)
 		(property "LCSC" "C2862620"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12422,7 +12422,7 @@
 			)
 		)
 		(property "MPN" "TLV9002IDDFR"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12435,7 +12435,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12448,7 +12448,7 @@
 			)
 		)
 		(property "Label" "TLV9002"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12834,7 +12834,7 @@
 			(uuid "9b869dd0-a99d-46ef-8904-5bced475c604")
 		)
 		(pad "1" smd oval
-			(at -1.2111 -0.9751 270)
+			(at -1.2111 -0.9751 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_QB")
@@ -12842,7 +12842,7 @@
 			(uuid "9483e378-2d17-4860-ba72-3cfcd9c7f1f5")
 		)
 		(pad "2" smd oval
-			(at -1.2111 -0.3249 270)
+			(at -1.2111 -0.3249 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_SUM")
@@ -12850,7 +12850,7 @@
 			(uuid "0b4b1560-345a-4070-a840-f00fd0642c12")
 		)
 		(pad "3" smd oval
-			(at -1.2111 0.3251 270)
+			(at -1.2111 0.3251 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_VR")
@@ -12858,7 +12858,7 @@
 			(uuid "fdcb6c15-0533-4fb6-ab20-84e356813855")
 		)
 		(pad "4" smd oval
-			(at -1.2111 0.9751 270)
+			(at -1.2111 0.9751 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -12866,7 +12866,7 @@
 			(uuid "57b6d3a3-2f60-4408-b4bd-2ed4441ad8f3")
 		)
 		(pad "5" smd oval
-			(at 1.2111 0.9751 270)
+			(at 1.2111 0.9751 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -12874,7 +12874,7 @@
 			(uuid "a057ba88-4f61-4cf8-b518-f4b535a438e9")
 		)
 		(pad "6" smd oval
-			(at 1.2111 0.3251 270)
+			(at 1.2111 0.3251 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_IOUT")
@@ -12882,7 +12882,7 @@
 			(uuid "0082ab8a-ca37-4b3c-97d2-f103525e97b6")
 		)
 		(pad "7" smd oval
-			(at 1.2111 -0.3249 270)
+			(at 1.2111 -0.3249 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_DC")
@@ -12890,7 +12890,7 @@
 			(uuid "b540db94-f54a-4f11-8aae-7fd7dd36ec2b")
 		)
 		(pad "8" smd oval
-			(at 1.2111 -0.9751 270)
+			(at 1.2111 -0.9751 0)
 			(size 0.364 1.222)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCC")
@@ -13856,13 +13856,13 @@
 		(layer "F.Cu")
 		(uuid "67549e25-a909-4eab-be96-4b3fbdb9690e")
 		(transform
-			(translate 130.0925 153.27)
-			(rotate -90)
+			(translate 61.72 21.0433)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C13"
-			(at 0 -1.91 270)
+			(at 0 -1.91 90)
 			(layer "F.SilkS")
 			(uuid "828b0995-a75b-4725-838c-805aa287047f")
 			(effects
@@ -13873,7 +13873,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.91 270)
+			(at 0 1.91 90)
 			(layer "F.Fab")
 			(uuid "2e2ba25b-b9f6-4df2-b05d-ef3e097b1695")
 			(effects
@@ -13884,7 +13884,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13897,7 +13897,7 @@
 			)
 		)
 		(property "Description" "100nF (104) ±10% 50V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13910,7 +13910,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13923,7 +13923,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13936,7 +13936,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13949,7 +13949,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13962,7 +13962,7 @@
 			)
 		)
 		(property "Tempco" "X7R"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13975,7 +13975,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13988,7 +13988,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -14206,7 +14206,7 @@
 			(uuid "d536149a-6891-48ef-8e5d-40a3372fb24f")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCC")
@@ -14214,7 +14214,7 @@
 			(uuid "ba9c0efc-51ef-4d2e-940f-d25aa0625f10")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -14238,8 +14238,8 @@
 		(layer "F.Cu")
 		(uuid "69eb06ee-5c7b-4d14-a919-07427f934e89")
 		(transform
-			(translate 128.1875 96.12)
-			(rotate -90)
+			(translate 37.9892 23.2908)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -14622,8 +14622,8 @@
 		(layer "F.Cu")
 		(uuid "6a2ff0be-ad34-4e58-8ae9-c7404229002e")
 		(transform
-			(translate 115.4875 143.745)
-			(rotate -90)
+			(translate 62.302 33.5106)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -15006,8 +15006,8 @@
 		(layer "F.Cu")
 		(uuid "6cfd2a8a-42e8-43e0-9c91-ca68e0d2f6dd")
 		(transform
-			(translate 138.9825 153.27)
-			(rotate -90)
+			(translate 50.3357 31.035)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
@@ -15388,7 +15388,7 @@
 		(layer "F.Cu")
 		(uuid "6df39d36-ad63-4b26-81bd-12f28f21b85a")
 		(transform
-			(translate 28.4925 336.15)
+			(translate 8.4685 28.3144)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -15772,8 +15772,8 @@
 		(layer "F.Cu")
 		(uuid "71b70310-21da-4a18-b113-2a3bc9b6cea0")
 		(transform
-			(translate 125.6475 114.535)
-			(rotate -90)
+			(translate 48.298 27.9679)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -16584,13 +16584,13 @@
 		(layer "F.Cu")
 		(uuid "7318c700-03c4-4c1f-a236-2fb6ba72ebf4")
 		(transform
-			(translate 144.6975 155.175)
-			(rotate -90)
+			(translate 61.702 26.4611)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R36"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "7748cd72-a890-48df-abd0-c70dac5b4ed2")
 			(effects
@@ -16601,7 +16601,7 @@
 			)
 		)
 		(property "Value" "1MΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "893b42df-2129-4aa2-80e0-90e58187f4c5")
 			(effects
@@ -16612,7 +16612,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16625,7 +16625,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 1Mohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16638,7 +16638,7 @@
 			)
 		)
 		(property "LCSC" "C22935"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16651,7 +16651,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1004T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16664,7 +16664,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16677,7 +16677,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16690,7 +16690,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16703,7 +16703,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16716,7 +16716,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16936,7 +16936,7 @@
 			(uuid "b968efe4-0bae-4e74-a442-e0aba2f3580a")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_BIN")
@@ -16944,7 +16944,7 @@
 			(uuid "b402f1af-cf10-41b8-bf0a-cdfeb771a2aa")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -16968,7 +16968,7 @@
 		(layer "F.Cu")
 		(uuid "75e688e5-f9e1-4ebb-851c-c2900efdb693")
 		(transform
-			(translate 127.5525 63.1)
+			(translate 23.8931 18.9886)
 			(rotate 90)
 			(scale 1 1)
 		)
@@ -17375,13 +17375,13 @@
 		(layer "F.Cu")
 		(uuid "779d91db-a18d-4191-8b50-9b0e327e35ff")
 		(transform
-			(translate 115.4875 138.03)
-			(rotate -90)
+			(translate 60.4899 33.5106)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R29"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "1cc9d13b-fd50-4909-9ecf-bb9ee03b9b4c")
 			(effects
@@ -17392,7 +17392,7 @@
 			)
 		)
 		(property "Value" "22kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "83340cc3-997b-473c-b174-a259098493f2")
 			(effects
@@ -17403,7 +17403,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17416,7 +17416,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 22kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17429,7 +17429,7 @@
 			)
 		)
 		(property "LCSC" "C31850"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17442,7 +17442,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2202T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17455,7 +17455,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17468,7 +17468,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17481,7 +17481,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17494,7 +17494,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17507,7 +17507,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17727,7 +17727,7 @@
 			(uuid "00231626-b6c7-4ef9-a7b9-c017503ad695")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "REF")
@@ -17735,7 +17735,7 @@
 			(uuid "f7f21833-3e48-47a4-9c33-d4d8294a21f0")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_VR")
@@ -18321,13 +18321,13 @@
 		(layer "F.Cu")
 		(uuid "860b456a-1a62-439d-ba45-4582d030839c")
 		(transform
-			(translate 71.0375 42.78)
-			(rotate 180)
+			(translate 60.5059 18.5011)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R40"
-			(at 0 -1.861 180)
+			(at 0 -1.861 0)
 			(layer "F.SilkS")
 			(uuid "2e5c9088-9e74-4dd5-b70e-13dec73360a2")
 			(effects
@@ -18338,7 +18338,7 @@
 			)
 		)
 		(property "Value" "360Ω"
-			(at 0 1.861 180)
+			(at 0 1.861 0)
 			(layer "F.Fab")
 			(uuid "2eb51578-a9c8-461b-bbe9-dce70f0dd676")
 			(effects
@@ -18349,7 +18349,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18362,7 +18362,7 @@
 			)
 		)
 		(property "Description" "Resistors. 360ohm (3600) +/-1%"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18375,7 +18375,7 @@
 			)
 		)
 		(property "LCSC" "C25194"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18388,7 +18388,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3600T5E"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18401,7 +18401,7 @@
 			)
 		)
 		(property "Block" "DIRT"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18414,7 +18414,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18427,7 +18427,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18440,7 +18440,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18453,7 +18453,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18673,7 +18673,7 @@
 			(uuid "95cd616c-ae12-488b-a555-1b6b4b729687")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 180)
+			(at -0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_INP")
@@ -18681,7 +18681,7 @@
 			(uuid "b295b357-3c7c-4dc2-a066-05207686d8ea")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 180)
+			(at 0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_DIRT")
@@ -18705,8 +18705,8 @@
 		(layer "F.Cu")
 		(uuid "87c0cef0-917c-4ac9-94b1-9dbee8983298")
 		(transform
-			(translate 147.2375 77.705)
-			(rotate -90)
+			(translate 23.298 28.489)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -19089,13 +19089,13 @@
 		(layer "F.Cu")
 		(uuid "87ead65c-9a0d-4e62-a28d-6fea4ae6a618")
 		(transform
-			(translate 144.6975 73.26)
-			(rotate 0)
+			(translate 23.298 25.2289)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R20"
-			(at 0 -1.861 0)
+			(at 0 -1.861 270)
 			(layer "F.SilkS")
 			(uuid "c1507d9a-32c0-4548-a762-74a40ac7babf")
 			(effects
@@ -19106,7 +19106,7 @@
 			)
 		)
 		(property "Value" "47kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 270)
 			(layer "F.Fab")
 			(uuid "64bf0d58-dbe5-4a29-bbc0-f258bb06e8be")
 			(effects
@@ -19117,7 +19117,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19130,7 +19130,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 47kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19143,7 +19143,7 @@
 			)
 		)
 		(property "LCSC" "C25819"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19156,7 +19156,7 @@
 			)
 		)
 		(property "MPN" "0603WAF4702T5E"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19169,7 +19169,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19182,7 +19182,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19195,7 +19195,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19208,7 +19208,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19221,7 +19221,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19441,7 +19441,7 @@
 			(uuid "fe4ca4e0-faf2-4973-bffd-5ed75d303ad4")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BP")
@@ -19449,7 +19449,7 @@
 			(uuid "f3ff1c1f-95ec-40da-8173-0f69f95dd491")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_N2")
@@ -19473,13 +19473,13 @@
 		(layer "F.Cu")
 		(uuid "8b67415c-be26-460e-a44e-0fe4b78e5583")
 		(transform
-			(translate 108.5025 41.51)
-			(rotate -90)
+			(translate 18.5001 20.0307)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R50"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "48980c36-23bc-446c-abba-7f156d045be4")
 			(effects
@@ -19490,7 +19490,7 @@
 			)
 		)
 		(property "Value" "5.6kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "18287057-939d-436f-88dc-b1d20045da44")
 			(effects
@@ -19501,7 +19501,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19514,7 +19514,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 5.6kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19527,7 +19527,7 @@
 			)
 		)
 		(property "LCSC" "C23189"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19540,7 +19540,7 @@
 			)
 		)
 		(property "MPN" "0603WAF5601T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19553,7 +19553,7 @@
 			)
 		)
 		(property "Block" "CUTOFF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19566,7 +19566,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19579,7 +19579,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19592,7 +19592,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19605,7 +19605,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19825,7 +19825,7 @@
 			(uuid "74226b16-4d88-45db-98fa-77b2c1226068")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "REF")
@@ -19833,7 +19833,7 @@
 			(uuid "b5a5c87d-bc9e-414f-981e-e2f23bd0ead6")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "POT_T")
@@ -19857,13 +19857,13 @@
 		(layer "F.Cu")
 		(uuid "90c16b8c-0ca2-4cf0-9d1c-6c2bf2bd4af5")
 		(transform
-			(translate 28.4925 332.975)
-			(rotate 0)
+			(translate 11.7286 28.7371)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R53"
-			(at 0 -1.861 0)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "ce4206aa-d698-42ff-b4c0-b7cf4301cfa7")
 			(effects
@@ -19874,7 +19874,7 @@
 			)
 		)
 		(property "Value" "12kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "4c3fdf51-a6b3-4737-aff7-b640218acd9a")
 			(effects
@@ -19885,7 +19885,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19898,7 +19898,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 12kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19911,7 +19911,7 @@
 			)
 		)
 		(property "LCSC" "C22790"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19924,7 +19924,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1202T5E"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19937,7 +19937,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19950,7 +19950,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19963,7 +19963,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19976,7 +19976,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -19989,7 +19989,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20209,7 +20209,7 @@
 			(uuid "5e4292f1-a7cc-4922-a0db-af3a2dfb7001")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "POT_W")
@@ -20217,7 +20217,7 @@
 			(uuid "8f838a9e-f531-40fe-9366-535ba50672e6")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_SN")
@@ -20241,13 +20241,13 @@
 		(layer "F.Cu")
 		(uuid "96695e12-6988-4766-90e3-978302d8941f")
 		(transform
-			(translate 35.4775 332.975)
-			(rotate 0)
+			(translate 9.2219 25.7783)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R54"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "b60b5005-8e68-416d-bf0e-b4c7fc16fc5d")
 			(effects
@@ -20258,7 +20258,7 @@
 			)
 		)
 		(property "Value" "36kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "ac29bd5a-75ff-4566-b0ec-1f4bd45a0aff")
 			(effects
@@ -20269,7 +20269,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20282,7 +20282,7 @@
 			)
 		)
 		(property "Description" "Resistors. 36Kohm (3602) +/-1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20295,7 +20295,7 @@
 			)
 		)
 		(property "LCSC" "C23147"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20308,7 +20308,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3602T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20321,7 +20321,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20334,7 +20334,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20347,7 +20347,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20360,7 +20360,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20373,7 +20373,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20593,7 +20593,7 @@
 			(uuid "2a700c6b-39d9-4122-b709-a193e308aaf0")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_SN")
@@ -20601,7 +20601,7 @@
 			(uuid "fa2e429a-9d9a-461c-87a4-c0ecdc2164bd")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_SUM")
@@ -20625,8 +20625,8 @@
 		(layer "F.Cu")
 		(uuid "96a1041c-5f7a-4b7d-804c-d08ff4b94ef6")
 		(transform
-			(translate 119.2975 94.215)
-			(rotate -90)
+			(translate 35.1301 31.3402)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
@@ -21007,13 +21007,13 @@
 		(layer "F.Cu")
 		(uuid "9bf6c3b7-4452-4b10-87d9-44a82a4b7e42")
 		(transform
-			(translate 159.9375 68.815)
-			(rotate -90)
+			(translate 33.22 31.7773)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C7"
-			(at 0 -1.91 270)
+			(at 0 -1.91 90)
 			(layer "F.SilkS")
 			(uuid "c1aca947-c62a-4d46-a324-b525b936bb5f")
 			(effects
@@ -21024,7 +21024,7 @@
 			)
 		)
 		(property "Value" "220pF"
-			(at 0 1.91 270)
+			(at 0 1.91 90)
 			(layer "F.Fab")
 			(uuid "50111d6b-7194-48ed-bdd6-5c083908d9b4")
 			(effects
@@ -21035,7 +21035,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21048,7 +21048,7 @@
 			)
 		)
 		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 100V 220pF C0G +/-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21061,7 +21061,7 @@
 			)
 		)
 		(property "LCSC" "C388907"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21074,7 +21074,7 @@
 			)
 		)
 		(property "MPN" "GCM1885C2A221JA16D"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21087,7 +21087,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21100,7 +21100,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21113,7 +21113,7 @@
 			)
 		)
 		(property "Tempco" "C0G"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21126,7 +21126,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21139,7 +21139,7 @@
 			)
 		)
 		(property "Voltage" "100V"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21357,7 +21357,7 @@
 			(uuid "77bf8635-e16a-4e88-9459-e1d898e10cc2")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_O2")
@@ -21365,7 +21365,7 @@
 			(uuid "76f585b1-c07c-46f2-a4dd-80b16eda79a7")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 90)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_X2")
@@ -21389,13 +21389,13 @@
 		(layer "F.Cu")
 		(uuid "9f4bc676-d15c-4844-bbcc-116c645fb1fb")
 		(transform
-			(translate 114.2175 71.355)
-			(rotate 0)
+			(translate 27.5823 18.5695)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R14"
-			(at 0 -1.861 0)
+			(at 0 -1.861 270)
 			(layer "F.SilkS")
 			(uuid "16409b46-a94d-416a-948b-d47d6cdafc69")
 			(effects
@@ -21406,7 +21406,7 @@
 			)
 		)
 		(property "Value" "22kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 270)
 			(layer "F.Fab")
 			(uuid "5d2af3a9-3091-4e38-8899-2cfd468d6926")
 			(effects
@@ -21417,7 +21417,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21430,7 +21430,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 22kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21443,7 +21443,7 @@
 			)
 		)
 		(property "LCSC" "C31850"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21456,7 +21456,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2202T5E"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21469,7 +21469,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21482,7 +21482,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21495,7 +21495,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21508,7 +21508,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21521,7 +21521,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21741,7 +21741,7 @@
 			(uuid "bc86bcdb-227b-4bdc-b32e-7509d63e093f")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_INC")
@@ -21749,7 +21749,7 @@
 			(uuid "d10bb050-803c-4c6b-841a-6510ecd48f2a")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_N1")
@@ -21773,13 +21773,13 @@
 		(layer "F.Cu")
 		(uuid "a00dca37-b417-4c8b-9117-e6e5d2af7d69")
 		(transform
-			(translate 137.0775 115.17)
-			(rotate 0)
+			(translate 52.1968 31.0884)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R37"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "b6c68aee-8115-41df-822d-19248f1290c5")
 			(effects
@@ -21790,7 +21790,7 @@
 			)
 		)
 		(property "Value" "27kΩ"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "98b4cf48-bf54-4fab-8536-41295892da75")
 			(effects
@@ -21801,7 +21801,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21814,7 +21814,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 27kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21827,7 +21827,7 @@
 			)
 		)
 		(property "LCSC" "C22967"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21840,7 +21840,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2702T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21853,7 +21853,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21866,7 +21866,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21879,7 +21879,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21892,7 +21892,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21905,7 +21905,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22125,7 +22125,7 @@
 			(uuid "dc2f7457-fd21-4739-9cec-ef8f2a76a92e")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_IOUT")
@@ -22133,7 +22133,7 @@
 			(uuid "7278ccb7-f97d-4d13-aad3-35e3a6f4a497")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_DC")
@@ -22157,13 +22157,13 @@
 		(layer "F.Cu")
 		(uuid "a43d561c-8ea9-4861-9636-331fd87efb2f")
 		(transform
-			(translate 53.2575 335.515)
-			(rotate 180)
+			(translate 4.5948 18.4658)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
 		(property "Reference" "Q6"
-			(at 0 -2.726 180)
+			(at 0 -2.726 0)
 			(layer "F.SilkS")
 			(uuid "aa8a9353-e579-458f-bdee-c0a3490250db")
 			(effects
@@ -22174,7 +22174,7 @@
 			)
 		)
 		(property "Value" "3906"
-			(at 0 2.726 180)
+			(at 0 2.726 0)
 			(layer "F.Fab")
 			(uuid "56b0a012-8fcc-4683-ac12-93aa547dd9bf")
 			(effects
@@ -22185,7 +22185,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22198,7 +22198,7 @@
 			)
 		)
 		(property "Description" "Bipolar Transistors - BJT. -55C~+150C 1 PNP 100 100nA 200mA 200mW 300MHz 300mV 40V 5V PNP SOT-23 Bipolar (BJT) ROHS"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22211,7 +22211,7 @@
 			)
 		)
 		(property "LCSC" "C7420354"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22224,7 +22224,7 @@
 			)
 		)
 		(property "MPN" "MMBT3906"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22237,7 +22237,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22250,7 +22250,7 @@
 			)
 		)
 		(property "Label" "3906"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22263,7 +22263,7 @@
 			)
 		)
 		(property "Power" "200mW"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22498,7 +22498,7 @@
 			(uuid "597e9d9c-5504-45e1-a5a8-1ec2605a9cad")
 		)
 		(pad "1" smd rect
-			(at 1 0.95 180)
+			(at 1 0.95 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_EB")
@@ -22506,7 +22506,7 @@
 			(uuid "5b7ec08c-15a6-4094-aed9-f16b834cb7b4")
 		)
 		(pad "2" smd rect
-			(at 1 -0.95 180)
+			(at 1 -0.95 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_E3")
@@ -22514,7 +22514,7 @@
 			(uuid "6163a10d-8ad0-4ff7-b6a2-9e10ea9dc169")
 		)
 		(pad "3" smd rect
-			(at -1 0 180)
+			(at -1 0 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "ABC")
@@ -22538,13 +22538,13 @@
 		(layer "F.Cu")
 		(uuid "a865f2bc-98d9-41f4-90b5-d2aaf58b4fa7")
 		(transform
-			(translate 48.1775 338.055)
-			(rotate -90)
+			(translate 3.1437 21.6968)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R57"
-			(at 0 -1.861 270)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "95d2f0c4-cad8-425d-aa6d-cb786df702da")
 			(effects
@@ -22555,7 +22555,7 @@
 			)
 		)
 		(property "Value" "75kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "6950e7da-ddf1-4791-9c65-39b68991b97c")
 			(effects
@@ -22566,7 +22566,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22579,7 +22579,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 75V 75kohm Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22592,7 +22592,7 @@
 			)
 		)
 		(property "LCSC" "C23242"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22605,7 +22605,7 @@
 			)
 		)
 		(property "MPN" "0603WAF7502T5E"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22618,7 +22618,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22631,7 +22631,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22644,7 +22644,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22657,7 +22657,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22670,7 +22670,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -22890,7 +22890,7 @@
 			(uuid "23587f94-6df4-4faa-abd3-b34bad20301d")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_EB")
@@ -22898,7 +22898,7 @@
 			(uuid "64def0c2-d0f0-412f-9162-9dbeb76db75e")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -22922,8 +22922,8 @@
 		(layer "F.Cu")
 		(uuid "ac33cd76-b89a-4a43-96bd-a0488aa79aec")
 		(transform
-			(translate 121.2025 32.62)
-			(rotate -90)
+			(translate 38.5001 20.0307)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -23306,13 +23306,13 @@
 		(layer "F.Cu")
 		(uuid "ad5a43cf-7bf5-4ad0-b48f-1a5b4bb5a3f4")
 		(transform
-			(translate 163.7475 68.815)
-			(rotate 0)
+			(translate 36.9912 30.3239)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R27"
-			(at 0 -1.861 0)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "554db1f8-f92f-45a0-83e1-889ed7ca9a9f")
 			(effects
@@ -23323,7 +23323,7 @@
 			)
 		)
 		(property "Value" "680Ω"
-			(at 0 1.861 0)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "1ea327a3-8670-4bf0-b859-3a500ce1d319")
 			(effects
@@ -23334,7 +23334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23347,7 +23347,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 680ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23360,7 +23360,7 @@
 			)
 		)
 		(property "LCSC" "C23228"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23373,7 +23373,7 @@
 			)
 		)
 		(property "MPN" "0603WAF6800T5E"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23386,7 +23386,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23399,7 +23399,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23412,7 +23412,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23425,7 +23425,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23438,7 +23438,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23658,7 +23658,7 @@
 			(uuid "bc64b43c-8006-492e-af31-17cfb121f095")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_X2")
@@ -23666,7 +23666,7 @@
 			(uuid "11901ca0-ca42-47a4-8c76-3d42e20f36d9")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LP")
@@ -23690,13 +23690,13 @@
 		(layer "F.Cu")
 		(uuid "b1ded9ef-6370-47dc-a934-493258151ef7")
 		(transform
-			(translate 45.6375 336.15)
-			(rotate -90)
+			(translate 9.8629 19.2581)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R56"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "52f961ba-8b97-45cb-9a9e-cfe76c37409a")
 			(effects
@@ -23707,7 +23707,7 @@
 			)
 		)
 		(property "Value" "3kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "d8c050e5-e65a-4247-86dc-50cc3bbd018c")
 			(effects
@@ -23718,7 +23718,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23731,7 +23731,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 3kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23744,7 +23744,7 @@
 			)
 		)
 		(property "LCSC" "C4211"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23757,7 +23757,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3001T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23770,7 +23770,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23783,7 +23783,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23796,7 +23796,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23809,7 +23809,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -23822,7 +23822,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24042,7 +24042,7 @@
 			(uuid "598f5bb8-385e-4988-8378-d5730384d7a5")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_VB2")
@@ -24050,7 +24050,7 @@
 			(uuid "16ed98e6-0084-41d7-9572-7d94b3ea1791")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VREF")
@@ -24074,13 +24074,13 @@
 		(layer "F.Cu")
 		(uuid "b262bad6-f6e5-452a-b627-3baf069b000a")
 		(transform
-			(translate 84.3725 42.78)
-			(rotate -90)
+			(translate 19.2528 28.8362)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R2"
-			(at 0 -1.861 270)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "82b58da2-d882-4577-bf99-b20ca1e0ac3c")
 			(effects
@@ -24091,7 +24091,7 @@
 			)
 		)
 		(property "Value" "100kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "d29c88d4-1d04-492b-9082-b8d85719700c")
 			(effects
@@ -24102,7 +24102,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24115,7 +24115,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100kohm 100mW 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24128,7 +24128,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24141,7 +24141,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1003T5E"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24154,7 +24154,7 @@
 			)
 		)
 		(property "Block" "VREF"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24167,7 +24167,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24180,7 +24180,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24193,7 +24193,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24206,7 +24206,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -24426,7 +24426,7 @@
 			(uuid "41e63a91-ae05-4bbb-ac62-3f37b9c4adcb")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "REF")
@@ -24434,7 +24434,7 @@
 			(uuid "1b49f18c-5b04-4643-8788-1a81a1a4ba62")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VREF_MID")
@@ -24458,8 +24458,8 @@
 		(layer "F.Cu")
 		(uuid "b8c627d8-140e-4d8f-898b-68ae231b6ef7")
 		(transform
-			(translate 108.5025 51.67)
-			(rotate -90)
+			(translate 13.5001 20.0307)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -24842,8 +24842,8 @@
 		(layer "F.Cu")
 		(uuid "bd52c209-4482-4aef-80bb-037b7cab0aa3")
 		(transform
-			(translate 27.8575 315.195)
-			(rotate -90)
+			(translate 25.6052 36.0205)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
@@ -25226,13 +25226,13 @@
 		(layer "F.Cu")
 		(uuid "c63982ae-653f-4599-9396-a5784f4401ba")
 		(transform
-			(translate 53.8925 330.435)
-			(rotate -90)
+			(translate 8.0508 18.2692)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R58"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "011fb050-b86c-453d-83e9-7fc0ff10984b")
 			(effects
@@ -25243,7 +25243,7 @@
 			)
 		)
 		(property "Value" "10Ω"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "6ceda064-dfe4-4028-b33b-1b1f2e7e638e")
 			(effects
@@ -25254,7 +25254,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25267,7 +25267,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 10ohm 75V Thick Film Resistor +/-1% +/-400ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25280,7 +25280,7 @@
 			)
 		)
 		(property "LCSC" "C22859"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25293,7 +25293,7 @@
 			)
 		)
 		(property "MPN" "0603WAF100JT5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25306,7 +25306,7 @@
 			)
 		)
 		(property "Block" "EXPO"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25319,7 +25319,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25332,7 +25332,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25345,7 +25345,7 @@
 			)
 		)
 		(property "Tempco" "±400ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25358,7 +25358,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25578,7 +25578,7 @@
 			(uuid "0d91fce6-7bda-4372-af07-2bea76e8b846")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VREF")
@@ -25586,7 +25586,7 @@
 			(uuid "97db1d1c-ba15-4f07-bed8-670fb6e783d4")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "EXPO_E3")
@@ -25610,13 +25610,13 @@
 		(layer "F.Cu")
 		(uuid "caf44d78-a6c1-4a91-9e4f-c71d7fcd826a")
 		(transform
-			(translate 132.6325 134.22)
-			(rotate -90)
+			(translate 50.9715 33.7993)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R33"
-			(at 0 -1.861 270)
+			(at 0 -1.861 0)
 			(layer "F.SilkS")
 			(uuid "c80d94b1-58b5-483c-bfb2-10379e392ada")
 			(effects
@@ -25627,7 +25627,7 @@
 			)
 		)
 		(property "Value" "20kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 0)
 			(layer "F.Fab")
 			(uuid "fe88c875-e2a1-4aee-8397-8a7fe6557116")
 			(effects
@@ -25638,7 +25638,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25651,7 +25651,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 20kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25664,7 +25664,7 @@
 			)
 		)
 		(property "LCSC" "C4184"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25677,7 +25677,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2002T5E"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25690,7 +25690,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25703,7 +25703,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25716,7 +25716,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25729,7 +25729,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25742,7 +25742,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -25962,7 +25962,7 @@
 			(uuid "f5448155-701c-4d0b-9f0e-20cb44c1d0b6")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "REF")
@@ -25970,7 +25970,7 @@
 			(uuid "18b264f0-237c-451c-9162-e62c122e2929")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_E")
@@ -27711,13 +27711,13 @@
 		(layer "F.Cu")
 		(uuid "dff7f936-d760-4dce-901f-c6f0f1f871c6")
 		(transform
-			(translate 149.7775 77.705)
-			(rotate -90)
+			(translate 23.298 31.7491)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R22"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "b930cf1a-999f-4973-b625-931abadd7ba7")
 			(effects
@@ -27728,7 +27728,7 @@
 			)
 		)
 		(property "Value" "1kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "b2eb5481-6b1f-4e69-acba-060f11105c1f")
 			(effects
@@ -27739,7 +27739,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27752,7 +27752,7 @@
 			)
 		)
 		(property "Description" "1KΩ (1001) ±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27765,7 +27765,7 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27778,7 +27778,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1001T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27791,7 +27791,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27804,7 +27804,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27817,7 +27817,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27830,7 +27830,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27843,7 +27843,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28063,7 +28063,7 @@
 			(uuid "31b0c3da-6c7c-43a1-a45e-ba53e9e92b93")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_P2")
@@ -28071,7 +28071,7 @@
 			(uuid "98833d42-f59a-44ca-ba9b-13e82931ff7f")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -28095,13 +28095,13 @@
 		(layer "F.Cu")
 		(uuid "e00da14e-796e-4452-a699-f2fd78099949")
 		(transform
-			(translate 119.9325 75.8)
-			(rotate -90)
+			(translate 30.1184 19.3229)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R15"
-			(at 0 -1.861 270)
+			(at 0 -1.861 0)
 			(layer "F.SilkS")
 			(uuid "353e5245-68ef-4c85-bed3-24cf1b50d902")
 			(effects
@@ -28112,7 +28112,7 @@
 			)
 		)
 		(property "Value" "1kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 0)
 			(layer "F.Fab")
 			(uuid "8873fc58-0a22-4acd-a222-5f0df3cdb69c")
 			(effects
@@ -28123,7 +28123,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28136,7 +28136,7 @@
 			)
 		)
 		(property "Description" "1KΩ (1001) ±1%"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28149,7 +28149,7 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28162,7 +28162,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1001T5E"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28175,7 +28175,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28188,7 +28188,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28201,7 +28201,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28214,7 +28214,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28227,7 +28227,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28447,7 +28447,7 @@
 			(uuid "c8d20912-c76b-4e51-bb3d-b1fd7e105d2f")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_N1")
@@ -28455,7 +28455,7 @@
 			(uuid "b644237c-6dd3-4647-946e-dd0b3a4de4db")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 0)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -28479,13 +28479,13 @@
 		(layer "F.Cu")
 		(uuid "e348a084-c84c-4c02-ac67-af9f484c2cb7")
 		(transform
-			(translate 135.8075 96.12)
-			(rotate -90)
+			(translate 36.702 26.9822)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R23"
-			(at 0 -1.861 270)
+			(at 0 -1.861 90)
 			(layer "F.SilkS")
 			(uuid "2ec81ce5-c857-4f65-968c-e82f451a948f")
 			(effects
@@ -28496,7 +28496,7 @@
 			)
 		)
 		(property "Value" "1MΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 90)
 			(layer "F.Fab")
 			(uuid "0e5c18ff-b6c6-4e81-bd55-1ee31df8e270")
 			(effects
@@ -28507,7 +28507,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28520,7 +28520,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 1Mohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28533,7 +28533,7 @@
 			)
 		)
 		(property "LCSC" "C22935"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28546,7 +28546,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1004T5E"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28559,7 +28559,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28572,7 +28572,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28585,7 +28585,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28598,7 +28598,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28611,7 +28611,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28831,7 +28831,7 @@
 			(uuid "cc04a765-8a6e-41fe-a498-84f185c0e691")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_NC2")
@@ -28839,7 +28839,7 @@
 			(uuid "cc8eaf12-f4d2-4332-bf11-83f10c608268")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 90)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -28863,13 +28863,13 @@
 		(layer "F.Cu")
 		(uuid "e3edee9f-68a0-4330-95e9-0270393abba4")
 		(transform
-			(translate 122.4725 75.8)
-			(rotate -90)
+			(translate 33.3785 19.3229)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R16"
-			(at 0 -1.861 270)
+			(at 0 -1.861 180)
 			(layer "F.SilkS")
 			(uuid "7683ae54-0223-4030-9294-e8b774f7b317")
 			(effects
@@ -28880,7 +28880,7 @@
 			)
 		)
 		(property "Value" "1kΩ"
-			(at 0 1.861 270)
+			(at 0 1.861 180)
 			(layer "F.Fab")
 			(uuid "193d6520-e75d-4896-9002-114995b80645")
 			(effects
@@ -28891,7 +28891,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28904,7 +28904,7 @@
 			)
 		)
 		(property "Description" "1KΩ (1001) ±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28917,7 +28917,7 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28930,7 +28930,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1001T5E"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28943,7 +28943,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28956,7 +28956,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28969,7 +28969,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28982,7 +28982,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -28995,7 +28995,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29215,7 +29215,7 @@
 			(uuid "727e06a4-5ff3-4d81-be71-5569170c72ce")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 270)
+			(at -0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_P1")
@@ -29223,7 +29223,7 @@
 			(uuid "999f5645-1b7f-4ca9-9ea8-8500d6bbe2f6")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 270)
+			(at 0.7534 0 180)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -29247,13 +29247,13 @@
 		(layer "F.Cu")
 		(uuid "ea193acc-7916-4727-8b75-b965c6bfa4b2")
 		(transform
-			(translate 131.9975 140.57)
-			(rotate 180)
+			(translate 50.8565 37.0303)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
 		(property "Reference" "Q4"
-			(at 0 -2.726 180)
+			(at 0 -2.726 0)
 			(layer "F.SilkS")
 			(uuid "3cc22dbf-070d-4f03-9109-70e4b509451b")
 			(effects
@@ -29264,7 +29264,7 @@
 			)
 		)
 		(property "Value" "3906"
-			(at 0 2.726 180)
+			(at 0 2.726 0)
 			(layer "F.Fab")
 			(uuid "119540d3-b2be-4ade-904b-ef9b838469df")
 			(effects
@@ -29275,7 +29275,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29288,7 +29288,7 @@
 			)
 		)
 		(property "Description" "Bipolar Transistors - BJT. -55C~+150C 1 PNP 100 100nA 200mA 200mW 300MHz 300mV 40V 5V PNP SOT-23 Bipolar (BJT) ROHS"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29301,7 +29301,7 @@
 			)
 		)
 		(property "LCSC" "C7420354"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29314,7 +29314,7 @@
 			)
 		)
 		(property "MPN" "MMBT3906"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29327,7 +29327,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29340,7 +29340,7 @@
 			)
 		)
 		(property "Label" "3906"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29353,7 +29353,7 @@
 			)
 		)
 		(property "Power" "200mW"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29588,7 +29588,7 @@
 			(uuid "893233ad-43b0-4153-98d1-9d2aa38b98ec")
 		)
 		(pad "1" smd rect
-			(at 1 0.95 180)
+			(at 1 0.95 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_QB")
@@ -29596,7 +29596,7 @@
 			(uuid "9ac1053a-7131-4ea6-9b9d-595eb1295c08")
 		)
 		(pad "2" smd rect
-			(at 1 -0.95 180)
+			(at 1 -0.95 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_E")
@@ -29604,7 +29604,7 @@
 			(uuid "6edf0675-0e20-4135-bb80-46df6524ed8d")
 		)
 		(pad "3" smd rect
-			(at -1 0 180)
+			(at -1 0 0)
 			(size 1 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_ABC")
@@ -29628,7 +29628,7 @@
 		(layer "F.Cu")
 		(uuid "ec47350c-356e-4421-8c6a-e03d6e6f6136")
 		(transform
-			(translate 93.8975 25)
+			(translate 38 37)
 			(rotate 0)
 			(scale 1 1)
 		)
@@ -30012,13 +30012,13 @@
 		(layer "F.Cu")
 		(uuid "ed9a7a51-e20d-4038-be82-19d96eccd479")
 		(transform
-			(translate 125.6475 61.195)
-			(rotate 180)
+			(translate 25.7702 18.5695)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "R0603")
 		(property "Reference" "R25"
-			(at 0 -1.861 180)
+			(at 0 -1.861 270)
 			(layer "F.SilkS")
 			(uuid "2b68d6e7-a5a4-45de-95b7-fae2efe3668a")
 			(effects
@@ -30029,7 +30029,7 @@
 			)
 		)
 		(property "Value" "330kΩ"
-			(at 0 1.861 180)
+			(at 0 1.861 270)
 			(layer "F.Fab")
 			(uuid "d2e3faa5-a22c-4587-8eb4-03a9daa38361")
 			(effects
@@ -30040,7 +30040,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30053,7 +30053,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 330kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30066,7 +30066,7 @@
 			)
 		)
 		(property "LCSC" "C23137"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30079,7 +30079,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3303T5E"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30092,7 +30092,7 @@
 			)
 		)
 		(property "Block" "SVF"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30105,7 +30105,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30118,7 +30118,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30131,7 +30131,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30144,7 +30144,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 0 0 180)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30364,7 +30364,7 @@
 			(uuid "b5c48ae7-f9bc-429d-9d31-7e3260ddae09")
 		)
 		(pad "1" smd rect
-			(at -0.7534 0 180)
+			(at -0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_W")
@@ -30372,7 +30372,7 @@
 			(uuid "1f0a7bc7-17fd-49bd-97a4-9a6b61c98458")
 		)
 		(pad "2" smd rect
-			(at 0.7534 0 180)
+			(at 0.7534 0 270)
 			(size 0.8065 0.864)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SVF_N1")
@@ -30958,13 +30958,13 @@
 		(layer "F.Cu")
 		(uuid "fa25dc7c-5a2a-4c94-aa5a-c48992b0b562")
 		(transform
-			(translate 136.76 111.36)
-			(rotate 0)
+			(translate 48.3864 33.0451)
+			(rotate 270)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C15"
-			(at 0 -1.91 0)
+			(at 0 -1.91 270)
 			(layer "F.SilkS")
 			(uuid "16811685-267d-4ffc-806e-19c19242ecb5")
 			(effects
@@ -30975,7 +30975,7 @@
 			)
 		)
 		(property "Value" "100pF"
-			(at 0 1.91 0)
+			(at 0 1.91 270)
 			(layer "F.Fab")
 			(uuid "0a458e94-4500-4133-a9f6-b9c1202d5e57")
 			(effects
@@ -30986,7 +30986,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30999,7 +30999,7 @@
 			)
 		)
 		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 100pF 50V C0G +/-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31012,7 +31012,7 @@
 			)
 		)
 		(property "LCSC" "C14858"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31025,7 +31025,7 @@
 			)
 		)
 		(property "MPN" "CL10C101JB8NNNC"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31038,7 +31038,7 @@
 			)
 		)
 		(property "Block" "VCA"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31051,7 +31051,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31064,7 +31064,7 @@
 			)
 		)
 		(property "Tempco" "C0G"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31077,7 +31077,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31090,7 +31090,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31308,7 +31308,7 @@
 			(uuid "a4ce5f12-7d60-4f45-b81e-9e44ff8302c4")
 		)
 		(pad "1" smd rect
-			(at -0.7 0)
+			(at -0.7 0 270)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_IOUT")
@@ -31316,7 +31316,7 @@
 			(uuid "cf61074b-3c99-4dc9-95d6-eee5e22396c7")
 		)
 		(pad "2" smd rect
-			(at 0.7 0)
+			(at 0.7 0 270)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VCA_DC")
@@ -31340,13 +31340,13 @@
 		(layer "F.Cu")
 		(uuid "fdf2edf9-e041-4a6c-afba-6d5a96b6f2b8")
 		(transform
-			(translate 60.2425 30.08)
-			(rotate -90)
+			(translate 23.0939 21.8617)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "C0603")
 		(property "Reference" "C5"
-			(at 0 -1.91 270)
+			(at 0 -1.91 180)
 			(layer "F.SilkS")
 			(uuid "c972b424-64bf-4b0f-a8e3-39a055065aca")
 			(effects
@@ -31357,7 +31357,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 0 1.91 270)
+			(at 0 1.91 180)
 			(layer "F.Fab")
 			(uuid "e70fab9d-f37c-4097-89eb-cde8dc01a608")
 			(effects
@@ -31368,7 +31368,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31381,7 +31381,7 @@
 			)
 		)
 		(property "Description" "CL10A106KP8NNNC"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31394,7 +31394,7 @@
 			)
 		)
 		(property "LCSC" "C19702"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31407,7 +31407,7 @@
 			)
 		)
 		(property "MPN" "CL10A106KP8NNNC"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31420,7 +31420,7 @@
 			)
 		)
 		(property "Block" "VRS"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31433,7 +31433,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31446,7 +31446,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31459,7 +31459,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31472,7 +31472,7 @@
 			)
 		)
 		(property "Voltage" "10V"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -31690,7 +31690,7 @@
 			(uuid "7575930f-e542-4642-8bc9-9a9818958a16")
 		)
 		(pad "1" smd rect
-			(at -0.7 0 270)
+			(at -0.7 0 180)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VRS")
@@ -31698,7 +31698,7 @@
 			(uuid "b82a3f14-b2be-431d-8a4a-c797b8921b8f")
 		)
 		(pad "2" smd rect
-			(at 0.7 0 270)
+			(at 0.7 0 180)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
