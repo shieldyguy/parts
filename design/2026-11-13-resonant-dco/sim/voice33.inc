@@ -21,11 +21,14 @@
 .param vos1=0      ; LM13700 input offset, integrator 1, V (0.4 mV typ, 4 mV max)
 .param vos2=0      ; integrator 2
 .param vos3=0      ; resonance amplifier
+.param cres=1u     ; each reset reservoir, F: the level is short by 2.2 nF / cres of the jump (0.22 %)
+.param rser=1m     ; in series with each integrator capacitor, ohm (not fitted: 1 m)
 .param int_vos1=0
 .param int_vos2=0
-.param csn=2.2n    ; from each summing node to VREF (the integrator capacitor's part again): takes the switches' charge until the op amp answers
+.param csn=1p      ; from each summing node to VREF: NOT FITTED (1 pF here). 2.2 nF cut the switches' 280 mV, 50 ns kick to 24 mV
+*                    but loads the op amp: a hard reset then rings and stops 30 to 54 mV short. Without it: 1 mV.
 .subckt VOICE33 reset levl levl2 abc abc3 lp bp vref vcc
-+ ra=22k rb=390 rfix=3e6 cint=2.2n cres=100n csn={csn}
++ ra=22k rb=390 rfix=3e6 cint=2.2n cres={cres} csn={csn}
 * ---- integrator 1 makes bp: U1A into the summing node s1, C1 round the op amp
 XO1 abc n1p n1m s1 vcc 0 vref o1b o1d OTA13700D
 R1  lp  n1p {ra}
@@ -33,7 +36,8 @@ R3  n1p vref {rb}
 R2  n1m v1r {rb}
 Vos1 v1r vref {vos1*(1+rb/rfix)}
 R4  bp  n1m {rfix}
-C1  s1 bp {cint}
+C1  s1 c1x {cint}
+Rs1 c1x bp {rser}
 XI1 vref s1 bp vcc 0 TLV9064 vos={int_vos1}
 * ---- integrator 2 makes lp
 XO2 abc n2p n2m s2 vcc 0 vref o2b o2d OTA13700D
@@ -41,7 +45,8 @@ R5  bp  n2m {ra}
 R7  n2m vref {rb}
 R6  n2p v2r {rb}
 Vos2 v2r vref {vos2}
-C2  s2 lp {cint}
+C2  s2 c2x {cint}
+Rs2 c2x lp {rser}
 XI2 vref s2 lp vcc 0 TLV9064 vos={int_vos2}
 * ---- resonance: U2A turns bp into a current in R3, which is damping
 XO3 abc3 n3p n3m n1p vcc 0 vref o3b o3d OTA13700D

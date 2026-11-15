@@ -3,33 +3,33 @@ Requirement 5: zero aliasing
 
 note 127 sine, 12.5 kHz  -- resets from the voice timer
     periods: all 13552 ticks of 170 MHz
-    harmonics, for scale: 2nd -70 dB, 10th -76 dB
-    largest line between harmonics: -124 dB at 8232 Hz
-    largest below 20 kHz:            -124 dB at 8232 Hz
-    everything between harmonics:    -115 dB
+    harmonics, for scale: 2nd -79 dB, 10th -68 dB
+    largest line between harmonics: -128 dB at 12936 Hz
+    largest below 20 kHz:            -128 dB at 12936 Hz
+    everything between harmonics:    -116 dB
 
 note 96 resonant, 2.09 kHz ringing at 6.9 kHz  -- resets from the voice timer
     periods: all 81222 ticks of 170 MHz
-    harmonics, for scale: 2nd 5 dB, 10th -10 dB
-    largest line between harmonics: -81 dB at 6541 Hz
-    largest below 20 kHz:            -81 dB at 6541 Hz
-    everything between harmonics:    -70 dB
+    harmonics, for scale: 2nd 5 dB, 10th -9 dB
+    largest line between harmonics: -124 dB at 311273 Hz
+    largest below 20 kHz:            -131 dB at 6541 Hz
+    everything between harmonics:    -107 dB
 
 note 127 sine, 12.5 kHz  -- resets from a 1 MHz phase accumulator (CONTROL)
     periods: a mix of 79 and 80 us, mean 79.75 us
-    harmonics, for scale: 2nd -81 dB, 10th -76 dB
-    largest line between harmonics: -36 dB at 9404 Hz
-    largest below 20 kHz:            -36 dB at 9404 Hz
+    harmonics, for scale: 2nd -78 dB, 10th -75 dB
+    largest line between harmonics: -37 dB at 9404 Hz
+    largest below 20 kHz:            -37 dB at 9404 Hz
     everything between harmonics:    -33 dB
 
 note 96 resonant, 2.09 kHz ringing at 6.9 kHz  -- resets from a 1 MHz phase accumulator (CONTROL)
     periods: a mix of 477 and 478 us, mean 477.75 us
-    harmonics, for scale: 2nd 5 dB, 10th -10 dB
+    harmonics, for scale: 2nd 5 dB, 10th -9 dB
     largest line between harmonics: -21 dB at 6803 Hz
     largest below 20 kHz:            -21 dB at 6803 Hz
-    everything between harmonics:    -13 dB
+    everything between harmonics:    -12 dB
 
-FAIL  with the timer, nothing between the harmonics above -81 dB: the simulator's floor
-PASS  the control's aliases stand 44 dB and 59 dB above that floor, so the search does see aliasing
+PASS  with the timer, nothing between the harmonics above -124 dB: the simulator's floor
+PASS  the control's aliases stand 87 dB and 103 dB above that floor, so the search does see aliasing
 ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
-(73 s)
+(81 s)

@@ -1,19 +1,19 @@
 LM13700 input offset on the 3.3 V core, A4, level 0.8 V, servo from nominal codes (the op amps reach 0.02 to 3.28 V)
 offset                  | locked steps  THD %   lp swing V      bp swing V
-nominal                 | yes     3     0.176   0.824..2.463   0.846..2.476
-integrator 1 -4 mV      | yes     4     0.246   0.364..2.463   0.616..2.706
-integrator 1 -2 mV      | yes     4     0.241   0.594..2.463   0.731..2.591
-integrator 1 +2 mV      | yes     4     0.146   1.054..2.463   0.960..2.361
-integrator 1 +4 mV      | yes     4     0.082   1.283..2.463   1.075..2.246
-integrator 2 -4 mV      | yes     4     0.157   0.793..2.485   0.585..2.277
-integrator 2 -2 mV      | yes     3     0.194   0.817..2.463   0.724..2.368
-integrator 2 +2 mV      | yes     4     0.208   0.815..2.464   0.951..2.600
-integrator 2 +4 mV      | yes     4     0.166   0.789..2.489   1.041..2.740
-both: -4, -4 mV         | yes     4     0.302   0.340..2.479   0.362..2.501
-both: -4, +4 mV         | no      0       nan   nan..nan   nan..nan
-both: +4, -4 mV         | no     24    99.999   1.321..2.484   0.884..1.979
-both: +4, +4 mV         | no     24    99.999   1.226..2.512   1.248..2.533
+nominal                 | yes     3     0.172   0.825..2.486   0.847..2.475
+integrator 1 -4 mV      | yes     5     0.243   0.365..2.486   0.617..2.705
+integrator 1 -2 mV      | yes     4     0.236   0.595..2.486   0.732..2.590
+integrator 1 +2 mV      | yes     4     0.142   1.055..2.486   0.962..2.360
+integrator 1 +4 mV      | yes     4     0.084   1.285..2.486   1.077..2.245
+integrator 2 -4 mV      | yes     4     0.153   0.795..2.486   0.587..2.276
+integrator 2 -2 mV      | yes     3     0.184   0.818..2.486   0.725..2.367
+integrator 2 +2 mV      | yes     4     0.203   0.816..2.486   0.952..2.599
+integrator 2 +4 mV      | no      0       nan   nan..nan   nan..nan
+both: -4, -4 mV         | yes     4     0.299   0.341..2.486   0.363..2.499
+both: -4, +4 mV         | yes     4     0.329   0.338..2.486   0.819..2.963
+both: +4, -4 mV         | no     24    99.999   1.245..2.491   0.808..2.054
+both: +4, +4 mV         | no     24    99.999   1.237..2.499   1.260..2.522
 
-FAIL  the sine holds under 1 % at the full level in 10 of 13 cases, the datasheet limit on both integrators at once included (worst THD 770.027 %)
+FAIL  the sine holds under 1 % at the full level in 10 of 13 cases, the datasheet limit on both integrators at once included (worst THD 786.660 %)
 ngspice: 2016 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 24 code pairs would not simulate at all and were stepped past
-(617 s)
+(469 s)

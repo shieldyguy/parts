@@ -22,19 +22,23 @@ read them). Since the entry below:
   No tile is reviewed; the reset tiles are cramped and two labels overlap.
 - `parts` main is merged into the work branch: the block library needs its
   newer part records (TLV9002's supply unit).
-- Evidence on the 3.3 V core, rerun after a fault in my own decks (they did not
-  start settled; `tools/bench.py` now cuts a pre-roll): requirement 1 on 13
-  notes and on all 128, requirement 6 (output period equals the timer's to
-  0.0002 cents). **Not met on this core:** the reset of a resonant wave. With
-  the pair ringing far from the pitch the reset stops 30 to 54 mV short at the
-  end of the 1 us pulse (the old core: 4.9 mV), because the op amp loop rings
-  while the reservoir is across the capacitor, and the alias search of a
-  resonant wave then shows a -81 dB line while that memory dies away. The sine
-  is not affected. **And a risk the simulation cannot settle:** C3/C4 put about
-  1.1 nF of load on each integrator's output, and my op amp model has an ideal
-  output; a real TLV9064 may not be stable into that. Needs TI's model or a
-  bench before copper. `voice-backend` on main puts 680 ohm in series with
-  each integrator capacitor; that is the first thing to try.
+- Evidence on the 3.3 V core (`evidence/results33/`), rerun after a fault in my
+  own decks (they did not start settled; `tools/bench.py` now cuts a pre-roll)
+  and with the reset as it now stands (below): requirement 1 on all 128 notes,
+  0.14 to 0.54 % (worst 0.21 % up to note 108; the top octave carries the reset's kick); requirement 2, the sine within 0.09 mV and a ringing pair within
+  3.4 mV, settled in 22 % of the pulse; requirement 5, nothing between the
+  harmonics above -124 dB; requirement 6, output period equal to the timer's
+  to 0.0004 cents. The LM13700 offset walk: ten of thirteen cases hold at the
+  full level, integrator 2 at +4 mV would not simulate with these values (it
+  held at 0.17 % with the earlier ones), and two of the four double corners
+  still defeat the servo.
+- The reset as it stands: nothing on the summing nodes, 1 uF reservoirs. A
+  2.2 nF from each summing node to VREF did cut the switches' kick from 280 mV
+  to 24 mV, but it loaded the op amp: resetting a ringing pair then rang and
+  stopped 30 to 54 mV short. Without it that reset lands within 1 mV in
+  400 ns, and the kick (about 50 ns at each edge, all of it above 20 kHz) is
+  why note 127 reads 0.54 % with every harmonic counted. Still to be settled
+  on a bench or with TI's model: how a real TLV9064 takes that kick.
 - Still not rerun on this core: requirements 3 and 4, tolerances, temperature,
   leakage, the sound files.
 
