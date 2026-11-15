@@ -8,8 +8,21 @@ WALKTHROUGH, `sh run_all.sh`). The cloud session now has tools, kicad (Braid
 10.99, `bootstrap.sh`: every line ok) and parts side by side, plus dsp-g474,
 lakehouse-dsp and legs read-only. Today's finding: the house already has this
 circuit's pieces as 3.3 V blocks, and the exponential converter is one of them.
-Next: Open 1 and 2 from Chris; meanwhile revalue one voice on the house blocks
-in simulation, then the sheet.
+Next: Open 1 and 2 from Chris; meanwhile the firmware's servo and the real
+converter closed around the new core, then the sheet.
+
+**State (11/15, later).** First look at the voice on the house core
+(`2026-11-13-resonant-dco/sim/voice33.inc`, `evidence/core33_look.py`,
+`figures/core33_look.png`): LM13700 into TLV9064 integrators about VREF on one
+3.3 V rail, bias currents set directly and tuned on the bench. Synced sine
+0.15 % THD from note 0 to note 96 and 0.54 % at note 127 (all of that above
+20 kHz), the wave 0.83 to 2.49 V with 0.8 V of room on each side. The reset
+that works is a flying capacitor: a 100 nF reservoir sits charged between the
+level DAC and VREF, and for the pulse two 74LVC1G3157 lay it across the
+integrator capacitor. A resistor network that turned the integrator into an
+inverting amplifier for the pulse did not work: it overloads the op amp. Seen
+and not yet dealt with: each switch edge kicks the outputs about 150 mV for
+about 50 ns (switch charge on the summing node before the op amp answers).
 
 **Who asked.** Chris. 11/13: the brief copied at the top of
 `2026-11-13-resonant-dco/README.md` (six requirements, simulation only). 11/15:
@@ -72,8 +85,9 @@ the MCU. To be restated once the rails are settled.
   the one requirement the 11/13 design fails: with VREF at mid-rail there is
   room on both sides of the wave for the LM13700's offset. What it costs: the
   11/13 evidence was got on the other core and has to be rerun; the integrator
-  op amp has to settle inside a 1 µs reset, so a 10 MHz part (TLV9062/9064),
-  not the TLV9002; each integrator needs two switches to reset to a level.
+  op amp is the 10 MHz TLV9064, not the TLV9002; each integrator needs two
+  switches and a reservoir capacitor to reset to a level (four 74LVC1G3157 a
+  voice where the 11/13 design had two).
 - **The exponential converter is `expo-ss-3v3`** (EXPOSS in
   `legs/design/2026-09-19-legs/sim/env500/exposs.lib`), one a voice, its IOUT
   into both ABC pins tied as the SVF block has them. CV 0 to 3.3 V, 14 octaves,
@@ -102,8 +116,12 @@ the MCU. To be restated once the rails are settled.
 3. **The codec.** Kept, so the board layer boots unchanged and the voices can
    go through the codec's line-in for effects and USB audio. Dropping it saves
    about 15 parts and breaks "runs the board layer as is".
-4. **Package.** The board layer holds 19 pins and the 11/13 voice plan uses 32
-   of the LQFP-64's 52. That leaves one. If the timer channels do not all land
-   on free pins it is the LQFP-100 (G474VET6), same port names.
+4. **Package.** It fits the LQFP-64 by hand count, not yet through
+   `mcu/pins.py`: the board layer holds 19 pins, the voices need 26 more once
+   USB, SWD and the sense pin are shared and MIDI comes over the chain, so 45
+   of 52. Five voice signals sit on board-layer pins today and each has a free
+   alternative: voice 8's timer PB9 to PA7, the bp comparator to COMP4 on PB0,
+   the hold multiplexers' address PC10-12 to PA8-10, a measurement address bit
+   PB10 to PB11, battery sense PC5 to another ADC pin.
 5. **Requirement 1 at the LM13700's worst-case offset**, and everything else
    under "What I could not show" in the 11/13 README.
