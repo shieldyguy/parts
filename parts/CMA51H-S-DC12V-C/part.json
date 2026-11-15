@@ -18,7 +18,7 @@
     "number": "1",
     "name": "1",
     "x": -10.0,
-    "y": 30.0,
+    "y": 40.0,
     "length": 10.0,
     "orientation": "down",
     "electrical_type": "unspecified",
@@ -31,7 +31,7 @@
     "number": "2",
     "name": "2",
     "x": -10.0,
-    "y": -30.0,
+    "y": -40.0,
     "length": 10.0,
     "orientation": "up",
     "electrical_type": "unspecified",
@@ -43,10 +43,10 @@
    {
     "number": "3",
     "name": "3",
-    "x": -30.0,
+    "x": 40.0,
     "y": 0.0,
     "length": 10.0,
-    "orientation": "left",
+    "orientation": "right",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -56,10 +56,10 @@
    {
     "number": "4",
     "name": "4",
-    "x": 20.0,
-    "y": 30.0,
+    "x": 40.0,
+    "y": 20.0,
     "length": 10.0,
-    "orientation": "down",
+    "orientation": "right",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -69,10 +69,10 @@
    {
     "number": "5",
     "name": "5",
-    "x": 20.0,
-    "y": -30.0,
+    "x": 40.0,
+    "y": -20.0,
     "length": 10.0,
-    "orientation": "up",
+    "orientation": "right",
     "electrical_type": "unspecified",
     "is_hidden": false,
     "show_name": false,
@@ -83,9 +83,9 @@
   "rectangles": [
    {
     "x": -20.0,
-    "y": -20.0,
+    "y": -30.0,
     "width": 50.0,
-    "height": 40.0,
+    "height": 60.0,
     "line_width": 10.0,
     "owner_part_id": 1
    }
@@ -136,7 +136,7 @@
      ],
      [
       -10.0,
-      -20.0
+      -30.0
      ]
     ],
     "line_width": 10.0,
@@ -150,7 +150,7 @@
      ],
      [
       -10.0,
-      20.0
+      30.0
      ]
     ],
     "line_width": 10.0,
@@ -158,6 +158,10 @@
    },
    {
     "points": [
+     [
+      30.0,
+      -20.0
+     ],
      [
       20.0,
       -20.0
@@ -172,6 +176,10 @@
    },
    {
     "points": [
+     [
+      30.0,
+      20.0
+     ],
      [
       20.0,
       20.0
@@ -187,15 +195,11 @@
    {
     "points": [
      [
-      -20.0,
+      30.0,
       0.0
      ],
      [
-      6.0,
-      0.0
-     ],
-     [
-      6.0,
+      26.0,
       0.0
      ]
     ],
@@ -205,12 +209,12 @@
    {
     "points": [
      [
-      6.0,
+      26.0,
       0.0
      ],
      [
-      23.0,
-      -6.0
+      19.0,
+      -7.0
      ]
     ],
     "line_width": 10.0,

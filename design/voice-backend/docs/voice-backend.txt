@@ -1,0 +1,268 @@
+title Voice back end: state-variable filter and VCA on one LiPo cell
+
+plan The analog back end of one synthesizer voice on a single cell, 3.0 to 4.2 V, no regulator.
+plan Four library blocks, revalued: the mid-rail reference, the two-transistor expo, the LM13700
+plan state-variable filter and the LM13700 VCA. Everything that sets a frequency or a level hangs
+plan from REF, 2.5 V off a CJ431, so nothing moves as the cell discharges.
+
+# ---- VREF: vref-tlv9002-3v3 pasted from the library on 2026-11-13; Mid-rail reference, TLV9002 follower
+part U9B TLV9002IDDFR label=TLV9002   # follower: the other half of the expo's package
+part R2 0603WAF1003T5E 100kΩ   # R2/R3: VREF = 2/3 REF, 1.67 V
+part R3 0603WAF2003T5E 200kΩ
+part C3 CL10A105KB8NNNC 1uF           # across R3: 3.2 Hz on the divider
+net GND R3.2 C3.2 J2.1
+net VREF_MID R2.2 R3.1 C3.1 U9B.5
+net REF R2.1 R29.1 R33.1 RV3.1 R50.1
+net VREF U9B.7 U9B.6
+# lines of library block vref-tlv9002-3v3 (VREF), brought with the paste
+near U9B.5 C3.1 R3.1 R2.2
+near R3.2 C3.2
+power GND VCC REF
+block VREF U9B R2 R3 C3
+block VRS R4 C5
+
+part RV1 RK09L1140A2U 10kΩ label=CUTOFF
+part R50 0603WAF5601T5E 5.6kΩ   # R50/R51: the pot spans 1.65 to 2.19 V, centred so CUTOFF_CV = 0 V is no shift
+part R51 0603WAF3002T5E 30kΩ
+net VREF R4.1
+net CUTOFF_CV J2.3
+net POT_W RV1.2
+net POT_T RV1.3 R50.2
+net POT_B RV1.1 R51.1
+power VREF
+reference VREF down
+block CUTOFF RV1 R50 R51
+
+# ---- SVF: svf-lm13700-3v3 pasted from the library on 2026-11-13; State-variable filter, LM13700 and TLV9002
+part U3A LM13700MX/NOPB label=LM13700   # OTA 1, pins 12-16
+part U3B LM13700MX/NOPB label=LM13700  # OTA 2, pins 1-5
+part U3C LM13700MX/NOPB label=LM13700  # buffer, parked
+part U3D LM13700MX/NOPB label=LM13700  # buffer, parked
+part U3E LM13700MX/NOPB label=LM13700  # supply pins
+part U4A TLV9002IDDFR label=TLV9002     # integrator 1, BP out
+part U4B TLV9002IDDFR label=TLV9002  # integrator 2, LP out
+part U4C TLV9002IDDFR label=TLV9002  # the package's supply pins
+part C6 GCM1885C2A221JA16D 220pF   # integrator 1: C0G
+part C7 GCM1885C2A221JA16D 220pF   # integrator 2: C0G
+part C8 CL10A105KB8NNNC 1uF             # input coupling
+part R14 0603WAF2202T5E 22kΩ             # R14 R15: IN 1:23 to the OTA
+part R15 0603WAF1001T5E 1kΩ
+part R16 0603WAF1001T5E 1kΩ   # U3A + input to VRS
+part R17 0603WAF2202T5E 22kΩ   # damping, from the RES wiper: Q 0.5 with RES down
+part R18 0603WAF4702T5E 47kΩ             # LP feedback: the loop
+part R19 0603WAF1004T5E 1MΩ              # buffer pulldown
+part R20 0603WAF4702T5E 47kΩ             # R20 R21: BP into stage 2
+part R21 0603WAF1001T5E 1kΩ
+part R22 0603WAF1001T5E 1kΩ   # U3B + input to VRS
+part R23 0603WAF1004T5E 1MΩ             # buffer pulldown
+part R24 0603WAF4701T5E 4.7kΩ   # BP onto the clamp
+part R25 0603WAF3303T5E 330kΩ   # clamped BP back in: anti-damping, a little more than the RES foot leaves
+part D1 1N4148WS   # D1 D2: clamp to VRS; silicon, so the sine level holds over temperature
+part D2 1N4148WS
+part C9 CC0603KRX7R9BB104 100nF         # LM13700 rail
+part C10 CC0603KRX7R9BB104 100nF         # op amp rail
+part R26 0603WAF6800T5E 680Ω
+part R27 0603WAF6800T5E 680Ω
+part RV2 RK09L1140A2U 10kΩ label=RES
+part R28 0603WAF5600T5E 560Ω
+part R41 0603WAF1001T5E 1kΩ
+part R42 0603WAF1001T5E 1kΩ
+net VCC U3E.11 C9.1 U4C.8 C10.1
+net GND U3E.6 C9.2 U4C.4 C10.2
+net VRS R15.2 R16.2 U4A.3 R19.2 U3C.10 R21.2 R22.2 U4B.5 R23.2 U3D.7 D1.1 D2.2
+net AUDIO_IN C8.1 J2.2
+net SVF_INC C8.2 R14.1
+net SVF_N1 R14.2 R15.1 R25.2 U3A.13
+net SVF_P1 R16.1 R17.1 R18.1 U3A.14
+net RES_W R17.2 RV2.2
+net SVF_O1 U3A.12 U4A.2 C6.1
+net BP U4A.1 R20.1 R24.1 R26.2 RV2.1 R41.1
+net SVF_X1 C6.2 R26.1
+net SVF_W R24.2 R25.1 D1.2 D2.1
+net SVF_N2 R20.2 R21.1 U3B.4
+net SVF_P2 R22.1 U3B.3
+net SVF_O2 U3B.5 U4B.6 C7.1
+net LP U4B.7 R18.2
+net SVF_X2 C7.2 R27.1
+net ABC U3A.16 U3B.1
+net SVF_NC1 U3C.9 R19.1
+net SVF_NC2 U3D.8 R23.1
+# lines of library block svf-lm13700-3v3 (SVF), brought with the paste
+near U3A.12 U4A.2 C6.1
+near U4A.1 C6.2
+near U3B.5 U4B.6 C7.1
+near U4B.7 C7.2
+near U3A.13 R15.1 R14.2 R25.2
+near U3A.14 R16.1 R17.1 R18.1
+near R15.2 R16.2
+near U3B.4 R21.1 R20.2
+near U3B.3 R22.1
+near R21.2 R22.2
+near U3E.11 C9.1
+near U3E.6 C9.2
+near U4C.8 C10.1
+near U4C.4 C10.2
+near R14.1 C8.2
+near U3C.9 R19.1
+near U3D.8 R23.1
+bypass C9 U3E.11
+bypass C10 U4C.8
+power VRS
+reference VRS down
+label SVF_N1 N1
+block SVF U3A U3B U3C U3D U3E U4A U4B U4C C6 C7 C8 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 D1 D2 C9 C10 R26 R27
+block RES RV2 R28
+
+# ---- VCA: vca-lm13700-3v3 pasted from the library on 2026-11-13; Linear VCA, one LM13700 half on 3.3 V
+part U5B LM13700MX/NOPB label=LM13700                 # the OTA
+part U5D LM13700MX/NOPB label=LM13700                 # U5B's buffer, unused
+part U5E LM13700MX/NOPB label=LM13700                 # the package's supply pins
+part U6A TLV9002IDDFR label=TLV9002     # bias servo
+part U6B TLV9002IDDFR                   # transimpedance output
+part U6C TLV9002IDDFR                   # the package's supply pins
+part Q4 MMBT3906 label=3906 kind=ic     # IABC source
+part R29 0603WAF2202T5E 22kΩ   # R29/R30: U6A reference, 1.90 V off REF
+part R30 0603WAF6982T5E 69.8kΩ
+part C11 CC0603KRX7R9BB104 100nF
+part R31 0603WAF3003T5E 300kΩ   # emitter to the summing node
+part R32 0603WAF1004T5E 1MΩ   # CV in: 0.3 V per volt at the emitter
+part R33 0603WAF2002T5E 20kΩ   # IABC = 0.3 CV / 20k, off REF
+part C5 CL10A106KP8NNNC 10uF
+part C12 CL10A105KB8NNNC 1uF             # audio coupling
+part R34 0603WAF1003T5E 100kΩ   # R34 over R40 + DIRT: 2 mV at the OTA for the 0.6 V peak this was first sized on; 100k keeps the VCA under 0.1 % at the filter's real 1 V peak (review 11/15, F1)
+part R40 0603WAF3600T5E 360Ω
+part R35 0603WAF4700T5E 470Ω   # - input to VRS
+part R36 0603WAF1004T5E 1MΩ             # unused buffer's input
+part R37 0603WAF2702T5E 27kΩ   # transimpedance
+part C13 CC0603KRX7R9BB104 100nF         # LM13700 rail
+part C14 CC0603KRX7R9BB104 100nF         # TLV9002 rail
+part R4 0603WAF1000T5E 100Ω
+part RV4 RK09L1140A2U 10kΩ label=DIRT
+part RV3 3362P-1-504 500kΩ label=NULL
+part R38 0603WAF7502T5E 75kΩ
+part C15 CL10C101JB8NNNC 100pF
+part C16 CL10A105KB8NNNC 1uF
+part R39 0603WAF1003T5E 100kΩ
+part U5A LM13700MX/NOPB label=LM13700
+part U5C LM13700MX/NOPB label=LM13700
+net VCC U5E.11 U6C.8 C13.1 C14.1
+net GND R30.2 C11.2 C5.2 R36.2 U5E.6 U6C.4 C13.2 C14.2 R51.2 RV3.3 R39.2
+net VCA_VR R29.2 R30.1 C11.1 U6A.3
+net VCA_SUM U6A.2 R31.2 R32.2
+net VCA_QB U6A.1 Q4.B
+net VCA_E R33.2 R31.1 Q4.E
+net VCA_ABC Q4.C U5B.1
+net VRS C5.1 R35.2 U6B.5 R28.2 R4.2 RV4.1 U5A.13 U5A.14 U5C.10
+net VCA_INC C12.2 R34.1
+net VCA_INP R34.2 R40.1 U5B.3
+net VCA_DIRT R40.2 RV4.2 RV4.3
+net VCA_INN R35.1 U5B.4 R38.2
+net VCA_IOUT U5B.5 U6B.6 R37.1 C15.1
+net VCA_BIN U5D.7 R36.1
+net VCA_DC U6B.7 R37.2 C15.2 C16.1
+net LP C12.1 R27.2 R42.1
+net VCA_CV R32.1 J2.4
+net SVF_RESB RV2.3 R28.1
+net BP_OUT R41.2 J2.7
+net LP_OUT R42.2 J2.6
+net VCA_NULL RV3.2 R38.1
+net VCA_OUT C16.2 J2.5 R39.1
+# lines of library block vca-lm13700-3v3 (VCA), brought with the paste
+near U5B.5 U6B.6 R37.1
+near U6B.7 R37.2
+near U5B.3 R40.1 R34.2
+near U5B.4 R35.1
+near R40.2 R35.2
+near U6A.2 R31.2 R32.2
+near R31.1 Q4.2 R33.2
+near U6A.1 Q4.1
+near U5E.11 C13.1
+near U5E.6 C13.2
+near U6C.8 C14.1
+near U6C.4 C14.2
+near Q4.3 U5B.1
+near U6A.3 C11.1 R29.2 R30.1
+near R34.1 C12.2
+near U5D.7 R36.1
+bypass C13 U5E.11
+bypass C14 U6C.8
+block VCA U5B U5D U5E U6A U6B U6C Q4 R29 R30 C11 R31 R32 R33 C12 R34 R35 R36 R37 C13 C14 R38 C15 C16 R39 U5A U5C
+block NULL RV3
+block DIRT RV4 R40
+
+# ---- IO
+part J2 PZ254V-11-07P label=IO kind=connector   # 1 GND, 2 AUDIO_IN, 3 CUTOFF_CV, 4 VCA_CV, 5 VCA_OUT, 6 LP_OUT, 7 BP_OUT
+block IO J2
+block OUTS R42 R41
+flag AUDIO_IN in "audio, AC coupled, about 1 Vpp"
+flag CUTOFF_CV in "0 to 3.3 V, 0.34 V per octave, adds to the CUTOFF pot"
+flag VCA_CV in "0 to 3.3 V linear; off below about 40 mV"
+flag VCA_OUT out "AC coupled"
+flag LP_OUT out "low pass, about VRS (1.67 V); the sine when RES is fully up"
+flag BP_OUT out "band pass, about VRS (1.67 V)"
+
+
+
+reference REF up
+
+# ---- POWERIN: powerin-lipo-pfet pasted from the library on 2026-11-14
+part J1 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
+part Q1 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
+part C1 CL21A106KAYNNNE 10uF             # the rail's bulk
+net POWERIN_BAT J1.1 Q1.3
+net VCC Q1.2 C1.1
+net GND J1.2 Q1.1 C1.2
+# lines of library block powerin-lipo-pfet (POWERIN), brought with the paste
+near J1.1 Q1.3
+near Q1.2 C1.1
+bypass C1 bulk
+block POWERIN J1 Q1 C1
+
+# ---- REF2V5: vref-cj431-2v5 pasted from the library on 2026-11-14
+part R1 0603WAF3600T5E 360Ω           # the feed: sets the 431's current
+part U1 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
+part C2 CL10A106KP8NNNC 10uF          # above the 431's unstable band
+net VCC R1.1
+net REF R1.2 U1.1 U1.2 C2.1
+net GND U1.3 C2.2
+# lines of library block vref-cj431-2v5 (REF2V5), brought with the paste
+near U1.2 U1.1 C2.1 R1.2
+near U1.3 C2.2
+block REF2V5 R1 U1 C2
+
+# ---- EXPO: expo-2t-3v3 pasted from the library on 2026-11-14 and revalued (R52-R57) so CUTOFF_CV idles at 0 V
+part U9A TLV9002IDDFR label=TLV9002   # the summer
+part U9C TLV9002IDDFR                   # the package's supply pins
+part R52 0603WAF1303T5E 130kΩ   # CV in: 0.34 V per octave, 0 V is no shift
+part R53 0603WAF1202T5E 12kΩ   # the pot in
+part R54 0603WAF3602T5E 36kΩ   # summer feedback
+part R55 0603WAF1202T5E 12kΩ   # R55/R56: the summer onto Q5's base, 18 mV per octave
+part R56 0603WAF3001T5E 3kΩ
+part Q5 MMBT3904(RANGE:100-300) label=3904 kind=ic   # follower: its Vbe drop cancels Q6's rise
+part R57 0603WAF7502T5E 75kΩ   # Q5's current, 14 uA: sets the centre
+part Q6 MMBT3906 label=3906 kind=ic   # the expo transistor, emitter on VREF
+part R58 0603WAF100JT5E 10Ω            # the ceiling: 1.5 mA in the worst corner
+part C17 CC0603KRX7R9BB104 100nF       # op amp rail
+net VCC U9C.8 C17.1 Q5.C
+net GND U9C.4 C17.2 R57.2
+net VREF U9A.3 R56.2 R58.1
+net EXPO_SN R52.2 R53.2 R54.1 U9A.2
+net EXPO_SUM U9A.1 R54.2 R55.1
+net EXPO_VB2 R55.2 R56.1 Q5.B
+net EXPO_EB Q5.E R57.1 Q6.B
+net EXPO_E3 R58.2 Q6.E
+net ABC Q6.C
+net CUTOFF_CV R52.1
+net POT_W R53.1
+# lines of library block expo-2t-3v3 (EXPO), brought with the paste
+face R58.1 up
+near Q5.2 Q6.1 R57.1
+near Q6.2 R58.2
+near Q5.1 R55.2 R56.1
+near R56.2 R58.1
+near U9A.2 R54.1 R52.2 R53.2
+near U9C.8 C17.1
+near U9C.4 C17.2
+near U9A.1 R54.2 R55.1
+bypass C17 U9C.8
+block EXPO U9A U9C R52 R53 R54 R55 R56 Q5 R57 Q6 R58 C17
