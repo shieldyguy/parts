@@ -17,7 +17,7 @@ import rdco, core
 # that goes through this module then runs on it.
 CORE33 = os.environ.get('RDCO_CORE') == '33'
 MCU = os.path.join(rdco.ROOT, 'mcu')
-F_TIM = 170e6
+F_TIM = 160e6 if CORE33 else 170e6   # the dsp-g474's board layer runs the chip at 160 MHz
 RELEASE_EXTRA = 4       # ticks: switch disable 3.6 ns + comparator 16.7 ns
 NUDGES = 0              # times lock() had to step off a code pair ngspice would not simulate
 if CORE33:
@@ -88,7 +88,7 @@ def dac(code):
 
 
 def note_timer(note):
-    """(period in 170 MHz ticks, reset pulse in ticks) as mcu/notes.py loads them."""
+    """(period in timer ticks, reset pulse in ticks) as mcu/notes.py loads them."""
     f = rdco.midi_hz(note)
     ticks = F_TIM / f
     p = max(1, math.ceil(ticks / 65536.0))

@@ -6,7 +6,8 @@
    against the datasheet in the parts library).
 2. The firmware compiles for that chip (mcu/build.sh), if arm-none-eabi-gcc
    and ST's header are to hand.
-3. All eight voices simulated together (sim/system.cir) with what they share:
+3. All eight voices simulated together (sim/system.cir; sim/system33.cir with
+   RDCO_CORE=33, where the pin map is mcu/pins_dsp.py) with what they share:
    the centre reference, the bp reset level, the supplies and the mixer. Each
    voice is on its own timer playing a different note, with the DAC codes the
    servo found for that note on a voice alone. Each voice's distortion is
@@ -23,12 +24,17 @@ from req1_sine import nominal_code, Q_ZERO
 # a line at another voice's pitch in a voice's output is that voice leaking in
 # and nothing else.
 NOTES = [48, 53, 58, 63, 68, 73, 78, 83]
-DECK = os.path.join(ROOT, 'sim', 'system.cir')
-TSTOP = 0.055
+S33 = bench.CORE33                      # the house 3.3 V core: sim/system33.cir, the dsp-g474 pin map
+DECK = os.path.join(ROOT, 'sim', 'system33.cir' if S33 else 'system.cir')
+RAW = DECK[:-4] + '.raw'
+TSTOP = 0.090 if S33 else 0.055
+T_START = 0.035 if S33 else 0.0        # system33 starts unsettled (ngspice finds no operating point for it):
+                                        # the shared references and the voices take 25 ms to come to rest, and a
+                                        # voice still settling reads as the others leaking into it (-52 dB at 8 ms)
 
 
 def lock_one(note):
-    h = bench.lock(note, nominal_code(rdco.midi_hz(note)) + 8, Q_ZERO - 20, iters=10, verbose=False)
+    h = bench.lock(note, nominal_code(rdco.midi_hz(note)) + 8, Q_ZERO - (10 if S33 else 20), iters=10, verbose=False)
     return dict(note=note, code_f=h[-1]['code_f'], code_q=h[-1]['code_q'], thd=h[-1]['thd'],
                 locked=bool(h[-1]['locked']))
 
@@ -62,7 +68,7 @@ def fit(t, v, f_own, others, nh=12):
 def main():
     rep = Report('req4_voices')
     rep('Requirement 4: eight voices from one microcontroller')
-    p = subprocess.run([sys.executable, os.path.join(ROOT, 'mcu', 'pins.py'), '--check'], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'mcu', 'pins_dsp.py' if S33 else 'pins.py'), '--check'], capture_output=True, text=True)
     for line in p.stdout.splitlines():
         if line.startswith(('voice timers', 'also used', 'PASS', 'FAIL', 'ERROR')) or 'pins used' in line:
             rep('  ' + line)
@@ -86,7 +92,7 @@ def main():
     for attempt in range(12):
         try:
             rdco.run(DECK, params, edit=lambda x: edit_resets(x, timers, edge), timeout=7200)
-            d = rdco.read_raw(os.path.join(ROOT, 'sim', 'system.raw'))
+            d = rdco.read_raw(RAW)
             for k, (period, pulse) in enumerate(timers, 1):
                 T = period / bench.F_TIM
                 rdco.check_resets(d['time'], d['v(reset%d)' % k], T, pulse / bench.F_TIM, int(TSTOP / T) - 1)
@@ -97,13 +103,13 @@ def main():
         except rdco.Stalled:
             edge *= 1.07            # see rdco.Stalled
             params['tstep'] *= 0.93
-    os.unlink(os.path.join(ROOT, 'sim', 'system.raw'))
+    os.unlink(RAW)
     t = d['time']
     rep('voice note   f Hz    codes f, q  | THD alone | THD among the eight | largest of the other seven in its output')
     rows = []
     for k, (lk, (period, pulse)) in enumerate(zip(locks, timers), 1):
         T = period / bench.F_TIM
-        k0 = 2                              # the first two periods are start-up
+        k0 = max(2, int(math.ceil(T_START / T)))   # the first two periods are start-up
         nper = int(TSTOP / T) - k0
         x = rdco.periods(t, d['v(lp%d)' % k], k0 * T, T, nper, 1024)
         thd = rdco.thd(x, nper) * 100
@@ -118,16 +124,28 @@ def main():
                          locked=lk['locked']))
         rep('  %d   %3d  %8.2f   %4d %4d  |  %.3f %%  |      %.3f %%        |  %.0f dB' % (
             k, lk['note'], 1 / T, lk['code_f'], lk['code_q'], lk['thd'], thd, xt))
-    m = t > 0.02
-    rep('supply currents with all eight sounding: +%.1f mA from V+, %.1f mA into V-, %.1f mA from the 3.3 V analog rail (op amps not counted: models draw none)' % (
-        1e3 * abs(np.mean(d['i(vp)'][m])), 1e3 * abs(np.mean(d['i(vn)'][m])), 1e3 * abs(np.mean(d['i(va)'][m]))))
-    rep('mixer output: %.3f V peak to peak about the centre' % float(np.ptp(d['v(mo)'][m])))
+    m = t > max(0.02, T_START)
+    if S33:
+        rep('supply current with all eight sounding: %.2f mA from +3V3 (op amps not counted: models draw none)' % (
+            1e3 * abs(np.mean(d['i(vp)'][m]))))
+        rep('mixer outputs: left %.3f V, right %.3f V peak to peak about VREF' % (
+            float(np.ptp(d['v(mol)'][m])), float(np.ptp(d['v(mor)'][m]))))
+        tu = np.arange(max(0.02, T_START), TSTOP, 2.5e-6)
+        rep('shared nodes while the eight play, rms about their means: VREF %.3f mV, VRS %.3f mV, LEVEL2 %.3f mV' % tuple(
+            1e3 * float(np.std(np.interp(tu, t, d[n]))) for n in ('v(vref)', 'v(vrs)', 'v(level2)')))
+        rep('  (VREF also takes each reset\'s kick: %.1f mV at most, for well under a microsecond)' % (
+            1e3 * float(np.max(np.abs(d['v(vref)'][m] - np.mean(np.interp(tu, t, d['v(vref)'])))))))
+    else:
+        rep('supply currents with all eight sounding: +%.1f mA from V+, %.1f mA into V-, %.1f mA from the 3.3 V analog rail (op amps not counted: models draw none)' % (
+            1e3 * abs(np.mean(d['i(vp)'][m])), 1e3 * abs(np.mean(d['i(vn)'][m])), 1e3 * abs(np.mean(d['i(va)'][m]))))
+        rep('mixer output: %.3f V peak to peak about the centre' % float(np.ptp(d['v(mo)'][m])))
     rep('')
     rep.check(all(r['locked'] for r in rows), 'the servo locked each of the eight notes on a voice alone')
     rep.check(max(r['thd'] for r in rows) < 1.0, 'worst voice among the eight: %.3f %% THD' % max(r['thd'] for r in rows))
     rep.check(max(r['crosstalk_db'] for r in rows) < -60, 'other voices in a voice\'s output: %.0f dB at worst' % max(r['crosstalk_db'] for r in rows))
     save('req4_voices.json', rows)
-    np.savez_compressed(os.path.join(OUT, 'req4_chord.npz'), t=tt_all(t), mo=np.interp(tt_all(t), t, d['v(mo)']))
+    mo = 0.5 * (d['v(mol)'] + d['v(mor)']) if S33 else d['v(mo)']
+    np.savez_compressed(os.path.join(OUT, 'req4_chord.npz'), t=tt_all(t), mo=np.interp(tt_all(t), t, mo))
     return rep.close()
 
 

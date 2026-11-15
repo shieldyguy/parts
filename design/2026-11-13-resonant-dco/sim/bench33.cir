@@ -64,7 +64,7 @@ RTB dthb thb 1k
 CTL thl 0 10p
 CTB thb 0 10p
 VRST reset 0 PULSE(0 {avdd} 0 5n 5n {twin} {1/fevent})
-X1 reset cvf cvq cvl level2 lp bp vref vtop vcc CHANNEL33
+X1 reset cvf cvq cvl level2 lp bp vref vref vtop vcc CHANNEL33
 XCL lp thl cl COMPG4 hys=0 vos={cmp_vos_l}
 XCB bp thb cb COMPG4 hys=0 vos={cmp_vos_b}
 .ic v(bp)={level2} v(lp)={cvl} v(x1.xv.s1)={vref} v(x1.xv.s2)={vref} v(x1.level)={cvl} v(level2)={level2} v(x1.xv.p1)={level2} v(x1.xv.q1)={vref} v(x1.xv.p2)={cvl} v(x1.xv.q2)={vref} v(vcc)={vpos} v(vref)={vref} v(cvf)={cvf} v(cvq)={cvq} v(cvl)={cvl}

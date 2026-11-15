@@ -2,7 +2,8 @@
 """The pitch table: what each voice timer is loaded with for every MIDI note.
 
 A voice's pitch is its timer's period, and the period is a whole number of
-timer ticks: (PSC+1)*(ARR+1) ticks of the 170 MHz timer clock. Nothing is
+timer ticks: (PSC+1)*(ARR+1) ticks of the timer clock (170 MHz; 160 MHz with
+RDCO_CORE=33, the dsp-g474 compatible board, which writes note_table_dsp.h). Nothing is
 dithered and nothing is fractional, so every cycle is the same length and the
 wave repeats exactly. This script finds the divisors, prints how far each note
 lands from equal temperament, and writes mcu/note_table.h for the firmware.
@@ -12,7 +13,8 @@ lands from equal temperament, and writes mcu/note_table.h for the firmware.
 """
 import math, os, sys
 
-F_TIM = 170_000_000          # timer clock, Hz: HSE 16 MHz /4 *85 /2
+DSP = os.environ.get('RDCO_CORE') == '33'   # the dsp-g474 compatible board: its board layer runs the chip at 160 MHz
+F_TIM = 160_000_000 if DSP else 170_000_000   # timer clock, Hz: HSE 16 MHz /1 *20 /2 on the board, /4 *85 /2 in the 11/13 design
 A4 = 440.0
 XTAL_PPM = 10 + 20           # X322516MLB4SI: +-10 ppm at 25 C, +-20 ppm -40..85 C
 AGING_PPM = 5 * 3            # allowance: 5 years at 3 ppm/year (not on the part's sheet)
@@ -71,7 +73,7 @@ def main():
     print('longest reset window as a share of the period: %.3f %% (note %d)' % (
         max(100 * r['twin'] * r['f_actual'] for r in rows),
         max(rows, key=lambda r: r['twin'] * r['f_actual'])['note']))
-    with open(os.path.join(HERE, 'note_table.h'), 'w') as f:
+    with open(os.path.join(HERE, 'note_table_dsp.h' if DSP else 'note_table.h'), 'w') as f:
         f.write('/* Written by notes.py. Do not edit: change notes.py and rerun it.\n')
         f.write(' * Timer clock %d Hz. period = (psc+1)*(arr+1) ticks, a whole number.\n' % F_TIM)
         f.write(' * ccr = reset pulse width in prescaled ticks. */\n')

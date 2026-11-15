@@ -8,7 +8,8 @@
 *   d(lp)/dt = w*(  (bp-vref) )
 *
 * Both integrators invert, so the OTA inputs are swapped against voice.inc.
-* The reset: a reservoir capacitor sits charged between the level DAC and VREF.
+* The reset: a reservoir capacitor sits charged between the level DAC and VRS
+* (the board's RC copy of VREF: its charging current stays off VREF itself).
 * For the pulse two switches lay it across the integrator capacitor instead,
 * plate for plate: the capacitor takes the reservoir's voltage, the op amp
 * stays in closed loop with its summing node at VREF, and in the sine, where
@@ -27,7 +28,7 @@
 .param int_vos2=0
 .param csn=1p      ; from each summing node to VREF: NOT FITTED (1 pF here). 2.2 nF cut the switches' 280 mV, 50 ns kick to 24 mV
 *                    but loads the op amp: a hard reset then rings and stops 30 to 54 mV short. Without it: 1 mV.
-.subckt VOICE33 reset levl levl2 abc abc3 lp bp vref vcc
+.subckt VOICE33 reset levl levl2 abc abc3 lp bp vref vrs vcc
 + ra=22k rb=390 rfix=3e6 cint=2.2n cres={cres} csn={csn}
 * ---- integrator 1 makes bp: U1A into the summing node s1, C1 round the op amp
 XO1 abc n1p n1m s1 vcc 0 vref o1b o1d OTA13700D
@@ -56,10 +57,10 @@ R10 n3m v3r {rb}
 Vos3 v3r vref {vos3}
 * ---- the resets: a flying reservoir on each integrator
 XS1 bp levl2 p1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
-XS2 s1 vref  q1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
+XS2 s1 vrs   q1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
 CR1 p1 q1 {cres}
 XS3 lp levl  p2 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
-XS4 s2 vref  q2 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
+XS4 s2 vrs   q2 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
 CR2 p2 q2 {cres}
 Cs1 s1 vref {csn}
 Cs2 s2 vref {csn}

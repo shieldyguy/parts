@@ -8,7 +8,7 @@
 .include expo_ss.inc
 .model BC856B PNP(IS=2e-14 BF=300 VAF=30 IKF=0.1 RB=10 CJE=10p CJC=5p TF=0.8n)
 
-.subckt CHANNEL33 reset cvf cvq cvl level2 lp bp vref vtop vcc
+.subckt CHANNEL33 reset cvf cvq cvl level2 lp bp vref vrs vtop vcc
 XHF cvf hf hf vcc 0 TLV9064
 XEX vcc vref hf vref abc vref EXPOSS
 XHQ cvq qe qo vcc 0 TLV9064
@@ -19,7 +19,7 @@ R12 vtop qe 10k
 XHL cvl hl hl vcc 0 TLV9064
 R13 hl level 47
 C4  level 0 1u
-XV reset level level2 abc abc3 lp bp vref vcc VOICE33
+XV reset level level2 abc abc3 lp bp vref vrs vcc VOICE33
 Ca1 abc 0 10p
 Ca3 abc3 0 10p
 .ends
