@@ -1,59 +1,41 @@
-placer:  pin-blocks; 66 of 66 part(s) kept from layout.json
-kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 5.08 mm]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol #PWR24 Pin 1 [Power input, Line]]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 1.27 mm]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U2 Pin 7 [Passive, Line]]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 9.906 mm]
+FAIL erc:   pin_not_driven: Input pin not driven by any Output pins [Symbol Q2 Pin 3 [Input, Line]]
+placer:  pin-blocks; 59 of 59 part(s) kept from layout.json
+kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR08 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 5.08 mm]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol #PWR13 Pin 1 [Power input, Line]]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U1 Pin 7 [Passive, Line]]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 1.27 mm]
-erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 9.906 mm]
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR07 Pin 1 [Power input, Line]]
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR06 Pin 1 [Power input, Line]]
-erc:     isolated_pin_label: Label connected to only one pin [Global Label 'VTOP']
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR11 Pin 1 [Power input, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LP_OUT']
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'BP_OUT']
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'ABC3']
 erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LEVEL2']
-kicad:   ERC 15 findings, netlist agrees with the circuit on 41 nets
-claims: C5 overlaps PORT40
-claims: C6 overlaps PORT53
-vocab:   face: R18.1 at (22, -188) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   room: C9 stands in the three grids in front of U3A.1 at (59, -110)
-vocab:   room: R22 stands in the three grids in front of U3C.8 at (119, -45)
-vocab:   room: R23 stands in the three grids in front of Q2.1 at (81, -45)
-vocab:   clear: C15.1 at (125, -52) carries a junction on its tip; 1 grid of LEVEL between a pin and any join
+kicad:   ERC 9 findings, netlist agrees with the circuit on 40 nets
+vocab:   face: R18.1 at (22, -192) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R24.1 at (214, -20) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   room: C9 stands in the three grids in front of U3A.1 at (182, -213)
+vocab:   room: R22 stands in the three grids in front of U9B.7 at (187, -53)
+vocab:   room: R23 stands in the three grids in front of Q2.1 at (243, -20)
+vocab:   clear: C15.1 at (193, -60) carries a junction on its tip; 1 grid of LEVEL between a pin and any join
+vocab:   clear: U3B.7 at (224, -211) carries a junction on its tip; 1 grid of LP between a pin and any join
 circuit: U1A pins not on any net: 15
 circuit: U1B pins not on any net: 2
-circuit: U2A pins not on any net: 15
-circuit: U2B pins not on any net: 1, 2
 circuit: block CORE at (0, 0) grids
-circuit: block RES at (0, 0) grids
 circuit: block RBT at (0, 0) grids
 circuit: block RBB at (0, 0) grids
 circuit: block RLT at (0, 0) grids
 circuit: block RLB at (0, 0) grids
 circuit: block EXPO at (0, 0) grids
 circuit: block LVL at (0, 0) grids
+circuit: block PARK at (0, 0) grids
+circuit: block OUT at (0, 0) grids
 circuit: block QSRC at (0, 0) grids
 circuit: block FHOLD at (0, 0) grids
-placer:  HL: no clear row round U3C for the loop 9-8; wired as the router finds
+placer:  CVF: no clear row round U9A for the loop 2-1; wired as the router finds
+placer:  PARK: no clear row round U3D for the loop 13-14; wired as the router finds
+placer:  HL: no clear row round U9B for the loop 6-7; wired as the router finds
 placer:  U8A.2: no clear column for the EXPO_SN bus; wired as the router finds
 placer:  U8B.6: no clear column for the EXPO_RCA bus; wired as the router finds
-placer:  U3D.13: no clear column for the QE bus; wired as the router finds
-placer:  C7.1: no room for a VCC port near the pin
+placer:  U3C.9: no clear column for the QE bus; wired as the router finds
+placer:  U3C.8: no clear column for the QO bus; wired as the router finds
 placer:  C19.1: no room for a VCC port near the pin
-placer:  U4.5: pinned VCC port sits on something (free? beside tip C5 (BPT), owner C5)
-placer:  U6.5: pinned VCC port sits on something (free? beside tip C6 (LPT), owner C6)
-placer:  redrawn: S1 wire 145: C3.1 is gone
-placer:  redrawn: S2 wire 151: C4.1 is gone
-placer:  redrawn: VREF wire 51: C3.2 is gone
-placer:  redrawn: VREF wire 52: C4.2 is gone
-placer:  redrawn: S1 wire 146: the port of U1A.12 moved or is gone
-placer:  redrawn: S1 wire 147: the port of U3A.2 moved or is gone
-placer:  redrawn: S2 wire 152: the port of U1B.5 moved or is gone
-placer:  redrawn: S2 wire 153: the port of U3B.6 moved or is gone
-overlap: text 'VCC' (PORT40) sits on C5
-overlap: text 'VCC' (PORT53) sits on C6
-overlap: C6 overlaps PORT53
-score:   flags 37  joins 0  snakes 0  crossings 5  wire 912.3 grids  sheet 118.4 x 207.8 grids
+score:   flags 35  joins 0  snakes 0  crossings 4  wire 772 grids  sheet 280.4 x 238.5 grids
