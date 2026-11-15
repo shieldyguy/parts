@@ -15,8 +15,9 @@ plan AN2606). Its own USB-C reaches the ROM DFU (hold BOOT, tap RESET) and USB-M
 plan makes +3V3 for MCU and codec. Composed from pastes of library blocks (10/6). The why:
 plan docs/how-we-got-here.md.
 
-power GND +5V VBUS +3V3 VREF VTOP BAT
+power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT
 reference VREF down
+reference VRS down
 reference VTOP up
 
 class Default 8 clearance=5 via=23.622/11.811   # 0.127 the JLC floor the house 2-layer chain routes at (10/6); the brief asked 0.15 unless the board says otherwise
@@ -30,7 +31,8 @@ part C4 C14663 100nF                   # VDD 64
 part C5 C19702 10uF                    # VBAT 1, and the rail's bulk at the chip
 part C6 C15849 1uF                     # VREF+ 28 and VDDA 29, adjacent: one cap
 part R1 C25804 10k                     # PB8-BOOT0 down: flash boot unless driven
-net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 U1.28 U1.29 C1.1 C2.1 C3.1 C4.1 C5.1 C6.1
+net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 C1.1 C2.1 C3.1 C4.1 C5.1
+net +3V3A U1.28 U1.29 C6.1     # VREF+ and VDDA, behind the ferrite (block AVDD)
 net GND U1.15 U1.31 U1.47 U1.63 U1.27 C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 R1.2
 net USB_DM U1.45
 net USB_DP U1.46
@@ -226,11 +228,11 @@ part C26 CC0603KRX7R9BB104 100nF        # U7 U8 rail
 part C27 CC0603KRX7R9BB104 100nF        # U9 U10 rail
 net +3V3 U5E.11 C24.1 U6A.4 C25.1 U7.5 U8.5 C26.1 U9.5 U10.5 C27.1
 net GND U5E.6 C24.2 U6A.11 C25.2 U7.2 U8.2 C26.2 U9.2 U10.2 C27.2
-net VREF R15.2 R14.2 R19.2 R18.2 U6A.3 U6B.5 U8.3 U10.3 U5C.10 U5D.7 R20.2 R21.2
+net VREF R15.2 R14.2 R19.2 R18.2 U6A.3 U6B.5 U5C.10 U5D.7 R20.2 R21.2
 net RES1 R13.2 R14.1 U5A.14
 net V1_N1M R15.1 R16.2 U5A.13
 net V1_S1 U5A.12 U6A.2 C20.1 U8.1
-net V1_BP U6A.1 C20.2 R16.1 R17.1 U7.1
+net RBP1 U6A.1 C20.2 R16.1 R17.1 U7.1
 net V1_N2M R17.2 R18.1 U5B.4
 net V1_N2P R19.1 U5B.3
 net V1_S2 U5B.5 U6B.6 C21.1 U10.1
@@ -239,6 +241,7 @@ net V1_ABC U5A.16 U5B.1
 net RESET1 U7.6 U8.6 U9.6 U10.6
 net V1_LEVEL U9.3
 net LEVEL2 U7.3
+net VRS U8.3 U10.3
 net V1_BPT U7.4 C22.1
 net V1_BPB U8.4 C22.2
 net V1_LPT U9.4 C23.1
@@ -293,7 +296,7 @@ net GND U12C.4 C35.2 C30.2 C31.2 C32.2 C33.2
 net VREF U6D.12
 net V1_PARK U6D.13 U6D.14
 net V1_LP R32.1
-net V1_BP R33.1
+net RBP1 R33.1
 net LP1 R32.2
 net BP1 R33.2
 net CVL1 U12B.5 C30.1
@@ -360,7 +363,6 @@ near R30.2 Q2.1
 near U5C.9 R20.1
 near U5D.8 R21.1
 label V1_ABC ABC
-label V1_BP BP
 label V1_BPT BPT
 label V1_CVF CVF
 label V1_LEVEL LEVEL
@@ -402,11 +404,11 @@ part C42 CC0603KRX7R9BB104 100nF        # U15 U16 rail
 part C43 CC0603KRX7R9BB104 100nF        # U17 U18 rail
 net +3V3 U13E.11 C40.1 U14A.4 C41.1 U15.5 U16.5 C42.1 U17.5 U18.5 C43.1
 net GND U13E.6 C40.2 U14A.11 C41.2 U15.2 U16.2 C42.2 U17.2 U18.2 C43.2
-net VREF R36.2 R35.2 R40.2 R39.2 U14A.3 U14B.5 U16.3 U18.3 U13C.10 U13D.7 R41.2 R42.2
+net VREF R36.2 R35.2 R40.2 R39.2 U14A.3 U14B.5 U13C.10 U13D.7 R41.2 R42.2
 net RES2 R34.2 R35.1 U13A.14
 net V2_N1M R36.1 R37.2 U13A.13
 net V2_S1 U13A.12 U14A.2 C36.1 U16.1
-net V2_BP U14A.1 C36.2 R37.1 R38.1 U15.1
+net RBP2 U14A.1 C36.2 R37.1 R38.1 U15.1
 net V2_N2M R38.2 R39.1 U13B.4
 net V2_N2P R40.1 U13B.3
 net V2_S2 U13B.5 U14B.6 C37.1 U18.1
@@ -415,6 +417,7 @@ net V2_ABC U13A.16 U13B.1
 net RESET2 U15.6 U16.6 U17.6 U18.6
 net V2_LEVEL U17.3
 net LEVEL2 U15.3
+net VRS U16.3 U18.3
 net V2_BPT U15.4 C38.1
 net V2_BPB U16.4 C38.2
 net V2_LPT U17.4 C39.1
@@ -469,7 +472,7 @@ net GND U20C.4 C51.2 C46.2 C47.2 C48.2 C49.2
 net VREF U14D.12
 net V2_PARK U14D.13 U14D.14
 net V2_LP R53.1
-net V2_BP R54.1
+net RBP2 R54.1
 net LP2 R53.2
 net BP2 R54.2
 net CVL2 U20B.5 C46.1
@@ -568,11 +571,11 @@ part C58 CC0603KRX7R9BB104 100nF        # U23 U24 rail
 part C59 CC0603KRX7R9BB104 100nF        # U25 U26 rail
 net +3V3 U21E.11 C56.1 U22A.4 C57.1 U23.5 U24.5 C58.1 U25.5 U26.5 C59.1
 net GND U21E.6 C56.2 U22A.11 C57.2 U23.2 U24.2 C58.2 U25.2 U26.2 C59.2
-net VREF R57.2 R56.2 R61.2 R60.2 U22A.3 U22B.5 U24.3 U26.3 U21C.10 U21D.7 R62.2 R63.2
+net VREF R57.2 R56.2 R61.2 R60.2 U22A.3 U22B.5 U21C.10 U21D.7 R62.2 R63.2
 net RES3 R55.2 R56.1 U21A.14
 net V3_N1M R57.1 R58.2 U21A.13
 net V3_S1 U21A.12 U22A.2 C52.1 U24.1
-net V3_BP U22A.1 C52.2 R58.1 R59.1 U23.1
+net RBP3 U22A.1 C52.2 R58.1 R59.1 U23.1
 net V3_N2M R59.2 R60.1 U21B.4
 net V3_N2P R61.1 U21B.3
 net V3_S2 U21B.5 U22B.6 C53.1 U26.1
@@ -581,6 +584,7 @@ net V3_ABC U21A.16 U21B.1
 net RESET3 U23.6 U24.6 U25.6 U26.6
 net V3_LEVEL U25.3
 net LEVEL2 U23.3
+net VRS U24.3 U26.3
 net V3_BPT U23.4 C54.1
 net V3_BPB U24.4 C54.2
 net V3_LPT U25.4 C55.1
@@ -635,7 +639,7 @@ net GND U28C.4 C67.2 C62.2 C63.2 C64.2 C65.2
 net VREF U22D.12
 net V3_PARK U22D.13 U22D.14
 net V3_LP R74.1
-net V3_BP R75.1
+net RBP3 R75.1
 net LP3 R74.2
 net BP3 R75.2
 net CVL3 U28B.5 C62.1
@@ -734,11 +738,11 @@ part C74 CC0603KRX7R9BB104 100nF        # U31 U32 rail
 part C75 CC0603KRX7R9BB104 100nF        # U33 U34 rail
 net +3V3 U29E.11 C72.1 U30A.4 C73.1 U31.5 U32.5 C74.1 U33.5 U34.5 C75.1
 net GND U29E.6 C72.2 U30A.11 C73.2 U31.2 U32.2 C74.2 U33.2 U34.2 C75.2
-net VREF R78.2 R77.2 R82.2 R81.2 U30A.3 U30B.5 U32.3 U34.3 U29C.10 U29D.7 R83.2 R84.2
+net VREF R78.2 R77.2 R82.2 R81.2 U30A.3 U30B.5 U29C.10 U29D.7 R83.2 R84.2
 net RES4 R76.2 R77.1 U29A.14
 net V4_N1M R78.1 R79.2 U29A.13
 net V4_S1 U29A.12 U30A.2 C68.1 U32.1
-net V4_BP U30A.1 C68.2 R79.1 R80.1 U31.1
+net RBP4 U30A.1 C68.2 R79.1 R80.1 U31.1
 net V4_N2M R80.2 R81.1 U29B.4
 net V4_N2P R82.1 U29B.3
 net V4_S2 U29B.5 U30B.6 C69.1 U34.1
@@ -747,6 +751,7 @@ net V4_ABC U29A.16 U29B.1
 net RESET4 U31.6 U32.6 U33.6 U34.6
 net V4_LEVEL U33.3
 net LEVEL2 U31.3
+net VRS U32.3 U34.3
 net V4_BPT U31.4 C70.1
 net V4_BPB U32.4 C70.2
 net V4_LPT U33.4 C71.1
@@ -801,7 +806,7 @@ net GND U36C.4 C83.2 C78.2 C79.2 C80.2 C81.2
 net VREF U30D.12
 net V4_PARK U30D.13 U30D.14
 net V4_LP R95.1
-net V4_BP R96.1
+net RBP4 R96.1
 net LP4 R95.2
 net BP4 R96.2
 net CVL4 U36B.5 C78.1
@@ -900,11 +905,11 @@ part C90 CC0603KRX7R9BB104 100nF        # U39 U40 rail
 part C91 CC0603KRX7R9BB104 100nF        # U41 U42 rail
 net +3V3 U37E.11 C88.1 U38A.4 C89.1 U39.5 U40.5 C90.1 U41.5 U42.5 C91.1
 net GND U37E.6 C88.2 U38A.11 C89.2 U39.2 U40.2 C90.2 U41.2 U42.2 C91.2
-net VREF R99.2 R98.2 R103.2 R102.2 U38A.3 U38B.5 U40.3 U42.3 U37C.10 U37D.7 R104.2 R105.2
+net VREF R99.2 R98.2 R103.2 R102.2 U38A.3 U38B.5 U37C.10 U37D.7 R104.2 R105.2
 net RES5 R97.2 R98.1 U37A.14
 net V5_N1M R99.1 R100.2 U37A.13
 net V5_S1 U37A.12 U38A.2 C84.1 U40.1
-net V5_BP U38A.1 C84.2 R100.1 R101.1 U39.1
+net RBP5 U38A.1 C84.2 R100.1 R101.1 U39.1
 net V5_N2M R101.2 R102.1 U37B.4
 net V5_N2P R103.1 U37B.3
 net V5_S2 U37B.5 U38B.6 C85.1 U42.1
@@ -913,6 +918,7 @@ net V5_ABC U37A.16 U37B.1
 net RESET5 U39.6 U40.6 U41.6 U42.6
 net V5_LEVEL U41.3
 net LEVEL2 U39.3
+net VRS U40.3 U42.3
 net V5_BPT U39.4 C86.1
 net V5_BPB U40.4 C86.2
 net V5_LPT U41.4 C87.1
@@ -967,7 +973,7 @@ net GND U44C.4 C99.2 C94.2 C95.2 C96.2 C97.2
 net VREF U38D.12
 net V5_PARK U38D.13 U38D.14
 net V5_LP R116.1
-net V5_BP R117.1
+net RBP5 R117.1
 net LP5 R116.2
 net BP5 R117.2
 net CVL5 U44B.5 C94.1
@@ -1066,11 +1072,11 @@ part C106 CC0603KRX7R9BB104 100nF        # U47 U48 rail
 part C107 CC0603KRX7R9BB104 100nF        # U49 U50 rail
 net +3V3 U45E.11 C104.1 U46A.4 C105.1 U47.5 U48.5 C106.1 U49.5 U50.5 C107.1
 net GND U45E.6 C104.2 U46A.11 C105.2 U47.2 U48.2 C106.2 U49.2 U50.2 C107.2
-net VREF R120.2 R119.2 R124.2 R123.2 U46A.3 U46B.5 U48.3 U50.3 U45C.10 U45D.7 R125.2 R126.2
+net VREF R120.2 R119.2 R124.2 R123.2 U46A.3 U46B.5 U45C.10 U45D.7 R125.2 R126.2
 net RES6 R118.2 R119.1 U45A.14
 net V6_N1M R120.1 R121.2 U45A.13
 net V6_S1 U45A.12 U46A.2 C100.1 U48.1
-net V6_BP U46A.1 C100.2 R121.1 R122.1 U47.1
+net RBP6 U46A.1 C100.2 R121.1 R122.1 U47.1
 net V6_N2M R122.2 R123.1 U45B.4
 net V6_N2P R124.1 U45B.3
 net V6_S2 U45B.5 U46B.6 C101.1 U50.1
@@ -1079,6 +1085,7 @@ net V6_ABC U45A.16 U45B.1
 net RESET6 U47.6 U48.6 U49.6 U50.6
 net V6_LEVEL U49.3
 net LEVEL2 U47.3
+net VRS U48.3 U50.3
 net V6_BPT U47.4 C102.1
 net V6_BPB U48.4 C102.2
 net V6_LPT U49.4 C103.1
@@ -1133,7 +1140,7 @@ net GND U52C.4 C115.2 C110.2 C111.2 C112.2 C113.2
 net VREF U46D.12
 net V6_PARK U46D.13 U46D.14
 net V6_LP R137.1
-net V6_BP R138.1
+net RBP6 R138.1
 net LP6 R137.2
 net BP6 R138.2
 net CVL6 U52B.5 C110.1
@@ -1232,11 +1239,11 @@ part C122 CC0603KRX7R9BB104 100nF        # U55 U56 rail
 part C123 CC0603KRX7R9BB104 100nF        # U57 U58 rail
 net +3V3 U53E.11 C120.1 U54A.4 C121.1 U55.5 U56.5 C122.1 U57.5 U58.5 C123.1
 net GND U53E.6 C120.2 U54A.11 C121.2 U55.2 U56.2 C122.2 U57.2 U58.2 C123.2
-net VREF R141.2 R140.2 R145.2 R144.2 U54A.3 U54B.5 U56.3 U58.3 U53C.10 U53D.7 R146.2 R147.2
+net VREF R141.2 R140.2 R145.2 R144.2 U54A.3 U54B.5 U53C.10 U53D.7 R146.2 R147.2
 net RES7 R139.2 R140.1 U53A.14
 net V7_N1M R141.1 R142.2 U53A.13
 net V7_S1 U53A.12 U54A.2 C116.1 U56.1
-net V7_BP U54A.1 C116.2 R142.1 R143.1 U55.1
+net RBP7 U54A.1 C116.2 R142.1 R143.1 U55.1
 net V7_N2M R143.2 R144.1 U53B.4
 net V7_N2P R145.1 U53B.3
 net V7_S2 U53B.5 U54B.6 C117.1 U58.1
@@ -1245,6 +1252,7 @@ net V7_ABC U53A.16 U53B.1
 net RESET7 U55.6 U56.6 U57.6 U58.6
 net V7_LEVEL U57.3
 net LEVEL2 U55.3
+net VRS U56.3 U58.3
 net V7_BPT U55.4 C118.1
 net V7_BPB U56.4 C118.2
 net V7_LPT U57.4 C119.1
@@ -1299,7 +1307,7 @@ net GND U60C.4 C131.2 C126.2 C127.2 C128.2 C129.2
 net VREF U54D.12
 net V7_PARK U54D.13 U54D.14
 net V7_LP R158.1
-net V7_BP R159.1
+net RBP7 R159.1
 net LP7 R158.2
 net BP7 R159.2
 net CVL7 U60B.5 C126.1
@@ -1398,11 +1406,11 @@ part C138 CC0603KRX7R9BB104 100nF        # U63 U64 rail
 part C139 CC0603KRX7R9BB104 100nF        # U65 U66 rail
 net +3V3 U61E.11 C136.1 U62A.4 C137.1 U63.5 U64.5 C138.1 U65.5 U66.5 C139.1
 net GND U61E.6 C136.2 U62A.11 C137.2 U63.2 U64.2 C138.2 U65.2 U66.2 C139.2
-net VREF R162.2 R161.2 R166.2 R165.2 U62A.3 U62B.5 U64.3 U66.3 U61C.10 U61D.7 R167.2 R168.2
+net VREF R162.2 R161.2 R166.2 R165.2 U62A.3 U62B.5 U61C.10 U61D.7 R167.2 R168.2
 net RES8 R160.2 R161.1 U61A.14
 net V8_N1M R162.1 R163.2 U61A.13
 net V8_S1 U61A.12 U62A.2 C132.1 U64.1
-net V8_BP U62A.1 C132.2 R163.1 R164.1 U63.1
+net RBP8 U62A.1 C132.2 R163.1 R164.1 U63.1
 net V8_N2M R164.2 R165.1 U61B.4
 net V8_N2P R166.1 U61B.3
 net V8_S2 U61B.5 U62B.6 C133.1 U66.1
@@ -1411,6 +1419,7 @@ net V8_ABC U61A.16 U61B.1
 net RESET8 U63.6 U64.6 U65.6 U66.6
 net V8_LEVEL U65.3
 net LEVEL2 U63.3
+net VRS U64.3 U66.3
 net V8_BPT U63.4 C134.1
 net V8_BPB U64.4 C134.2
 net V8_LPT U65.4 C135.1
@@ -1465,7 +1474,7 @@ net GND U68C.4 C147.2 C142.2 C143.2 C144.2 C145.2
 net VREF U62D.12
 net V8_PARK U62D.13 U62D.14
 net V8_LP R179.1
-net V8_BP R180.1
+net RBP8 R180.1
 net LP8 R179.2
 net BP8 R180.2
 net CVL8 U68B.5 C142.1
@@ -1551,12 +1560,12 @@ part C148 CC0603KRX7R9BB104 100nF         # U1 rail
 net +3V3 U69E.11 C148.1
 net GND U69E.6 C148.2
 net VREF R182.2 R183.2 R185.2 R186.2 U69C.10 U69D.7 R187.2 R188.2
-net BP1 R181.1
+net RBP1 R181.1
 net RESA_PA R181.2 R182.1 U69A.14
 net RESA_MA R183.1 U69A.13
 net RES1 U69A.12
 net IQ1 U69A.16
-net BP2 R184.1
+net RBP2 R184.1
 net RESA_PB R184.2 R185.1 U69B.3
 net RESA_MB R186.1 U69B.4
 net RES2 U69B.5
@@ -1591,12 +1600,12 @@ part C149 CC0603KRX7R9BB104 100nF         # U1 rail
 net +3V3 U70E.11 C149.1
 net GND U70E.6 C149.2
 net VREF R190.2 R191.2 R193.2 R194.2 U70C.10 U70D.7 R195.2 R196.2
-net BP3 R189.1
+net RBP3 R189.1
 net RESB_PA R189.2 R190.1 U70A.14
 net RESB_MA R191.1 U70A.13
 net RES3 U70A.12
 net IQ3 U70A.16
-net BP4 R192.1
+net RBP4 R192.1
 net RESB_PB R192.2 R193.1 U70B.3
 net RESB_MB R194.1 U70B.4
 net RES4 U70B.5
@@ -1631,12 +1640,12 @@ part C150 CC0603KRX7R9BB104 100nF         # U1 rail
 net +3V3 U71E.11 C150.1
 net GND U71E.6 C150.2
 net VREF R198.2 R199.2 R201.2 R202.2 U71C.10 U71D.7 R203.2 R204.2
-net BP5 R197.1
+net RBP5 R197.1
 net RESC_PA R197.2 R198.1 U71A.14
 net RESC_MA R199.1 U71A.13
 net RES5 U71A.12
 net IQ5 U71A.16
-net BP6 R200.1
+net RBP6 R200.1
 net RESC_PB R200.2 R201.1 U71B.3
 net RESC_MB R202.1 U71B.4
 net RES6 U71B.5
@@ -1671,12 +1680,12 @@ part C151 CC0603KRX7R9BB104 100nF         # U1 rail
 net +3V3 U72E.11 C151.1
 net GND U72E.6 C151.2
 net VREF R206.2 R207.2 R209.2 R210.2 U72C.10 U72D.7 R211.2 R212.2
-net BP7 R205.1
+net RBP7 R205.1
 net RESD_PA R205.2 R206.1 U72A.14
 net RESD_MA R207.1 U72A.13
 net RES7 U72A.12
 net IQ7 U72A.16
-net BP8 R208.1
+net RBP8 R208.1
 net RESD_PB R208.2 R209.1 U72B.3
 net RESD_MB R210.1 U72B.4
 net RES8 U72B.5
@@ -1700,7 +1709,7 @@ part R213 0603WAF1003T5E 100kΩ          # R213/R214: VCC/2
 part R214 0603WAF1003T5E 100kΩ
 part C152 CL10A105KB8NNNC 1uF           # across R214: 3.2 Hz on the divider
 part C153 CC0603KRX7R9BB104 100nF       # op amp rail
-net +3V3 R213.1 U73C.8 C153.1
+net +3V3A R213.1 U73C.8 C153.1
 net GND R214.2 C152.2 U73C.4 C153.2
 net REF_MID R213.2 R214.1 C152.1 U73A.3
 net VREF U73A.1 U73A.2
@@ -1778,86 +1787,99 @@ near U76.16 C156.1
 bypass C156 U76.16
 block MRST U76 C156
 
+# ---- CELL: powerin-lipo-pfet pasted from the library on 2026-11-15
+part J4 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
+part Q17 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
+part C157 CL21A106KAYNNNE 10uF             # the rail's bulk
+net CELL_BAT J4.1 Q17.3
+net BAT Q17.2 C157.1
+net GND J4.2 Q17.1 C157.2
+# lines of library block powerin-lipo-pfet (CELL), brought with the paste
+near J4.1 Q17.3
+near Q17.2 C157.1
+bypass C157 bulk
+block CELL J4 Q17 C157
+
 # ---- CHG: charger-tp4056 pasted from the library on 2026-11-15
-part J4 C131337 label=CELL kind=connector   # JST-PH 2-pin, pin 1 +
 part U77 C16581                         # TP4056-42-ESOP8
-part R215 C22940 2.4k                    # PROG: 500 mA
-part C157 C19702 10uF                    # VCC in
-part C158 C19702 10uF                    # BAT
+part R215 0603WAF3901T5E 3.9kΩ          # PROG: about 280 mA (the block has 2.4k, 500 mA)
+part C158 CL10A105KB8NNNC 1uF          # VCC in (the block has 10 uF; the dsp-g474 already puts 10 uF on VBUS)
+part C159 C19702 10uF                    # BAT
 part R216 C21190 1k                      # LED
 part D3 C2286 label=CHG
-net VBUS U77.VCC U77.CE C157.1 R216.1
-net GND U77.GND U77.EP U77.TEMP R215.2 C157.2 C158.2 J4.2
-net BAT J4.1 U77.BAT C158.1
+net VBUS U77.VCC U77.CE C158.1 R216.1
+net GND U77.GND U77.EP U77.TEMP R215.2 C158.2 C159.2
+net BAT U77.BAT C159.1
 net CHG_PROG U77.PROG R215.1
 net CHG_LED_A R216.2 D3.A
 net CHG_CHRG U77.CHRG# D3.K
 # lines of library block charger-tp4056 (CHG), brought with the paste
-near U77.4 C157.1
-near U77.3 C157.2
-near U77.5 C158.1
-near U77.9 C158.2
+near U77.4 C158.1
+near U77.3 C158.2
+near U77.5 C159.1
+near U77.9 C159.2
 near U77.2 R215.1
-near C157.2 R215.2
+near C158.2 R215.2
 near U77.7 D3.2
 near D3.1 R216.2
-bypass C157 U77.VCC
-bypass C158 U77.BAT
-block CHG J4 U77 R215 C157 C158 R216 D3
+bypass C158 U77.VCC
+bypass C159 U77.BAT
+block CHG U77 R215 C158 C159 R216 D3
 
 # ---- BOOST: boost-ap3012-oled pasted from the library on 2026-11-15; 12.5 V OLED panel supply around the AP3012, off a 5 V rail
 part U78 C102618                        # AP3012KTR-G1, SOT-23-5
 part L1 C167757                        # FNR3015S100MT, 10 uH shielded, 920 mA sat
 part D4 C8598                          # B5819W, the rectifier
-part C159 C19666 4.7uF                   # input, 16 V on a 5 V rail
+part C160 CL10A106KP8NNNC 10uF          # input (the block has 4.7 uF; this one is on the board already)
 part R217 0603WAF5102T5E 51kΩ          # FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)
-part C160 C1653 22pF                     # across R217
+part C161 0603CG300J500NT 30pF          # across the FB top (the block has 22 pF; 30 pF is on the board already)
 part R218 C4184 20k                      # FB bottom
-part C161 C29823 4.7uF                   # output, 50 V X7R 1206
-part R219 C25803 100k                    # nSHDN held low through reset
-net BAT U78.VIN C159.1 L1.1
+part C162 CL10A106KP8NNNC 10uF          # output at 4.4 V (the block has a 50 V part for 12.5 V)
+net BAT U78.VIN C160.1 L1.1
 net BOOST_SW L1.2 U78.SW D4.+
-net VBOOST D4.- C161.1 R217.1 C160.1
-net BOOST_FB U78.FB R217.2 C160.2 R218.1
-net BOOST_EN U78.nSHDN R219.1
-net GND U78.GND C159.2 C161.2 R218.2
+net VBOOST D4.- C162.1 R217.1 C161.1
+net BOOST_FB U78.FB R217.2 C161.2 R218.1
+net GND U78.GND C160.2 C162.2 R218.2
 # lines of library block boost-ap3012-oled (BOOST), brought with the paste
 near U78.SW L1.2 D4.+
-near D4.- C161.1
-near U78.GND C161.2 C159.2
-near U78.VIN C159.1
-block BOOST U78 L1 D4 C159 R217 C160 R218 C161 R219
+near D4.- C162.1
+near U78.GND C162.2 C160.2
+near U78.VIN C160.1
+block BOOST U78 L1 D4 C160 R217 C161 R218 C162
 
-# the boost runs whenever there is a cell: nSHDN to BAT through the block's 100k (the block held it off)
-net BAT R219.2
+# the boost runs whenever there is a cell: nSHDN straight to BAT
+net BAT U78.nSHDN
 
 # ---- VTOP: 2.9 V, a fraction of the rail, buffered by the reference op amp's other section
 part U73B TLV9002IDDFR                   # VTOP follower
-part R220 0603WAF2701T5E 2.7kΩ            # R220 R221: +3V3 x 20k / 22.7k = 2.91 V
-part R221 0603WAF2002T5E 20kΩ
-part C162 CC0603KRX7R9BB104 100nF        # across R221
-net +3V3 R220.1
-net VTOP_MID R220.2 R221.1 C162.1 U73B.5
-net GND R221.2 C162.2
+part R219 0603WAF3901T5E 3.9kΩ            # R219 R220: +3V3A x 30k / 33.9k = 2.92 V, both values on the board already
+part R220 0603WAF3002T5E 30kΩ
+part C163 CC0603KRX7R9BB104 100nF        # across R220
+net +3V3A R219.1
+net VTOP_MID R219.2 R220.1 C163.1 U73B.5
+net GND R220.2 C163.2
 net VTOP U73B.7 U73B.6
-block VTOP U73B R220 R221 C162
-near U73B.5 R221.1 R220.2 C162.1
+block VTOP U73B R219 R220 C163
+near U73B.5 R220.1 R219.2 C163.1
 
-# ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 22 ohm into 10 uF
-part R222 0603WAF220JT5E 22Ω
-part C163 C19702 10uF
-net LEVEL2_DAC R222.1
-net LEVEL2 R222.2 C163.1
-net GND C163.2
-block LVL2 R222 C163
+# ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 4.7k into 10 uF:
+# the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)
+part R221 0603WAF4701T5E 4.7kΩ
+part C164 C19702 10uF
+net LEVEL2_DAC R221.1
+net LEVEL2 R221.2 C164.1
+net GND C164.2
+block LVL2 R221 C164
 
 # ---- HMF: CV_FREQ onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
 part U79 C970231                        # TMUX1308PWR
-part C164 C14663 100nF
-net +3V3 U79.16 C164.1
-net GND U79.8 C164.2
+part C165 C14663 100nF
+net +3V3 U79.16 C165.1
+net GND U79.8 C165.2
 net CV_STROBE U79.6
-net CV_FREQ U79.3
+part R222 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_FREQ R222.1
+net HMF_D R222.2 U79.3
 net CV_A0 U79.11
 net CV_A1 U79.10
 net CV_A2 U79.9
@@ -1869,16 +1891,18 @@ net CVF5 U79.1
 net CVF6 U79.5
 net CVF7 U79.2
 net CVF8 U79.4
-block HMF U79 C164
-bypass C164 U79.16
+block HMF U79 C165 R222
+bypass C165 U79.16
 
 # ---- HMQ: CV_RES onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
 part U80 C970231                        # TMUX1308PWR
-part C165 C14663 100nF
-net +3V3 U80.16 C165.1
-net GND U80.8 C165.2
+part C166 C14663 100nF
+net +3V3 U80.16 C166.1
+net GND U80.8 C166.2
 net CV_STROBE U80.6
-net CV_RES U80.3
+part R223 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_RES R223.1
+net HMQ_D R223.2 U80.3
 net CV_A0 U80.11
 net CV_A1 U80.10
 net CV_A2 U80.9
@@ -1890,16 +1914,18 @@ net CVQ5 U80.1
 net CVQ6 U80.5
 net CVQ7 U80.2
 net CVQ8 U80.4
-block HMQ U80 C165
-bypass C165 U80.16
+block HMQ U80 C166 R223
+bypass C166 U80.16
 
 # ---- HML: CV_LEVEL onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
 part U81 C970231                        # TMUX1308PWR
-part C166 C14663 100nF
-net +3V3 U81.16 C166.1
-net GND U81.8 C166.2
+part C167 C14663 100nF
+net +3V3 U81.16 C167.1
+net GND U81.8 C167.2
 net CV_STROBE U81.6
-net CV_LEVEL U81.3
+part R224 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_LEVEL R224.1
+net HML_D R224.2 U81.3
 net CV_A0 U81.11
 net CV_A1 U81.10
 net CV_A2 U81.9
@@ -1911,70 +1937,87 @@ net CVL5 U81.1
 net CVL6 U81.5
 net CVL7 U81.2
 net CVL8 U81.4
-block HML U81 C166
-bypass C166 U81.16
+block HML U81 C167 R224
+bypass C167 U81.16
+
+# ---- VRS: an RC copy of VREF for the sixteen reservoirs' low plates, so the VREF follower never sees them
+part R225 0603WAF1000T5E 100Ω
+part C168 C19702 10uF
+net VREF R225.1
+net VRS R225.2 C168.1
+net GND C168.2
+block VRS R225 C168
+
+# ---- +3V3A: VDDA, VREF+ and the two reference dividers behind a ferrite, off the digital rail
+part FB1 BLM18PG121SN1D kind=passive
+part C169 C19702 10uF
+net +3V3 FB1.1
+net +3V3A FB1.2 C169.1
+net GND C169.2
+block AVDD FB1 C169
+near U1.29 C6.1 C169.1 FB1.2
 
 # ---- the crystal: one cent is 0.058 %; the HSI16 the dsp-g474 runs from is good to 1 %
 part Y1 X322516MLB4SI kind=passive    # 16 MHz, +-10 ppm
-part C167 0402CG120J500NT 12pF
-part C168 0402CG120J500NT 12pF
-net OSC_IN Y1.1 C167.1
-net OSC_OUT Y1.3 C168.1
-net GND Y1.2 Y1.4 C167.2 C168.2
-block XTAL Y1 C167 C168
-near U1.5 Y1.1 C167.1
-near U1.6 Y1.3 C168.1
+part C170 0402CG120J500NT 12pF
+part C171 0402CG120J500NT 12pF
+net OSC_IN Y1.1 C170.1
+net OSC_OUT Y1.3 C171.1
+net GND Y1.2 Y1.4 C170.2 C171.2
+block XTAL Y1 C170 C171
+near U1.5 Y1.1 C170.1
+near U1.6 Y1.3 C171.1
 
 # ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec's free line inputs
 part U82A TLV9002IDDFR label=TLV9002     # left
 part U82B TLV9002IDDFR                   # right
 part U82C TLV9002IDDFR                   # the package's supply pins
-part C169 CC0603KRX7R9BB104 100nF
-net +3V3 U82C.8 C169.1
-net GND U82C.4 C169.2
-bypass C169 U82C.8
-part R223 0603WAF2202T5E 22kΩ             # MIX_L feedback: 0.47 a voice
-part C170 CL10C101JB8NNNC 100pF           # with R223: 72 kHz, takes the reset kick off
-part C171 C19702 10uF                   # into the codec
-part R224 0603WAF4702T5E 47kΩ
-net LP1 R224.1
-part R225 0603WAF4702T5E 47kΩ
-net LP3 R225.1
-part R226 0603WAF4702T5E 47kΩ
-net LP5 R226.1
+part C172 CC0603KRX7R9BB104 100nF
+net +3V3 U82C.8 C172.1
+net GND U82C.4 C172.2
+bypass C172 U82C.8
+part R226 0603WAF2202T5E 22kΩ             # MIX_L feedback: 0.47 a voice
+part C173 CL10C101JB8NNNC 100pF           # with R226: 72 kHz, takes the reset kick off
+part C174 C19702 10uF                   # into the codec
 part R227 0603WAF4702T5E 47kΩ
-net LP7 R227.1
-net MIX_L_SN U82A.2 R223.1 C170.1 R224.2 R225.2 R226.2 R227.2
-net VREF U82A.3
-net MIX_L U82A.1 R223.2 C170.2 C171.1
-net CODEC_LLIN C171.2 U4.3
-part R228 0603WAF2202T5E 22kΩ             # MIX_R feedback: 0.47 a voice
-part C172 CL10C101JB8NNNC 100pF           # with R228: 72 kHz, takes the reset kick off
-part C173 C19702 10uF                   # into the codec
+net LP1 R227.1
+part R228 0603WAF4702T5E 47kΩ
+net LP3 R228.1
 part R229 0603WAF4702T5E 47kΩ
-net LP2 R229.1
+net LP5 R229.1
 part R230 0603WAF4702T5E 47kΩ
-net LP4 R230.1
-part R231 0603WAF4702T5E 47kΩ
-net LP6 R231.1
+net LP7 R230.1
+net MIX_L_SN U82A.2 R226.1 C173.1 R227.2 R228.2 R229.2 R230.2
+net VREF U82A.3
+net MIX_L U82A.1 R226.2 C173.2 C174.1
+net CODEC_LLIN C174.2 U4.3
+part R231 0603WAF2202T5E 22kΩ             # MIX_R feedback: 0.47 a voice
+part C175 CL10C101JB8NNNC 100pF           # with R231: 72 kHz, takes the reset kick off
+part C176 C19702 10uF                   # into the codec
 part R232 0603WAF4702T5E 47kΩ
-net LP8 R232.1
-net MIX_R_SN U82B.6 R228.1 C172.1 R229.2 R230.2 R231.2 R232.2
+net LP2 R232.1
+part R233 0603WAF4702T5E 47kΩ
+net LP4 R233.1
+part R234 0603WAF4702T5E 47kΩ
+net LP6 R234.1
+part R235 0603WAF4702T5E 47kΩ
+net LP8 R235.1
+net MIX_R_SN U82B.6 R231.1 C175.1 R232.2 R233.2 R234.2 R235.2
 net VREF U82B.5
-net MIX_R U82B.7 R228.2 C172.2 C173.1
-net CODEC_RLIN C173.2 U4.6
-block MIX U82A U82B U82C C169 R223 C170 C171 R224 R225 R226 R227 R228 C172 C173 R229 R230 R231 R232
+net MIX_R U82B.7 R231.2 C175.2 C176.1
+net CODEC_RLIN C176.2 U4.6
+block MIX U82A U82B U82C C172 R226 C173 C174 R227 R228 R229 R230 R231 C175 C176 R232 R233 R234 R235
 
 # ---- the boost onto the dsp-g474's +5V rail behind a Schottky: USB (4.7 V) or a dock (5 V) wins when present
 part D5 C8598                          # B5819W
 net VBOOST D5.+
 net +5V D5.-
-part R233 0603WAF1003T5E 100kΩ           # R233 R234: half the cell onto an ADC pin
-part R234 0603WAF1003T5E 100kΩ
-net BAT R233.1
-net VBAT_SENSE R233.2 R234.1
-net GND R234.2
-block PWR D5 R233 R234
+part R236 0603WAF1003T5E 100kΩ           # R236 R237: half the cell onto an ADC pin
+part R237 0603WAF1003T5E 100kΩ
+net BAT R236.1
+net VBAT_SENSE R236.2 R237.1
+net GND R237.2
+block PWR D5 R236 R237
 
 # ---- the MCU pins the voices take: mcu/pins_dsp.py, checked against the datasheet; the dsp-g474's own are above
 net RESET1       U1.8                     # PC0 TIM1_CH1: voice 1 reset pulse

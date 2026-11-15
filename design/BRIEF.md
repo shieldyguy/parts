@@ -34,6 +34,33 @@ layout going", having read the Robbie skill and what it references.
   CN2 and J3 on the top edge where the dsp-g474 has them (so a dock's cables reach as before),
   H1 at its dsp-g474 spot, J1 on the left edge. Nothing else is placed until the review is back.
 
+## The review (11/16, `2026-11-15-rdco/review-2026-11-15-opus.md`): not ready for a board as it stood
+
+Applied in `compose.py` and the voice, the sheet rebuilt:
+- 1 (blocking) the boost's nSHDN straight to BAT; the block's 100k left the pin under its threshold.
+- 2 (blocking) the reservoirs' low plates rest on VRS, a 100 ohm / 10 uF copy of VREF; on VREF
+  they were about 16 uF on a follower rated for 1 nF. Not simulated with TI's op amp model.
+- 3 220 ohm at each DAC pin ahead of its multiplexer; a strobe now moves a hold capacitor 13 %
+  of the way, so a control voltage follows its DAC with about 0.3 ms. Not benched.
+- 4 4.7k (was 22 ohm) from the chip's op amp 4 into LEVEL2's 10 uF.
+- 5 the cell comes in through powerin-lipo-pfet; the charger's own connector is gone.
+- 6 the charger's PROG 3.9k: about 280 mA. 14 its VBUS capacitor 1 uF.
+- 7 VDDA, VREF+ and the two reference dividers on +3V3A, behind a ferrite and 10 uF.
+- 10 each resonance OTA takes BP from before the voice's 1k. 15 five BOM lines saved.
+Not applied:
+- 16 resetting BP with one shorting switch instead of a reservoir to LEVEL2 (16 parts, DAC4 and
+  a pin saved). It fixes BP's reset level at VREF; requirement 2 says the MCU sets the level the
+  integrators reset to. Chris's call.
+- 8, 9, 11, 12, 13, 17: notes for the firmware and bring-up, in the review.
+
+**For Chris, from the review:**
+1. Should the board ever be off? With a cell in, the boost runs: about 0.2 A until the cell's
+   protection cuts it. A slide switch in BAT, the `softpower-fet` block, or always on?
+2. Is every cell a protected pouch on a JST-PH with pin 1 +, and what capacity? It sets the
+   charge current (280 mA now).
+3. Only USB VBUS charges the cell, and on cell power the boost also feeds J3 pin 1 (a chain or
+   an unpowered dock gets about 4.1 V). Wanted on both counts?
+
 ## Rulings (11/15-16, mine, the board)
 
 - Four layers. The reason: 519 parts, a QFN-32 codec and an LQFP-64, millivolt signals at 24

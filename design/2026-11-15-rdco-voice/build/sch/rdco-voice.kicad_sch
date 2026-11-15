@@ -4805,6 +4805,137 @@
 				)
 			)
 		)
+		(symbol "rdco-voice:PWR_REF_DOWN_VRS"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "VRS"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VRS\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_REF_DOWN_VRS_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -2.54)
+						(xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -2.54)
+						(xy 0 -4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -4.318)
+						(xy -1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_REF_DOWN_VRS_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "rdco-voice:PWR_REF_UP_VTOP"
 			(power global)
 			(pin_numbers
@@ -6081,7 +6212,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:LM13700MX_NOPB")
-		(at 419.1 513.08 0)
+		(at 474.98 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6089,7 +6220,7 @@
 		(dnp no)
 		(uuid "d41e8b86-0c64-4db7-9554-2468722bfa59")
 		(property "Reference" "U1"
-			(at 417.8618 522.01 0)
+			(at 473.7418 237.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6097,7 +6228,7 @@
 			)
 		)
 		(property "Value" "LM13700"
-			(at 417.8618 523.93 0)
+			(at 473.7418 239.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6105,7 +6236,7 @@
 			)
 		)
 		(property "Footprint" "GS:LM13700MX_NOPB"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6114,7 +6245,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6123,7 +6254,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -16V~-4.75V4.75V~16V 0C~+70C 100nA 110dB 2 20mA 300uA 400nA 400uV 50V/us 9.5V~32V SOIC-16 Operational Amplifier ROHS"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6132,7 +6263,7 @@
 			)
 		)
 		(property "LCSC" "C174050"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6141,7 +6272,7 @@
 			)
 		)
 		(property "MPN" "LM13700MX/NOPB"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6150,7 +6281,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6159,7 +6290,7 @@
 			)
 		)
 		(property "Label" "LM13700"
-			(at 419.1 513.08 0)
+			(at 474.98 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6226,7 +6357,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF3900T5E")
-		(at 401.32 525.78 270)
+		(at 457.2 241.3 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6234,7 +6365,7 @@
 		(dnp no)
 		(uuid "3552cf0b-bc43-4c14-85e0-209a3d2cd322")
 		(property "Reference" "R3"
-			(at 399.404 524.74 90)
+			(at 455.284 240.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6243,7 +6374,7 @@
 			)
 		)
 		(property "Value" "390Ω"
-			(at 399.404 526.82 90)
+			(at 455.284 242.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6252,7 +6383,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF3900T5E"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6261,7 +6392,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6270,7 +6401,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 390ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6279,7 +6410,7 @@
 			)
 		)
 		(property "LCSC" "C23151"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6288,7 +6419,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3900T5E"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6297,7 +6428,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6306,7 +6437,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6315,7 +6446,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6324,7 +6455,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6333,7 +6464,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 401.32 525.78 0)
+			(at 457.2 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6358,7 +6489,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF3900T5E")
-		(at 383.54 525.78 270)
+		(at 439.42 241.3 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6366,7 +6497,7 @@
 		(dnp no)
 		(uuid "457353cb-b4d4-466b-8b03-dc346557e848")
 		(property "Reference" "R2"
-			(at 381.624 524.74 90)
+			(at 437.504 240.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6375,7 +6506,7 @@
 			)
 		)
 		(property "Value" "390Ω"
-			(at 381.624 526.82 90)
+			(at 437.504 242.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6384,7 +6515,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF3900T5E"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6393,7 +6524,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6402,7 +6533,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 390ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6411,7 +6542,7 @@
 			)
 		)
 		(property "LCSC" "C23151"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6420,7 +6551,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3900T5E"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6429,7 +6560,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6438,7 +6569,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6447,7 +6578,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6456,7 +6587,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6465,7 +6596,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 383.54 525.78 0)
+			(at 439.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6490,7 +6621,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:LM13700MX_NOPB")
-		(at 525.78 518.16 0)
+		(at 581.66 233.68 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6498,7 +6629,7 @@
 		(dnp no)
 		(uuid "bd5c7e0a-ffe2-4c43-8f89-32446b6270d9")
 		(property "Reference" "U1"
-			(at 524.5417 527.09 0)
+			(at 580.4217 242.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6506,7 +6637,7 @@
 			)
 		)
 		(property "Value" "LM13700"
-			(at 524.5417 529.01 0)
+			(at 580.4217 244.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6514,7 +6645,7 @@
 			)
 		)
 		(property "Footprint" "GS:LM13700MX_NOPB"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6523,7 +6654,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6532,7 +6663,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -16V~-4.75V4.75V~16V 0C~+70C 100nA 110dB 2 20mA 300uA 400nA 400uV 50V/us 9.5V~32V SOIC-16 Operational Amplifier ROHS"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6541,7 +6672,7 @@
 			)
 		)
 		(property "LCSC" "C174050"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6550,7 +6681,7 @@
 			)
 		)
 		(property "MPN" "LM13700MX/NOPB"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6559,7 +6690,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6568,7 +6699,7 @@
 			)
 		)
 		(property "Label" "LM13700"
-			(at 525.78 518.16 0)
+			(at 581.66 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6635,7 +6766,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF3900T5E")
-		(at 510.54 530.86 270)
+		(at 566.42 246.38 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6643,7 +6774,7 @@
 		(dnp no)
 		(uuid "226aa666-8805-4836-9d22-a624fa2ca656")
 		(property "Reference" "R6"
-			(at 508.624 529.82 90)
+			(at 564.504 245.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6652,7 +6783,7 @@
 			)
 		)
 		(property "Value" "390Ω"
-			(at 508.624 531.9 90)
+			(at 564.504 247.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6661,7 +6792,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF3900T5E"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6670,7 +6801,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6679,7 +6810,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 390ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6688,7 +6819,7 @@
 			)
 		)
 		(property "LCSC" "C23151"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6697,7 +6828,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3900T5E"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6706,7 +6837,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6715,7 +6846,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6724,7 +6855,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6733,7 +6864,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6742,7 +6873,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 510.54 530.86 0)
+			(at 566.42 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6767,7 +6898,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF3900T5E")
-		(at 500.38 530.86 270)
+		(at 556.26 246.38 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6775,7 +6906,7 @@
 		(dnp no)
 		(uuid "055d76ec-8991-4b37-8d8d-73f6f4402756")
 		(property "Reference" "R7"
-			(at 498.464 529.82 90)
+			(at 554.344 245.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6784,7 +6915,7 @@
 			)
 		)
 		(property "Value" "390Ω"
-			(at 498.464 531.9 90)
+			(at 554.344 247.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6793,7 +6924,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF3900T5E"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6802,7 +6933,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6811,7 +6942,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 390ohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6820,7 +6951,7 @@
 			)
 		)
 		(property "LCSC" "C23151"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6829,7 +6960,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3900T5E"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6838,7 +6969,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6847,7 +6978,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6856,7 +6987,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6865,7 +6996,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6874,7 +7005,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 500.38 530.86 0)
+			(at 556.26 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6899,7 +7030,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF2202T5E")
-		(at 490.22 513.08 0)
+		(at 546.1 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6907,7 +7038,7 @@
 		(dnp no)
 		(uuid "2129ba2b-f44e-4592-b09f-b98039b37494")
 		(property "Reference" "R5"
-			(at 490.22 509.484 0)
+			(at 546.1 225.004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6915,7 +7046,7 @@
 			)
 		)
 		(property "Value" "22kΩ"
-			(at 490.22 516.676 0)
+			(at 546.1 232.196 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6923,7 +7054,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF2202T5E"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6932,7 +7063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6941,7 +7072,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 22kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6950,7 +7081,7 @@
 			)
 		)
 		(property "LCSC" "C31850"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6959,7 +7090,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2202T5E"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6968,7 +7099,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6977,7 +7108,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6986,7 +7117,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6995,7 +7126,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7004,7 +7135,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 490.22 513.08 0)
+			(at 546.1 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7029,7 +7160,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:TLV9064IDR")
-		(at 452.12 541.02 0)
+		(at 508 256.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7037,7 +7168,7 @@
 		(dnp no)
 		(uuid "1ab8ac14-8e81-43fa-946f-1f8dcab491d7")
 		(property "Reference" "U3"
-			(at 454.92 547.38 0)
+			(at 510.8 262.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7046,7 +7177,7 @@
 			)
 		)
 		(property "Value" "TLV9064"
-			(at 454.92 549.3 0)
+			(at 510.8 264.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7055,7 +7186,7 @@
 			)
 		)
 		(property "Footprint" "GS:TLV9064IDR"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7064,7 +7195,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7073,7 +7204,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -40C~+125C 0.05pA 0.5pA 1.8V~5.5V 103dB 10MHz 16nV/Hz@1kHz 300uV 4 50mA 530nV/C 538uA 6.5V/us Enable/shutdown functionESD protectionEMI filtering/RF suppression Rail-to-Rail Input, Rail-to-Rail Output SOIC-14 Operational Amplifier ROHS"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7082,7 +7213,7 @@
 			)
 		)
 		(property "LCSC" "C388176"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7091,7 +7222,7 @@
 			)
 		)
 		(property "MPN" "TLV9064IDR"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7100,7 +7231,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7109,7 +7240,7 @@
 			)
 		)
 		(property "Label" "TLV9064"
-			(at 452.12 541.02 0)
+			(at 508 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7170,7 +7301,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:GRM1885C1H222JA01D")
-		(at 452.12 513.08 0)
+		(at 508 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7178,7 +7309,7 @@
 		(dnp no)
 		(uuid "bc0dc34a-97dc-4b75-826b-5e7aca5e1286")
 		(property "Reference" "C1"
-			(at 452.12 508.468 0)
+			(at 508 223.988 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7186,7 +7317,7 @@
 			)
 		)
 		(property "Value" "2.2nF"
-			(at 452.12 517.692 0)
+			(at 508 233.212 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7194,7 +7325,7 @@
 			)
 		)
 		(property "Footprint" "GS:GRM1885C1H222JA01D"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7203,7 +7334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7212,7 +7343,7 @@
 			)
 		)
 		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 2.2nF 50V C0G +/-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7221,7 +7352,7 @@
 			)
 		)
 		(property "LCSC" "C77033"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7230,7 +7361,7 @@
 			)
 		)
 		(property "MPN" "GRM1885C1H222JA01D"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7239,7 +7370,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7248,7 +7379,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7257,7 +7388,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 452.12 519.772 0)
+			(at 508 235.292 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7265,7 +7396,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7274,7 +7405,7 @@
 			)
 		)
 		(property "Tempco" "C0G"
-			(at 452.12 513.08 0)
+			(at 508 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7299,7 +7430,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:CC0603KRX7R9BB104")
-		(at 469.9 546.1 270)
+		(at 525.78 261.62 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7307,7 +7438,7 @@
 		(dnp no)
 		(uuid "943c9a44-ca21-4f53-be61-095e1656acea")
 		(property "Reference" "C9"
-			(at 472.832 544.02 90)
+			(at 528.712 259.54 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7316,7 +7447,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 472.832 546.1 90)
+			(at 528.712 261.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7325,7 +7456,7 @@
 			)
 		)
 		(property "Footprint" "GS:CC0603KRX7R9BB104"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7334,7 +7465,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7343,7 +7474,7 @@
 			)
 		)
 		(property "Description" "100nF (104) ±10% 50V"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7352,7 +7483,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7361,7 +7492,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7370,7 +7501,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7379,7 +7510,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7388,7 +7519,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 472.832 548.18 90)
+			(at 528.712 263.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7397,7 +7528,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7406,7 +7537,7 @@
 			)
 		)
 		(property "Tempco" "X7R"
-			(at 469.9 546.1 0)
+			(at 525.78 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7431,7 +7562,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:TLV9064IDR")
-		(at 558.8 535.94 0)
+		(at 614.68 251.46 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7439,7 +7570,7 @@
 		(dnp no)
 		(uuid "a116261e-0dbd-4253-9e64-a919911d8983")
 		(property "Reference" "U3"
-			(at 558.8 543.6 0)
+			(at 614.68 259.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7447,7 +7578,7 @@
 			)
 		)
 		(property "Value" "TLV9064"
-			(at 558.8 545.52 0)
+			(at 614.68 261.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7455,7 +7586,7 @@
 			)
 		)
 		(property "Footprint" "GS:TLV9064IDR"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7464,7 +7595,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7473,7 +7604,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -40C~+125C 0.05pA 0.5pA 1.8V~5.5V 103dB 10MHz 16nV/Hz@1kHz 300uV 4 50mA 530nV/C 538uA 6.5V/us Enable/shutdown functionESD protectionEMI filtering/RF suppression Rail-to-Rail Input, Rail-to-Rail Output SOIC-14 Operational Amplifier ROHS"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7482,7 +7613,7 @@
 			)
 		)
 		(property "LCSC" "C388176"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7491,7 +7622,7 @@
 			)
 		)
 		(property "MPN" "TLV9064IDR"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7500,7 +7631,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7509,7 +7640,7 @@
 			)
 		)
 		(property "Label" "TLV9064"
-			(at 558.8 535.94 0)
+			(at 614.68 251.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7570,7 +7701,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:GRM1885C1H222JA01D")
-		(at 558.8 518.16 0)
+		(at 614.68 233.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7578,7 +7709,7 @@
 		(dnp no)
 		(uuid "e310dc28-19f3-4d42-af0d-a5db0493a568")
 		(property "Reference" "C2"
-			(at 558.8 513.548 0)
+			(at 614.68 229.068 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7586,7 +7717,7 @@
 			)
 		)
 		(property "Value" "2.2nF"
-			(at 558.8 522.772 0)
+			(at 614.68 238.292 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7594,7 +7725,7 @@
 			)
 		)
 		(property "Footprint" "GS:GRM1885C1H222JA01D"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7603,7 +7734,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7612,7 +7743,7 @@
 			)
 		)
 		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT. 2.2nF 50V C0G +/-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7621,7 +7752,7 @@
 			)
 		)
 		(property "LCSC" "C77033"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7630,7 +7761,7 @@
 			)
 		)
 		(property "MPN" "GRM1885C1H222JA01D"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7639,7 +7770,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7648,7 +7779,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7657,7 +7788,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 558.8 524.852 0)
+			(at 614.68 240.372 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7665,7 +7796,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7674,7 +7805,7 @@
 			)
 		)
 		(property "Tempco" "C0G"
-			(at 558.8 518.16 0)
+			(at 614.68 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7699,7 +7830,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:LM13700MX_NOPB")
-		(at 431.8 591.82 0)
+		(at 487.68 307.34 0)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7707,7 +7838,7 @@
 		(dnp no)
 		(uuid "17034401-6f18-4da8-bffb-b84fd848b155")
 		(property "Reference" "U1"
-			(at 429.26 586.08 0)
+			(at 485.14 301.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7715,7 +7846,7 @@
 			)
 		)
 		(property "Value" "LM13700"
-			(at 429.26 588 0)
+			(at 485.14 303.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7723,7 +7854,7 @@
 			)
 		)
 		(property "Footprint" "GS:LM13700MX_NOPB"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7732,7 +7863,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7741,7 +7872,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -16V~-4.75V4.75V~16V 0C~+70C 100nA 110dB 2 20mA 300uA 400nA 400uV 50V/us 9.5V~32V SOIC-16 Operational Amplifier ROHS"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7750,7 +7881,7 @@
 			)
 		)
 		(property "LCSC" "C174050"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7759,7 +7890,7 @@
 			)
 		)
 		(property "MPN" "LM13700MX/NOPB"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7768,7 +7899,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7777,7 +7908,7 @@
 			)
 		)
 		(property "Label" "LM13700"
-			(at 431.8 591.82 0)
+			(at 487.68 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7844,7 +7975,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF1004T5E")
-		(at 431.8 617.22 270)
+		(at 487.68 332.74 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7852,7 +7983,7 @@
 		(dnp no)
 		(uuid "082bb386-12b5-4386-97b8-4e9447edaa5e")
 		(property "Reference" "R11"
-			(at 433.716 616.18 90)
+			(at 489.596 331.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7861,7 +7992,7 @@
 			)
 		)
 		(property "Value" "1MΩ"
-			(at 433.716 618.26 90)
+			(at 489.596 333.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7870,7 +8001,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF1004T5E"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7879,7 +8010,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7888,7 +8019,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 1Mohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7897,7 +8028,7 @@
 			)
 		)
 		(property "LCSC" "C22935"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7906,7 +8037,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1004T5E"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7915,7 +8046,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7924,7 +8055,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7933,7 +8064,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7942,7 +8073,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7951,7 +8082,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 431.8 617.22 0)
+			(at 487.68 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7976,7 +8107,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:LM13700MX_NOPB")
-		(at 462.28 591.82 0)
+		(at 518.16 307.34 0)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7984,7 +8115,7 @@
 		(dnp no)
 		(uuid "daf064c8-48ab-44ee-8b15-a5bb5c095f05")
 		(property "Reference" "U1"
-			(at 459.74 586.08 0)
+			(at 515.62 301.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7992,7 +8123,7 @@
 			)
 		)
 		(property "Value" "LM13700"
-			(at 459.74 588 0)
+			(at 515.62 303.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8000,7 +8131,7 @@
 			)
 		)
 		(property "Footprint" "GS:LM13700MX_NOPB"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8009,7 +8140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8018,7 +8149,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -16V~-4.75V4.75V~16V 0C~+70C 100nA 110dB 2 20mA 300uA 400nA 400uV 50V/us 9.5V~32V SOIC-16 Operational Amplifier ROHS"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8027,7 +8158,7 @@
 			)
 		)
 		(property "LCSC" "C174050"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8036,7 +8167,7 @@
 			)
 		)
 		(property "MPN" "LM13700MX/NOPB"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8045,7 +8176,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8054,7 +8185,7 @@
 			)
 		)
 		(property "Label" "LM13700"
-			(at 462.28 591.82 0)
+			(at 518.16 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8121,7 +8252,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF1004T5E")
-		(at 462.28 617.22 270)
+		(at 518.16 332.74 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8129,7 +8260,7 @@
 		(dnp no)
 		(uuid "a6e6a139-0c01-4716-9c4c-d87b27b91116")
 		(property "Reference" "R12"
-			(at 464.196 616.18 90)
+			(at 520.076 331.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8138,7 +8269,7 @@
 			)
 		)
 		(property "Value" "1MΩ"
-			(at 464.196 618.26 90)
+			(at 520.076 333.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8147,7 +8278,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF1004T5E"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8156,7 +8287,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8165,7 +8296,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 1Mohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8174,7 +8305,7 @@
 			)
 		)
 		(property "LCSC" "C22935"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8183,7 +8314,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1004T5E"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8192,7 +8323,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8201,7 +8332,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8210,7 +8341,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8219,7 +8350,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8228,7 +8359,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 462.28 617.22 0)
+			(at 518.16 332.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8253,7 +8384,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:LM13700MX_NOPB")
-		(at 381 614.68 0)
+		(at 436.88 330.2 0)
 		(unit 5)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8261,7 +8392,7 @@
 		(dnp no)
 		(uuid "80f1c337-4e92-4a0b-bd18-dc9bedb8f74b")
 		(property "Reference" "U1"
-			(at 384.44 613.64 0)
+			(at 440.32 329.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8270,7 +8401,7 @@
 			)
 		)
 		(property "Value" "LM13700"
-			(at 384.44 615.72 0)
+			(at 440.32 331.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8279,7 +8410,7 @@
 			)
 		)
 		(property "Footprint" "GS:LM13700MX_NOPB"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8288,7 +8419,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8297,7 +8428,7 @@
 			)
 		)
 		(property "Description" "Operational Amplifier. -16V~-4.75V4.75V~16V 0C~+70C 100nA 110dB 2 20mA 300uA 400nA 400uV 50V/us 9.5V~32V SOIC-16 Operational Amplifier ROHS"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8306,7 +8437,7 @@
 			)
 		)
 		(property "LCSC" "C174050"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8315,7 +8446,7 @@
 			)
 		)
 		(property "MPN" "LM13700MX/NOPB"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8324,7 +8455,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8333,7 +8464,7 @@
 			)
 		)
 		(property "Label" "LM13700"
-			(at 381 614.68 0)
+			(at 436.88 330.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8400,7 +8531,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:CC0603KRX7R9BB104")
-		(at 396.24 609.6 270)
+		(at 452.12 325.12 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8408,7 +8539,7 @@
 		(dnp no)
 		(uuid "a3a7fb62-8528-40f0-ba96-9d85041b8320")
 		(property "Reference" "C7"
-			(at 399.172 607.52 90)
+			(at 455.052 323.04 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8417,7 +8548,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 399.172 609.6 90)
+			(at 455.052 325.12 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8426,7 +8557,7 @@
 			)
 		)
 		(property "Footprint" "GS:CC0603KRX7R9BB104"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8435,7 +8566,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8444,7 +8575,7 @@
 			)
 		)
 		(property "Description" "100nF (104) ±10% 50V"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8453,7 +8584,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8462,7 +8593,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8471,7 +8602,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8480,7 +8611,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8489,7 +8620,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 399.172 611.68 90)
+			(at 455.052 327.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8498,7 +8629,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8507,7 +8638,7 @@
 			)
 		)
 		(property "Tempco" "X7R"
-			(at 396.24 609.6 0)
+			(at 452.12 325.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8532,7 +8663,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF2202T5E")
-		(at 414.02 563.88 180)
+		(at 469.9 279.4 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8540,7 +8671,7 @@
 		(dnp no)
 		(uuid "19eb67bd-eb44-4508-a758-a0f1fee57b01")
 		(property "Reference" "R1"
-			(at 414.02 560.284 0)
+			(at 469.9 275.804 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8548,7 +8679,7 @@
 			)
 		)
 		(property "Value" "22kΩ"
-			(at 414.02 567.476 0)
+			(at 469.9 282.996 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8556,7 +8687,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF2202T5E"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8565,7 +8696,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8574,7 +8705,7 @@
 			)
 		)
 		(property "Description" "Resistors. -55C~+155C 100mW 22kohm 75V Thick Film Resistor +/-1% +/-100ppm/C 0603 Chip Resistor - Surface Mount ROHS"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8583,7 +8714,7 @@
 			)
 		)
 		(property "LCSC" "C31850"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8592,7 +8723,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2202T5E"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8601,7 +8732,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8610,7 +8741,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8619,7 +8750,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8628,7 +8759,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8637,7 +8768,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 414.02 563.88 0)
+			(at 469.9 279.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8662,7 +8793,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:0603WAF3004T5E")
-		(at 414.02 482.6 180)
+		(at 469.9 198.12 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8670,7 +8801,7 @@
 		(dnp no)
 		(uuid "461ced8d-7e89-4ebd-ae87-0e57e41dc716")
 		(property "Reference" "R4"
-			(at 414.02 479.004 0)
+			(at 469.9 194.524 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8678,7 +8809,7 @@
 			)
 		)
 		(property "Value" "3MΩ"
-			(at 414.02 486.196 0)
+			(at 469.9 201.716 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8686,7 +8817,7 @@
 			)
 		)
 		(property "Footprint" "GS:0603WAF3004T5E"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8695,7 +8826,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8704,7 +8835,7 @@
 			)
 		)
 		(property "Description" "Resistors. 3Mohm (3004) +/-1%"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8713,7 +8844,7 @@
 			)
 		)
 		(property "LCSC" "C23156"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8722,7 +8853,7 @@
 			)
 		)
 		(property "MPN" "0603WAF3004T5E"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8731,7 +8862,7 @@
 			)
 		)
 		(property "Block" "CORE"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8740,7 +8871,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8749,7 +8880,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8758,7 +8889,7 @@
 			)
 		)
 		(property "Tempco" "±100ppm/℃"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8767,7 +8898,7 @@
 			)
 		)
 		(property "Power" "100mW"
-			(at 414.02 482.6 0)
+			(at 469.9 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9041,7 +9172,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:74LVC1G3157GW,125")
-		(at 728.98 147.32 0)
+		(at 655.32 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9049,7 +9180,7 @@
 		(dnp no)
 		(uuid "8ad9fae4-5e31-4e76-870e-0c2c200edb4b")
 		(property "Reference" "U5"
-			(at 734.96 146.28 0)
+			(at 661.3 70.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9058,7 +9189,7 @@
 			)
 		)
 		(property "Value" "RESET"
-			(at 734.96 148.36 0)
+			(at 661.3 72.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9067,7 +9198,7 @@
 			)
 		)
 		(property "Footprint" "GS:74LVC1G3157GW,125"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9076,7 +9207,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9085,7 +9216,7 @@
 			)
 		)
 		(property "Description" "74 Series. -40C~+125C 1 1.65V~5.5V 18pF 2:1 300MHz 4.3ns 6.1ns 600ps 6ohm Level shiftingGlitch-free switching SOT-363 Analog Switches, Multiplexers ROHS"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9094,7 +9225,7 @@
 			)
 		)
 		(property "LCSC" "C265126"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9103,7 +9234,7 @@
 			)
 		)
 		(property "MPN" "74LVC1G3157GW,125"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9112,7 +9243,7 @@
 			)
 		)
 		(property "Block" "RBB"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9121,7 +9252,7 @@
 			)
 		)
 		(property "Label" "RESET"
-			(at 728.98 147.32 0)
+			(at 655.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9158,7 +9289,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:CL10A105KB8NNNC")
-		(at 731.52 121.92 270)
+		(at 657.86 45.72 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9166,7 +9297,7 @@
 		(dnp no)
 		(uuid "d6b8bb51-850c-42ae-97b3-01611bf85633")
 		(property "Reference" "C5"
-			(at 734.452 119.84 90)
+			(at 660.792 43.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9175,7 +9306,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 734.452 121.92 90)
+			(at 660.792 45.72 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9184,7 +9315,7 @@
 			)
 		)
 		(property "Footprint" "GS:CL10A105KB8NNNC"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9193,7 +9324,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9202,7 +9333,7 @@
 			)
 		)
 		(property "Description" "1uF (105) ±10% 50V"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9211,7 +9342,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9220,7 +9351,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9229,7 +9360,7 @@
 			)
 		)
 		(property "Block" "RBB"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9238,7 +9369,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9247,7 +9378,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 734.452 124 90)
+			(at 660.792 47.8 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9256,7 +9387,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9265,7 +9396,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 731.52 121.92 0)
+			(at 657.86 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9539,7 +9670,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:74LVC1G3157GW,125")
-		(at 713.74 317.5 0)
+		(at 693.42 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9547,7 +9678,7 @@
 		(dnp no)
 		(uuid "607761ef-a676-4b08-b4d3-3f6617eda666")
 		(property "Reference" "U7"
-			(at 719.72 316.46 0)
+			(at 699.4 67.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9556,7 +9687,7 @@
 			)
 		)
 		(property "Value" "RESET"
-			(at 719.72 318.54 0)
+			(at 699.4 69.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9565,7 +9696,7 @@
 			)
 		)
 		(property "Footprint" "GS:74LVC1G3157GW,125"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9574,7 +9705,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9583,7 +9714,7 @@
 			)
 		)
 		(property "Description" "74 Series. -40C~+125C 1 1.65V~5.5V 18pF 2:1 300MHz 4.3ns 6.1ns 600ps 6ohm Level shiftingGlitch-free switching SOT-363 Analog Switches, Multiplexers ROHS"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9592,7 +9723,7 @@
 			)
 		)
 		(property "LCSC" "C265126"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9601,7 +9732,7 @@
 			)
 		)
 		(property "MPN" "74LVC1G3157GW,125"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9610,7 +9741,7 @@
 			)
 		)
 		(property "Block" "RLB"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9619,7 +9750,7 @@
 			)
 		)
 		(property "Label" "RESET"
-			(at 713.74 317.5 0)
+			(at 693.42 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9656,7 +9787,7 @@
 	)
 	(symbol
 		(lib_id "rdco-voice:CL10A105KB8NNNC")
-		(at 716.28 292.1 270)
+		(at 695.96 43.18 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9664,7 +9795,7 @@
 		(dnp no)
 		(uuid "0ceab05e-76e5-4f36-bf68-b0562f2e9804")
 		(property "Reference" "C6"
-			(at 719.212 290.02 90)
+			(at 698.892 41.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9673,7 +9804,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 719.212 292.1 90)
+			(at 698.892 43.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9682,7 +9813,7 @@
 			)
 		)
 		(property "Footprint" "GS:CL10A105KB8NNNC"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9691,7 +9822,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9700,7 +9831,7 @@
 			)
 		)
 		(property "Description" "1uF (105) ±10% 50V"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9709,7 +9840,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9718,7 +9849,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9727,7 +9858,7 @@
 			)
 		)
 		(property "Block" "RLB"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9736,7 +9867,7 @@
 			)
 		)
 		(property "Label" ""
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9745,7 +9876,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 719.212 294.18 90)
+			(at 698.892 45.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9754,7 +9885,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9763,7 +9894,7 @@
 			)
 		)
 		(property "Tempco" "X5R"
-			(at 716.28 292.1 0)
+			(at 695.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14404,7 +14535,7 @@
 	)
 	(global_label "ABC3"
 		(shape output)
-		(property "Note" "the resonance bias current, sourced: 0 to 145 uA"
+		(property "Note" "the resonance bias current, sourced: 0 to about 75 uA (the collector sits on an ABC pin, 1.2 V)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -15077,6 +15208,15 @@
 	)
 	(global_label "BP"
 		(shape input)
+		(property "Note" "BP itself, for this voice's resonance OTA: a short run, nothing else on it"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(at 731.52 78.74 270)
 		(effects
 			(font
@@ -15137,244 +15277,6 @@
 		)
 		(uuid "7478b17b-5532-4591-9961-8fa3b492f53e")
 	)
-	(global_label "BPT"
-		(shape passive)
-		(at 731.52 111.76 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c10cd33f-2d74-43ab-a8f0-b3fe8be130d5")
-	)
-	(global_label "S1"
-		(shape input)
-		(at 726.44 165.1 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "98d9287a-d0bf-486a-a7bd-056aaee8432c")
-	)
-	(global_label "RESET"
-		(shape input)
-		(property "Note" "the voice timer's pulse, 3.3 V logic, high for 1 us"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(at 726.44 129.54 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d91c55a2-2a7f-4e8c-bc10-16ae70baca89")
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 728.98 160.02 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "7162229e-3e1e-4538-af0c-ae90592567da")
-		(property "Reference" "#PWR19"
-			(at 728.98 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 728.98 165.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 728.98 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 728.98 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 728.98 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "51e95bc0-df03-49da-af56-2977a1083a52")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 731.52 167.64 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "00211556-5a92-4517-9a9b-92e7b2bf409c")
-		(property "Reference" "#PWR20"
-			(at 731.52 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 731.52 173.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 731.52 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 731.52 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 731.52 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "34ca6b0f-1844-40a5-9e05-2af75eea20c0")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_VCC_VCC")
-		(at 721.36 129.54 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "9fe8bc3c-2e13-46c2-805e-0252a6374978")
-		(property "Reference" "#PWR21"
-			(at 721.36 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 721.36 125.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 721.36 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 721.36 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 721.36 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d100dc7b-d075-41e8-9f0c-68e4cdcce64d")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR21")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(symbol
 		(lib_id "rdco-voice:PWR_GND_GND")
 		(at 736.6 243.84 0)
@@ -15383,8 +15285,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1aec6a89-5a93-4bcb-a35e-c1c11c28f034")
-		(property "Reference" "#PWR22"
+		(uuid "c10cd33f-2d74-43ab-a8f0-b3fe8be130d5")
+		(property "Reference" "#PWR19"
 			(at 736.6 243.84 0)
 			(effects
 				(font
@@ -15430,12 +15332,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f21af5ce-a59a-48bb-b4ad-db4d924e33af")
+			(uuid "98d9287a-d0bf-486a-a7bd-056aaee8432c")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR22")
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -15449,8 +15351,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bf8c9317-47f6-4601-88eb-34c22a5972e4")
-		(property "Reference" "#PWR23"
+		(uuid "d91c55a2-2a7f-4e8c-bc10-16ae70baca89")
+		(property "Reference" "#PWR20"
 			(at 718.82 243.84 0)
 			(effects
 				(font
@@ -15496,12 +15398,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4d69a0ee-ef7d-4ea2-b1cc-b4c86a35f43e")
+			(uuid "7162229e-3e1e-4538-af0c-ae90592567da")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR23")
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -15515,8 +15417,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8467cfb1-20cd-4175-8797-8bcda4fbf771")
-		(property "Reference" "#PWR24"
+		(uuid "51e95bc0-df03-49da-af56-2977a1083a52")
+		(property "Reference" "#PWR21"
 			(at 718.82 210.82 0)
 			(effects
 				(font
@@ -15561,12 +15463,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "32efccbc-0fd3-4234-a9a6-48812c8d2253")
+			(uuid "00211556-5a92-4517-9a9b-92e7b2bf409c")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR24")
+					(reference "#PWR21")
 					(unit 1)
 				)
 			)
@@ -15581,7 +15483,7 @@
 			)
 			(justify right)
 		)
-		(uuid "66869029-20b5-4a02-ad4a-fe34c95cea53")
+		(uuid "34ca6b0f-1844-40a5-9e05-2af75eea20c0")
 	)
 	(global_label "RESET"
 		(shape input)
@@ -15601,7 +15503,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4004c835-e246-468f-95ec-40cadfa9c9bf")
+		(uuid "9fe8bc3c-2e13-46c2-805e-0252a6374978")
 	)
 	(global_label "LEVEL"
 		(shape passive)
@@ -15612,7 +15514,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1490ad15-96ef-442b-a489-5df5ad82113d")
+		(uuid "d100dc7b-d075-41e8-9f0c-68e4cdcce64d")
 	)
 	(global_label "LPT"
 		(shape passive)
@@ -15623,1418 +15525,7 @@
 			)
 			(justify left)
 		)
-		(uuid "443deb31-7263-486e-8802-188a0e3d4ba7")
-	)
-	(global_label "LPT"
-		(shape passive)
-		(at 716.28 281.94 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "71c35acc-7b1f-4e7c-adf7-739f357d3577")
-	)
-	(global_label "S2"
-		(shape input)
-		(at 711.2 335.28 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5f19d718-3bfd-4955-b29e-60737abfbd49")
-	)
-	(global_label "RESET"
-		(shape input)
-		(property "Note" "the voice timer's pulse, 3.3 V logic, high for 1 us"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(at 711.2 299.72 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "48880231-1378-4db7-88ba-f72275fe0fa7")
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 713.74 330.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "59be2c52-9546-4ef7-94ad-ce5f616777dd")
-		(property "Reference" "#PWR25"
-			(at 713.74 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 713.74 335.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 713.74 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 713.74 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 713.74 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4cdc316a-fba5-4f35-a202-4d1643441293")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 716.28 337.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "edc00d2f-e37c-436f-8975-047cc4ef40d3")
-		(property "Reference" "#PWR26"
-			(at 716.28 337.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 716.28 343.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 716.28 337.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 716.28 337.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 716.28 337.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "11ba862f-41d8-4105-ae4a-a37792492163")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_VCC_VCC")
-		(at 706.12 299.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "45c9ff1c-9efb-4676-986f-82ed72f488e5")
-		(property "Reference" "#PWR27"
-			(at 706.12 299.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 706.12 295.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 706.12 299.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 706.12 299.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 706.12 299.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "778e91c8-866c-4cd0-b31d-1520ae056d67")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 401.32 533.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "a33a2902-1d71-48f8-9740-04aa868e9e8e")
-		(property "Reference" "#PWR28"
-			(at 401.32 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 401.32 539 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 401.32 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 401.32 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 401.32 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "181b3784-85d6-4032-81e9-79daf214c4f0")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 383.54 533.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "80e632c5-d36e-4e6e-b03c-13af32577252")
-		(property "Reference" "#PWR29"
-			(at 383.54 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 383.54 539 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 383.54 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 383.54 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 383.54 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "9521c882-a43f-4b02-985a-156a165f3716")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "N1P"
-		(shape input)
-		(property "Note" "the resonance OTA's output current lands here, on R3 (390 to VREF)"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(at 396.24 518.16 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b51c8f5a-eaa7-4097-ad6d-d11daa2b6d4f")
-	)
-	(global_label "ABC"
-		(shape input)
-		(at 424.18 497.84 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0d947e39-a324-4903-a5b9-40a38c6a61b5")
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 510.54 538.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "805c445d-0612-47e5-83d0-1aa79e3f4a8f")
-		(property "Reference" "#PWR30"
-			(at 510.54 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 510.54 544.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 510.54 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 510.54 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 510.54 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fe2267b8-a16a-495d-b08b-82616e7593b6")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 500.38 538.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "011c20e6-477e-4fa2-a3b4-2fbd9ed66e4d")
-		(property "Reference" "#PWR31"
-			(at 500.38 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 500.38 544.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 500.38 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 500.38 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 500.38 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "81a816fa-f01f-4ada-9d8d-c7422dad0f8e")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR31")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "ABC"
-		(shape input)
-		(at 530.86 502.92 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8766391f-8792-4870-bfeb-cf4e509698b7")
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 436.88 548.64 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "90e82289-b472-4e9d-94de-dd1f2c9eb329")
-		(property "Reference" "#PWR32"
-			(at 436.88 548.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 436.88 554.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 436.88 548.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 436.88 548.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 436.88 548.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "761e9ff5-49cc-4176-a89c-69625d60461e")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 469.9 553.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "7ab454f4-25cd-491f-99e3-a4c1a4dd99d1")
-		(property "Reference" "#PWR33"
-			(at 469.9 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 469.9 559.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 469.9 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 469.9 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 469.9 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a713aae0-0dbd-42f0-8eee-db7fc8a2b070")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR33")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_VCC_VCC")
-		(at 469.9 538.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "3af1e0dd-bb78-4d1f-b809-fed67e674652")
-		(property "Reference" "#PWR34"
-			(at 469.9 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 469.9 534.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 469.9 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 469.9 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 469.9 538.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "92621e5f-d0a7-45da-b820-9096e0cf3c9f")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR34")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_VCC_VCC")
-		(at 452.12 528.32 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "45a66c04-8cd4-49d2-8bbe-d991b7b89823")
-		(property "Reference" "#PWR35"
-			(at 452.12 528.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 452.12 524.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 452.12 528.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 452.12 528.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 452.12 528.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d798a45f-35e0-4bc6-81e3-2822407d4469")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 452.12 553.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "1299fe88-e092-4717-ac9e-a079a5397d24")
-		(property "Reference" "#PWR36"
-			(at 452.12 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 452.12 559.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 452.12 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 452.12 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 452.12 553.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d4cd770d-5e25-452e-87db-7186fc0b66f4")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR36")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 543.56 543.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "52596f1d-bbdd-43ff-8da2-32fa06888876")
-		(property "Reference" "#PWR37"
-			(at 543.56 543.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 543.56 549.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 543.56 543.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 543.56 543.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 543.56 543.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "50748763-7e45-4b8e-a458-9ae828139aef")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 416.56 596.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "b66f32cd-12da-4cec-b424-c9896d03ec57")
-		(property "Reference" "#PWR38"
-			(at 416.56 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 416.56 602.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 416.56 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 416.56 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 416.56 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2d24a19f-dfcc-41c9-b86d-87ecdb234598")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 431.8 624.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "a9e7808f-9c6a-4a9c-8c82-1460f1e8682f")
-		(property "Reference" "#PWR39"
-			(at 431.8 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 431.8 630.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 431.8 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 431.8 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 431.8 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6cf4e541-23c7-4b9d-9387-d504f3468883")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 447.04 596.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "c5a68a31-4086-4483-b171-e64e063e60b3")
-		(property "Reference" "#PWR40"
-			(at 447.04 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 447.04 602.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 447.04 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 447.04 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 447.04 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "71595a2b-26fb-4cca-afb3-eeb3cdfdce78")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
-		(at 462.28 624.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "ad1fa8b2-2f41-4995-9836-4f0a6600b62b")
-		(property "Reference" "#PWR41"
-			(at 462.28 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VREF"
-			(at 462.28 630.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 462.28 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 462.28 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 462.28 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1050c9d9-7290-4345-b297-de60a6af860c")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 396.24 624.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "c137ff75-1867-408b-b152-584bbcfda8c7")
-		(property "Reference" "#PWR42"
-			(at 396.24 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 396.24 630.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 396.24 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 396.24 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 396.24 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5c7c7162-fea6-44b2-aa27-47566527dc3b")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR42")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_GND_GND")
-		(at 381 624.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "64ba44a6-cb20-486c-96d2-237f9c511828")
-		(property "Reference" "#PWR43"
-			(at 381 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 381 630.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 381 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 381 624.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bf50361c-e723-4beb-b5b9-714f3b62d544")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rdco-voice:PWR_VCC_VCC")
-		(at 381 596.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "060202b9-6707-4754-be94-1f22eb98facd")
-		(property "Reference" "#PWR44"
-			(at 381 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 381 593 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 381 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 381 596.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "550e9833-d1c0-44f4-8486-2d9bf9451901")
-		)
-		(instances
-			(project "rdco-voice"
-				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR44")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "BP"
-		(shape output)
-		(at 469.9 508 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "295f311e-cd94-44d9-8b77-6436bdacec29")
-	)
-	(global_label "LP"
-		(shape output)
-		(at 576.58 535.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2ac8b37b-5be0-479c-bc66-6921bf139747")
+		(uuid "1aec6a89-5a93-4bcb-a35e-c1c11c28f034")
 	)
 	(symbol
 		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
@@ -17044,8 +15535,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "93f1d6bc-a1ad-4309-b059-0fc4d820d5e4")
-		(property "Reference" "#PWR45"
+		(uuid "f21af5ce-a59a-48bb-b4ad-db4d924e33af")
+		(property "Reference" "#PWR22"
 			(at 447.04 96.52 0)
 			(effects
 				(font
@@ -17090,12 +15581,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8139c465-0a88-45f7-a9d5-093227408378")
+			(uuid "bf8c9317-47f6-4601-88eb-34c22a5972e4")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR45")
+					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -17110,7 +15601,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d0297c25-9529-49bf-8682-ca8a6a391f9e")
+		(uuid "4d69a0ee-ef7d-4ea2-b1cc-b4c86a35f43e")
 	)
 	(global_label "LP_OUT"
 		(shape output)
@@ -17130,10 +15621,19 @@
 			)
 			(justify left)
 		)
-		(uuid "f774a712-e3f5-4cf7-ac67-33160444f7bd")
+		(uuid "8467cfb1-20cd-4175-8797-8bcda4fbf771")
 	)
 	(global_label "BP"
 		(shape input)
+		(property "Note" "BP itself, for this voice's resonance OTA: a short run, nothing else on it"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(at 530.86 132.08 180)
 		(effects
 			(font
@@ -17141,7 +15641,7 @@
 			)
 			(justify right)
 		)
-		(uuid "10fc9da1-5b5f-4c9f-bb72-37979c9fa2b1")
+		(uuid "32efccbc-0fd3-4234-a9a6-48812c8d2253")
 	)
 	(global_label "BP_OUT"
 		(shape output)
@@ -17161,7 +15661,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4fcc01b0-d94e-4c75-912f-4612cf2e23de")
+		(uuid "66869029-20b5-4a02-ad4a-fe34c95cea53")
 	)
 	(symbol
 		(lib_id "rdco-voice:PWR_GND_GND")
@@ -17171,8 +15671,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "167849d2-c301-4c3a-a296-5c3efa06969f")
-		(property "Reference" "#PWR46"
+		(uuid "4004c835-e246-468f-95ec-40cadfa9c9bf")
+		(property "Reference" "#PWR23"
 			(at 449.58 165.1 0)
 			(effects
 				(font
@@ -17218,12 +15718,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "048ab927-edc9-4665-b890-3aba95d75e4f")
+			(uuid "1490ad15-96ef-442b-a489-5df5ad82113d")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR46")
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
@@ -17247,7 +15747,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b9feeb27-31f3-43cf-993b-15a4b3f0b278")
+		(uuid "443deb31-7263-486e-8802-188a0e3d4ba7")
 	)
 	(symbol
 		(lib_id "rdco-voice:PWR_GND_GND")
@@ -17257,8 +15757,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e936313c-c395-44b9-94e1-3e002144aab1")
-		(property "Reference" "#PWR47"
+		(uuid "71c35acc-7b1f-4e7c-adf7-739f357d3577")
+		(property "Reference" "#PWR24"
 			(at 490.22 165.1 0)
 			(effects
 				(font
@@ -17304,12 +15804,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f8f70e5-4ec7-4861-9e98-c5827b648bb1")
+			(uuid "5f19d718-3bfd-4955-b29e-60737abfbd49")
 		)
 		(instances
 			(project "rdco-voice"
 				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
-					(reference "#PWR47")
+					(reference "#PWR24")
 					(unit 1)
 				)
 			)
@@ -17324,11 +15824,1669 @@
 			)
 			(justify left)
 		)
+		(uuid "48880231-1378-4db7-88ba-f72275fe0fa7")
+	)
+	(global_label "BPT"
+		(shape passive)
+		(at 657.86 35.56 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "59be2c52-9546-4ef7-94ad-ce5f616777dd")
+	)
+	(global_label "S1"
+		(shape input)
+		(at 652.78 88.9 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4cdc316a-fba5-4f35-a202-4d1643441293")
+	)
+	(global_label "RESET"
+		(shape input)
+		(property "Note" "the voice timer's pulse, 3.3 V logic, high for 1 us"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(at 652.78 53.34 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "edc00d2f-e37c-436f-8975-047cc4ef40d3")
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 655.32 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "11ba862f-41d8-4105-ae4a-a37792492163")
+		(property "Reference" "#PWR25"
+			(at 655.32 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 655.32 89.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 655.32 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 655.32 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 655.32 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "45c9ff1c-9efb-4676-986f-82ed72f488e5")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VRS")
+		(at 657.86 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "778e91c8-866c-4cd0-b31d-1520ae056d67")
+		(property "Reference" "#PWR26"
+			(at 657.86 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VRS"
+			(at 657.86 94.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 657.86 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 657.86 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 657.86 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a33a2902-1d71-48f8-9740-04aa868e9e8e")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_VCC_VCC")
+		(at 647.7 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "181b3784-85d6-4032-81e9-79daf214c4f0")
+		(property "Reference" "#PWR27"
+			(at 647.7 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 647.7 49.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 647.7 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 647.7 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 647.7 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "80e632c5-d36e-4e6e-b03c-13af32577252")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "LPT"
+		(shape passive)
+		(at 695.96 33.02 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9521c882-a43f-4b02-985a-156a165f3716")
+	)
+	(global_label "S2"
+		(shape input)
+		(at 690.88 86.36 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b51c8f5a-eaa7-4097-ad6d-d11daa2b6d4f")
+	)
+	(global_label "RESET"
+		(shape input)
+		(property "Note" "the voice timer's pulse, 3.3 V logic, high for 1 us"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(at 690.88 50.8 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0d947e39-a324-4903-a5b9-40a38c6a61b5")
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 693.42 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "805c445d-0612-47e5-83d0-1aa79e3f4a8f")
+		(property "Reference" "#PWR28"
+			(at 693.42 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 693.42 86.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 693.42 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 693.42 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 693.42 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fe2267b8-a16a-495d-b08b-82616e7593b6")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VRS")
+		(at 695.96 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "011c20e6-477e-4fa2-a3b4-2fbd9ed66e4d")
+		(property "Reference" "#PWR29"
+			(at 695.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VRS"
+			(at 695.96 91.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 695.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 695.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 695.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "81a816fa-f01f-4ada-9d8d-c7422dad0f8e")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_VCC_VCC")
+		(at 685.8 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "8766391f-8792-4870-bfeb-cf4e509698b7")
+		(property "Reference" "#PWR30"
+			(at 685.8 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 685.8 46.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 685.8 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 685.8 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 685.8 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "90e82289-b472-4e9d-94de-dd1f2c9eb329")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 457.2 248.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "761e9ff5-49cc-4176-a89c-69625d60461e")
+		(property "Reference" "#PWR31"
+			(at 457.2 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 457.2 254.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 457.2 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 457.2 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 457.2 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7ab454f4-25cd-491f-99e3-a4c1a4dd99d1")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 439.42 248.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a713aae0-0dbd-42f0-8eee-db7fc8a2b070")
+		(property "Reference" "#PWR32"
+			(at 439.42 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 439.42 254.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 439.42 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 439.42 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 439.42 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3af1e0dd-bb78-4d1f-b809-fed67e674652")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "N1P"
+		(shape input)
+		(property "Note" "the resonance OTA's output current lands here, on R3 (390 to VREF)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(at 452.12 233.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "92621e5f-d0a7-45da-b820-9096e0cf3c9f")
+	)
+	(global_label "ABC"
+		(shape input)
+		(at 480.06 213.36 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "45a66c04-8cd4-49d2-8bbe-d991b7b89823")
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 566.42 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d798a45f-35e0-4bc6-81e3-2822407d4469")
+		(property "Reference" "#PWR33"
+			(at 566.42 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 566.42 259.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 566.42 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 566.42 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 566.42 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1299fe88-e092-4717-ac9e-a079a5397d24")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 556.26 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d4cd770d-5e25-452e-87db-7186fc0b66f4")
+		(property "Reference" "#PWR34"
+			(at 556.26 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 556.26 259.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 556.26 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 556.26 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 556.26 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52596f1d-bbdd-43ff-8da2-32fa06888876")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ABC"
+		(shape input)
+		(at 586.74 218.44 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "50748763-7e45-4b8e-a458-9ae828139aef")
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 492.76 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b66f32cd-12da-4cec-b424-c9896d03ec57")
+		(property "Reference" "#PWR35"
+			(at 492.76 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 492.76 269.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 492.76 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 492.76 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 492.76 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2d24a19f-dfcc-41c9-b86d-87ecdb234598")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 525.78 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a9e7808f-9c6a-4a9c-8c82-1460f1e8682f")
+		(property "Reference" "#PWR36"
+			(at 525.78 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 525.78 274.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 525.78 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 525.78 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6cf4e541-23c7-4b9d-9387-d504f3468883")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_VCC_VCC")
+		(at 525.78 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c5a68a31-4086-4483-b171-e64e063e60b3")
+		(property "Reference" "#PWR37"
+			(at 525.78 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 525.78 250.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 525.78 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 525.78 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "71595a2b-26fb-4cca-afb3-eeb3cdfdce78")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_VCC_VCC")
+		(at 508 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ad1fa8b2-2f41-4995-9836-4f0a6600b62b")
+		(property "Reference" "#PWR38"
+			(at 508 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 508 239.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 508 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 508 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 508 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1050c9d9-7290-4345-b297-de60a6af860c")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 508 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c137ff75-1867-408b-b152-584bbcfda8c7")
+		(property "Reference" "#PWR39"
+			(at 508 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 508 274.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 508 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 508 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 508 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5c7c7162-fea6-44b2-aa27-47566527dc3b")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 599.44 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "64ba44a6-cb20-486c-96d2-237f9c511828")
+		(property "Reference" "#PWR40"
+			(at 599.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 599.44 264.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 599.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 599.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 599.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf50361c-e723-4beb-b5b9-714f3b62d544")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 472.44 312.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "060202b9-6707-4754-be94-1f22eb98facd")
+		(property "Reference" "#PWR41"
+			(at 472.44 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 472.44 318.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 472.44 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 472.44 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "550e9833-d1c0-44f4-8486-2d9bf9451901")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 487.68 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "295f311e-cd94-44d9-8b77-6436bdacec29")
+		(property "Reference" "#PWR42"
+			(at 487.68 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 487.68 345.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 487.68 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 487.68 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2ac8b37b-5be0-479c-bc66-6921bf139747")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 502.92 312.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "93f1d6bc-a1ad-4309-b059-0fc4d820d5e4")
+		(property "Reference" "#PWR43"
+			(at 502.92 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 502.92 318.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 502.92 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8139c465-0a88-45f7-a9d5-093227408378")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_REF_DOWN_VREF")
+		(at 518.16 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d0297c25-9529-49bf-8682-ca8a6a391f9e")
+		(property "Reference" "#PWR44"
+			(at 518.16 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VREF"
+			(at 518.16 345.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 518.16 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 518.16 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 518.16 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f774a712-e3f5-4cf7-ac67-33160444f7bd")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 452.12 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "10fc9da1-5b5f-4c9f-bb72-37979c9fa2b1")
+		(property "Reference" "#PWR45"
+			(at 452.12 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 452.12 345.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4fcc01b0-d94e-4c75-912f-4612cf2e23de")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_GND_GND")
+		(at 436.88 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "167849d2-c301-4c3a-a296-5c3efa06969f")
+		(property "Reference" "#PWR46"
+			(at 436.88 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 436.88 345.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 436.88 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 340.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "048ab927-edc9-4665-b890-3aba95d75e4f")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rdco-voice:PWR_VCC_VCC")
+		(at 436.88 312.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b9feeb27-31f3-43cf-993b-15a4b3f0b278")
+		(property "Reference" "#PWR47"
+			(at 436.88 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 436.88 308.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 436.88 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e936313c-c395-44b9-94e1-3e002144aab1")
+		)
+		(instances
+			(project "rdco-voice"
+				(path "/4197f5fc-c4f5-49b2-8b6c-de593b481e04"
+					(reference "#PWR47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "BP"
+		(shape output)
+		(property "Note" "BP itself, for this voice's resonance OTA: a short run, nothing else on it"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(at 525.78 223.52 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f8f70e5-4ec7-4861-9e98-c5827b648bb1")
+	)
+	(global_label "LP"
+		(shape output)
+		(at 632.46 251.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
 		(uuid "352d7b78-be0a-4be5-ad1f-e1c5d75c2745")
 	)
 	(global_label "S2"
 		(shape output)
-		(at 543.56 513.08 90)
+		(at 599.44 228.6 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17339,7 +17497,7 @@
 	)
 	(global_label "S1"
 		(shape output)
-		(at 436.88 508 90)
+		(at 492.76 223.52 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17350,9 +17508,9 @@
 	)
 	(global_label "N1M"
 		(shape passive)
-		(at 408.94 508 0)
+		(at 464.82 223.52 0)
 		(property "Note" "sch: net name"
-			(at 408.94 508 0)
+			(at 464.82 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17371,9 +17529,9 @@
 	)
 	(global_label "N2M"
 		(shape passive)
-		(at 515.62 513.08 0)
+		(at 571.5 228.6 0)
 		(property "Note" "sch: net name"
-			(at 515.62 513.08 0)
+			(at 571.5 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17392,9 +17550,9 @@
 	)
 	(global_label "N2P"
 		(shape passive)
-		(at 515.62 523.24 0)
+		(at 571.5 238.76 0)
 		(property "Note" "sch: net name"
-			(at 515.62 523.24 0)
+			(at 571.5 238.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17413,9 +17571,9 @@
 	)
 	(global_label "BPB"
 		(shape passive)
-		(at 731.52 137.16 0)
+		(at 657.86 60.96 0)
 		(property "Note" "sch: net name"
-			(at 731.52 137.16 0)
+			(at 657.86 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17434,9 +17592,9 @@
 	)
 	(global_label "LPB"
 		(shape passive)
-		(at 716.28 307.34 0)
+		(at 695.96 58.42 0)
 		(property "Note" "sch: net name"
-			(at 716.28 307.34 0)
+			(at 695.96 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17455,9 +17613,9 @@
 	)
 	(global_label "NC1"
 		(shape passive)
-		(at 431.8 601.98 0)
+		(at 487.68 317.5 0)
 		(property "Note" "sch: net name"
-			(at 431.8 601.98 0)
+			(at 487.68 317.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17476,9 +17634,9 @@
 	)
 	(global_label "NC2"
 		(shape passive)
-		(at 462.28 601.98 0)
+		(at 518.16 317.5 0)
 		(property "Note" "sch: net name"
-			(at 462.28 601.98 0)
+			(at 518.16 317.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17971,336 +18129,6 @@
 	)
 	(wire
 		(pts
-			(xy 731.52 137.16)
-			(xy 731.52 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86cb5b55-f39f-4460-a734-b24124277f07")
-	)
-	(wire
-		(pts
-			(xy 716.28 307.34)
-			(xy 716.28 297.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfae3c17-2979-4c7d-b814-72ef8534d104")
-	)
-	(wire
-		(pts
-			(xy 408.94 518.16)
-			(xy 406.4 518.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74a95e52-e293-44ed-bfe5-a80323301257")
-	)
-	(wire
-		(pts
-			(xy 406.4 518.16)
-			(xy 401.32 518.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4efce627-519c-4dea-b2a2-c25940d52ff1")
-	)
-	(wire
-		(pts
-			(xy 401.32 518.16)
-			(xy 401.32 520.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f150a07-e289-4dc6-b0c5-5e8ebf960bd3")
-	)
-	(wire
-		(pts
-			(xy 408.94 508)
-			(xy 403.86 508)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d449fc39-2981-4fa2-ad9e-d495d1aa5557")
-	)
-	(wire
-		(pts
-			(xy 403.86 508)
-			(xy 383.54 508)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92af788c-5bbb-4a46-b6b8-ffad1102e225")
-	)
-	(wire
-		(pts
-			(xy 383.54 508)
-			(xy 383.54 520.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f75da8a-c414-4a53-bc6d-02d7f7f5680c")
-	)
-	(wire
-		(pts
-			(xy 515.62 523.24)
-			(xy 510.54 523.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d8f29a04-112c-46d9-a497-1f354d2ad516")
-	)
-	(wire
-		(pts
-			(xy 510.54 523.24)
-			(xy 510.54 525.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27c7c72c-9c3b-46f7-8ffe-9373969e3d6c")
-	)
-	(wire
-		(pts
-			(xy 515.62 513.08)
-			(xy 500.38 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17fdd8da-3817-455f-956d-4c043820b814")
-	)
-	(wire
-		(pts
-			(xy 500.38 513.08)
-			(xy 500.38 525.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "56ca6d7e-0753-4c9a-8413-157a353a89ab")
-	)
-	(wire
-		(pts
-			(xy 431.8 601.98)
-			(xy 431.8 612.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "322cfb00-6980-45ba-b971-af926f1316a4")
-	)
-	(wire
-		(pts
-			(xy 462.28 601.98)
-			(xy 462.28 612.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0045b016-2c5f-4914-8f60-a06716a2102b")
-	)
-	(wire
-		(pts
-			(xy 462.28 541.02)
-			(xy 464.82 541.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c6b61f1-9be5-4c62-bf5a-7280a774e548")
-	)
-	(wire
-		(pts
-			(xy 464.82 541.02)
-			(xy 464.82 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e908dc0f-08d3-4a2b-8542-285af58067bd")
-	)
-	(wire
-		(pts
-			(xy 464.82 513.08)
-			(xy 469.9 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d675f4ab-5f45-4e6b-8194-b2cfa483f767")
-	)
-	(wire
-		(pts
-			(xy 469.9 513.08)
-			(xy 482.6 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7fd95ad-fcdf-4c67-896c-c8733cd8b189")
-	)
-	(wire
-		(pts
-			(xy 482.6 513.08)
-			(xy 485.14 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de4996f6-5829-4807-9cfe-067094e0cc34")
-	)
-	(wire
-		(pts
-			(xy 568.96 535.94)
-			(xy 571.5 535.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1dc27758-8e97-4ede-a5fb-18af4a6affe2")
-	)
-	(wire
-		(pts
-			(xy 571.5 535.94)
-			(xy 571.5 563.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "edd2faf3-9ea0-498b-8c47-6339cfb11007")
-	)
-	(wire
-		(pts
-			(xy 571.5 563.88)
-			(xy 419.1 563.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5538654d-ff98-47b5-97d0-5d778c6d5c83")
-	)
-	(wire
-		(pts
-			(xy 429.26 513.08)
-			(xy 436.88 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c1588439-c232-4872-bcf0-6eac4b9d9168")
-	)
-	(wire
-		(pts
-			(xy 436.88 513.08)
-			(xy 439.42 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a64179fe-ec77-4ca9-949d-669b78c7d900")
-	)
-	(wire
-		(pts
-			(xy 439.42 513.08)
-			(xy 439.42 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aaf83df2-1ce0-48ca-b526-19fae012825d")
-	)
-	(wire
-		(pts
-			(xy 439.42 538.48)
-			(xy 441.96 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9cc6a18c-1fbd-44d0-9515-78334f1f8bc3")
-	)
-	(wire
-		(pts
-			(xy 535.94 518.16)
-			(xy 543.56 518.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4304db20-9608-468c-9de0-283cb5dcccc3")
-	)
-	(wire
-		(pts
-			(xy 543.56 518.16)
-			(xy 546.1 518.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ade6aac1-bc4b-476c-974a-79979e4084a0")
-	)
-	(wire
-		(pts
-			(xy 546.1 518.16)
-			(xy 546.1 533.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58fb1756-33f5-4e38-abf2-2eff4bfb4862")
-	)
-	(wire
-		(pts
-			(xy 546.1 533.4)
-			(xy 548.64 533.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c3a09cf-6093-49b4-bcf0-5f79f9ecd5b8")
-	)
-	(wire
-		(pts
 			(xy 472.44 88.9)
 			(xy 474.98 88.9)
 		)
@@ -18308,7 +18136,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "738a898f-f256-4592-a7a0-b85276aadbbf")
+		(uuid "86cb5b55-f39f-4460-a734-b24124277f07")
 	)
 	(wire
 		(pts
@@ -18319,7 +18147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a370f1f0-786c-4f34-9207-960cbdf9b867")
+		(uuid "cfae3c17-2979-4c7d-b814-72ef8534d104")
 	)
 	(wire
 		(pts
@@ -18330,7 +18158,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "14d9674c-5ee0-4314-9ea6-d0061086db8a")
+		(uuid "74a95e52-e293-44ed-bfe5-a80323301257")
 	)
 	(wire
 		(pts
@@ -18341,7 +18169,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ed49b92-1835-4d6a-86da-90fdbe807ef4")
+		(uuid "4efce627-519c-4dea-b2a2-c25940d52ff1")
 	)
 	(wire
 		(pts
@@ -18352,7 +18180,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34db49d1-044e-4004-b7bc-16b8dcf4cd52")
+		(uuid "5f150a07-e289-4dc6-b0c5-5e8ebf960bd3")
 	)
 	(wire
 		(pts
@@ -18363,7 +18191,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "645b44d5-2a85-4aad-86ec-00d39d871091")
+		(uuid "d449fc39-2981-4fa2-ad9e-d495d1aa5557")
 	)
 	(wire
 		(pts
@@ -18374,7 +18202,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7eafacca-e75c-4041-870d-ee5c4b6ded2d")
+		(uuid "92af788c-5bbb-4a46-b6b8-ffad1102e225")
 	)
 	(wire
 		(pts
@@ -18385,7 +18213,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9559e820-4a54-435b-bad8-fb7b9cc326b0")
+		(uuid "2f75da8a-c414-4a53-bc6d-02d7f7f5680c")
 	)
 	(wire
 		(pts
@@ -18396,12 +18224,342 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "621223b2-1e1d-47c5-9e68-3e642250c869")
+		(uuid "d8f29a04-112c-46d9-a497-1f354d2ad516")
 	)
 	(wire
 		(pts
 			(xy 490.22 134.62)
 			(xy 490.22 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27c7c72c-9c3b-46f7-8ffe-9373969e3d6c")
+	)
+	(wire
+		(pts
+			(xy 657.86 60.96)
+			(xy 657.86 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17fdd8da-3817-455f-956d-4c043820b814")
+	)
+	(wire
+		(pts
+			(xy 695.96 58.42)
+			(xy 695.96 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56ca6d7e-0753-4c9a-8413-157a353a89ab")
+	)
+	(wire
+		(pts
+			(xy 464.82 233.68)
+			(xy 462.28 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "322cfb00-6980-45ba-b971-af926f1316a4")
+	)
+	(wire
+		(pts
+			(xy 462.28 233.68)
+			(xy 457.2 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0045b016-2c5f-4914-8f60-a06716a2102b")
+	)
+	(wire
+		(pts
+			(xy 457.2 233.68)
+			(xy 457.2 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c6b61f1-9be5-4c62-bf5a-7280a774e548")
+	)
+	(wire
+		(pts
+			(xy 464.82 223.52)
+			(xy 459.74 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e908dc0f-08d3-4a2b-8542-285af58067bd")
+	)
+	(wire
+		(pts
+			(xy 459.74 223.52)
+			(xy 439.42 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d675f4ab-5f45-4e6b-8194-b2cfa483f767")
+	)
+	(wire
+		(pts
+			(xy 439.42 223.52)
+			(xy 439.42 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7fd95ad-fcdf-4c67-896c-c8733cd8b189")
+	)
+	(wire
+		(pts
+			(xy 571.5 238.76)
+			(xy 566.42 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de4996f6-5829-4807-9cfe-067094e0cc34")
+	)
+	(wire
+		(pts
+			(xy 566.42 238.76)
+			(xy 566.42 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dc27758-8e97-4ede-a5fb-18af4a6affe2")
+	)
+	(wire
+		(pts
+			(xy 571.5 228.6)
+			(xy 556.26 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edd2faf3-9ea0-498b-8c47-6339cfb11007")
+	)
+	(wire
+		(pts
+			(xy 556.26 228.6)
+			(xy 556.26 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5538654d-ff98-47b5-97d0-5d778c6d5c83")
+	)
+	(wire
+		(pts
+			(xy 487.68 317.5)
+			(xy 487.68 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1588439-c232-4872-bcf0-6eac4b9d9168")
+	)
+	(wire
+		(pts
+			(xy 518.16 317.5)
+			(xy 518.16 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a64179fe-ec77-4ca9-949d-669b78c7d900")
+	)
+	(wire
+		(pts
+			(xy 518.16 256.54)
+			(xy 520.7 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaf83df2-1ce0-48ca-b526-19fae012825d")
+	)
+	(wire
+		(pts
+			(xy 520.7 256.54)
+			(xy 520.7 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cc6a18c-1fbd-44d0-9515-78334f1f8bc3")
+	)
+	(wire
+		(pts
+			(xy 520.7 228.6)
+			(xy 525.78 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4304db20-9608-468c-9de0-283cb5dcccc3")
+	)
+	(wire
+		(pts
+			(xy 525.78 228.6)
+			(xy 538.48 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ade6aac1-bc4b-476c-974a-79979e4084a0")
+	)
+	(wire
+		(pts
+			(xy 538.48 228.6)
+			(xy 541.02 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58fb1756-33f5-4e38-abf2-2eff4bfb4862")
+	)
+	(wire
+		(pts
+			(xy 624.84 251.46)
+			(xy 627.38 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c3a09cf-6093-49b4-bcf0-5f79f9ecd5b8")
+	)
+	(wire
+		(pts
+			(xy 627.38 251.46)
+			(xy 627.38 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "738a898f-f256-4592-a7a0-b85276aadbbf")
+	)
+	(wire
+		(pts
+			(xy 627.38 279.4)
+			(xy 474.98 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a370f1f0-786c-4f34-9207-960cbdf9b867")
+	)
+	(wire
+		(pts
+			(xy 485.14 228.6)
+			(xy 492.76 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14d9674c-5ee0-4314-9ea6-d0061086db8a")
+	)
+	(wire
+		(pts
+			(xy 492.76 228.6)
+			(xy 495.3 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ed49b92-1835-4d6a-86da-90fdbe807ef4")
+	)
+	(wire
+		(pts
+			(xy 495.3 228.6)
+			(xy 495.3 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34db49d1-044e-4004-b7bc-16b8dcf4cd52")
+	)
+	(wire
+		(pts
+			(xy 495.3 254)
+			(xy 497.84 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "645b44d5-2a85-4aad-86ec-00d39d871091")
+	)
+	(wire
+		(pts
+			(xy 591.82 233.68)
+			(xy 599.44 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eafacca-e75c-4041-870d-ee5c4b6ded2d")
+	)
+	(wire
+		(pts
+			(xy 599.44 233.68)
+			(xy 601.98 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9559e820-4a54-435b-bad8-fb7b9cc326b0")
+	)
+	(wire
+		(pts
+			(xy 601.98 233.68)
+			(xy 601.98 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "621223b2-1e1d-47c5-9e68-3e642250c869")
+	)
+	(wire
+		(pts
+			(xy 601.98 248.92)
+			(xy 604.52 248.92)
 		)
 		(stroke
 			(width 0)
@@ -18532,8 +18690,8 @@
 	)
 	(wire
 		(pts
-			(xy 500.38 513.08)
-			(xy 495.3 513.08)
+			(xy 454.66 132.08)
+			(xy 452.12 132.08)
 		)
 		(stroke
 			(width 0)
@@ -18543,8 +18701,8 @@
 	)
 	(wire
 		(pts
-			(xy 406.4 518.16)
-			(xy 406.4 563.88)
+			(xy 452.12 132.08)
+			(xy 452.12 124.46)
 		)
 		(stroke
 			(width 0)
@@ -18554,8 +18712,8 @@
 	)
 	(wire
 		(pts
-			(xy 406.4 563.88)
-			(xy 408.94 563.88)
+			(xy 452.12 124.46)
+			(xy 477.52 124.46)
 		)
 		(stroke
 			(width 0)
@@ -18565,8 +18723,8 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 508)
-			(xy 403.86 482.6)
+			(xy 477.52 124.46)
+			(xy 477.52 134.62)
 		)
 		(stroke
 			(width 0)
@@ -18576,8 +18734,8 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 482.6)
-			(xy 408.94 482.6)
+			(xy 556.26 228.6)
+			(xy 551.18 228.6)
 		)
 		(stroke
 			(width 0)
@@ -18587,8 +18745,8 @@
 	)
 	(wire
 		(pts
-			(xy 419.1 482.6)
-			(xy 482.6 482.6)
+			(xy 462.28 233.68)
+			(xy 462.28 279.4)
 		)
 		(stroke
 			(width 0)
@@ -18598,8 +18756,8 @@
 	)
 	(wire
 		(pts
-			(xy 482.6 482.6)
-			(xy 482.6 513.08)
+			(xy 462.28 279.4)
+			(xy 464.82 279.4)
 		)
 		(stroke
 			(width 0)
@@ -18609,8 +18767,8 @@
 	)
 	(wire
 		(pts
-			(xy 553.72 518.16)
-			(xy 546.1 518.16)
+			(xy 459.74 223.52)
+			(xy 459.74 198.12)
 		)
 		(stroke
 			(width 0)
@@ -18620,8 +18778,8 @@
 	)
 	(wire
 		(pts
-			(xy 447.04 513.08)
-			(xy 439.42 513.08)
+			(xy 459.74 198.12)
+			(xy 464.82 198.12)
 		)
 		(stroke
 			(width 0)
@@ -18631,8 +18789,8 @@
 	)
 	(wire
 		(pts
-			(xy 457.2 513.08)
-			(xy 464.82 513.08)
+			(xy 474.98 198.12)
+			(xy 538.48 198.12)
 		)
 		(stroke
 			(width 0)
@@ -18642,8 +18800,8 @@
 	)
 	(wire
 		(pts
-			(xy 563.88 518.16)
-			(xy 571.5 518.16)
+			(xy 538.48 198.12)
+			(xy 538.48 228.6)
 		)
 		(stroke
 			(width 0)
@@ -18653,8 +18811,8 @@
 	)
 	(wire
 		(pts
-			(xy 571.5 518.16)
-			(xy 571.5 535.94)
+			(xy 609.6 233.68)
+			(xy 601.98 233.68)
 		)
 		(stroke
 			(width 0)
@@ -18664,8 +18822,8 @@
 	)
 	(wire
 		(pts
-			(xy 454.66 132.08)
-			(xy 452.12 132.08)
+			(xy 502.92 228.6)
+			(xy 495.3 228.6)
 		)
 		(stroke
 			(width 0)
@@ -18675,8 +18833,8 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 132.08)
-			(xy 452.12 124.46)
+			(xy 513.08 228.6)
+			(xy 520.7 228.6)
 		)
 		(stroke
 			(width 0)
@@ -18686,8 +18844,8 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 124.46)
-			(xy 477.52 124.46)
+			(xy 619.76 233.68)
+			(xy 627.38 233.68)
 		)
 		(stroke
 			(width 0)
@@ -18697,8 +18855,8 @@
 	)
 	(wire
 		(pts
-			(xy 477.52 124.46)
-			(xy 477.52 134.62)
+			(xy 627.38 233.68)
+			(xy 627.38 251.46)
 		)
 		(stroke
 			(width 0)
@@ -19181,94 +19339,6 @@
 	)
 	(wire
 		(pts
-			(xy 731.52 116.84)
-			(xy 731.52 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e581f8d-0f57-422f-83c7-cab82cd67139")
-	)
-	(wire
-		(pts
-			(xy 726.44 157.48)
-			(xy 726.44 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d8e8055c-ebd3-464a-8365-f6382f7adfb0")
-	)
-	(wire
-		(pts
-			(xy 726.44 137.16)
-			(xy 726.44 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc5d93e0-8672-4c6c-aba4-c1afdeb64343")
-	)
-	(wire
-		(pts
-			(xy 728.98 137.16)
-			(xy 728.98 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a87afa8-6611-4650-8ff6-8b261541a0c7")
-	)
-	(wire
-		(pts
-			(xy 728.98 132.08)
-			(xy 721.36 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc2ae587-cc09-46c4-8fe3-1c82714c2a4e")
-	)
-	(wire
-		(pts
-			(xy 721.36 132.08)
-			(xy 721.36 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b79ce876-8f0c-4a3a-b36f-0aadfa4bae42")
-	)
-	(wire
-		(pts
-			(xy 728.98 157.48)
-			(xy 728.98 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1648baa-feb8-4e72-91a7-c95bd416caa5")
-	)
-	(wire
-		(pts
-			(xy 731.52 157.48)
-			(xy 731.52 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bda5eee5-3aec-4b3e-ab1e-0c08e802c1ae")
-	)
-	(wire
-		(pts
 			(xy 736.6 228.6)
 			(xy 736.6 243.84)
 		)
@@ -19276,7 +19346,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a93fb3f-3f45-4a6b-9e73-cc707e8c5353")
+		(uuid "7e581f8d-0f57-422f-83c7-cab82cd67139")
 	)
 	(wire
 		(pts
@@ -19287,7 +19357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f7bc428-b145-49fd-9e2c-0819516daba6")
+		(uuid "d8e8055c-ebd3-464a-8365-f6382f7adfb0")
 	)
 	(wire
 		(pts
@@ -19298,7 +19368,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "386d2a8a-7ae7-46dc-b4c8-a633f5769473")
+		(uuid "bc5d93e0-8672-4c6c-aba4-c1afdeb64343")
 	)
 	(wire
 		(pts
@@ -19309,7 +19379,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd58b80a-bc86-401c-898a-e56f3f2e85b4")
+		(uuid "9a87afa8-6611-4650-8ff6-8b261541a0c7")
 	)
 	(wire
 		(pts
@@ -19320,7 +19390,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "78e1852f-34b6-4659-add7-a1a0e325af7c")
+		(uuid "cc2ae587-cc09-46c4-8fe3-1c82714c2a4e")
 	)
 	(wire
 		(pts
@@ -19331,7 +19401,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22e20d4e-36a7-461f-85e1-7c280224d855")
+		(uuid "b79ce876-8f0c-4a3a-b36f-0aadfa4bae42")
 	)
 	(wire
 		(pts
@@ -19342,7 +19412,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d85398fc-2d56-4ee1-8ac5-f85413d2a849")
+		(uuid "f1648baa-feb8-4e72-91a7-c95bd416caa5")
 	)
 	(wire
 		(pts
@@ -19353,392 +19423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "828e034f-d5e1-4555-bad0-c3cc0f167cd3")
-	)
-	(wire
-		(pts
-			(xy 716.28 287.02)
-			(xy 716.28 281.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26a651b9-96a3-4d95-bec9-6c175f465c3c")
-	)
-	(wire
-		(pts
-			(xy 711.2 327.66)
-			(xy 711.2 335.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fc54f1c-604e-45f1-a783-d2d3a5d3bb1e")
-	)
-	(wire
-		(pts
-			(xy 711.2 307.34)
-			(xy 711.2 299.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4102f1f-25d7-4b89-88e1-eca50c5d5ce9")
-	)
-	(wire
-		(pts
-			(xy 713.74 307.34)
-			(xy 713.74 302.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "850ac505-e9ff-423e-9e49-ced28b62db3d")
-	)
-	(wire
-		(pts
-			(xy 713.74 302.26)
-			(xy 706.12 302.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c292c20-2052-4748-803f-4404e8fa7c19")
-	)
-	(wire
-		(pts
-			(xy 706.12 302.26)
-			(xy 706.12 299.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9bbc68e3-a238-4bc5-b84e-2d4a881121f9")
-	)
-	(wire
-		(pts
-			(xy 713.74 327.66)
-			(xy 713.74 330.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c09f3c9-5350-492e-b8ce-2c00b8e2c4be")
-	)
-	(wire
-		(pts
-			(xy 716.28 327.66)
-			(xy 716.28 337.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11439529-f738-4494-9e1f-38c6d0743d43")
-	)
-	(wire
-		(pts
-			(xy 401.32 530.86)
-			(xy 401.32 533.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8676c879-e3b9-4afc-b4f2-544e28afd2fc")
-	)
-	(wire
-		(pts
-			(xy 383.54 530.86)
-			(xy 383.54 533.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41f56b2f-8a13-4e76-aaca-273950604963")
-	)
-	(wire
-		(pts
-			(xy 401.32 518.16)
-			(xy 396.24 518.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52a0d74f-235f-446f-ab89-59b6117f3c0b")
-	)
-	(wire
-		(pts
-			(xy 510.54 535.94)
-			(xy 510.54 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f11164a6-3512-424a-8a0d-396cf452bde9")
-	)
-	(wire
-		(pts
-			(xy 500.38 535.94)
-			(xy 500.38 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "036cd8cf-0e66-45bc-aaf9-219a4366cd4b")
-	)
-	(wire
-		(pts
-			(xy 441.96 543.56)
-			(xy 436.88 543.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d8d817a-be86-4fff-8099-b93a002a647f")
-	)
-	(wire
-		(pts
-			(xy 436.88 543.56)
-			(xy 436.88 548.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b85c84d-5721-4c7f-a7b2-35479f2743cb")
-	)
-	(wire
-		(pts
-			(xy 469.9 551.18)
-			(xy 469.9 553.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b9fe1ff1-b4de-4e1c-8687-ac6041ca2558")
-	)
-	(wire
-		(pts
-			(xy 469.9 541.02)
-			(xy 469.9 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62f0b19b-91e5-4656-8217-5586cd870bcd")
-	)
-	(wire
-		(pts
-			(xy 548.64 538.48)
-			(xy 543.56 538.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d961ae9f-4986-4975-85cc-edc7f85b6d34")
-	)
-	(wire
-		(pts
-			(xy 543.56 538.48)
-			(xy 543.56 543.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52720d10-76d1-419e-b2f0-7b506a4fe5e7")
-	)
-	(wire
-		(pts
-			(xy 421.64 591.82)
-			(xy 416.56 591.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf1c4120-73d3-4fd0-90fb-9b518495095b")
-	)
-	(wire
-		(pts
-			(xy 416.56 591.82)
-			(xy 416.56 596.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d8569cf8-1739-42ca-9b47-b2e3f068150b")
-	)
-	(wire
-		(pts
-			(xy 452.12 591.82)
-			(xy 447.04 591.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5c5b64e-dec1-4939-b847-881445724cf0")
-	)
-	(wire
-		(pts
-			(xy 447.04 591.82)
-			(xy 447.04 596.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1c43d26-7020-4e4e-97ca-c49ddae5b642")
-	)
-	(wire
-		(pts
-			(xy 396.24 614.68)
-			(xy 396.24 624.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "593ac1e3-ef24-48d0-bfc0-cfb1e2de8ed1")
-	)
-	(wire
-		(pts
-			(xy 381 622.3)
-			(xy 381 624.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31828601-50d5-4c0f-9e55-c65465c212de")
-	)
-	(wire
-		(pts
-			(xy 381 607.06)
-			(xy 381 601.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df2e2a84-7fdf-4e75-99fe-a8a65284d5f6")
-	)
-	(wire
-		(pts
-			(xy 381 601.98)
-			(xy 381 596.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ca52a58-839d-4e3c-aa00-74fdc098bf41")
-	)
-	(wire
-		(pts
-			(xy 469.9 513.08)
-			(xy 469.9 508)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1adea261-6878-4679-9716-10353d291c1c")
-	)
-	(wire
-		(pts
-			(xy 424.18 505.46)
-			(xy 424.18 497.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef580c91-cd59-4b20-bfa9-456c913b1787")
-	)
-	(wire
-		(pts
-			(xy 530.86 510.54)
-			(xy 530.86 502.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2588d566-d033-41e8-8c8e-db57440b7d52")
-	)
-	(wire
-		(pts
-			(xy 452.12 530.86)
-			(xy 452.12 528.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd1da45a-3f7f-4d34-b5d4-ad9771bdf49a")
-	)
-	(wire
-		(pts
-			(xy 452.12 551.18)
-			(xy 452.12 553.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e28c034-5f96-4349-9591-4074d922c6d6")
-	)
-	(wire
-		(pts
-			(xy 431.8 622.3)
-			(xy 431.8 624.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "edd9d8b4-29fc-49d1-a872-f412e90e40ef")
-	)
-	(wire
-		(pts
-			(xy 462.28 622.3)
-			(xy 462.28 624.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd42ed01-1a7f-4e09-917e-fb3b2e14ff8b")
-	)
-	(wire
-		(pts
-			(xy 568.96 535.94)
-			(xy 576.58 535.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44d17054-3c2b-4539-bdb8-91b51d8c5cac")
+		(uuid "bda5eee5-3aec-4b3e-ab1e-0c08e802c1ae")
 	)
 	(wire
 		(pts
@@ -19749,7 +19434,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "48ac8777-a796-4d24-9bb0-080081e83ff4")
+		(uuid "2a93fb3f-3f45-4a6b-9e73-cc707e8c5353")
 	)
 	(wire
 		(pts
@@ -19760,7 +19445,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "82ea3587-6ca0-4b1f-9dfd-79f80f05f748")
+		(uuid "1f7bc428-b145-49fd-9e2c-0819516daba6")
 	)
 	(wire
 		(pts
@@ -19771,7 +19456,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31cd1985-2984-4128-b39a-3bb46e4ea4b3")
+		(uuid "386d2a8a-7ae7-46dc-b4c8-a633f5769473")
 	)
 	(wire
 		(pts
@@ -19782,7 +19467,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3f059a7-284a-47c8-83f5-92dc2a813d33")
+		(uuid "cd58b80a-bc86-401c-898a-e56f3f2e85b4")
 	)
 	(wire
 		(pts
@@ -19793,7 +19478,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a1042fc-6f38-4407-9477-ef39bf41944b")
+		(uuid "78e1852f-34b6-4659-add7-a1a0e325af7c")
 	)
 	(wire
 		(pts
@@ -19804,7 +19489,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eaca1b8c-1199-4b5a-9298-011be24e14b8")
+		(uuid "22e20d4e-36a7-461f-85e1-7c280224d855")
 	)
 	(wire
 		(pts
@@ -19815,7 +19500,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0deedcec-3b01-46f4-ba1d-805a8e0b7e74")
+		(uuid "d85398fc-2d56-4ee1-8ac5-f85413d2a849")
 	)
 	(wire
 		(pts
@@ -19826,7 +19511,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2707372e-edae-4308-b37d-7b0c9c8478a7")
+		(uuid "828e034f-d5e1-4555-bad0-c3cc0f167cd3")
 	)
 	(wire
 		(pts
@@ -19837,7 +19522,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "90e4e2a4-230e-4df7-95b5-515c11ce3e63")
+		(uuid "26a651b9-96a3-4d95-bec9-6c175f465c3c")
 	)
 	(wire
 		(pts
@@ -19848,7 +19533,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7924c533-19d5-4980-a28d-eefa1d84ec91")
+		(uuid "3fc54f1c-604e-45f1-a783-d2d3a5d3bb1e")
 	)
 	(wire
 		(pts
@@ -19859,7 +19544,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37e143cb-5118-45e4-b038-ad4ef588661d")
+		(uuid "e4102f1f-25d7-4b89-88e1-eca50c5d5ce9")
 	)
 	(wire
 		(pts
@@ -19870,12 +19555,485 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "823d8db0-034c-4d10-ab7f-8e3277628732")
+		(uuid "850ac505-e9ff-423e-9e49-ced28b62db3d")
 	)
 	(wire
 		(pts
 			(xy 490.22 133.35)
 			(xy 490.22 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c292c20-2052-4748-803f-4404e8fa7c19")
+	)
+	(wire
+		(pts
+			(xy 657.86 40.64)
+			(xy 657.86 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bbc68e3-a238-4bc5-b84e-2d4a881121f9")
+	)
+	(wire
+		(pts
+			(xy 652.78 81.28)
+			(xy 652.78 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c09f3c9-5350-492e-b8ce-2c00b8e2c4be")
+	)
+	(wire
+		(pts
+			(xy 652.78 60.96)
+			(xy 652.78 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11439529-f738-4494-9e1f-38c6d0743d43")
+	)
+	(wire
+		(pts
+			(xy 655.32 60.96)
+			(xy 655.32 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8676c879-e3b9-4afc-b4f2-544e28afd2fc")
+	)
+	(wire
+		(pts
+			(xy 655.32 55.88)
+			(xy 647.7 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41f56b2f-8a13-4e76-aaca-273950604963")
+	)
+	(wire
+		(pts
+			(xy 647.7 55.88)
+			(xy 647.7 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52a0d74f-235f-446f-ab89-59b6117f3c0b")
+	)
+	(wire
+		(pts
+			(xy 655.32 81.28)
+			(xy 655.32 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f11164a6-3512-424a-8a0d-396cf452bde9")
+	)
+	(wire
+		(pts
+			(xy 657.86 81.28)
+			(xy 657.86 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "036cd8cf-0e66-45bc-aaf9-219a4366cd4b")
+	)
+	(wire
+		(pts
+			(xy 695.96 38.1)
+			(xy 695.96 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d8d817a-be86-4fff-8099-b93a002a647f")
+	)
+	(wire
+		(pts
+			(xy 690.88 78.74)
+			(xy 690.88 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b85c84d-5721-4c7f-a7b2-35479f2743cb")
+	)
+	(wire
+		(pts
+			(xy 690.88 58.42)
+			(xy 690.88 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9fe1ff1-b4de-4e1c-8687-ac6041ca2558")
+	)
+	(wire
+		(pts
+			(xy 693.42 58.42)
+			(xy 693.42 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62f0b19b-91e5-4656-8217-5586cd870bcd")
+	)
+	(wire
+		(pts
+			(xy 693.42 53.34)
+			(xy 685.8 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d961ae9f-4986-4975-85cc-edc7f85b6d34")
+	)
+	(wire
+		(pts
+			(xy 685.8 53.34)
+			(xy 685.8 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52720d10-76d1-419e-b2f0-7b506a4fe5e7")
+	)
+	(wire
+		(pts
+			(xy 693.42 78.74)
+			(xy 693.42 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf1c4120-73d3-4fd0-90fb-9b518495095b")
+	)
+	(wire
+		(pts
+			(xy 695.96 78.74)
+			(xy 695.96 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8569cf8-1739-42ca-9b47-b2e3f068150b")
+	)
+	(wire
+		(pts
+			(xy 457.2 246.38)
+			(xy 457.2 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5c5b64e-dec1-4939-b847-881445724cf0")
+	)
+	(wire
+		(pts
+			(xy 439.42 246.38)
+			(xy 439.42 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1c43d26-7020-4e4e-97ca-c49ddae5b642")
+	)
+	(wire
+		(pts
+			(xy 457.2 233.68)
+			(xy 452.12 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "593ac1e3-ef24-48d0-bfc0-cfb1e2de8ed1")
+	)
+	(wire
+		(pts
+			(xy 566.42 251.46)
+			(xy 566.42 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31828601-50d5-4c0f-9e55-c65465c212de")
+	)
+	(wire
+		(pts
+			(xy 556.26 251.46)
+			(xy 556.26 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df2e2a84-7fdf-4e75-99fe-a8a65284d5f6")
+	)
+	(wire
+		(pts
+			(xy 497.84 259.08)
+			(xy 492.76 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ca52a58-839d-4e3c-aa00-74fdc098bf41")
+	)
+	(wire
+		(pts
+			(xy 492.76 259.08)
+			(xy 492.76 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1adea261-6878-4679-9716-10353d291c1c")
+	)
+	(wire
+		(pts
+			(xy 525.78 266.7)
+			(xy 525.78 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef580c91-cd59-4b20-bfa9-456c913b1787")
+	)
+	(wire
+		(pts
+			(xy 525.78 256.54)
+			(xy 525.78 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2588d566-d033-41e8-8c8e-db57440b7d52")
+	)
+	(wire
+		(pts
+			(xy 604.52 254)
+			(xy 599.44 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd1da45a-3f7f-4d34-b5d4-ad9771bdf49a")
+	)
+	(wire
+		(pts
+			(xy 599.44 254)
+			(xy 599.44 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e28c034-5f96-4349-9591-4074d922c6d6")
+	)
+	(wire
+		(pts
+			(xy 477.52 307.34)
+			(xy 472.44 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edd9d8b4-29fc-49d1-a872-f412e90e40ef")
+	)
+	(wire
+		(pts
+			(xy 472.44 307.34)
+			(xy 472.44 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd42ed01-1a7f-4e09-917e-fb3b2e14ff8b")
+	)
+	(wire
+		(pts
+			(xy 508 307.34)
+			(xy 502.92 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44d17054-3c2b-4539-bdb8-91b51d8c5cac")
+	)
+	(wire
+		(pts
+			(xy 502.92 307.34)
+			(xy 502.92 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48ac8777-a796-4d24-9bb0-080081e83ff4")
+	)
+	(wire
+		(pts
+			(xy 452.12 330.2)
+			(xy 452.12 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82ea3587-6ca0-4b1f-9dfd-79f80f05f748")
+	)
+	(wire
+		(pts
+			(xy 436.88 337.82)
+			(xy 436.88 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31cd1985-2984-4128-b39a-3bb46e4ea4b3")
+	)
+	(wire
+		(pts
+			(xy 436.88 322.58)
+			(xy 436.88 317.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3f059a7-284a-47c8-83f5-92dc2a813d33")
+	)
+	(wire
+		(pts
+			(xy 436.88 317.5)
+			(xy 436.88 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a1042fc-6f38-4407-9477-ef39bf41944b")
+	)
+	(wire
+		(pts
+			(xy 525.78 228.6)
+			(xy 525.78 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaca1b8c-1199-4b5a-9298-011be24e14b8")
+	)
+	(wire
+		(pts
+			(xy 480.06 220.98)
+			(xy 480.06 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0deedcec-3b01-46f4-ba1d-805a8e0b7e74")
+	)
+	(wire
+		(pts
+			(xy 586.74 226.06)
+			(xy 586.74 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2707372e-edae-4308-b37d-7b0c9c8478a7")
+	)
+	(wire
+		(pts
+			(xy 508 246.38)
+			(xy 508 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90e4e2a4-230e-4df7-95b5-515c11ce3e63")
+	)
+	(wire
+		(pts
+			(xy 508 266.7)
+			(xy 508 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7924c533-19d5-4980-a28d-eefa1d84ec91")
+	)
+	(wire
+		(pts
+			(xy 487.68 337.82)
+			(xy 487.68 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37e143cb-5118-45e4-b038-ad4ef588661d")
+	)
+	(wire
+		(pts
+			(xy 518.16 337.82)
+			(xy 518.16 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "823d8db0-034c-4d10-ab7f-8e3277628732")
+	)
+	(wire
+		(pts
+			(xy 624.84 251.46)
+			(xy 632.46 251.46)
 		)
 		(stroke
 			(width 0)
@@ -20050,8 +20208,8 @@
 	)
 	(wire
 		(pts
-			(xy 381 601.98)
-			(xy 396.24 601.98)
+			(xy 436.88 317.5)
+			(xy 452.12 317.5)
 		)
 		(stroke
 			(width 0)
@@ -20061,8 +20219,8 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 601.98)
-			(xy 396.24 604.52)
+			(xy 452.12 317.5)
+			(xy 452.12 320.04)
 		)
 		(stroke
 			(width 0)
@@ -20083,8 +20241,8 @@
 	)
 	(wire
 		(pts
-			(xy 543.56 513.08)
-			(xy 543.56 518.16)
+			(xy 599.44 228.6)
+			(xy 599.44 233.68)
 		)
 		(stroke
 			(width 0)
@@ -20094,8 +20252,8 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 508)
-			(xy 436.88 513.08)
+			(xy 492.76 223.52)
+			(xy 492.76 228.6)
 		)
 		(stroke
 			(width 0)
@@ -20176,127 +20334,127 @@
 		(uuid "33dc2faa-82b1-4453-addd-f4bf58655c42")
 	)
 	(junction
-		(at 381 601.98)
+		(at 436.88 317.5)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "a85a6e15-ca8d-4744-a531-f2e68fe8ac51")
 	)
 	(junction
-		(at 401.32 518.16)
+		(at 449.58 137.16)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "34926b4c-b465-4f5c-b185-bbf40f6ddd42")
 	)
 	(junction
-		(at 403.86 508)
+		(at 457.2 233.68)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "62caed37-cf8d-4bfb-9579-40562a5b2bea")
 	)
 	(junction
-		(at 406.4 518.16)
+		(at 459.74 223.52)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "00c28915-8ada-4746-b247-947051df9a8b")
 	)
 	(junction
-		(at 436.88 513.08)
+		(at 462.28 233.68)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "8352c0c3-9eb2-482d-8546-ed5f5429168d")
 	)
 	(junction
-		(at 439.42 513.08)
+		(at 477.52 134.62)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "85d94650-92e2-4906-880e-7cc2652dd29a")
 	)
 	(junction
-		(at 449.58 137.16)
+		(at 490.22 152.4)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "756f14e9-d078-48e9-9d67-767a8c64511e")
 	)
 	(junction
-		(at 464.82 513.08)
+		(at 492.76 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "9aae1421-12de-43fd-9d8e-4fc528a8d791")
 	)
 	(junction
-		(at 469.9 513.08)
+		(at 495.3 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "f1239780-7fbb-4c65-9bd8-835a554e6d9a")
 	)
 	(junction
-		(at 477.52 134.62)
+		(at 520.7 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "9ffa87f5-9953-4786-af79-6f98dce7452f")
 	)
 	(junction
-		(at 482.6 513.08)
+		(at 525.78 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "6a7b283a-73c7-4f2f-a40e-b08b85f656ed")
 	)
 	(junction
-		(at 490.22 152.4)
+		(at 538.48 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "aaee6ebf-b81d-491b-aa65-39a8ac866397")
 	)
 	(junction
-		(at 500.38 513.08)
+		(at 556.26 228.6)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "ad248bc4-87dd-47ad-a0d3-4e7eaf7d4716")
 	)
 	(junction
-		(at 543.56 518.16)
+		(at 561.34 71.12)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "6d7d1c71-5211-4dd9-8e8f-42c353f9f85c")
 	)
 	(junction
-		(at 546.1 518.16)
+		(at 563.88 66.04)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "8d89d78b-48e3-4784-9866-92cd40a4ce94")
 	)
 	(junction
-		(at 561.34 71.12)
+		(at 563.88 50.8)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "411b2c0a-53c7-44de-9549-28e6266a2535")
 	)
 	(junction
-		(at 563.88 66.04)
+		(at 589.28 50.8)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "03733d66-13d4-48a5-a6b4-d040a3bd2455")
 	)
 	(junction
-		(at 563.88 50.8)
+		(at 599.44 233.68)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "7748d082-58f3-4d94-a3b9-73facaf63dbb")
 	)
 	(junction
-		(at 568.96 535.94)
+		(at 601.98 233.68)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "c1bbbc76-553d-4da6-b525-9fa4a7ef8214")
 	)
 	(junction
-		(at 571.5 535.94)
+		(at 624.84 251.46)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "2ef27a67-1f1c-48b3-b953-e6934ba94e35")
 	)
 	(junction
-		(at 589.28 50.8)
+		(at 627.38 251.46)
 		(diameter 1.2)
 		(color 0 0 0 0)
 		(uuid "19567042-665c-4d19-8893-4392b75bc334")
@@ -20315,8 +20473,8 @@
 	)
 	(wire
 		(pts
-			(xy 408.94 513.08)
-			(xy 406.4 513.08)
+			(xy 464.82 228.6)
+			(xy 462.28 228.6)
 		)
 		(stroke
 			(width 0)
@@ -20325,13 +20483,13 @@
 		(uuid "8c0dd024-3ec7-4ea4-a75d-152eb1878fbc")
 	)
 	(no_connect
-		(at 406.4 513.08)
+		(at 462.28 228.6)
 		(uuid "f7e7ff15-2741-4e47-bfa3-7a87d0a33515")
 	)
 	(wire
 		(pts
-			(xy 515.62 518.16)
-			(xy 513.08 518.16)
+			(xy 571.5 233.68)
+			(xy 568.96 233.68)
 		)
 		(stroke
 			(width 0)
@@ -20340,7 +20498,7 @@
 		(uuid "26abf3da-53f0-4ed3-8a15-47f680003b33")
 	)
 	(no_connect
-		(at 513.08 518.16)
+		(at 568.96 233.68)
 		(uuid "4cb9086d-c0b1-4dca-a155-9907fd666ced")
 	)
 	(sheet_instances

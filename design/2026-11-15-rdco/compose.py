@@ -67,31 +67,59 @@ def main():
             'plan pitch; a cell, its charger and a 4.4 V boost stand under the dsp-g474\'s +5V rail. Rebuilt by compose.py.\n')
     i = s.index('plan ')
     s = s[:i] + plan + s[i:]
-    s = s.replace('power GND +5V VBUS +3V3', 'power GND +5V VBUS +3V3 VREF VTOP BAT\nreference VREF down\nreference VTOP up', 1)
+    s = s.replace('power GND +5V VBUS +3V3', 'power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT\nreference VREF down\nreference VRS down\nreference VTOP up', 1)
+    # the review (11/15, finding 7): the DACs are the control voltages now, so VDDA and VREF+ leave the digital rail
+    a = 'net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 U1.28 U1.29 C1.1 C2.1 C3.1 C4.1 C5.1 C6.1'
+    assert a in s
+    s = s.replace(a, 'net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 C1.1 C2.1 C3.1 C4.1 C5.1\nnet +3V3A U1.28 U1.29 C6.1     # VREF+ and VDDA, behind the ferrite (block AVDD)')
     open(TXT, 'w').write(s)
     shutil.copy(os.path.join(BASE, 'build', 'sch', 'layout.json'), os.path.join(HERE, 'build', 'sch', 'layout.json'))
 
     for v in range(1, 9):
         paste(VOICE, 'V%d' % v, VCC='+3V3', CVF_IN='CVF%d' % v, CVQ='CVQ%d' % v, CVL='CVL%d' % v, RESET='RESET%d' % v,
-              LEVEL2='LEVEL2', N1P='RES%d' % v, ABC3='IQ%d' % v, LP_OUT='LP%d' % v, BP_OUT='BP%d' % v)
+              LEVEL2='LEVEL2', N1P='RES%d' % v, ABC3='IQ%d' % v, LP_OUT='LP%d' % v, BP_OUT='BP%d' % v, BP='RBP%d' % v)
     for k, (a, b) in enumerate(((1, 2), (3, 4), (5, 6), (7, 8))):
-        paste(RES, 'RES' + 'ABCD'[k], VCC='+3V3', BPA='BP%d' % a, N1PA='RES%d' % a, ABC3A='IQ%d' % a,
-              BPB='BP%d' % b, N1PB='RES%d' % b, ABC3B='IQ%d' % b)
-    ref = paste('vref-tlv9002-3v3', 'REF', VCC='+3V3', VREF='VREF')
+        paste(RES, 'RES' + 'ABCD'[k], VCC='+3V3', BPA='RBP%d' % a, N1PA='RES%d' % a, ABC3A='IQ%d' % a,
+              BPB='RBP%d' % b, N1PB='RES%d' % b, ABC3B='IQ%d' % b)
+    ref = paste('vref-tlv9002-3v3', 'REF', VCC='+3V3A', VREF='VREF')
     for name, d, sig in (('MLP', 'MEAS_LP', 'LP'), ('MBP', 'MEAS_BP', 'BP'), ('MRST', 'MEAS_RST', 'RESET')):
         paste('mux-tmux1308', name, D=d, A0='MEAS_A0', A1='MEAS_A1', A2='MEAS_A2',
               **{'S%d' % i: '%s%d' % (sig, i + 1) for i in range(8)})
-    paste('charger-tp4056', 'CHG')
+    paste('powerin-lipo-pfet', 'CELL', VOUT='BAT')
+    chg = paste('charger-tp4056', 'CHG')
     boost = paste('boost-ap3012-oled', 'BOOST', P5V='BAT', VOLED='VBOOST', EN='BOOST_EN')
 
     s = open(TXT).read()
-    # the boost, revalued: 4.4 V, under what USB or a dock puts on +5V, and running whenever there is a cell
-    r1, r3 = boost['R1'], boost['R3']
-    s, n = re.subn(r'^part %s \S+.*$' % r1, 'part %s %s 51kΩ          # FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)' % (r1, have('0603WAF5102T5E')), s, flags=re.M)
-    assert n == 1
-    s, n = re.subn(r'^(net GND .*?) %s\.2\b' % r3, r'\1', s, flags=re.M)
-    assert n == 1
-    s += '\n# the boost runs whenever there is a cell: nSHDN to BAT through the block\'s 100k (the block held it off)\nnet BAT %s.2\n' % r3
+
+    def drop(s, r):
+        """A pasted part taken out again: its part line, its pins on every net, its place in block, near and bypass lines."""
+        s, n = re.subn(r'^part %s .*\n' % r, '', s, flags=re.M)
+        assert n == 1, r
+        s = re.sub(r'^(?:near|bypass) .*\b%s\b.*\n' % r, '', s, flags=re.M)
+        s = re.sub(r'^((?:net|block) .*?) %s(?:\.\S+)?(?= |$)' % r, r'\1', s, flags=re.M)
+        return s
+
+    def revalue(s, r, part, value, why):
+        s, n = re.subn(r'^part %s \S+.*$' % r, 'part %s %s %s          # %s' % (r, have(part), value, why), s, flags=re.M)
+        assert n == 1, r
+        return s
+
+    # the boost: 4.4 V, under what USB or a dock puts on +5V, and running whenever there is a cell.
+    # nSHDN goes straight to BAT: through the block's 100k the pin's 55 uA left it at a third of the
+    # cell, under its 1.5 V threshold (the review, finding 1)
+    s = revalue(s, boost['R1'], '0603WAF5102T5E', '51kΩ', 'FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)')
+    s = revalue(s, boost['C2'], '0603CG300J500NT', '30pF', 'across the FB top (the block has 22 pF; 30 pF is on the board already)')
+    s = revalue(s, boost['C1'], 'CL10A106KP8NNNC', '10uF', 'input (the block has 4.7 uF; this one is on the board already)')
+    s = revalue(s, boost['C3'], 'CL10A106KP8NNNC', '10uF', 'output at 4.4 V (the block has a 50 V part for 12.5 V)')
+    s = drop(s, boost['R3'])
+    s += '\n# the boost runs whenever there is a cell: nSHDN straight to BAT\nnet BAT %s.nSHDN\n' % boost['U1']
+    s = re.sub(r'^net BOOST_EN .*\n', '', s, flags=re.M)
+    s = re.sub(r'^flag BOOST_EN .*\n', '', s, flags=re.M)
+    # the charger: the cell comes in through the reverse-polarity FET (block CELL), so its own connector goes;
+    # 280 mA, so charger and board together stay under a USB-C sink's 500 mA; 1 uF on VBUS, which already carries 10 uF
+    s = drop(s, chg['J1'])
+    s = revalue(s, chg['R1'], '0603WAF3901T5E', '3.9kΩ', 'PROG: about 280 mA (the block has 2.4k, 500 mA)')
+    s = revalue(s, chg['C1'], 'CL10A105KB8NNNC', '1uF', 'VCC in (the block has 10 uF; the dsp-g474 already puts 10 uF on VBUS)')
 
     R = Refs(s)
     u_ref = ref['U1A'][:-1]                      # the reference's TLV9002: its B section makes VTOP
@@ -101,10 +129,10 @@ def main():
     ra, rb, c = R('R'), R('R'), R('C')
     add('\n# ---- VTOP: 2.9 V, a fraction of the rail, buffered by the reference op amp\'s other section')
     add('part %sB TLV9002IDDFR                   # VTOP follower' % u_ref)
-    add('part %s %s 2.7kΩ            # %s %s: +3V3 x 20k / 22.7k = 2.91 V' % (ra, have('0603WAF2701T5E'), ra, rb))
-    add('part %s %s 20kΩ' % (rb, have('0603WAF2002T5E')))
+    add('part %s %s 3.9kΩ            # %s %s: +3V3A x 30k / 33.9k = 2.92 V, both values on the board already' % (ra, have('0603WAF3901T5E'), ra, rb))
+    add('part %s %s 30kΩ' % (rb, have('0603WAF3002T5E')))
     add('part %s CC0603KRX7R9BB104 100nF        # across %s' % (c, rb))
-    add('net +3V3 %s.1' % ra)
+    add('net +3V3A %s.1' % ra)
     add('net VTOP_MID %s.2 %s.1 %s.1 %sB.5' % (ra, rb, c, u_ref))
     add('net GND %s.2 %s.2' % (rb, c))
     add('net VTOP %sB.7 %sB.6' % (u_ref, u_ref))
@@ -112,8 +140,9 @@ def main():
     add('near %sB.5 %s.1 %s.2 %s.1' % (u_ref, rb, ra, c))
     # ---- LEVEL2
     r, c = R('R'), R('C')
-    add('\n# ---- LEVEL2: what every voice\'s BP is reset to. DAC4 through the chip\'s op amp 4 (PB12), then 22 ohm into 10 uF')
-    add('part %s %s 22Ω' % (r, have('0603WAF220JT5E')))
+    add('\n# ---- LEVEL2: what every voice\'s BP is reset to. DAC4 through the chip\'s op amp 4 (PB12), then 4.7k into 10 uF:')
+    add('# the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)')
+    add('part %s %s 4.7kΩ' % (r, have('0603WAF4701T5E')))
     add('part %s C19702 10uF' % c)
     add('net LEVEL2_DAC %s.1' % r)
     add('net LEVEL2 %s.2 %s.1' % (r, c))
@@ -128,13 +157,35 @@ def main():
         add('net +3V3 %s.16 %s.1' % (u, c))
         add('net GND %s.8 %s.2' % (u, c))
         add('net CV_STROBE %s.6' % u)
-        add('net %s %s.3' % (dac, u))
+        rs = R('R')
+        add('part %s %s 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 %% of the way' % (rs, have('0603WAF2200T5E')))
+        add('net %s %s.1' % (dac, rs))
+        add('net %s_D %s.2 %s.3' % (name, rs, u))
         for pin, a in ((11, 'CV_A0'), (10, 'CV_A1'), (9, 'CV_A2')):
             add('net %s %s.%d' % (a, u, pin))
         for i, pin in enumerate((13, 14, 15, 12, 1, 5, 2, 4)):
             add('net %s%d %s.%d' % (sig, i + 1, u, pin))
-        add('block %s %s %s' % (name, u, c))
+        add('block %s %s %s %s' % (name, u, c, rs))
         add('bypass %s %s.16' % (c, u))
+    # ---- VRS: where the reset reservoirs rest between pulses
+    r, c = R('R'), R('C')
+    add('\n# ---- VRS: an RC copy of VREF for the sixteen reservoirs\' low plates, so the VREF follower never sees them')
+    add('part %s %s 100Ω' % (r, have('0603WAF1000T5E')))
+    add('part %s C19702 10uF' % c)
+    add('net VREF %s.1' % r)
+    add('net VRS %s.2 %s.1' % (r, c))
+    add('net GND %s.2' % c)
+    add('block VRS %s %s' % (r, c))
+    # ---- the analog supply node
+    fb, c = R('FB'), R('C')
+    add('\n# ---- +3V3A: VDDA, VREF+ and the two reference dividers behind a ferrite, off the digital rail')
+    add('part %s %s kind=passive' % (fb, have('BLM18PG121SN1D')))
+    add('part %s C19702 10uF' % c)
+    add('net +3V3 %s.1' % fb)
+    add('net +3V3A %s.2 %s.1' % (fb, c))
+    add('net GND %s.2' % c)
+    add('block AVDD %s %s' % (fb, c))
+    add('near U1.29 C6.1 %s.1 %s.2' % (c, fb))
     # ---- crystal
     y, c1, c2 = R('Y'), R('C'), R('C')
     add('\n# ---- the crystal: one cent is 0.058 %; the HSI16 the dsp-g474 runs from is good to 1 %')

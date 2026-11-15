@@ -12,7 +12,9 @@ plan voices, the board's RES blocks) turns BP into a current into N1P, 0.74 % of
 plan ABC3, which Q2 sources here. R4 (3M) gives back 0.75 %, so zero loss sits near 1 uA.
 plan Nothing hangs on the summing nodes: 2.2 nF there cut the switches' 280 mV, 50 ns kick to 24 mV but
 plan loaded the op amp, and a reset of a ringing pair then rang and stopped 30 to 54 mV short.
-plan C5 and C6 are 1 uF so that reset lands within 0.22 % of its jump.
+plan C5 and C6 are 1 uF so that reset lands within 0.22 % of its jump. Between pulses their low
+plan plates rest on VRS, the board's RC copy of VREF: on VREF itself the sixteen of them were 16 uF
+plan on a follower rated for 1 nF (the review, 11/15).
 plan TLV9064, not the block's TLV9002: the integrators must settle inside the reset pulse.
 plan The reasoning and the simulation: ../2026-11-13-resonant-dco (sim/voice33.inc, evidence/results33).
 
@@ -47,7 +49,7 @@ part C11 CC0603KRX7R9BB104 100nF        # U6 U7 rail
 
 net VCC U1E.11 C7.1 U3A.4 C9.1 U4.5 U5.5 C10.1 U6.5 U7.5 C11.1
 net GND U1E.6 C7.2 U3A.11 C9.2 U4.2 U5.2 C10.2 U6.2 U7.2 C11.2
-net VREF R2.2 R3.2 R6.2 R7.2 U3A.3 U3B.5 U5.3 U7.3 U1C.10 U1D.7 R11.2 R12.2
+net VREF R2.2 R3.2 R6.2 R7.2 U3A.3 U3B.5 U1C.10 U1D.7 R11.2 R12.2
 net N1P R1.2 R3.1 U1A.14
 net N1M R2.1 R4.2 U1A.13
 net S1 U1A.12 U3A.2 C1.1 U5.1
@@ -60,6 +62,7 @@ net ABC U1A.16 U1B.1
 net RESET U4.6 U5.6 U6.6 U7.6
 net LEVEL U6.3
 net LEVEL2 U4.3
+net VRS U5.3 U7.3
 net BPT U4.4 C5.1
 net BPB U5.4 C5.2
 net LPT U6.4 C6.1
@@ -67,8 +70,9 @@ net LPB U7.4 C6.2
 net NC1 U1C.9 R11.1
 net NC2 U1D.8 R12.1
 
-power VCC GND VREF VTOP
+power VCC GND VREF VTOP VRS
 reference VREF down
+reference VRS down
 
 block CORE U1A U1B U1C U1D U1E U3A U3B C1 C2 R1 R2 R3 R4 R5 R6 R7 R11 R12 C7 C9
 block RBT U4 C10
@@ -177,7 +181,8 @@ flag CVF_IN in "frequency: held control voltage, 0.43 to 2.91 V across the keybo
 flag CVQ in "resonance: held control voltage; zero loss near 2.88 V, lower is more loss"
 flag CVL in "level: held control voltage, what LP is reset to"
 flag N1P in "the resonance OTA's output current lands here, on R3 (390 to VREF)"
-flag ABC3 out "the resonance bias current, sourced: 0 to 145 uA"
+flag ABC3 out "the resonance bias current, sourced: 0 to about 75 uA (the collector sits on an ABC pin, 1.2 V)"
+flag BP out "BP itself, for this voice's resonance OTA: a short run, nothing else on it"
 
 # ---- the board: which pads sit together, the hottest first
 # the integrators: each OTA's output into its op amp's inverting pin, the C0G across that pin and the output
