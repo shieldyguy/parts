@@ -129,7 +129,7 @@ part R32 0603WAF1004T5E 1MΩ   # CV in: 0.3 V per volt at the emitter
 part R33 0603WAF2002T5E 20kΩ   # IABC = 0.3 CV / 20k, off REF
 part C5 CL10A106KP8NNNC 10uF
 part C12 CL10A105KB8NNNC 1uF             # audio coupling
-part R34 0603WAF5102T5E 51kΩ   # R34 over R40 + DIRT: 4 mV at the OTA, up to 100 mV
+part R34 0603WAF1003T5E 100kΩ   # R34 over R40 + DIRT: 2 mV at the OTA for the 0.6 V peak this was first sized on; 100k keeps the VCA under 0.1 % at the filter's real 1 V peak (review 11/15, F1)
 part R40 0603WAF3600T5E 360Ω
 part R35 0603WAF4700T5E 470Ω   # - input to VRS
 part R36 0603WAF1004T5E 1MΩ             # unused buffer's input
@@ -139,7 +139,7 @@ part C14 CC0603KRX7R9BB104 100nF         # TLV9002 rail
 part R4 0603WAF1000T5E 100Ω
 part RV4 RK09L1140A2U 10kΩ label=DIRT
 part RV3 3362P-1-504 500kΩ label=NULL
-part R38 0603WAF1003T5E 100kΩ
+part R38 0603WAF7502T5E 75kΩ
 part C15 CL10C101JB8NNNC 100pF
 part C16 CL10A105KB8NNNC 1uF
 part R39 0603WAF1003T5E 100kΩ
@@ -219,7 +219,7 @@ bypass C1 bulk
 block POWERIN J1 Q1 C1
 
 # ---- REF2V5: vref-cj431-2v5 pasted from the library on 2026-11-14
-part R1 0603WAF4700T5E 470Ω           # the feed: sets the 431's current
+part R1 0603WAF3600T5E 360Ω           # the feed: sets the 431's current
 part U1 CJ431 label=CJ431 kind=passive   # cathode and reference tied: a 2.5 V shunt
 part C2 CL10A106KP8NNNC 10uF          # above the 431's unstable band
 net VCC R1.1

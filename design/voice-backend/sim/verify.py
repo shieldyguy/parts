@@ -9,14 +9,14 @@ def say(s=''):
     print(s, flush=True); OUT.append(s)
 
 say('## 1. Rails and references from the cell\n')
-say('| cell | VCC | REF | VREF | cell current, cutoff mid, VCA closed | VCA open, cutoff 20 kHz |')
+say('| cell | VCC | REF | VREF | cell current, cutoff mid, VCA closed | worst case: VCA open, pot at the top, CUTOFF_CV 3.3 V |')
 say('|---|---|---|---|---|---|')
 OPA = 6 * 60e-6
 for vbat in (3.0, 3.6, 4.2):
     v = bench.op(['v(vcc)', 'v(ref)', 'v(vref)', 'i(vcell)'], vbat=vbat)
-    w = bench.op(['i(vcell)'], vbat=vbat, v='3.3', pots={'RV1': 0.93})
+    w = bench.op(['i(vcell)'], vbat=vbat, v='3.3', c='3.3', pots={'RV1': 1.0})
     say(f'| {vbat:.1f} V | {v[0]:.3f} V | {v[1]:.4f} V | {v[2]:.4f} V | {(-v[3]+OPA)*1e3:.2f} mA | {(-w[0]+OPA)*1e3:.2f} mA |')
-say('\nCell current includes 0.36 mA for the six TLV9002 halves, which the op-amp model does not draw. Most of the rest is the CJ431: (VBAT - 2.5 V) / 470 ohm.')
+say('\nCell current includes 0.36 mA for the six TLV9002 halves, which the op-amp model does not draw. Most of the rest is the CJ431: (VBAT - 2.5 V) / 360 ohm. In the worst-case column the expo transistor is saturated at about 2 mA, far past the audio band.')
 
 say('\n## 2. Cutoff range and self-oscillation (RES fully up, sine at LP)\n')
 say('| CUTOFF pot | CUTOFF_CV | frequency | LP amplitude | LP THD | BP THD |')
@@ -78,8 +78,8 @@ for name, kw in (('nominal', {}), ('op-amp GBW 0.7 MHz', dict(gbw=0.7e6)), ('op-
 a = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 0.1}); b = bench.op(['v(lp)', 'v(bp)'], pots={'RV1': 0.93})
 say(f'\nControl feedthrough, RES down, no input: sweeping the cutoff 20 Hz to 20 kHz moves LP by {1e3*(b[0]-a[0]):+.1f} mV and BP by {1e3*(b[1]-a[1]):+.1f} mV DC.')
 
-say('\n## 6. VCA (LP replaced by a 1.2 V p-p source)\n')
-def vca(amp=0.6, f=1000, vcv=3.3, dirt=0.0, null=0.5, ncyc=10, **kw):
+say('\n## 6. VCA (LP replaced by a 2.14 V p-p source: the filter\'s passband level for a 1 V p-p input, above its self-oscillating sine)\n')
+def vca(amp=1.07, f=1000, vcv=3.3, dirt=0.0, null=0.5, ncyc=10, **kw):
     body = f"VA audio_in 0 0\nVC cutoff_cv 0 0\nVV vca_cv 0 {vcv}\nVT lp 0 dc 1.667 sin(1.667 {amp} {f})\n" + f""".nodeset v(bp)=1.667 v(o1)=1.667 v(o2)=1.667 v(vrs)=1.667
 .control
 set noaskquit
@@ -87,6 +87,10 @@ tran {1/f/500} {(ncyc+80)/f} {80/f} {1/f/500}
 set filetype=binary
 write _v.raw v(vca_dc) v(inp) v(inn) v(lp)
 .endc"""
+    # the source stands in for the filter's LP output, so the filter's own loop is opened at R18: left closed,
+    # the forced LP node overdrove the first integrator through it at low frequency, the clamp diodes dumped
+    # that into VRS, and the VCA was charged with 0.5 % at 20 Hz that it does not make (review 11/15)
+    kw['edits'] = dict({'R18': '1000MΩ'}, **kw.get('edits', {}))
     bench.run(body, name='v', pots={'RV1': 0.5, 'RV2': 0.0, 'RV4': dirt, 'RV3': null}, **kw)
     d = vb.readraw('_v.raw'); return vb.harmonics(d['time'], d['v(vca_dc)']), d
 def step(null, **kw):
@@ -102,7 +106,7 @@ n0 = find_null()
 say(f'RV3 (NULL) set so a 0 to 3.3 V step on VCA_CV leaves the output DC unmoved: {n0*100:.0f} % of travel.\n')
 say('| condition | output | THD | 2nd | 3rd |')
 say('|---|---|---|---|---|')
-for name, kw in (('1.2 V p-p in, 1 kHz, CV 3.3 V, DIRT down', {}), ('20 Hz', dict(f=20, ncyc=4)), ('10 kHz', dict(f=10000)), ('CV 1.0 V', dict(vcv=1.0)), ('CV 0.2 V', dict(vcv=0.2)), ('CV 0 V', dict(vcv=0)),
+for name, kw in (('2.14 V p-p in, 1 kHz, CV 3.3 V, DIRT down', {}), ('20 Hz', dict(f=20, ncyc=4)), ('10 kHz', dict(f=10000)), ('CV 1.0 V', dict(vcv=1.0)), ('CV 0.2 V', dict(vcv=0.2)), ('CV 0 V', dict(vcv=0)),
                  ('0 C', dict(temp=0)), ('50 C', dict(temp=50)), ('cell 3.0 V', dict(vbat=3.0)), ('cell 4.2 V', dict(vbat=4.2)), ('RV3 left at mid travel (no null)', dict(null=0.5))):
     h, d = vca(**dict(dict(null=n0), **kw))
     say(f'| {name} | {2*h["amp"]*1e3:.1f} mV p-p | {h["thd"]*100:.3f} % | {h["h"][0]*100:.3f} % | {h["h"][1]*100:.3f} % |')
@@ -112,7 +116,7 @@ for name, mm in (('nominal, nulled', {}), ('U5B offset 2 mV, re-nulled', {'U5B':
     n = find_null(mismatch=mm); h, _ = vca(null=n, mismatch=mm)
     say(f'| {name} | {step(n, mismatch=mm)*1e3:+.2f} mV | {h["thd"]*100:.3f} % |')
 h, _ = vca(null=n0 + 0.01); say(f'| nominal, RV3 1 % of travel off | {step(n0+0.01)*1e3:+.2f} mV | {h["thd"]*100:.3f} % |')
-say('\nDIRT, 1.2 V p-p in, 1 kHz, CV 3.3 V:\n')
+say('\nDIRT, 2.14 V p-p in, 1 kHz, CV 3.3 V:\n')
 say('| DIRT pot | at the OTA | output | THD |')
 say('|---|---|---|---|')
 dirt = []; dw = {}
@@ -122,7 +126,7 @@ for dz in (0.0, 0.1, 0.25, 0.5, 0.75, 1.0):
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.8))
 for dz, c in ((0.0, '#1f77b4'), (0.25, '#2ca02c'), (0.5, '#ff7f0e'), (1.0, '#d62728')):
     t, vo, vi = dw[dz]; n = int(2e-3 / (t[1] - t[0])); ax[0].plot((t[:n] - t[0]) * 1e3, vo[:n] - vo.mean(), color=c, label=f'DIRT {dz*100:.0f} %'); ax[1].plot(vi[:n] - 1.667, vo[:n] - vo.mean(), color=c, lw=1)
-ax[0].set_xlabel('ms'); ax[0].set_ylabel('VCA output (V, DC removed)'); ax[0].legend(fontsize=8); ax[0].grid(alpha=.3); ax[0].set_title('1 kHz, 1.2 V p-p in')
+ax[0].set_xlabel('ms'); ax[0].set_ylabel('VCA output (V, DC removed)'); ax[0].legend(fontsize=8); ax[0].grid(alpha=.3); ax[0].set_title('1 kHz, 2.14 V p-p in')
 ax[1].set_xlabel('input (V)'); ax[1].set_ylabel('output (V)'); ax[1].grid(alpha=.3); ax[1].set_title('transfer curve: linear to tanh')
 ax[2].semilogy([x[0] * 100 for x in dirt], [x[1] * 100 for x in dirt], 'o-', color='#d62728'); ax[2].axhline(0.1, color='k', ls='--', lw=1)
 ax[2].set_xlabel('DIRT pot (%)'); ax[2].set_ylabel('THD %'); ax[2].grid(alpha=.3, which='both'); ax[2].set_title('distortion vs DIRT (spec clean: 0.1 %)')

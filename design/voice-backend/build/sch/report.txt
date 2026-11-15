@@ -1,10 +1,10 @@
 placer:  pin-blocks; 90 of 90 part(s) kept from layout.json
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, MMBT3904(RANGE:100-300), RK09L1140A2U
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR08 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR05 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR07 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR09 Pin 1 [Power input, Line]]
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR11 Pin 1 [Power input, Line]]
 kicad:   ERC 5 findings, netlist agrees with the circuit on 51 nets
 header:  J2 pin 2 is AUDIO_IN, not a supply (1=GND, 2=AUDIO_IN, 3=CUTOFF_CV, 4=VCA_CV, 5=VCA_OUT, 6=LP_OUT, 7=BP_OUT): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 vocab:   face: R4 at (71, -21) sits across VRS and VREF with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
@@ -40,4 +40,4 @@ placer:  C9.1: no room for a VCC port near the pin
 placer:  C5.1: no room for a VRS symbol near the pin
 placer:  U1.2: no room for a REF port near the pin
 placer:  C2.1: no room for a REF port near the pin
-score:   flags 31  joins 0  snakes 0  crossings 8  wire 841 grids  sheet 232.2 x 520.6 grids
+score:   flags 31  joins 0  snakes 0  crossings 8  wire 841 grids  sheet 232.2 x 544.6 grids
