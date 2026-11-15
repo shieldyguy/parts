@@ -202,6 +202,7 @@ def main():
         add('net %-12s U1.%-3d                   # %s %s%s' % (rename.get(name, name), num, pin, fn, (': ' + why) if why else ''))
     add('needs GPIO MEAS_A0 MEAS_A1 MEAS_A2')
     s += '\n'.join(L) + '\n'
+    # no page lines: sch build draws one sheet ("native pages are not built yet", 11/15)
     open(TXT, 'w').write(s)
     print('wrote docs/rdco.txt: %d part lines' % len(re.findall(r'^part ', s, re.M)))
 
