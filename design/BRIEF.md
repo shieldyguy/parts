@@ -2,27 +2,70 @@
 
 The name is a placeholder; Chris names it.
 
-**State (11/15, late: placement; the newest entry, the ones below are older).**
-- The board is 210 x 100 mm (was 180: a voice drafts to 34 x 38 mm), four layers, M3 ears left
-  and right. Odd voices in the bottom row, even voices in the top row turned 180 degrees, so
-  each pair faces the resonance LM13700 it shares, in the band between the rows.
-- Voice 1 was drafted once (`pcb propose --block V1`, about its TLV9064) and its arrangement
-  copied onto the other seven with `2026-11-15-rdco/docs/repeat.py` (poses turned with each
-  root; `pcb propose` drafts in words that do not turn). The eight are the same part for part.
-  The four RES blocks the same way from RESA.
-- dsp-g474 side: CN2, J3 and H1 where that board has them. J1 on the left edge, U3, the CC
-  resistors, the VBUS diode and the sense divider seated beside it by hand: the USB block's draft
-  takes U3 as its root and pulled J1 inboard.
-- Every other block drafted by `pcb propose --block`, one at a time.
-- Tools findings, not fixed here (tools is Chris's): `pcb put "lock J1"` raises StopIteration on
-  this KiCad's board file (footprints carry `transform`, the lock code looks for `at`); `pcb put
-  --lines` and propose's take run about 15 s a line on this board (4 MB, 531 parts), so a
-  44-part block takes 12 minutes to take.
-- Simulation, on the 3.3 V core (`RDCO_CORE=33`): requirement 3 (6.7 Hz to 16.3 kHz, 1/Q from
-  -0.008 to 0.73 with the resonance source's resistor at 10k, was 20k: 0.36); requirement 4
-  (`sim/system33.cir`, the board's shared VREF follower, VRS, VTOP, LEVEL2 and two mixers: worst
-  voice 0.221 % THD, the other voices 74 dB or more under a voice's own fundamental); the timers
-  at the board layer's 160 MHz (`mcu/note_table_dsp.h`, worst case 0.12 cents).
+**State (11/15, late: placed, the copper started; the newest entry, the ones below are older).**
+
+*The board* (`2026-11-15-rdco/kicad/rdco.kicad_pcb`, pictures in `docs/pictures/`):
+- 210 x 100 mm (was 180: a voice drafts to 34 x 38 mm), four layers (GND on In1, +3V3 on In2;
+  the chain's own default would have made VREF a plane: 165 pads against +3V3's 160, but a
+  plane is 800 pF on a follower rated for 1 nF), M3 ears left and right. 531 parts, all placed,
+  no overlap. **The layout agent signed the placement** (`sh ../review.sh pcb kicad/rdco.kicad_pcb`).
+  Its one note: each voice's TLV9064 bypass capacitor stands 7 to 10 mm from the two supply
+  pins it bridges (they are on opposite sides of the package, with the LM13700 against one side);
+  closer needs the core re-spaced.
+- Odd voices in the bottom row, even voices in the top row turned 180 degrees, so each pair
+  faces the resonance LM13700 it shares, in the band between the rows. Voice 1 was drafted once
+  (`pcb propose --block V1`, about its TLV9064; the search stopped at its 240 s cap) and its
+  arrangement copied onto the other seven with `docs/repeat.py` (poses turned with each root;
+  propose drafts in words that do not turn). The eight are the same part for part. The four RES
+  blocks the same way from RESA.
+- VREF, VTOP, VRS and LEVEL2's capacitor stand together in the middle of the voice field, so
+  each reference is a short tree to four columns and not a 190 mm run from the MCU side.
+  `class REF 16` for them, `class PWR 20` for the cell, boost and 5 V rails, `class AN 12`.
+- dsp-g474 side: CN2, J3 and H1 where that board has them. J1 on the left edge, its parts
+  seated beside it by hand (the USB block's draft takes U3 as its root and pulled J1 inboard).
+  The crystal sits on PF0/PF1 (my first root spot left it 13 mm away).
+- Placement lines relaxed in the circuit file, each marked with its date and reason: six a
+  voice that `pcb report` showed cannot be easy runs in this arrangement (the second OTA
+  output is on the far side of the LM13700 from the quad op amp; the house SVF block uses a
+  dual, whose inputs are on both sides), then five a voice and two on the board at the chain's
+  near gate. They are a few mm each and left to the router. What Chris's eye would do instead:
+  place the voice core by hand, or let the search run past its cap.
+- **Copper**: `chain-4layer.sh` with `FAN='U1 U4 U74 U75 U76 U78 U79 U80'` and
+  `PLANES='GND:In1.Cu +3V3:In2.Cu'`. With the chain's own fan-out list the SOT-23-8 op amps
+  were fanned too and their stubs blocked 66 near runs; with the list above the near gate
+  passes (381 runs laid). Run 1 stopped at the gate; run 2's result is in the next entry or
+  in `build/pcb/route-2/` (see the README's last lines).
+
+*The sheet* (`kicad/rdco.kicad_sch`, handed over unsigned): netlist agrees; the drafter went over
+all 30 open tiles once more (11 of 39 fresh). It calls 8 of the 30 beautiful. The eight voice
+tiles had one finding, the converter drawn far from the core it feeds: moved beside it on the
+voice's own sheet (`2026-11-15-rdco-voice`), the board's sheet rebuilt from it. The rest are
+text and label positions, listed by `sch status .`.
+
+*Tools findings, not fixed here (tools is Chris's):*
+- `pcb put "lock J1"` raises StopIteration on this KiCad's board file (footprints carry
+  `transform`; the lock code looks for `at`).
+- `pcb put --lines` and propose's take run about 15 s a line on this board (4 MB), so a 44-part
+  block takes 12 minutes to take; `pcb report` 3 minutes.
+- The chain's fan-out list (`pcb info --chain`) takes every part at 0.65 mm pitch, 8-pin op
+  amps included, and their stubs then block the near gate that follows.
+
+*Simulation, on the board's voice (`RDCO_CORE=33`, `sh run_all33.sh`, results in
+`2026-11-13-resonant-dco/evidence/results33`):*
+- Requirement 3: 6.7 Hz to 16.3 kHz; 1/Q from -0.008 to 0.73 with the resonance source's
+  resistor at 10k (was 20k: 0.36). On the board.
+- Requirement 4: `sim/system33.cir`, the board's shared VREF follower, VRS, VTOP, LEVEL2 and
+  two mixers. Worst voice 0.221 % THD; the other voices 74 dB or more under a voice's own
+  fundamental. The path is the TLV9002 follower's output impedance. For Chris: each voice
+  parks one TLV9064 section as a follower of VREF; made that voice's own VREF it would take
+  the path away (not done: it changes the reviewed core).
+- The timers at the board layer's 160 MHz (`mcu/note_table_dsp.h`): worst case 0.12 cents.
+- Tolerances (12 units, every part, the rail 3.2 to 3.4 V, 0 to 50 C): the eight units drawn
+  under 16 C lock at 0.15 to 0.23 % (one note of one unit did not lock: 1.8 % at note 120).
+  The four drawn over 40 C would not simulate: my op amp model's clamp diode, not the circuit
+  (fixed, held at 27 C; rerun queued, its result in `results33/tolerance.txt`).
+- Sound: `audio/core33/` (`RDCO_CORE=33 python3 audio/render.py`). A4 reads 440.00 Hz, 0.18 %
+  THD to 20 kHz.
 
 **State (11/15).** No sheet yet. The circuit is proven in simulation on ±6 V
 rails with a stand-in exponential converter (`2026-11-13-resonant-dco/`: README,

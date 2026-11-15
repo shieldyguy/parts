@@ -29,8 +29,10 @@ B1 vn n1 I = {imax}*tanh({gm}*(v(inp)-v(inn)+{vos})/{imax})
 R1 n1 vn {1e5/gm}
 C1 n1 vn {cc}
 * keep the gain node inside the rails (overload recovery 0.2 us)
-D1 n1 vp DCL
-D2 vn n1 DCL
+* (the clamp diodes are held at 27 C: N=0.2 is a numerical knee, and left to follow the
+* circuit's temperature its saturation current grows 10^4 times by 40 C and ngspice finds no start)
+D1 n1 vp DCL temp=27
+D2 vn n1 DCL temp=27
 .model DCL D(Is=1e-12 N=0.2 Rs=10)
 * second pole: 35 deg of lag at 10 MHz
 G2 vn n3 n1 vn 1m

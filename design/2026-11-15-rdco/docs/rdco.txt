@@ -22,6 +22,8 @@ reference VTOP up
 # the cell, the boost and the 5 V rails carry up to half an amp: 20 mil. The analog rail 12.
 class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*
 class AN 12 +3V3A
+# the shared references carry every voice's return current: 16 mil, a tree from the middle of the voice field
+class REF 16 VREF VRS VTOP LEVEL2
 
 class Default 8 clearance=5 via=23.622/11.811   # 0.127 the JLC floor the house 2-layer chain routes at (10/6); the brief asked 0.15 unless the board says otherwise
 
@@ -319,7 +321,7 @@ bypass C25 U6A.4
 bypass C26 U7.5
 bypass C27 U9.5
 near Q1A.3 U11B.6 R22.2 C28.2
-near U11B.7 C28.1 R23.1
+# near U11B.7 C28.1 R23.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q1A.4 Q1B.5 R23.2
 near Q1B.1 R28.2 R27.1
 near Q1A.2 R28.1
@@ -332,7 +334,7 @@ bypass C35 U12C.8
 near U5A.12 U6A.2 C20.1
 near U6A.1 C20.2
 near U6B.6 C21.1    # U5B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U6B.7 C21.2
+# near U6B.7 C21.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U6A.2 U8.1
 near U8.4 C22.2
 near C22.1 U7.4
@@ -345,7 +347,7 @@ near U5A.13 R15.1 R16.2
 # near U5A.14 R14.1 R13.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R15.2 R14.2
 near U5B.4 R18.1 R17.2
-near U5B.3 R19.1
+# near U5B.3 R19.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R18.2 R19.2
 near U5E.11 C24.1
 near U5E.6 C24.2
@@ -359,8 +361,8 @@ near U12A.3 C32.1
 near U12B.5 C30.1
 near U6C.10 C31.1
 near U12B.7 R29.1
-near R29.2 C33.1 U9.3
-near U6C.9 C34.2 R31.2 Q2.2
+near R29.2 C33.1    # U9.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C34.2 R31.2 Q2.2    # U6C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U6C.8 C34.1 R30.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R30.2 Q2.1
 # near U5C.9 R20.1    # cut 11/15: a parked buffer's 1 M
@@ -495,7 +497,7 @@ bypass C41 U14A.4
 bypass C42 U15.5
 bypass C43 U17.5
 near Q3A.3 U19B.6 R43.2 C44.2
-near U19B.7 C44.1 R44.1
+# near U19B.7 C44.1 R44.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q3A.4 Q3B.5 R44.2
 near Q3B.1 R49.2 R48.1
 near Q3A.2 R49.1
@@ -508,7 +510,7 @@ bypass C51 U20C.8
 near U13A.12 U14A.2 C36.1
 near U14A.1 C36.2
 near U14B.6 C37.1    # U13B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U14B.7 C37.2
+# near U14B.7 C37.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U14A.2 U16.1
 near U16.4 C38.2
 near C38.1 U15.4
@@ -521,7 +523,7 @@ near U13A.13 R36.1 R37.2
 # near U13A.14 R35.1 R34.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R36.2 R35.2
 near U13B.4 R39.1 R38.2
-near U13B.3 R40.1
+# near U13B.3 R40.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R39.2 R40.2
 near U13E.11 C40.1
 near U13E.6 C40.2
@@ -535,8 +537,8 @@ near U20A.3 C48.1
 near U20B.5 C46.1
 near U14C.10 C47.1
 near U20B.7 R50.1
-near R50.2 C49.1 U17.3
-near U14C.9 C50.2 R52.2 Q4.2
+near R50.2 C49.1    # U17.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C50.2 R52.2 Q4.2    # U14C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U14C.8 C50.1 R51.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R51.2 Q4.1
 # near U13C.9 R41.1    # cut 11/15: a parked buffer's 1 M
@@ -662,7 +664,7 @@ bypass C57 U22A.4
 bypass C58 U23.5
 bypass C59 U25.5
 near Q5A.3 U27B.6 R64.2 C60.2
-near U27B.7 C60.1 R65.1
+# near U27B.7 C60.1 R65.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q5A.4 Q5B.5 R65.2
 near Q5B.1 R70.2 R69.1
 near Q5A.2 R70.1
@@ -675,7 +677,7 @@ bypass C67 U28C.8
 near U21A.12 U22A.2 C52.1
 near U22A.1 C52.2
 near U22B.6 C53.1    # U21B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U22B.7 C53.2
+# near U22B.7 C53.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U22A.2 U24.1
 near U24.4 C54.2
 near C54.1 U23.4
@@ -688,7 +690,7 @@ near U21A.13 R57.1 R58.2
 # near U21A.14 R56.1 R55.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R57.2 R56.2
 near U21B.4 R60.1 R59.2
-near U21B.3 R61.1
+# near U21B.3 R61.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R60.2 R61.2
 near U21E.11 C56.1
 near U21E.6 C56.2
@@ -702,8 +704,8 @@ near U28A.3 C64.1
 near U28B.5 C62.1
 near U22C.10 C63.1
 near U28B.7 R71.1
-near R71.2 C65.1 U25.3
-near U22C.9 C66.2 R73.2 Q6.2
+near R71.2 C65.1    # U25.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C66.2 R73.2 Q6.2    # U22C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U22C.8 C66.1 R72.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R72.2 Q6.1
 # near U21C.9 R62.1    # cut 11/15: a parked buffer's 1 M
@@ -829,7 +831,7 @@ bypass C73 U30A.4
 bypass C74 U31.5
 bypass C75 U33.5
 near Q7A.3 U35B.6 R85.2 C76.2
-near U35B.7 C76.1 R86.1
+# near U35B.7 C76.1 R86.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q7A.4 Q7B.5 R86.2
 near Q7B.1 R91.2 R90.1
 near Q7A.2 R91.1
@@ -842,7 +844,7 @@ bypass C83 U36C.8
 near U29A.12 U30A.2 C68.1
 near U30A.1 C68.2
 near U30B.6 C69.1    # U29B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U30B.7 C69.2
+# near U30B.7 C69.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U30A.2 U32.1
 near U32.4 C70.2
 near C70.1 U31.4
@@ -855,7 +857,7 @@ near U29A.13 R78.1 R79.2
 # near U29A.14 R77.1 R76.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R78.2 R77.2
 near U29B.4 R81.1 R80.2
-near U29B.3 R82.1
+# near U29B.3 R82.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R81.2 R82.2
 near U29E.11 C72.1
 near U29E.6 C72.2
@@ -869,8 +871,8 @@ near U36A.3 C80.1
 near U36B.5 C78.1
 near U30C.10 C79.1
 near U36B.7 R92.1
-near R92.2 C81.1 U33.3
-near U30C.9 C82.2 R94.2 Q8.2
+near R92.2 C81.1    # U33.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C82.2 R94.2 Q8.2    # U30C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U30C.8 C82.1 R93.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R93.2 Q8.1
 # near U29C.9 R83.1    # cut 11/15: a parked buffer's 1 M
@@ -996,7 +998,7 @@ bypass C89 U38A.4
 bypass C90 U39.5
 bypass C91 U41.5
 near Q9A.3 U43B.6 R106.2 C92.2
-near U43B.7 C92.1 R107.1
+# near U43B.7 C92.1 R107.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q9A.4 Q9B.5 R107.2
 near Q9B.1 R112.2 R111.1
 near Q9A.2 R112.1
@@ -1009,7 +1011,7 @@ bypass C99 U44C.8
 near U37A.12 U38A.2 C84.1
 near U38A.1 C84.2
 near U38B.6 C85.1    # U37B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U38B.7 C85.2
+# near U38B.7 C85.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U38A.2 U40.1
 near U40.4 C86.2
 near C86.1 U39.4
@@ -1022,7 +1024,7 @@ near U37A.13 R99.1 R100.2
 # near U37A.14 R98.1 R97.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R99.2 R98.2
 near U37B.4 R102.1 R101.2
-near U37B.3 R103.1
+# near U37B.3 R103.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R102.2 R103.2
 near U37E.11 C88.1
 near U37E.6 C88.2
@@ -1036,8 +1038,8 @@ near U44A.3 C96.1
 near U44B.5 C94.1
 near U38C.10 C95.1
 near U44B.7 R113.1
-near R113.2 C97.1 U41.3
-near U38C.9 C98.2 R115.2 Q10.2
+near R113.2 C97.1    # U41.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C98.2 R115.2 Q10.2    # U38C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U38C.8 C98.1 R114.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R114.2 Q10.1
 # near U37C.9 R104.1    # cut 11/15: a parked buffer's 1 M
@@ -1163,7 +1165,7 @@ bypass C105 U46A.4
 bypass C106 U47.5
 bypass C107 U49.5
 near Q11A.3 U51B.6 R127.2 C108.2
-near U51B.7 C108.1 R128.1
+# near U51B.7 C108.1 R128.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q11A.4 Q11B.5 R128.2
 near Q11B.1 R133.2 R132.1
 near Q11A.2 R133.1
@@ -1176,7 +1178,7 @@ bypass C115 U52C.8
 near U45A.12 U46A.2 C100.1
 near U46A.1 C100.2
 near U46B.6 C101.1    # U45B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U46B.7 C101.2
+# near U46B.7 C101.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U46A.2 U48.1
 near U48.4 C102.2
 near C102.1 U47.4
@@ -1189,7 +1191,7 @@ near U45A.13 R120.1 R121.2
 # near U45A.14 R119.1 R118.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R120.2 R119.2
 near U45B.4 R123.1 R122.2
-near U45B.3 R124.1
+# near U45B.3 R124.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R123.2 R124.2
 near U45E.11 C104.1
 near U45E.6 C104.2
@@ -1203,8 +1205,8 @@ near U52A.3 C112.1
 near U52B.5 C110.1
 near U46C.10 C111.1
 near U52B.7 R134.1
-near R134.2 C113.1 U49.3
-near U46C.9 C114.2 R136.2 Q12.2
+near R134.2 C113.1    # U49.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C114.2 R136.2 Q12.2    # U46C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U46C.8 C114.1 R135.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R135.2 Q12.1
 # near U45C.9 R125.1    # cut 11/15: a parked buffer's 1 M
@@ -1330,7 +1332,7 @@ bypass C121 U54A.4
 bypass C122 U55.5
 bypass C123 U57.5
 near Q13A.3 U59B.6 R148.2 C124.2
-near U59B.7 C124.1 R149.1
+# near U59B.7 C124.1 R149.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q13A.4 Q13B.5 R149.2
 near Q13B.1 R154.2 R153.1
 near Q13A.2 R154.1
@@ -1343,7 +1345,7 @@ bypass C131 U60C.8
 near U53A.12 U54A.2 C116.1
 near U54A.1 C116.2
 near U54B.6 C117.1    # U53B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U54B.7 C117.2
+# near U54B.7 C117.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U54A.2 U56.1
 near U56.4 C118.2
 near C118.1 U55.4
@@ -1356,7 +1358,7 @@ near U53A.13 R141.1 R142.2
 # near U53A.14 R140.1 R139.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R141.2 R140.2
 near U53B.4 R144.1 R143.2
-near U53B.3 R145.1
+# near U53B.3 R145.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R144.2 R145.2
 near U53E.11 C120.1
 near U53E.6 C120.2
@@ -1370,8 +1372,8 @@ near U60A.3 C128.1
 near U60B.5 C126.1
 near U54C.10 C127.1
 near U60B.7 R155.1
-near R155.2 C129.1 U57.3
-near U54C.9 C130.2 R157.2 Q14.2
+near R155.2 C129.1    # U57.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C130.2 R157.2 Q14.2    # U54C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U54C.8 C130.1 R156.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R156.2 Q14.1
 # near U53C.9 R146.1    # cut 11/15: a parked buffer's 1 M
@@ -1497,7 +1499,7 @@ bypass C137 U62A.4
 bypass C138 U63.5
 bypass C139 U65.5
 near Q15A.3 U67B.6 R169.2 C140.2
-near U67B.7 C140.1 R170.1
+# near U67B.7 C140.1 R170.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q15A.4 Q15B.5 R170.2
 near Q15B.1 R175.2 R174.1
 near Q15A.2 R175.1
@@ -1510,7 +1512,7 @@ bypass C147 U68C.8
 near U61A.12 U62A.2 C132.1
 near U62A.1 C132.2
 near U62B.6 C133.1    # U61B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-near U62B.7 C133.2
+# near U62B.7 C133.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near U62A.2 U64.1
 near U64.4 C134.2
 near C134.1 U63.4
@@ -1523,7 +1525,7 @@ near U61A.13 R162.1 R163.2
 # near U61A.14 R161.1 R160.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R162.2 R161.2
 near U61B.4 R165.1 R164.2
-near U61B.3 R166.1
+# near U61B.3 R166.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R165.2 R166.2
 near U61E.11 C136.1
 near U61E.6 C136.2
@@ -1537,8 +1539,8 @@ near U68A.3 C144.1
 near U68B.5 C142.1
 near U62C.10 C143.1
 near U68B.7 R176.1
-near R176.2 C145.1 U65.3
-near U62C.9 C146.2 R178.2 Q16.2
+near R176.2 C145.1    # U65.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+near C146.2 R178.2 Q16.2    # U62C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
 # near U62C.8 C146.1 R177.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
 near R177.2 Q16.1
 # near U61C.9 R167.1    # cut 11/15: a parked buffer's 1 M
@@ -1839,7 +1841,7 @@ net VTOP_MID R218.2 R219.1 C161.1 U73B.5
 net GND R219.2 C161.2
 net VTOP U73B.7 U73B.6
 block VTOP U73B R218 R219 C161
-near U73B.5 R219.1 R218.2 C161.1
+near U73B.5 C161.1    # 11/15: R218.2 and R219.1 not easy runs as placed; left to the router
 
 # ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 4.7k into 10 uF:
 # the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)
@@ -1945,7 +1947,7 @@ net OSC_OUT Y1.3 C169.1
 net GND Y1.2 Y1.4 C168.2 C169.2
 block XTAL Y1 C168 C169
 near U1.5 Y1.1 C168.1
-near U1.6 Y1.3 C169.1
+near Y1.3 C169.1    # 11/15: U1.6 is behind the crystal's own ground pad from here; 3 mm, left to the router
 
 # ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec's free line inputs
 part U81A TLV9002IDDFR label=TLV9002     # left

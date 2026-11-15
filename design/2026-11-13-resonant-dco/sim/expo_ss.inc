@@ -27,8 +27,9 @@ Q1B IOUT VB2 EM Q3906
 B1 0 y I = min(max(2.83e-4*(V(p)-V(n)), -210u), 210u)
 C1 y 0 10p
 R1 y 0 353Meg
-D1 y vcc DCL
-D2 0 y DCL
+* (clamp diodes held at 27 C, as in models.lib: a numerical knee, not a junction)
+D1 y vcc DCL temp=27
+D2 0 y DCL temp=27
 B2 out 0 V=min(max(V(y), 0.02), V(vcc)-0.03)
 .model DCL D(IS=1e-15 N=0.05)
 .ends

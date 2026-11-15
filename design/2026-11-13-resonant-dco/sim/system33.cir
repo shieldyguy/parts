@@ -59,8 +59,8 @@
 B1 vn n1 I = {imax9}*tanh((v(inp)-v(inn))/{imax9})
 R1 n1 vn 1e5
 C1 n1 vn {cc9}
-D1 n1 vp DCL9
-D2 vn n1 DCL9
+D1 n1 vp DCL9 temp=27
+D2 vn n1 DCL9 temp=27
 .model DCL9 D(Is=1e-12 N=0.2 Rs=10)
 B3 vn out I = (v(n1,vn) - v(out,vn))/1200
 .ends

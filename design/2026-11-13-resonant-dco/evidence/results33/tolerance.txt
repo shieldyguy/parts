@@ -1,0 +1,21 @@
+1. 12 units, every part drawn from its tolerance, three notes each, servo from nominal codes, level +0.8 V
+unit     T C   VOS mV (int1, int2, res)   | THD % at lock, notes (24, 69, 120) | lp centre mV, swing V
+unit 1   14.0   -0.44 -0.10 -0.29          | 0.173  0.186  0.196 |  -25.6  0.775..2.474
+unit 2    7.4   +0.10 +0.07 -0.74          | 0.172  0.211  0.204 |  +43.3  0.853..2.534
+unit 3    1.2   -0.28 +0.14 +0.46          | 0.181  0.167  1.765* |  +11.4  0.803..2.520
+unit 4   43.4   -0.06 -0.16 +0.63          | nan*  nan*  nan* |   +nan  nan..nan
+unit 5   15.7   +0.40 +0.91 -0.91          | 0.168  0.146  0.166 |   +2.8  0.860..2.446
+unit 6    9.4   -0.14 +0.26 +0.17          | 0.210  0.163  0.219 |   -9.8  0.803..2.478
+unit 7   45.3   +0.07 -0.02 +0.10          | nan*  nan*  nan* |   +nan  nan..nan
+unit 8    3.8   +0.10 +0.33 -0.64          | 0.187  0.186  0.203 |  +54.9  0.860..2.550
+unit 9   42.3   -0.40 -0.32 -0.76          | nan*  nan*  nan* |   +nan  nan..nan
+unit 10  41.3   -0.04 +0.15 -0.45          | nan*  nan*  nan* |   +nan  nan..nan
+unit 11   1.2   -0.02 -1.07 +0.38          | 0.227  0.163  0.199 |  -38.4  0.797..2.426
+unit 12   3.3   -0.42 +0.08 -0.17          | 0.226  0.189  0.231 |  -59.8  0.752..2.428
+   (* = the servo had not reported lock when the run stopped)
+FAIL  the servo locked in 23 of 36 cases
+FAIL  worst THD nan % (unit 4, note 24)
+
+The LM13700 offset walked to its limit on this core: evidence/offset33.py.
+ngspice: 24192 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 288 code pairs would not simulate at all and were stepped past
+(3387 s)

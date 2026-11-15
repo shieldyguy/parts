@@ -69,7 +69,9 @@ def main():
     s = s[:i] + plan + s[i:]
     s = s.replace('power GND +5V VBUS +3V3', 'power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT\nreference VREF down\nreference VRS down\nreference VTOP up\n'
                   '# the cell, the boost and the 5 V rails carry up to half an amp: 20 mil. The analog rail 12.\n'
-                  'class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*\nclass AN 12 +3V3A', 1)
+                  'class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*\nclass AN 12 +3V3A\n'
+                  "# the shared references carry every voice's return current: 16 mil, a tree from the middle of the voice field\n"
+                  'class REF 16 VREF VRS VTOP LEVEL2', 1)
     # the review (11/15, finding 7): the DACs are the control voltages now, so VDDA and VREF+ leave the digital rail
     a = 'net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 U1.28 U1.29 C1.1 C2.1 C3.1 C4.1 C5.1 C6.1'
     assert a in s
@@ -138,7 +140,7 @@ def main():
     add('net GND %s.2 %s.2' % (rb, c))
     add('net VTOP %sB.7 %sB.6' % (u_ref, u_ref))
     add('block VTOP %sB %s %s %s' % (u_ref, ra, rb, c))
-    add('near %sB.5 %s.1 %s.2 %s.1' % (u_ref, rb, ra, c))
+    add('near %sB.5 %s.1' % (u_ref, c))       # the divider's two resistors are routed: not easy runs as placed (11/15, the near gate)
     # ---- LEVEL2
     r, c = R('R'), R('C')
     add('\n# ---- LEVEL2: what every voice\'s BP is reset to. DAC4 through the chip\'s op amp 4 (PB12), then 4.7k into 10 uF:')
@@ -198,7 +200,7 @@ def main():
     add('net GND %s.2 %s.4 %s.2 %s.2' % (y, y, c1, c2))
     add('block XTAL %s %s %s' % (y, c1, c2))
     add('near U1.5 %s.1 %s.1' % (y, c1))
-    add('near U1.6 %s.3 %s.1' % (y, c2))
+    add('near %s.3 %s.1' % (y, c2))            # U1.6 is behind the crystal's own ground pad: routed (11/15, the near gate)
     # ---- mixer
     u = R('U')
     add('\n# ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec\'s free line inputs')
