@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """compose.py — the board's circuit file, rebuilt from its pieces
 
-    python3 compose.py            docs/rdco.txt and build/sch/layout.json from the base and the pastes
+    python3 docs/compose.py       docs/rdco.txt and build/sch/layout.json from the base and the pastes
                                   (then: sch build docs/rdco.txt --for kicad)
 
 The base is the dsp-g474's own circuit file and drawing, unchanged, so the MCU
@@ -12,7 +12,7 @@ Run again after a block changes: nothing is edited by hand downstream of this.
 """
 import os, re, shutil, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # the design folder: this file lives in docs/ (sch tidy keeps the root clear)
 BASE = '/home/user/dsp-g474/design/2026-10-06-dsp-g474'
 VOICE = os.path.join(HERE, '..', '2026-11-15-rdco-voice')
 RES = os.path.join(HERE, '..', '2026-11-15-rdco-res')
