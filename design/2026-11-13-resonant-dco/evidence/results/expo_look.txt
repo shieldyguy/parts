@@ -1,0 +1,15 @@
+The 3.3 V voice with the house converter expo-ss-3v3 (R1 62k, R11 470), control voltage tuned on the bench
+note     f Hz     CV V    DAC code of 4096 | Iq uA | THD %  | steps
+   0     8.176  0.4341     538.8          | 1.084 | 0.154  | 3
+  24    32.703  0.8956    1111.6          | 1.080 | 0.153  | 3
+  48   130.813  1.3573    1684.7          | 1.083 | 0.154  | 3
+  69   440.000  1.7619    2186.9          | 1.093 | 0.155  | 3
+  96  2093.005  2.2859    2837.3          | 1.150 | 0.158  | 3
+ 120  8372.018  2.7665    3433.9          | 1.371 | 0.187  | 4
+ 127 12543.854  2.9142    3617.1          | 1.524 | 0.541  | 5
+
+note 0 to note 127 takes 2.480 V of the DAC's 3.3 V: 291 codes an octave, one code is 4.1 cents
+PASS  synced sine under 1 % THD at every note tried, the converter making the current (worst 0.541 %)
+PASS  the whole keyboard sits inside the DAC's range with 0.15 V to spare at each end (0.434 to 2.914 V)
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(79 s)
