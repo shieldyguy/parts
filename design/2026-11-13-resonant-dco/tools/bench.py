@@ -24,7 +24,7 @@ if CORE33:
     DECK = os.path.join(rdco.ROOT, 'sim', 'bench33.cir')
     VREFP = 3.3             # the DACs run from the rail
     LEVEL_CODE = 3041       # lp's reset level: 2.450 V, 0.8 V above the centre
-    F_PER_CODE, Q_PER_CODE = 0.00238, -0.000296
+    F_PER_CODE, Q_PER_CODE = 0.00238, -0.00059
 else:
     DECK = os.path.join(rdco.ROOT, 'sim', 'bench.cir')
     VREFP = 2.048           # VREFBUF, the DACs' reference

@@ -25,8 +25,8 @@ from common import *
 import bench, rdco
 
 MISTUNE_F = 24        # codes the frequency DAC starts off by (about +6 %)
-MISTUNE_Q = -60       # codes the resonance DAC starts off by (about 1/Q +1.9 %)
-Q_ZERO = 3572 if bench.CORE33 else 3585      # where the resonance DAC sits at lock, nominal parts, 27 C
+MISTUNE_Q = -30 if bench.CORE33 else -60      # codes the resonance DAC starts off by (about 1/Q +1.8 %)
+Q_ZERO = 3586 if bench.CORE33 else 3585      # where the resonance DAC sits at lock, nominal parts, 27 C
 
 
 def nominal_code(f):

@@ -134,7 +134,7 @@ block EXPO U8A U8B U8C Q1A Q1B R15 R16 C12 R17 R18 R19 R20 R21 C13
 part U9A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U9B TLV9002IDDFR                   # level hold: follows CVL
 part U9C TLV9002IDDFR                   # the package's supply pins
-part U3C TLV9064IDR                     # resonance hold, with Q2 and R24: Iq = (VTOP - CVQ) / R24
+part U3C TLV9064IDR                     # resonance hold, with Q2 and R24: Iq = (VTOP - CVQ) / 10k
 part U3D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q2 BC856B kind=ic                  # the resonance current source
 part C14 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -144,7 +144,7 @@ part R22 0603WAF470JT5E 47Ω             # R22 C15: a stiff LEVEL for the reserv
 part C15 CL10A105KB8NNNC 1uF
 part R23 0603WAF1002T5E 10kΩ            # Q2's base
 part C17 GCM1885C2A221JA16D 220pF       # resonance source compensation
-part R24 0603WAF2002T5E 20kΩ            # sets the resonance current: 0.03 % of 1/Q a DAC code
+part R24 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
 part C19 CC0603KRX7R9BB104 100nF        # U9 rail
 part R25 0603WAF1001T5E 1kΩ             # R25 R26: the integrators' outputs kept off the board's multiplexer and mixer capacitance
 part R26 0603WAF1001T5E 1kΩ

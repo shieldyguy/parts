@@ -22,9 +22,15 @@ from req1_sine import nominal_code, Q_ZERO
 def ring(code_f, code_q, f_guess, ncyc=9):
     period = int(round(bench.F_TIM / f_guess))
     T = period / bench.F_TIM
-    d = bench.run(period, 170, code_f, code_q, bench.LEVEL_CODE, ncyc=ncyc, resets=[], tstop=(ncyc + 0.2) * T)
+    if bench.CORE33:
+        # the 3.3 V deck starts at rest (tools/bench.py): one reset, once the level has had a millisecond, sets it ringing
+        t0 = max(T, 1e-3)
+        d = bench.run(period, 170, code_f, code_q, bench.LEVEL_CODE, ncyc=ncyc, resets=[t0], tstop=t0 + (ncyc + 0.2) * T)
+    else:
+        t0 = 0.0
+        d = bench.run(period, 170, code_f, code_q, bench.LEVEL_CODE, ncyc=ncyc, resets=[], tstop=(ncyc + 0.2) * T)
     t, v = d['time'], d['v(lp)'] - bench.VREF
-    m = t > 1.2e-6
+    m = t > t0 + 1.2e-6
     t, v = t[m], v[m]
     c = 0.5 * (v.max() + v.min()) if len(v) else 0.0
     # upward crossings of the centre of the swing, taken over the first cycles
@@ -39,7 +45,10 @@ def ring(code_f, code_q, f_guess, ncyc=9):
 
 def job_f(code):
     cv = bench.dac(code)
-    guess = 23.2e6 * 0.35e-6 * 2 ** ((cv - 0.25) / 0.14)
+    if bench.CORE33:
+        guess = 23.2e6 * 0.5 * (1.65 / 62e3) * math.exp(3.10 * (cv - 1.65))
+    else:
+        guess = 23.2e6 * 0.35e-6 * 2 ** ((cv - 0.25) / 0.14)
     f, pk, _ = ring(code, Q_ZERO, guess)
     return dict(code=code, cv=cv, f=f)
 
@@ -61,7 +70,8 @@ def job_q(code):
         d = 2 * z
     else:
         d = float('nan')
-    return dict(code=code, cvq=bench.dac(code), iq=max(0.0, (1.8 - bench.dac(code)) / 12e3), damp=d,
+    iq = max(0.0, (2.9 - bench.dac(code)) / 10e3) if bench.CORE33 else max(0.0, (1.8 - bench.dac(code)) / 12e3)
+    return dict(code=code, cvq=bench.dac(code), iq=iq, damp=d,
                 swings=sw[:4])
 
 
