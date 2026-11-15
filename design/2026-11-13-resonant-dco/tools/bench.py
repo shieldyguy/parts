@@ -10,15 +10,29 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rdco, core
 
-DECK = os.path.join(rdco.ROOT, 'sim', 'bench.cir')
+# Two cores. The default is the 11/13 one (sim/voice.inc: grounded capacitors on
+# +-6 V, the chip's 2.048 V reference, a stand-in converter). RDCO_CORE=33 in the
+# environment is the house 3.3 V core (sim/voice33.inc: op amp integrators about
+# VREF, everything a fraction of the rail, Chris's converter): every script
+# that goes through this module then runs on it.
+CORE33 = os.environ.get('RDCO_CORE') == '33'
 MCU = os.path.join(rdco.ROOT, 'mcu')
 F_TIM = 170e6
-VREFP = 2.048           # VREFBUF, the DACs' reference
-VREF = VREFP / 2        # the centre the wave swings about
 RELEASE_EXTRA = 4       # ticks: switch disable 3.6 ns + comparator 16.7 ns
 NUDGES = 0              # times lock() had to step off a code pair ngspice would not simulate
-LEVEL_CODE = 448        # lp's reset level in every test unless it says otherwise: 0.224 V, which is
-                        # 0.8 V BELOW the centre, so lp is put on the bottom of its swing (see README)
+if CORE33:
+    DECK = os.path.join(rdco.ROOT, 'sim', 'bench33.cir')
+    VREFP = 3.3             # the DACs run from the rail
+    LEVEL_CODE = 3041       # lp's reset level: 2.450 V, 0.8 V above the centre
+    F_PER_CODE, Q_PER_CODE = 0.00238, -0.000296
+else:
+    DECK = os.path.join(rdco.ROOT, 'sim', 'bench.cir')
+    VREFP = 2.048           # VREFBUF, the DACs' reference
+    LEVEL_CODE = 448        # lp's reset level in every test unless it says otherwise: 0.224 V, which is
+                            # 0.8 V BELOW the centre, so lp is put on the bottom of its swing (see README)
+    F_PER_CODE, Q_PER_CODE = 0.0025, -0.00031
+VREF = VREFP / 2        # the centre the wave swings about
+core.VREF = VREF
 
 
 class Setup(ctypes.Structure):
@@ -217,7 +231,7 @@ def referee(d):
 
 
 def lock(note, code_f, code_q, code_l=LEVEL_CODE, iters=12, verbose=True, fw=None,
-         f_per_code=0.0025, q_per_code=-0.00031, **extra):
+         f_per_code=F_PER_CODE, q_per_code=Q_PER_CODE, **extra):
     """Close the firmware's servo around the circuit from the given starting
     codes. Returns the history: one row per correction."""
     fw = fw or firmware()

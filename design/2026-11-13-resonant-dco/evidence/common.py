@@ -6,7 +6,9 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-OUT = os.path.join(HERE, 'results')
+# RDCO_CORE=33 (see tools/bench.py) runs everything on the house 3.3 V core; its
+# reports are kept apart from the 11/13 core's
+OUT = os.path.join(HERE, 'results33' if os.environ.get('RDCO_CORE') == '33' else 'results')
 os.makedirs(OUT, exist_ok=True)
 
 

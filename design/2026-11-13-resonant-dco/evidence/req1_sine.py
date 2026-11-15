@@ -26,14 +26,18 @@ import bench, rdco
 
 MISTUNE_F = 24        # codes the frequency DAC starts off by (about +6 %)
 MISTUNE_Q = -60       # codes the resonance DAC starts off by (about 1/Q +1.9 %)
-Q_ZERO = 3585         # where the resonance DAC sits at lock, nominal parts, 27 C
+Q_ZERO = 3572 if bench.CORE33 else 3585      # where the resonance DAC sits at lock, nominal parts, 27 C
 
 
 def nominal_code(f):
     """Frequency DAC code the firmware would start from: the converter's law
     on paper. (For the stand-in: 0.35 uA at 0.25 V, doubling every 0.14 V,
     23.2 MHz per amp.)"""
-    cv = 0.25 + 0.14 * math.log2(f / (23.2e6 * 0.35e-6))
+    if bench.CORE33:
+        # expo-ss-3v3 with R1 62k: 26.6 uA at VREF, e^3.10 a volt, into both bias pins
+        cv = 1.65 + math.log(2 * f / 23.2e6 / (1.65 / 62e3)) / 3.10
+    else:
+        cv = 0.25 + 0.14 * math.log2(f / (23.2e6 * 0.35e-6))
     return int(round(cv / bench.VREFP * 4096))
 
 
@@ -55,7 +59,7 @@ def main():
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--notes', default='0,12,24,36,48,60,69,72,84,96,108,120,127')
     ap.add_argument('--temps', default='27')
-    ap.add_argument('--levels', default='-0.8')
+    ap.add_argument('--levels', default='0.8' if bench.CORE33 else '-0.8')
     ap.add_argument('--name', default='req1_sine')
     a = ap.parse_args()
     notes = list(range(128)) if a.all else [int(x) for x in a.notes.split(',')]

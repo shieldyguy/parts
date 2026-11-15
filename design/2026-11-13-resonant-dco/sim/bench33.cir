@@ -1,0 +1,77 @@
+* bench33.cir -- one voice on the house 3.3 V core as the microcontroller sees
+* it: three control voltages in, the reset pulse in, two comparator outputs back.
+* Everything is a fraction of the 3.3 V rail: the DACs, VREF (half of it), vtop.
+.param fevent=440     ; timer rate, Hz
+.param twin=1u        ; reset pulse width, s
+.param cvf=1.05       ; frequency control voltage, V (DAC)
+.param cvq=1.795      ; resonance control voltage, V (DAC)
+.param cvl=2.45       ; lp reset level, V (DAC): vref + 0.8
+.param level2=1.65    ; bp reset level, V (DAC)
+.param thl=0.249      ; lp comparator threshold, V (DAC3)
+.param thb=0.944      ; bp comparator threshold, V (DAC3): d2 from the bp level until ts1,
+.param thb1=0.984     ; then d1 until ts2,
+.param thb3=1.064     ; then d1 the other side until ts3,
+.param thb4=1.104     ; then d2 the other side
+.param ts1=1
+.param ts2=2
+.param ts3=3
+.param vref=1.65
+.param cmp_vos_l=0     ; comparator offsets, V (-9 to +3 mV on the sheet)
+.param cmp_vos_b=0
+.param rip=0           ; supply ripple put on V+ and V-, V peak
+.param frip=1.5e6      ; at the boost converter's frequency, Hz
+.param vtop=2.9
+.param vpos=3.3
+.param vneg=0
+.param avdd=3.3
+.param tc=27          ; temperature, C
+.param tstop=30m
+.param tstep=1u
+.include channel33.inc
+* supplies, each through the resistor that filters it on the board. The board
+* has 47 uF there; 100 nF here, which leaves the rails softer than they will be
+* (and keeps microfarads out of the solver: see tools/rdco.py, Stalled)
+VP vps 0 SIN({vpos} {rip} {frip})
+RVP vps vcc 1
+CVP vcc 0 100n
+VR vrs 0 {vref}
+RVR vrs vref 1
+CVR vref 0 1u
+VT vtop 0 {vtop}
+* the three DAC voltages, each through a multiplexer channel that is left on
+* (120 ohm) onto its 33 nF hold capacitor; sim/hold.cir is the refreshed case
+VCF dcf 0 {cvf}
+VCQ dcq 0 {cvq}
+VCL dcl 0 {cvl}
+RMF dcf cvf 120
+RMQ dcq cvq 120
+RML dcl cvl 120
+CHF cvf 0 33n
+CHQ cvq 0 33n
+CHL cvl 0 33n
+* the bp level: one buffered DAC output for all voices, 22 ohm into 10 uF
+* (1 uF here: one voice's share and a bit)
+VL2 dl2 0 {level2}
+RL2 dl2 level2 22
+CL2 level2 0 1u
+VTHL dthl 0 {thl}
+VTHB dthb 0 PWL(0 {thb} {ts1} {thb} {ts1+0.2u} {thb1} {ts2} {thb1} {ts2+0.2u} {thb3} {ts3} {thb3} {ts3+0.2u} {thb4})
+RTL dthl thl 1k
+RTB dthb thb 1k
+CTL thl 0 10p
+CTB thb 0 10p
+VRST reset 0 PULSE(0 {avdd} 0 5n 5n {twin} {1/fevent})
+X1 reset cvf cvq cvl level2 lp bp vref vtop vcc CHANNEL33
+XCL lp thl cl COMPG4 hys=0 vos={cmp_vos_l}
+XCB bp thb cb COMPG4 hys=0 vos={cmp_vos_b}
+.ic v(bp)={level2} v(lp)={cvl} v(x1.xv.s1)={vref} v(x1.xv.s2)={vref} v(x1.level)={cvl} v(level2)={level2} v(x1.xv.p1)={level2} v(x1.xv.q1)={vref} v(x1.xv.p2)={cvl} v(x1.xv.q2)={vref} v(vcc)={vpos} v(vref)={vref} v(cvf)={cvf} v(cvq)={cvq} v(cvl)={cvl}
+.options reltol=1e-5 abstol=1e-12 vntol=1e-7 method=gear maxord=2 itl4=100 gmin=1e-11
+.temp {tc}
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write bench.raw v(lp) v(bp) v(reset) v(cl) v(cb) v(x1.level) v(x1.xv.c1) v(x1.xv.c2) i(vp)
+quit
+.endc
+.end

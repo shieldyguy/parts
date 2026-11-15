@@ -11,18 +11,36 @@ circuit's pieces as 3.3 V blocks, and the exponential converter is one of them.
 Next: Open 1 and 2 from Chris; meanwhile the firmware's servo and the real
 converter closed around the new core, then the sheet.
 
-**State (11/15, later).** First look at the voice on the house core
-(`2026-11-13-resonant-dco/sim/voice33.inc`, `evidence/core33_look.py`,
-`figures/core33_look.png`): LM13700 into TLV9064 integrators about VREF on one
-3.3 V rail, bias currents set directly and tuned on the bench. Synced sine
-0.15 % THD from note 0 to note 96 and 0.54 % at note 127 (all of that above
-20 kHz), the wave 0.83 to 2.49 V with 0.8 V of room on each side. The reset
-that works is a flying capacitor: a 100 nF reservoir sits charged between the
-level DAC and VREF, and for the pulse two 74LVC1G3157 lay it across the
-integrator capacitor. A resistor network that turned the integrator into an
-inverting amplifier for the pulse did not work: it overloads the op amp. Seen
-and not yet dealt with: each switch edge kicks the outputs about 150 mV for
-about 50 ns (switch charge on the summing node before the op amp answers).
+**State (11/15, later).** The voice is on the house core and Chris's converter
+in simulation, with the firmware's servo closed around it unchanged
+(`RDCO_CORE=33` runs the 11/13 scripts on it; reports in
+`2026-11-13-resonant-dco/evidence/results33/`).
+- The core (`sim/voice33.inc`): LM13700 into TLV9064 integrators about VREF on
+  one 3.3 V rail, the wave 0.82 to 2.46 V with 0.8 V of room each side.
+- The reset is a flying capacitor: a 100 nF reservoir sits charged between the
+  level DAC and VREF, and for the pulse two 74LVC1G3157 lay it across the
+  integrator capacitor. In the sine nothing moves. (Turning the integrator
+  into an inverting amplifier for the pulse overloads the op amp.) A 2.2 nF
+  from each summing node to VREF takes the switches' charge until the op amp
+  answers: without it each edge kicks the outputs 280 mV, with it 24 mV.
+- The converter (`sim/expo_ss.inc`): expo-ss-3v3 as legs simulates it, with
+  the two knobs its plan names turned, R1 62k and R11 470. Note 0 to note 127
+  is 0.43 to 2.91 V of CV, 291 DAC codes an octave.
+- Requirement 1 (`req1_sine_all.txt`): all 128 notes lock from 6 % off,
+  0.15 to 0.22 % THD, and ngspice needed no retries.
+- The LM13700's offset (`offset33.txt`): either integrator at the ±4 mV limit
+  holds at the full 0.8 V level (0.08 to 0.25 %), where the 11/13 core failed.
+  Both at the limit together: one corner holds, two still defeat the servo
+  (nothing is on a rail any more; it is the servo's thresholds), one would not
+  simulate.
+- Found with the real converter: it has a temperature coefficient the stand-in
+  did not, about 0.33 % of its exponent a degree, so away from 27 °C the
+  starting code is up to a third of an octave out at the ends of the keyboard
+  and the servo catches 6 %. The firmware needs a coarse step first: run the
+  voice's timer at a quarter of the pitch and time one turn of the pair with
+  the comparator it already has. Not written, not tested.
+- Not yet rerun on this core: requirements 2 to 6, tolerances, temperature,
+  leakage, the sound files. The 11/13 results for those are on the old core.
 
 **Who asked.** Chris. 11/13: the brief copied at the top of
 `2026-11-13-resonant-dco/README.md` (six requirements, simulation only). 11/15:

@@ -18,15 +18,20 @@
 .param sw_ron=7.8
 .param sw_qinj=5p
 .param sw_ilk=0
+.param vos1=0      ; LM13700 input offset, integrator 1, V (0.4 mV typ, 4 mV max)
+.param vos2=0      ; integrator 2
+.param vos3=0      ; resonance amplifier
 .param int_vos1=0
 .param int_vos2=0
+.param csn=2.2n    ; from each summing node to VREF (the integrator capacitor's part again): takes the switches' charge until the op amp answers
 .subckt VOICE33 reset levl levl2 abc abc3 lp bp vref vcc
-+ ra=22k rb=390 rfix=3e6 cint=2.2n cres=100n
++ ra=22k rb=390 rfix=3e6 cint=2.2n cres=100n csn={csn}
 * ---- integrator 1 makes bp: U1A into the summing node s1, C1 round the op amp
 XO1 abc n1p n1m s1 vcc 0 vref o1b o1d OTA13700D
 R1  lp  n1p {ra}
 R3  n1p vref {rb}
-R2  n1m vref {rb}
+R2  n1m v1r {rb}
+Vos1 v1r vref {vos1*(1+rb/rfix)}
 R4  bp  n1m {rfix}
 C1  s1 bp {cint}
 XI1 vref s1 bp vcc 0 TLV9064 vos={int_vos1}
@@ -34,14 +39,16 @@ XI1 vref s1 bp vcc 0 TLV9064 vos={int_vos1}
 XO2 abc n2p n2m s2 vcc 0 vref o2b o2d OTA13700D
 R5  bp  n2m {ra}
 R7  n2m vref {rb}
-R6  n2p vref {rb}
+R6  n2p v2r {rb}
+Vos2 v2r vref {vos2}
 C2  s2 lp {cint}
 XI2 vref s2 lp vcc 0 TLV9064 vos={int_vos2}
 * ---- resonance: U2A turns bp into a current in R3, which is damping
 XO3 abc3 n3p n3m n1p vcc 0 vref o3b o3d OTA13700D
 R8  bp  n3p {ra}
 R9  n3p vref {rb}
-R10 n3m vref {rb}
+R10 n3m v3r {rb}
+Vos3 v3r vref {vos3}
 * ---- the resets: a flying reservoir on each integrator
 XS1 bp levl2 p1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
 XS2 s1 vref  q1 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
@@ -49,6 +56,11 @@ CR1 p1 q1 {cres}
 XS3 lp levl  p2 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
 XS4 s2 vref  q2 reset vcc 0 SW3157 ron={sw_ron} qinj={sw_qinj} ilk={sw_ilk}
 CR2 p2 q2 {cres}
+Cs1 s1 vref {csn}
+Cs2 s2 vref {csn}
+* the capacitor voltages under the names the grounded-capacitor core had
+Ec1 c1 0 bp 0 1
+Ec2 c2 0 lp 0 1
 * ---- the unused buffers parked as the block has them; diode-bias pins need a DC path
 Rb1 o1b vref 1e6
 Rb2 o2b vref 1e6
