@@ -110,6 +110,13 @@ def run(period_ticks, pulse_ticks, code_f, code_q, code_l, code_l2=2048, ncyc=11
     steps through the four values the firmware asks for, two periods each."""
     fw = fw or firmware()
     T = period_ticks / F_TIM
+    # The 3.3 V deck does not start settled: ngspice finds no operating point with
+    # the capacitors forced onto their reset levels and falls back on a start in
+    # which the level's 1 uF is still charging, for about 0.4 ms. So the run is
+    # made longer at the front by whole periods covering 0.7 ms, and that
+    # stretch is cut off before anything looks at it.
+    pre = min(40, int(math.ceil(0.7e-3 / T))) if (CORE33 and resets is None) else 0
+    asked, ncyc = ncyc, ncyc + pre
     lvl = dac(code_l)
     # The level may be under the centre: then lp is put on the bottom of its
     # swing instead of the top, everything is the same upside down, and the
@@ -177,7 +184,14 @@ def run(period_ticks, pulse_ticks, code_f, code_q, code_l, code_l2=2048, ncyc=11
     su.d_lp = abs(lvl - thl)
     su.d1 = 0.5 * abs(th[1] - th[2])
     su.d2 = 0.5 * abs(th[0] - th[3])
-    d.update(_T=T, _ncyc=ncyc, _twin=pulse_ticks / F_TIM, _level=lvl - VREF, _sign=sign,
+    if pre:
+        t = d['time']
+        i0 = max(int(np.searchsorted(t, pre * T, side='right')) - 1, 0)
+        for k in list(d):
+            if isinstance(d[k], np.ndarray) and len(d[k]) == len(t):
+                d[k] = d[k][i0:]
+        d['time'] = d['time'] - pre * T
+    d.update(_T=T, _ncyc=asked, _twin=pulse_ticks / F_TIM, _level=lvl - VREF, _sign=sign,
              _level2=l2 - VREF, _period=period_ticks, _pulse=pulse_ticks, _setup=su)
     return d
 
