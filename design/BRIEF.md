@@ -1,0 +1,109 @@
+# Brief — rdco (eight-voice resonant DCO)
+
+The name is a placeholder; Chris names it.
+
+**State (11/15).** No sheet yet. The circuit is proven in simulation on ±6 V
+rails with a stand-in exponential converter (`2026-11-13-resonant-dco/`: README,
+WALKTHROUGH, `sh run_all.sh`). The cloud session now has tools, kicad (Braid
+10.99, `bootstrap.sh`: every line ok) and parts side by side, plus dsp-g474,
+lakehouse-dsp and legs read-only. Today's finding: the house already has this
+circuit's pieces as 3.3 V blocks, and the exponential converter is one of them.
+Next: Open 1 and 2 from Chris; meanwhile revalue one voice on the house blocks
+in simulation, then the sheet.
+
+**Who asked.** Chris. 11/13: the brief copied at the top of
+`2026-11-13-resonant-dco/README.md` (six requirements, simulation only). 11/15:
+"grab my shieldyguy/tools, parts, and kicad ... so we can whip this bad boy up.
+we're going to make it compatible with the g474 dsp board from lakehouse."
+
+**What it is.** Eight analog voices on one STM32G474. Each voice is a
+state-variable filter's two integrators that a timer resets once a period to
+levels a DAC sets. The timer holds the pitch exactly; a DAC sets how fast the
+pair turns (through the exponential converter) and another how much it loses.
+Turned once a period with no loss, the reset finds the pair where it would have
+put it and the output is a sine. Nothing analog holds that tuning, so the
+firmware measures each voice with two comparators and trims the two DAC codes.
+
+**Required** (11/13, unchanged). 1 synced sine under 1 % THD with the sync
+counted. 2 the MCU resets the integrators and sets the level. 3 the MCU controls
+frequency and resonance. 4 eight voices, one MCU. 5 zero aliasing. 6 pitch
+within 1 cent on every MIDI note. Fixed then: one LiPo cell, 3.0 to 4.2 V; an
+STM32G474; parts from the library; the exponential converter is Chris's.
+
+**Compatible with dsp-g474: my reading (Open 1).** The board carries the
+dsp-g474's MCU side unchanged, so its board layer (`board.sh`: console, codec,
+SAI, buoy chain, USB-MIDI, USB audio, limiter) runs on it as is and the DCO is
+an instrument. Same core block, same pins, same two cable connectors, so it
+mates with a dock exactly as dsp-g474 does. The voices take the pins left over.
+
+Pins dsp-g474 holds (`dsp-g474/design/2026-10-06-dsp-g474/docs/dsp-g474.txt`):
+PA3 PB10 PB9 PC1 PB5 (SAI1 MCLK, SCK, FS, SD_A, SD_B), PC8 PC9 (I2C3),
+PC10 PC11 (USART3, console on STDC14 14/13), PC12 PD2 (UART5, LINK),
+PA11 PA12 (USB), PC5 (VBUS_SENSE), PC7 (RUN LED), PA13 PA14 PB3 (SWD, SWO),
+PB8 (BOOT0), PG10 (NRST). Nineteen of the LQFP-64's 52 I/O.
+
+**Connectors and their mates.**
+- CN2 AUDIO, S6B-ZR C265070, the DSP's pinout exactly: 1 GND, 2 OUT_L,
+  3 OUT_R, 4 GND, 5 IN_R, 6 IN_L. Mate: the dock's AUDIO cable.
+- J3 LINK, S4B-ZR C485354, an UP port: 1 +5V, 2 TX, 3 RX, 4 GND. Mate: the
+  dock, or a buoy chain. Straight cables.
+- J1 USB-C C2765186 with USBLC6 and the B5819W: DFU and USB-MIDI.
+- H1 STDC14 C3975190: SWD, SWO, console.
+- The cell: connector not chosen (Open 2).
+
+**Mechanics.** dsp-g474 is 50 x 52.5 mm, two layers, four M3 ears on the left
+and right edges (61 mm over the tabs). Eight voices are about 300 parts, so
+this board is larger; outline and whether it keeps the dsp-g474's hole pattern
+are open.
+
+**Layers and floors.** Not chosen. Four layers is likely and the reason would
+be: millivolt signals at 24 OTA inputs beside eight timers' edges and a codec.
+
+**Loads.** From the 11/13 simulation: about 0.44 W in the analog and 45 mA in
+the MCU. To be restated once the rails are settled.
+
+## Rulings (11/15, mine, each for Chris to overturn)
+
+- **The voice moves onto the house 3.3 V blocks.** `svf-lm13700-3v3` runs the
+  LM13700 on one 3.3 V rail about VREF by putting each integrator capacitor in
+  a TLV9002's feedback: the OTA output sits at VREF and the swing is on the op
+  amp. Taking that core removes the ±6 V rails, the boost converter and the
+  charge pump, the followers and the 3 MΩ regeneration resistor. It also cures
+  the one requirement the 11/13 design fails: with VREF at mid-rail there is
+  room on both sides of the wave for the LM13700's offset. What it costs: the
+  11/13 evidence was got on the other core and has to be rerun; the integrator
+  op amp has to settle inside a 1 µs reset, so a 10 MHz part (TLV9062/9064),
+  not the TLV9002; each integrator needs two switches to reset to a level.
+- **The exponential converter is `expo-ss-3v3`** (EXPOSS in
+  `legs/design/2026-09-19-legs/sim/env500/exposs.lib`), one a voice, its IOUT
+  into both ABC pins tied as the SVF block has them. CV 0 to 3.3 V, 14 octaves,
+  ceiling about 850 µA.
+- **The DACs run from VDDA and VREF is VDDA/2** (`vref-tlv9002-3v3`), so the
+  converter's law is a ratio and the rail's value drops out. The 11/13 design
+  used the chip's 2.048 V reference.
+- **A crystal.** dsp-g474 runs from HSI16, good to 1 %; one cent is 0.058 %.
+  16 MHz on PF0/PF1, PLL to the board layer's 160 MHz, and the note table is
+  redone for 160 MHz (it was 170).
+- Blocks to paste, by `sch blocks`: stm32g474rbt3-core, prog-stdc14,
+  usb-c-esd-5v, ldo-ldl1117-3v3, codec-nau88c22, svf-lm13700-3v3 (per voice,
+  revalued), expo-ss-3v3 (per voice), mux-tmux1308, rate-sel-lvc1g3157 (the
+  reset switch), vref-tlv9002-3v3, powerin-lipo-pfet, charger-tp4056.
+
+## Open
+
+1. **What "compatible" means.** Above I read it as: this board is a dsp-g474
+   with eight analog voices, pin for pin on the MCU side. The other reading: a
+   separate board with its own G474 that plugs into a dsp-g474's LINK and
+   AUDIO-in as one more buoy. Chris to say.
+2. **Power.** The 11/13 brief fixes one LiPo cell; dsp-g474 is 3.3 V from 5 V
+   and its brief says no battery. A cell cannot make 3.3 V through an LDO
+   below 3.5 V. Proposed: cell to a 5 V boost onto the +5V rail, then the
+   dsp-g474's own LDL1117; the dock's 5 V or USB still win when present.
+3. **The codec.** Kept, so the board layer boots unchanged and the voices can
+   go through the codec's line-in for effects and USB audio. Dropping it saves
+   about 15 parts and breaks "runs the board layer as is".
+4. **Package.** The board layer holds 19 pins and the 11/13 voice plan uses 32
+   of the LQFP-64's 52. That leaves one. If the timer channels do not all land
+   on free pins it is the LQFP-100 (G474VET6), same port names.
+5. **Requirement 1 at the LM13700's worst-case offset**, and everything else
+   under "What I could not show" in the 11/13 README.
