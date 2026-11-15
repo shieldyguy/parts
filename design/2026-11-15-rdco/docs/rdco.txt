@@ -1800,224 +1800,214 @@ near Q17.2 C157.1
 bypass C157 bulk
 block CELL J4 Q17 C157
 
-# ---- CHG: charger-tp4056 pasted from the library on 2026-11-15
-part U77 C16581                         # TP4056-42-ESOP8
-part R215 0603WAF3901T5E 3.9kΩ          # PROG: about 280 mA (the block has 2.4k, 500 mA)
-part C158 CL10A105KB8NNNC 1uF          # VCC in (the block has 10 uF; the dsp-g474 already puts 10 uF on VBUS)
-part C159 C19702 10uF                    # BAT
-part R216 C21190 1k                      # LED
-part D3 C2286 label=CHG
-net VBUS U77.VCC U77.CE C158.1 R216.1
-net GND U77.GND U77.EP U77.TEMP R215.2 C158.2 C159.2
-net BAT U77.BAT C159.1
-net CHG_PROG U77.PROG R215.1
-net CHG_LED_A R216.2 D3.A
-net CHG_CHRG U77.CHRG# D3.K
-# lines of library block charger-tp4056 (CHG), brought with the paste
-near U77.4 C158.1
-near U77.3 C158.2
-near U77.5 C159.1
-near U77.9 C159.2
-near U77.2 R215.1
-near C158.2 R215.2
-near U77.7 D3.2
-near D3.1 R216.2
-bypass C158 U77.VCC
-bypass C159 U77.BAT
-block CHG U77 R215 C158 C159 R216 D3
-
 # ---- BOOST: boost-ap3012-oled pasted from the library on 2026-11-15; 12.5 V OLED panel supply around the AP3012, off a 5 V rail
-part U78 C102618                        # AP3012KTR-G1, SOT-23-5
+part U77 C102618                        # AP3012KTR-G1, SOT-23-5
 part L1 C167757                        # FNR3015S100MT, 10 uH shielded, 920 mA sat
-part D4 C8598                          # B5819W, the rectifier
-part C160 CL10A106KP8NNNC 10uF          # input (the block has 4.7 uF; this one is on the board already)
-part R217 0603WAF5102T5E 51kΩ          # FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)
-part C161 0603CG300J500NT 30pF          # across the FB top (the block has 22 pF; 30 pF is on the board already)
-part R218 C4184 20k                      # FB bottom
-part C162 CL10A106KP8NNNC 10uF          # output at 4.4 V (the block has a 50 V part for 12.5 V)
-net BAT U78.VIN C160.1 L1.1
-net BOOST_SW L1.2 U78.SW D4.+
-net VBOOST D4.- C162.1 R217.1 C161.1
-net BOOST_FB U78.FB R217.2 C161.2 R218.1
-net GND U78.GND C160.2 C162.2 R218.2
+part D3 C8598                          # B5819W, the rectifier
+part C158 CL10A106KP8NNNC 10uF          # input (the block has 4.7 uF; this one is on the board already)
+part R215 0603WAF5102T5E 51kΩ          # FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)
+part C159 0603CG300J500NT 30pF          # across the FB top (the block has 22 pF; 30 pF is on the board already)
+part R216 C4184 20k                      # FB bottom
+part C160 CL10A106KP8NNNC 10uF          # output at 4.4 V (the block has a 50 V part for 12.5 V)
+part R217 0603WAF1003T5E 100kΩ          # the cell-sense divider's top (in the block it held nSHDN low)
+net BAT U77.VIN C158.1 L1.1
+net BOOST_SW L1.2 U77.SW D3.+
+net VBOOST D3.- C160.1 R215.1 C159.1
+net BOOST_FB U77.FB R215.2 C159.2 R216.1
+net BAT U77.nSHDN R217.1
+net GND U77.GND C158.2 C160.2 R216.2
 # lines of library block boost-ap3012-oled (BOOST), brought with the paste
-near U78.SW L1.2 D4.+
-near D4.- C162.1
-near U78.GND C162.2 C160.2
-near U78.VIN C160.1
-block BOOST U78 L1 D4 C160 R217 C161 R218 C162
+near U77.SW L1.2 D3.+
+near D3.- C160.1
+near U77.GND C160.2 C158.2
+near U77.VIN C158.1
+block BOOST U77 L1 D3 C158 R215 C159 R216 C160 R217
 
-# the boost runs whenever there is a cell: nSHDN straight to BAT
-net BAT U78.nSHDN
+# nSHDN straight to BAT (above): the boost runs whenever there is a cell. R217 then divides the cell for the ADC
+net VBAT_SENSE R217.2
 
 # ---- VTOP: 2.9 V, a fraction of the rail, buffered by the reference op amp's other section
 part U73B TLV9002IDDFR                   # VTOP follower
-part R219 0603WAF3901T5E 3.9kΩ            # R219 R220: +3V3A x 30k / 33.9k = 2.92 V, both values on the board already
-part R220 0603WAF3002T5E 30kΩ
-part C163 CC0603KRX7R9BB104 100nF        # across R220
-net +3V3A R219.1
-net VTOP_MID R219.2 R220.1 C163.1 U73B.5
-net GND R220.2 C163.2
+part R218 0603WAF3901T5E 3.9kΩ            # R218 R219: +3V3A x 30k / 33.9k = 2.92 V, both values on the board already
+part R219 0603WAF3002T5E 30kΩ
+part C161 CC0603KRX7R9BB104 100nF        # across R219
+net +3V3A R218.1
+net VTOP_MID R218.2 R219.1 C161.1 U73B.5
+net GND R219.2 C161.2
 net VTOP U73B.7 U73B.6
-block VTOP U73B R219 R220 C163
-near U73B.5 R220.1 R219.2 C163.1
+block VTOP U73B R218 R219 C161
+near U73B.5 R219.1 R218.2 C161.1
 
 # ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 4.7k into 10 uF:
 # the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)
-part R221 0603WAF4701T5E 4.7kΩ
-part C164 C19702 10uF
-net LEVEL2_DAC R221.1
-net LEVEL2 R221.2 C164.1
-net GND C164.2
-block LVL2 R221 C164
+part R220 0603WAF4701T5E 4.7kΩ
+part C162 C19702 10uF
+net LEVEL2_DAC R220.1
+net LEVEL2 R220.2 C162.1
+net GND C162.2
+block LVL2 R220 C162
 
 # ---- HMF: CV_FREQ onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
+part U78 C970231                        # TMUX1308PWR
+part C163 C14663 100nF
+net +3V3 U78.16 C163.1
+net GND U78.8 C163.2
+net CV_STROBE U78.6
+part R221 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_FREQ R221.1
+net HMF_D R221.2 U78.3
+net CV_A0 U78.11
+net CV_A1 U78.10
+net CV_A2 U78.9
+net CVF1 U78.13
+net CVF2 U78.14
+net CVF3 U78.15
+net CVF4 U78.12
+net CVF5 U78.1
+net CVF6 U78.5
+net CVF7 U78.2
+net CVF8 U78.4
+block HMF U78 C163 R221
+bypass C163 U78.16
+
+# ---- HMQ: CV_RES onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
 part U79 C970231                        # TMUX1308PWR
-part C165 C14663 100nF
-net +3V3 U79.16 C165.1
-net GND U79.8 C165.2
+part C164 C14663 100nF
+net +3V3 U79.16 C164.1
+net GND U79.8 C164.2
 net CV_STROBE U79.6
 part R222 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
-net CV_FREQ R222.1
-net HMF_D R222.2 U79.3
+net CV_RES R222.1
+net HMQ_D R222.2 U79.3
 net CV_A0 U79.11
 net CV_A1 U79.10
 net CV_A2 U79.9
-net CVF1 U79.13
-net CVF2 U79.14
-net CVF3 U79.15
-net CVF4 U79.12
-net CVF5 U79.1
-net CVF6 U79.5
-net CVF7 U79.2
-net CVF8 U79.4
-block HMF U79 C165 R222
-bypass C165 U79.16
+net CVQ1 U79.13
+net CVQ2 U79.14
+net CVQ3 U79.15
+net CVQ4 U79.12
+net CVQ5 U79.1
+net CVQ6 U79.5
+net CVQ7 U79.2
+net CVQ8 U79.4
+block HMQ U79 C164 R222
+bypass C164 U79.16
 
-# ---- HMQ: CV_RES onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
+# ---- HML: CV_LEVEL onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
 part U80 C970231                        # TMUX1308PWR
-part C166 C14663 100nF
-net +3V3 U80.16 C166.1
-net GND U80.8 C166.2
+part C165 C14663 100nF
+net +3V3 U80.16 C165.1
+net GND U80.8 C165.2
 net CV_STROBE U80.6
 part R223 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
-net CV_RES R223.1
-net HMQ_D R223.2 U80.3
+net CV_LEVEL R223.1
+net HML_D R223.2 U80.3
 net CV_A0 U80.11
 net CV_A1 U80.10
 net CV_A2 U80.9
-net CVQ1 U80.13
-net CVQ2 U80.14
-net CVQ3 U80.15
-net CVQ4 U80.12
-net CVQ5 U80.1
-net CVQ6 U80.5
-net CVQ7 U80.2
-net CVQ8 U80.4
-block HMQ U80 C166 R223
-bypass C166 U80.16
-
-# ---- HML: CV_LEVEL onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
-part U81 C970231                        # TMUX1308PWR
-part C167 C14663 100nF
-net +3V3 U81.16 C167.1
-net GND U81.8 C167.2
-net CV_STROBE U81.6
-part R224 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
-net CV_LEVEL R224.1
-net HML_D R224.2 U81.3
-net CV_A0 U81.11
-net CV_A1 U81.10
-net CV_A2 U81.9
-net CVL1 U81.13
-net CVL2 U81.14
-net CVL3 U81.15
-net CVL4 U81.12
-net CVL5 U81.1
-net CVL6 U81.5
-net CVL7 U81.2
-net CVL8 U81.4
-block HML U81 C167 R224
-bypass C167 U81.16
+net CVL1 U80.13
+net CVL2 U80.14
+net CVL3 U80.15
+net CVL4 U80.12
+net CVL5 U80.1
+net CVL6 U80.5
+net CVL7 U80.2
+net CVL8 U80.4
+block HML U80 C165 R223
+bypass C165 U80.16
 
 # ---- VRS: an RC copy of VREF for the sixteen reservoirs' low plates, so the VREF follower never sees them
-part R225 0603WAF1000T5E 100Ω
-part C168 C19702 10uF
-net VREF R225.1
-net VRS R225.2 C168.1
-net GND C168.2
-block VRS R225 C168
+part R224 0603WAF1000T5E 100Ω
+part C166 C19702 10uF
+net VREF R224.1
+net VRS R224.2 C166.1
+net GND C166.2
+block VRS R224 C166
 
 # ---- +3V3A: VDDA, VREF+ and the two reference dividers behind a ferrite, off the digital rail
 part FB1 BLM18PG121SN1D kind=passive
-part C169 C19702 10uF
+part C167 C19702 10uF
 net +3V3 FB1.1
-net +3V3A FB1.2 C169.1
-net GND C169.2
-block AVDD FB1 C169
-near U1.29 C6.1 C169.1 FB1.2
+net +3V3A FB1.2 C167.1
+net GND C167.2
+block AVDD FB1 C167
+near U1.29 C6.1 C167.1 FB1.2
 
 # ---- the crystal: one cent is 0.058 %; the HSI16 the dsp-g474 runs from is good to 1 %
 part Y1 X322516MLB4SI kind=passive    # 16 MHz, +-10 ppm
-part C170 0402CG120J500NT 12pF
-part C171 0402CG120J500NT 12pF
-net OSC_IN Y1.1 C170.1
-net OSC_OUT Y1.3 C171.1
-net GND Y1.2 Y1.4 C170.2 C171.2
-block XTAL Y1 C170 C171
-near U1.5 Y1.1 C170.1
-near U1.6 Y1.3 C171.1
+part C168 0402CG120J500NT 12pF
+part C169 0402CG120J500NT 12pF
+net OSC_IN Y1.1 C168.1
+net OSC_OUT Y1.3 C169.1
+net GND Y1.2 Y1.4 C168.2 C169.2
+block XTAL Y1 C168 C169
+near U1.5 Y1.1 C168.1
+near U1.6 Y1.3 C169.1
 
 # ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec's free line inputs
-part U82A TLV9002IDDFR label=TLV9002     # left
-part U82B TLV9002IDDFR                   # right
-part U82C TLV9002IDDFR                   # the package's supply pins
-part C172 CC0603KRX7R9BB104 100nF
-net +3V3 U82C.8 C172.1
-net GND U82C.4 C172.2
-bypass C172 U82C.8
-part R226 0603WAF2202T5E 22kΩ             # MIX_L feedback: 0.47 a voice
-part C173 CL10C101JB8NNNC 100pF           # with R226: 72 kHz, takes the reset kick off
-part C174 C19702 10uF                   # into the codec
+part U81A TLV9002IDDFR label=TLV9002     # left
+part U81B TLV9002IDDFR                   # right
+part U81C TLV9002IDDFR                   # the package's supply pins
+part C170 CC0603KRX7R9BB104 100nF
+net +3V3 U81C.8 C170.1
+net GND U81C.4 C170.2
+bypass C170 U81C.8
+part R225 0603WAF2202T5E 22kΩ             # MIX_L feedback: 0.47 a voice
+part C171 CL10C101JB8NNNC 100pF           # with R225: 72 kHz, takes the reset kick off
+part C172 C19702 10uF                   # into the codec
+part R226 0603WAF4702T5E 47kΩ
+net LP1 R226.1
 part R227 0603WAF4702T5E 47kΩ
-net LP1 R227.1
+net LP3 R227.1
 part R228 0603WAF4702T5E 47kΩ
-net LP3 R228.1
+net LP5 R228.1
 part R229 0603WAF4702T5E 47kΩ
-net LP5 R229.1
-part R230 0603WAF4702T5E 47kΩ
-net LP7 R230.1
-net MIX_L_SN U82A.2 R226.1 C173.1 R227.2 R228.2 R229.2 R230.2
-net VREF U82A.3
-net MIX_L U82A.1 R226.2 C173.2 C174.1
-net CODEC_LLIN C174.2 U4.3
-part R231 0603WAF2202T5E 22kΩ             # MIX_R feedback: 0.47 a voice
-part C175 CL10C101JB8NNNC 100pF           # with R231: 72 kHz, takes the reset kick off
-part C176 C19702 10uF                   # into the codec
+net LP7 R229.1
+net MIX_L_SN U81A.2 R225.1 C171.1 R226.2 R227.2 R228.2 R229.2
+net VREF U81A.3
+net MIX_L U81A.1 R225.2 C171.2 C172.1
+net CODEC_LLIN C172.2 U4.3
+part R230 0603WAF2202T5E 22kΩ             # MIX_R feedback: 0.47 a voice
+part C173 CL10C101JB8NNNC 100pF           # with R230: 72 kHz, takes the reset kick off
+part C174 C19702 10uF                   # into the codec
+part R231 0603WAF4702T5E 47kΩ
+net LP2 R231.1
 part R232 0603WAF4702T5E 47kΩ
-net LP2 R232.1
+net LP4 R232.1
 part R233 0603WAF4702T5E 47kΩ
-net LP4 R233.1
+net LP6 R233.1
 part R234 0603WAF4702T5E 47kΩ
-net LP6 R234.1
-part R235 0603WAF4702T5E 47kΩ
-net LP8 R235.1
-net MIX_R_SN U82B.6 R231.1 C175.1 R232.2 R233.2 R234.2 R235.2
-net VREF U82B.5
-net MIX_R U82B.7 R231.2 C175.2 C176.1
-net CODEC_RLIN C176.2 U4.6
-block MIX U82A U82B U82C C172 R226 C173 C174 R227 R228 R229 R230 R231 C175 C176 R232 R233 R234 R235
+net LP8 R234.1
+net MIX_R_SN U81B.6 R230.1 C173.1 R231.2 R232.2 R233.2 R234.2
+net VREF U81B.5
+net MIX_R U81B.7 R230.2 C173.2 C174.1
+net CODEC_RLIN C174.2 U4.6
+block MIX U81A U81B U81C C170 R225 C171 C172 R226 R227 R228 R229 R230 C173 C174 R231 R232 R233 R234
 
 # ---- the boost onto the dsp-g474's +5V rail behind a Schottky: USB (4.7 V) or a dock (5 V) wins when present
-part D5 C8598                          # B5819W
-net VBOOST D5.+
-net +5V D5.-
-part R236 0603WAF1003T5E 100kΩ           # R236 R237: half the cell onto an ADC pin
-part R237 0603WAF1003T5E 100kΩ
-net BAT R236.1
-net VBAT_SENSE R236.2 R237.1
-net GND R237.2
-block PWR D5 R236 R237
+part D4 C8598                          # B5819W
+net VBOOST D4.+
+net +5V D4.-
+part R235 0603WAF1003T5E 100kΩ           # the cell-sense divider's foot: half the cell onto an ADC pin
+net VBAT_SENSE R235.1
+net GND R235.2
+block PWR D4 R235
+
+# ---- the charger
+part U82 C16581                         # TP4056-42-ESOP8
+part R236 0603WAF3901T5E 3.9kΩ          # PROG: about 280 mA
+part C175 CL10A105KB8NNNC 1uF            # VCC in
+part C176 C19702 10uF                    # BAT
+part R237 C21190 1k                      # LED
+part D5 C2286 label=CHG
+net VBUS U82.VCC U82.CE C175.1 R237.1
+net GND U82.GND U82.EP U82.TEMP R236.2 C175.2 C176.2
+net BAT U82.BAT C176.1
+net CHG_PROG U82.PROG R236.1
+net CHG_LED_A R237.2 D5.A
+net CHG_CHRG U82.CHRG# D5.K
+block CHG U82 R236 C175 C176 R237 D5
+bypass C175 U82.VCC
 
 # ---- the MCU pins the voices take: mcu/pins_dsp.py, checked against the datasheet; the dsp-g474's own are above
 net RESET1       U1.8                     # PC0 TIM1_CH1: voice 1 reset pulse

@@ -52,6 +52,9 @@ CHL cvl 0 33n
 * the bp level: one buffered DAC output for all voices, 22 ohm into 10 uF
 * (1 uF here: one voice's share and a bit)
 VL2 dl2 0 {level2}
+* The board feeds LEVEL2 through 4.7k into 10 uF (the chip's op amp cannot drive a capacitor). A reset only
+* ever sees the capacitor, so here it stays 22 ohm into 1 uF: with 4.7k the node would need 0.2 s to charge
+* from the start ngspice gives this deck (no operating point; see tools/bench.py), which is not the circuit.
 RL2 dl2 level2 22
 CL2 level2 0 1u
 VTHL dthl 0 {thl}

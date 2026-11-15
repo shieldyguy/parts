@@ -86,7 +86,6 @@ def main():
         paste('mux-tmux1308', name, D=d, A0='MEAS_A0', A1='MEAS_A1', A2='MEAS_A2',
               **{'S%d' % i: '%s%d' % (sig, i + 1) for i in range(8)})
     paste('powerin-lipo-pfet', 'CELL', VOUT='BAT')
-    chg = paste('charger-tp4056', 'CHG')
     boost = paste('boost-ap3012-oled', 'BOOST', P5V='BAT', VOLED='VBOOST', EN='BOOST_EN')
 
     s = open(TXT).read()
@@ -111,15 +110,15 @@ def main():
     s = revalue(s, boost['C2'], '0603CG300J500NT', '30pF', 'across the FB top (the block has 22 pF; 30 pF is on the board already)')
     s = revalue(s, boost['C1'], 'CL10A106KP8NNNC', '10uF', 'input (the block has 4.7 uF; this one is on the board already)')
     s = revalue(s, boost['C3'], 'CL10A106KP8NNNC', '10uF', 'output at 4.4 V (the block has a 50 V part for 12.5 V)')
-    s = drop(s, boost['R3'])
-    s += '\n# the boost runs whenever there is a cell: nSHDN straight to BAT\nnet BAT %s.nSHDN\n' % boost['U1']
-    s = re.sub(r'^net BOOST_EN .*\n', '', s, flags=re.M)
+    # the block's 100k (nSHDN to ground) becomes the top of the cell-sense divider: one end stays on nSHDN,
+    # which is BAT now, the other moves from ground to VBAT_SENSE
+    r3 = boost['R3']
+    s, n = re.subn(r'^(net GND .*?) %s\.2\b' % r3, r'\1', s, flags=re.M)
+    assert n == 1
+    s = revalue(s, r3, '0603WAF1003T5E', '100kΩ', 'the cell-sense divider\'s top (in the block it held nSHDN low)')
     s = re.sub(r'^flag BOOST_EN .*\n', '', s, flags=re.M)
-    # the charger: the cell comes in through the reverse-polarity FET (block CELL), so its own connector goes;
-    # 280 mA, so charger and board together stay under a USB-C sink's 500 mA; 1 uF on VBUS, which already carries 10 uF
-    s = drop(s, chg['J1'])
-    s = revalue(s, chg['R1'], '0603WAF3901T5E', '3.9kΩ', 'PROG: about 280 mA (the block has 2.4k, 500 mA)')
-    s = revalue(s, chg['C1'], 'CL10A105KB8NNNC', '1uF', 'VCC in (the block has 10 uF; the dsp-g474 already puts 10 uF on VBUS)')
+    s = s.replace('net BOOST_EN ', 'net BAT ', 1)
+    s += '\n# nSHDN straight to BAT (above): the boost runs whenever there is a cell. %s then divides the cell for the ADC\nnet VBAT_SENSE %s.2\n' % (r3, r3)
 
     R = Refs(s)
     u_ref = ref['U1A'][:-1]                      # the reference's TLV9002: its B section makes VTOP
@@ -229,17 +228,33 @@ def main():
         blk += [rf, cf, co] + ins
     add('block MIX ' + ' '.join(blk))
     # ---- power: the boost onto the +5V rail, cell sense
-    d, ra, rb = R('D'), R('R'), R('R')
+    d, rb = R('D'), R('R')
     add('\n# ---- the boost onto the dsp-g474\'s +5V rail behind a Schottky: USB (4.7 V) or a dock (5 V) wins when present')
     add('part %s C8598                          # B5819W' % d)
     add('net VBOOST %s.+' % d)
     add('net +5V %s.-' % d)
-    add('part %s 0603WAF1003T5E 100kΩ           # %s %s: half the cell onto an ADC pin' % (ra, ra, rb))
-    add('part %s 0603WAF1003T5E 100kΩ' % rb)
-    add('net BAT %s.1' % ra)
-    add('net VBAT_SENSE %s.2 %s.1' % (ra, rb))
+    add('part %s 0603WAF1003T5E 100kΩ           # the cell-sense divider\'s foot: half the cell onto an ADC pin' % rb)
+    add('net VBAT_SENSE %s.1' % rb)
     add('net GND %s.2' % rb)
-    add('block PWR %s %s %s' % (d, ra, rb))
+    add('block PWR %s %s' % (d, rb))
+    # ---- the charger: charger-tp4056's circuit without its cell connector (the cell comes in through block CELL),
+    # 280 mA so charger and board together stay under a USB-C sink's 500 mA, 1 uF on VBUS (it carries 10 uF already)
+    u, rp, c1, c2, rl, dl = R('U'), R('R'), R('C'), R('C'), R('R'), R('D')
+    add('\n# ---- the charger')
+    add('part %s C16581                         # TP4056-42-ESOP8' % u)
+    add('part %s %s 3.9kΩ          # PROG: about 280 mA' % (rp, have('0603WAF3901T5E')))
+    add('part %s CL10A105KB8NNNC 1uF            # VCC in' % c1)
+    add('part %s C19702 10uF                    # BAT' % c2)
+    add('part %s C21190 1k                      # LED' % rl)
+    add('part %s C2286 label=CHG' % dl)
+    add('net VBUS %s.VCC %s.CE %s.1 %s.1' % (u, u, c1, rl))
+    add('net GND %s.GND %s.EP %s.TEMP %s.2 %s.2 %s.2' % (u, u, u, rp, c1, c2))
+    add('net BAT %s.BAT %s.1' % (u, c2))
+    add('net CHG_PROG %s.PROG %s.1' % (u, rp))
+    add('net CHG_LED_A %s.2 %s.A' % (rl, dl))
+    add('net CHG_CHRG %s.CHRG# %s.K' % (u, dl))
+    add('block CHG %s %s %s %s %s %s' % (u, rp, c1, c2, rl, dl))
+    add('bypass %s %s.VCC' % (c1, u))
     # ---- the MCU's pins for the voices, from the checked map (mcu/pins_dsp.py)
     import pins_dsp, pins
     rows, errs, timers = pins.check()

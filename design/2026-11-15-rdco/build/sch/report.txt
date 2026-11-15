@@ -1,42 +1,35 @@
-placer:  pin-blocks; 599 of 635 part(s) kept from layout.json
-keep:    the drawing on GND followed its pins to BAT (1 wire(s) and their ports)
+placer:  pin-blocks; 595 of 643 part(s) kept from layout.json
+keep:    the drawing on +3V3 followed its pins to +3V3A (3 wire(s) and their ports)
+keep:    the drawing on BOOST_EN followed its pins to BAT (2 wire(s) and their ports)
+keep:    the drawing on GND followed its pins to VBAT_SENSE (1 wire(s) and their ports)
 kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1000T5E, 0603WAF1001T5E, 0603WAF1002T5E, 0603WAF5101T5E, B5819W SL, CC0603KRX7R9BB104, CL10A105KB8NNNC, CL10A106KP8NNNC, KT-0603R, PZ127-2-07-S, S4B-ZR-SM4A-TF(LF)(SN), TYPE-C 16PIN 2MD(073), USBLC6-2SC6
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR490 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR489 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR07 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR20 Pin 1 [Power input, Line]]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 15.24 mm]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Wire, length 7.62 mm]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR13 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR54 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR500 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR64 Pin 1 [Power input, Line]]
-kicad:   ERC 9 findings, netlist agrees with the circuit on 381 nets
-claims: wire LED_RUN passes through PORT910
-claims: wire LED_RUN passes through PORT910
-claims: wire LED_RUN passes through PORT911
-claims: wire LED_RUN passes through PORT911
-claims: wire LED_RUN passes through PORT912
-claims: wire LED_RUN passes through PORT912
-claims: wire LED_RUN passes through PORT913
-claims: wire LED_RUN passes through PORT913
-claims: wire LED_RUN passes through PORT914
-claims: wire LED_RUN passes through PORT914
-claims: wire LED_RUN passes through PORT915
-claims: wire LED_RUN passes through PORT915
-claims: wire +3V3 passes through PORT903
-claims: wire +3V3 passes through PORT903
-claims: wire +3V3 passes through PORT904
-claims: wire +3V3 passes through PORT904
-claims: wire +3V3 passes through PORT905
-claims: wire +3V3 passes through PORT905
-claims: wire +3V3 passes through PORT906
-claims: wire +3V3 passes through PORT906
-claims: wire +3V3 passes through PORT907
-claims: wire +3V3 passes through PORT907
-claims: wire +3V3 passes through PORT908
-claims: wire +3V3 passes through PORT908
-claims: wire +3V3 passes through PORT909
-claims: wire +3V3 passes through PORT909
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR79 Pin 1 [Power input, Line]]
+kicad:   ERC 12 findings, netlist agrees with the circuit on 386 nets
+claims: wire LED_RUN passes through PORT903
+claims: wire LED_RUN passes through PORT903
+claims: wire LED_RUN passes through PORT904
+claims: wire LED_RUN passes through PORT904
+claims: wire LED_RUN passes through PORT905
+claims: wire LED_RUN passes through PORT905
+claims: wire LED_RUN passes through PORT906
+claims: wire LED_RUN passes through PORT906
+claims: wire LED_RUN passes through PORT907
+claims: wire LED_RUN passes through PORT907
+claims: wire LED_RUN passes through PORT908
+claims: wire LED_RUN passes through PORT908
+claims: wire +3V3 passes through PORT896
+claims: wire +3V3 passes through PORT896
 claims: wire +3V3 passes through PORT897
 claims: wire +3V3 passes through PORT897
 claims: wire +3V3 passes through PORT898
@@ -49,73 +42,86 @@ claims: wire +3V3 passes through PORT901
 claims: wire +3V3 passes through PORT901
 claims: wire +3V3 passes through PORT902
 claims: wire +3V3 passes through PORT902
+claims: wire +3V3 passes through PORT890
+claims: wire +3V3 passes through PORT890
+claims: wire +3V3 passes through PORT891
+claims: wire +3V3 passes through PORT891
+claims: wire +3V3 passes through PORT892
+claims: wire +3V3 passes through PORT892
+claims: wire +3V3 passes through PORT893
+claims: wire +3V3 passes through PORT893
+claims: wire +3V3 passes through PORT894
+claims: wire +3V3 passes through PORT894
+claims: wire +3V3 passes through PORT895
+claims: wire +3V3 passes through PORT895
 header:  CN2 pin 0 is open, not ground (0=-, 1=GND, 2=OUT_L, 3=OUT_R, 4=GND, 5=IN_R, 6=IN_L)
 header:  CN2 pin 1 is GND, not a supply (0=-, 1=GND, 2=OUT_L, 3=OUT_R, 4=GND, 5=IN_R, 6=IN_L): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 header:  J3 pin 1 is +5V, not ground (1=+5V, 2=LINK_TX, 3=LINK_RX_J3, 4=GND, 5=-, 6=-)
 header:  J3 pin 2 is LINK_TX, not a supply (1=+5V, 2=LINK_TX, 3=LINK_RX_J3, 4=GND, 5=-, 6=-): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 vocab:   face: R25.1 at (21, -570) is on VREF and points left; a part's rail pin points at its rail, down
 vocab:   face: R31.1 at (213, -398) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R46.1 at (21, -811) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R52.1 at (213, -639) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R67.1 at (21, -1052) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R73.1 at (213, -880) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R88.1 at (21, -1293) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R94.1 at (213, -1121) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R109.1 at (21, -1534) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R115.1 at (213, -1362) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R130.1 at (21, -1775) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R136.1 at (213, -1603) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R151.1 at (21, -2016) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R157.1 at (213, -1844) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R172.1 at (21, -2257) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R178.1 at (213, -2085) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R219.2 at (71, -2814) is on BAT and points down; a part's rail pin points at its rail, up
-vocab:   face: R234.2 at (148, -111) is on GND and points right; a part's rail pin points at its rail, down
-vocab:   room: C105 stands in the three grids in front of U46A.1 at (181, -1796)
-vocab:   room: C121 stands in the three grids in front of U54A.1 at (181, -2037)
-vocab:   room: C137 stands in the three grids in front of U62A.1 at (181, -2278)
-vocab:   room: C171 stands in the three grids in front of U82A.1 at (103, -65)
-vocab:   room: C173 stands in the three grids in front of U82B.7 at (103, -99)
-vocab:   room: C25 stands in the three grids in front of U6A.1 at (181, -591)
-vocab:   room: C41 stands in the three grids in front of U14A.1 at (181, -832)
-vocab:   room: C57 stands in the three grids in front of U22A.1 at (181, -1073)
-vocab:   room: C73 stands in the three grids in front of U30A.1 at (181, -1314)
-vocab:   room: C89 stands in the three grids in front of U38A.1 at (181, -1555)
-vocab:   room: R113 stands in the three grids in front of U44B.7 at (186, -1395)
-vocab:   room: R114 stands in the three grids in front of Q10.1 at (242, -1362)
-vocab:   room: R134 stands in the three grids in front of U52B.7 at (186, -1636)
-vocab:   room: R135 stands in the three grids in front of Q12.1 at (242, -1603)
-vocab:   room: R155 stands in the three grids in front of U60B.7 at (186, -1877)
-vocab:   room: R156 stands in the three grids in front of Q14.1 at (242, -1844)
-vocab:   room: R176 stands in the three grids in front of U68B.7 at (186, -2118)
-vocab:   room: R177 stands in the three grids in front of Q16.1 at (242, -2085)
+vocab:   face: R46.1 at (21, -790) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R52.1 at (213, -618) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R67.1 at (21, -1010) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R73.1 at (213, -838) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R88.1 at (21, -1230) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R94.1 at (213, -1058) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R109.1 at (21, -1450) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R115.1 at (213, -1278) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R130.1 at (21, -1670) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R136.1 at (213, -1498) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R151.1 at (21, -1890) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R157.1 at (213, -1718) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R172.1 at (21, -2110) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R178.1 at (213, -1938) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R224 at (61, -81) sits across VRS and VREF with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
+vocab:   face: FB1 at (61, -99) lies across +3V3A and +3V3; a part between two rails stands, and which of two supplies stands up is what a `face` line settles
+vocab:   face: R235.2 at (148, -16) is on GND and points right; a part's rail pin points at its rail, down
+vocab:   room: C105 stands in the three grids in front of U46A.1 at (203, -1579)
+vocab:   room: C121 stands in the three grids in front of U54A.1 at (203, -1799)
+vocab:   room: C137 stands in the three grids in front of U62A.1 at (203, -2019)
+vocab:   room: C172 stands in the three grids in front of U81A.1 at (103, -65)
+vocab:   room: C174 stands in the three grids in front of U81B.7 at (103, -99)
+vocab:   room: C25 stands in the three grids in front of U6A.1 at (203, -479)
+vocab:   room: C41 stands in the three grids in front of U14A.1 at (203, -699)
+vocab:   room: C57 stands in the three grids in front of U22A.1 at (203, -919)
+vocab:   room: C73 stands in the three grids in front of U30A.1 at (203, -1139)
+vocab:   room: C89 stands in the three grids in front of U38A.1 at (203, -1359)
+vocab:   room: R113 stands in the three grids in front of U44B.7 at (186, -1311)
+vocab:   room: R114 stands in the three grids in front of Q10.1 at (242, -1278)
+vocab:   room: R134 stands in the three grids in front of U52B.7 at (186, -1531)
+vocab:   room: R135 stands in the three grids in front of Q12.1 at (242, -1498)
+vocab:   room: R155 stands in the three grids in front of U60B.7 at (186, -1751)
+vocab:   room: R156 stands in the three grids in front of Q14.1 at (242, -1718)
+vocab:   room: R176 stands in the three grids in front of U68B.7 at (186, -1971)
+vocab:   room: R177 stands in the three grids in front of Q16.1 at (242, -1938)
 vocab:   room: R29 stands in the three grids in front of U12B.7 at (186, -431)
 vocab:   room: R30 stands in the three grids in front of Q2.1 at (242, -398)
-vocab:   room: R50 stands in the three grids in front of U20B.7 at (186, -672)
-vocab:   room: R51 stands in the three grids in front of Q4.1 at (242, -639)
-vocab:   room: R71 stands in the three grids in front of U28B.7 at (186, -913)
-vocab:   room: R72 stands in the three grids in front of Q6.1 at (242, -880)
-vocab:   room: R92 stands in the three grids in front of U36B.7 at (186, -1154)
-vocab:   room: R93 stands in the three grids in front of Q8.1 at (242, -1121)
-vocab:   clear: C113.1 at (192, -1643) carries a junction on its tip; 1 grid of V6_LEVEL between a pin and any join
-vocab:   clear: C129.1 at (192, -1884) carries a junction on its tip; 1 grid of V7_LEVEL between a pin and any join
-vocab:   clear: C145.1 at (192, -2125) carries a junction on its tip; 1 grid of V8_LEVEL between a pin and any join
+vocab:   room: R50 stands in the three grids in front of U20B.7 at (186, -651)
+vocab:   room: R51 stands in the three grids in front of Q4.1 at (242, -618)
+vocab:   room: R71 stands in the three grids in front of U28B.7 at (186, -871)
+vocab:   room: R72 stands in the three grids in front of Q6.1 at (242, -838)
+vocab:   room: R92 stands in the three grids in front of U36B.7 at (186, -1091)
+vocab:   room: R93 stands in the three grids in front of Q8.1 at (242, -1058)
+vocab:   clear: C113.1 at (192, -1538) carries a junction on its tip; 1 grid of V6_LEVEL between a pin and any join
+vocab:   clear: C129.1 at (192, -1758) carries a junction on its tip; 1 grid of V7_LEVEL between a pin and any join
+vocab:   clear: C145.1 at (192, -1978) carries a junction on its tip; 1 grid of V8_LEVEL between a pin and any join
 vocab:   clear: C33.1 at (192, -438) carries a junction on its tip; 1 grid of V1_LEVEL between a pin and any join
-vocab:   clear: C49.1 at (192, -679) carries a junction on its tip; 1 grid of V2_LEVEL between a pin and any join
-vocab:   clear: C65.1 at (192, -920) carries a junction on its tip; 1 grid of V3_LEVEL between a pin and any join
-vocab:   clear: C81.1 at (192, -1161) carries a junction on its tip; 1 grid of V4_LEVEL between a pin and any join
-vocab:   clear: C97.1 at (192, -1402) carries a junction on its tip; 1 grid of V5_LEVEL between a pin and any join
-vocab:   clear: U14B.7 at (223, -830) carries a junction on its tip; 1 grid of V2_LP between a pin and any join
-vocab:   clear: U22B.7 at (223, -1071) carries a junction on its tip; 1 grid of V3_LP between a pin and any join
-vocab:   clear: U30B.7 at (223, -1312) carries a junction on its tip; 1 grid of V4_LP between a pin and any join
-vocab:   clear: U38B.7 at (223, -1553) carries a junction on its tip; 1 grid of V5_LP between a pin and any join
-vocab:   clear: U46B.7 at (223, -1794) carries a junction on its tip; 1 grid of V6_LP between a pin and any join
-vocab:   clear: U54B.7 at (223, -2035) carries a junction on its tip; 1 grid of V7_LP between a pin and any join
-vocab:   clear: U62B.7 at (223, -2276) carries a junction on its tip; 1 grid of V8_LP between a pin and any join
-vocab:   clear: U6B.7 at (223, -589) carries a junction on its tip; 1 grid of V1_LP between a pin and any join
-vocab:   template: C160 reads series-then-flag from U78.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
+vocab:   clear: C49.1 at (192, -658) carries a junction on its tip; 1 grid of V2_LEVEL between a pin and any join
+vocab:   clear: C65.1 at (192, -878) carries a junction on its tip; 1 grid of V3_LEVEL between a pin and any join
+vocab:   clear: C81.1 at (192, -1098) carries a junction on its tip; 1 grid of V4_LEVEL between a pin and any join
+vocab:   clear: C97.1 at (192, -1318) carries a junction on its tip; 1 grid of V5_LEVEL between a pin and any join
+vocab:   clear: U14B.7 at (245, -697) carries a junction on its tip; 1 grid of V2_LP between a pin and any join
+vocab:   clear: U22B.7 at (245, -917) carries a junction on its tip; 1 grid of V3_LP between a pin and any join
+vocab:   clear: U30B.7 at (245, -1137) carries a junction on its tip; 1 grid of V4_LP between a pin and any join
+vocab:   clear: U38B.7 at (245, -1357) carries a junction on its tip; 1 grid of V5_LP between a pin and any join
+vocab:   clear: U46B.7 at (245, -1577) carries a junction on its tip; 1 grid of V6_LP between a pin and any join
+vocab:   clear: U54B.7 at (245, -1797) carries a junction on its tip; 1 grid of V7_LP between a pin and any join
+vocab:   clear: U62B.7 at (245, -2017) carries a junction on its tip; 1 grid of V8_LP between a pin and any join
+vocab:   clear: U6B.7 at (245, -477) carries a junction on its tip; 1 grid of V1_LP between a pin and any join
+vocab:   template: C159 reads series-then-flag from U77.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
 vocab:   template: R12 reads series-then-flag from J3.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
-vocab:   template: R217 reads series-then-flag from U78.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
+vocab:   template: R215 reads series-then-flag from U77.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
 circuit: U1 pins not on any net: 2, 3, 4, 14, 22, 25, 60
 circuit: H1 pins not on any net: 1, 10, 9, 2
 circuit: SW1 pins not on any net: 4, 2
@@ -151,18 +157,21 @@ circuit: U72B pins not on any net: 2
 circuit: U74 pins not on any net: 7
 circuit: U75 pins not on any net: 7
 circuit: U76 pins not on any net: 7
-circuit: U77 pins not on any net: 6
+circuit: U78 pins not on any net: 7
 circuit: U79 pins not on any net: 7
 circuit: U80 pins not on any net: 7
-circuit: U81 pins not on any net: 7
+circuit: U82 pins not on any net: 6
 circuit: block VTOP: 4 parts, 0 flags out, 0 bare, 29 x 19 grids
 circuit: block LVL2: 2 parts, 2 flags out, 0 bare, 22 x 10 grids
-circuit: block HMF: 2 parts, 13 flags out, 0 bare, 24 x 24 grids
-circuit: block HMQ: 2 parts, 13 flags out, 0 bare, 24 x 24 grids
-circuit: block HML: 2 parts, 13 flags out, 0 bare, 24 x 24 grids
+circuit: block HMF: 3 parts, 13 flags out, 0 bare, 32 x 24 grids
+circuit: block HMQ: 3 parts, 13 flags out, 0 bare, 32 x 24 grids
+circuit: block HML: 3 parts, 13 flags out, 0 bare, 32 x 24 grids
+circuit: block VRS: 2 parts, 0 flags out, 0 bare, 12 x 12 grids
+circuit: block AVDD: 2 parts, 0 flags out, 0 bare, 12 x 12 grids
 circuit: block XTAL: 3 parts, 2 flags out, 0 bare, 28 x 14 grids
 circuit: block MIX: 18 parts, 10 flags out, 0 bare, 46 x 62 grids
-circuit: block PWR: 3 parts, 2 flags out, 0 bare, 18 x 23 grids
+circuit: block PWR: 2 parts, 2 flags out, 0 bare, 16 x 17 grids
+circuit: block CHG: 6 parts, 0 flags out, 0 bare, 33 x 38 grids
 circuit: block LDO at (0, 0) grids
 circuit: block PROG at (0, 0) grids
 circuit: block USB at (0, 0) grids
@@ -188,16 +197,19 @@ circuit: block REF at (0, 0) grids
 circuit: block MLP at (0, 0) grids
 circuit: block MBP at (0, 0) grids
 circuit: block MRST at (0, 0) grids
-circuit: block CHG at (0, 0) grids
+circuit: block CELL at (0, 0) grids
 circuit: block BOOST at (0, 0) grids
 circuit: block MIX at (70, -102) grids
-circuit: block HMF at (124, -114) grids
-circuit: block HMQ at (124, -144) grids
-circuit: block HML at (8, -148) grids
+circuit: block CHG at (130, -124) grids
+circuit: block HMF at (170, -114) grids
+circuit: block HMQ at (170, -144) grids
+circuit: block HML at (15, -148) grids
 circuit: block VTOP at (64, -82) grids
-circuit: block PWR at (127, -170) grids
 circuit: block XTAL at (95, -77) grids
-circuit: block LVL2 at (127, -75) grids
+circuit: block PWR at (127, -75) grids
+circuit: block LVL2 at (125, -148) grids
+circuit: block VRS at (40, -140) grids
+circuit: block AVDD at (40, -158) grids
 placer:  V1_CVF: no clear row round U12A for the loop 2-1; wired as the router finds
 placer:  V1_PARK: no clear row round U6D for the loop 13-14; wired as the router finds
 placer:  V1_HL: no clear row round U12B for the loop 6-7; wired as the router finds
@@ -222,44 +234,39 @@ placer:  V7_HL: no clear row round U60B for the loop 6-7; wired as the router fi
 placer:  V8_CVF: no clear row round U68A for the loop 2-1; wired as the router finds
 placer:  V8_PARK: no clear row round U62D for the loop 13-14; wired as the router finds
 placer:  U6A.2: no clear column for the V1_S1 bus; wired as the router finds
-placer:  U6A.1: no clear column for the V1_BP bus; wired as the router finds
+placer:  U6A.1: no clear column for the RBP1 bus; wired as the router finds
 placer:  U14A.2: no clear column for the V2_S1 bus; wired as the router finds
-placer:  U14A.1: no clear column for the V2_BP bus; wired as the router finds
+placer:  U14A.1: no clear column for the RBP2 bus; wired as the router finds
 placer:  U22A.2: no clear column for the V3_S1 bus; wired as the router finds
-placer:  U22A.1: no clear column for the V3_BP bus; wired as the router finds
+placer:  U22A.1: no clear column for the RBP3 bus; wired as the router finds
 placer:  U30A.2: no clear column for the V4_S1 bus; wired as the router finds
-placer:  U30A.1: no clear column for the V4_BP bus; wired as the router finds
+placer:  U30A.1: no clear column for the RBP4 bus; wired as the router finds
 placer:  U38A.2: no clear column for the V5_S1 bus; wired as the router finds
-placer:  U38A.1: no clear column for the V5_BP bus; wired as the router finds
+placer:  U38A.1: no clear column for the RBP5 bus; wired as the router finds
 placer:  U46A.2: no clear column for the V6_S1 bus; wired as the router finds
-placer:  U46A.1: no clear column for the V6_BP bus; wired as the router finds
+placer:  U46A.1: no clear column for the RBP6 bus; wired as the router finds
 placer:  U54A.2: no clear column for the V7_S1 bus; wired as the router finds
-placer:  U54A.1: no clear column for the V7_BP bus; wired as the router finds
+placer:  U54A.1: no clear column for the RBP7 bus; wired as the router finds
 placer:  U62A.2: no clear column for the V8_S1 bus; wired as the router finds
-placer:  U62A.1: no clear column for the V8_BP bus; wired as the router finds
-placer:  U82A.2: no clear column for the MIX_L_SN bus; wired as the router finds
-placer:  U81.6: pinned CV_STROBE port sits on something (free? owner U64, owner U8)
-placer:  U81.5: pinned CVL6 port sits on something (free? owner PORT9 (VCP_RX of H1.13)01, owner U64)
-placer:  U81.4: pinned CVL8 port sits on something (free? owner PORT9 (VCP_RX of H1.13)02, owner U64)
-placer:  U81.3: pinned CV_LEVEL port sits on something (free? beside tip U64 (V8_BPB), lane U64.4, lane U64.5, lane U64.6)
-placer:  U81.2: pinned CVL7 port sits on something (free? beside tip C134 (V8_BPB), lane U64.4, owner C134, owner PORT9 (VCP_RX of H1.13)04)
-placer:  U81.1: pinned CVL5 port sits on something (free? beside tip C134 (V8_BPB), lane C134.2, lane U64.4, owner C134)
-placer:  U81.10: pinned CV_A1 port sits on something (free? owner PORT9 (VCP_RX of H1.13)09, owner U7)
-placer:  U81.11: pinned CV_A0 port sits on something (free? beside tip C138 (GND), owner PORT9 (VCP_RX of H1.13)10, owner U7)
-placer:  U81.12: pinned CVL4 port sits on something (free? beside tip C138 (GND), owner C138, owner PORT9 (VCP_RX of H1.13)11, tip C138)
-placer:  U81.13: pinned CVL1 port sits on something (free? owner C138, owner PORT9 (VCP_RX of H1.13)12)
-placer:  U81.14: pinned CVL2 port sits on something (free? owner C138, owner PORT9 (VCP_RX of H1.13)13)
-placer:  U81.15: pinned CVL3 port sits on something (free? owner C138, owner PORT9 (VCP_RX of H1.13)14)
-placer:  R225.1: pinned LP3 port sits on something (free? beside tip PORT7 (GND of H1.11)05 (VREF), beside tip R168 (VREF), owner R168, tip R168)
-placer:  R226.1: pinned LP5 port sits on something (free? lane U61D.8)
-placer:  R227.1: pinned LP7 port sits on something (free? owner U61D)
+placer:  U62A.1: no clear column for the RBP8 bus; wired as the router finds
+placer:  U81A.2: no clear column for the MIX_L_SN bus; wired as the router finds
+placer:  U80.6: pinned CV_STROBE port sits on something (free? owner U64, owner U8)
+placer:  U80.5: pinned CVL6 port sits on something (free? owner PORT8 (+3V3 of H1.3)96, owner U64)
+placer:  U80.4: pinned CVL8 port sits on something (free? owner PORT8 (+3V3 of H1.3)97, owner U64)
+placer:  R223.1: pinned CV_LEVEL port sits on something (free? beside tip U64 (V8_BPB), lane U64.4, lane U64.5, lane U64.6)
+placer:  U80.2: pinned CVL7 port sits on something (free? beside tip C134 (V8_BPB), lane U64.4, owner C134, owner PORT8 (+3V3 of H1.3)99)
+placer:  U80.1: pinned CVL5 port sits on something (free? beside tip C134 (V8_BPB), lane C134.2, lane U64.4, owner C134)
+placer:  R224.1: pinned VREF port sits on something (free? beside tip U68B (CVL8), beside tip U68B (V8_HL), lane C142.1, lane U68B.5)
+placer:  R224.2: pinned VRS port sits on something (free? owner U68B)
+placer:  R227.1: pinned LP3 port sits on something (free? beside tip PORT7 (GND of H1.11)05 (VREF), beside tip R168 (VREF), owner R168, tip R168)
+placer:  R228.1: pinned LP5 port sits on something (free? lane U61D.8)
+placer:  R229.1: pinned LP7 port sits on something (free? owner U61D)
+placer:  U1.27: no room for a GND symbol near the pin
 placer:  C3.1: no room for a +3V3 port near the pin
-placer:  C4.1: no room for a +3V3 port near the pin
-placer:  C6.1: no room for a +3V3 port near the pin
+placer:  C6.1: no room for a +3V3A port near the pin
 placer:  C7.1: no room for a +5V port near the pin
 placer:  C8.1: no room for a +3V3 port near the pin
 placer:  H1.5: no room for a GND symbol near the pin
-placer:  U4.24: no room for a GND symbol near the pin
 placer:  U4.28: no room for a GND symbol near the pin
 placer:  C12.1: no room for a +3V3 port near the pin
 placer:  CN2.1: no room for a GND symbol near the pin
@@ -294,14 +301,14 @@ placer:  C149.1: no room for a +3V3 port near the pin
 placer:  C150.1: no room for a +3V3 port near the pin
 placer:  C151.1: no room for a +3V3 port near the pin
 placer:  U73A.2: no room for a VREF symbol near the pin
-placer:  C153.1: no room for a +3V3 port near the pin
+placer:  C153.1: no room for a +3V3A port near the pin
 placer:  C154.1: no room for a +3V3 port near the pin
 placer:  C155.1: no room for a +3V3 port near the pin
 placer:  C156.1: no room for a +3V3 port near the pin
-placer:  C158.1: no room for a BAT port near the pin
+placer:  C157.1: no room for a BAT port near the pin
+placer:  C163.1: no room for a +3V3 port near the pin
 placer:  C164.1: no room for a +3V3 port near the pin
 placer:  C165.1: no room for a +3V3 port near the pin
-placer:  C166.1: no room for a +3V3 port near the pin
 placer:  R29.1: could not reach its V1_HL port; pin left bare
 placer:  R29.1: could not reach its V1_HL port; pin left bare
 placer:  R50.1: could not reach its V2_HL port; pin left bare
@@ -350,44 +357,39 @@ placer:  V7_HL: no clear row round U60B for the loop 6-7; wired as the router fi
 placer:  V8_CVF: no clear row round U68A for the loop 2-1; wired as the router finds
 placer:  V8_PARK: no clear row round U62D for the loop 13-14; wired as the router finds
 placer:  U6A.2: no clear column for the V1_S1 bus; wired as the router finds
-placer:  U6A.1: no clear column for the V1_BP bus; wired as the router finds
+placer:  U6A.1: no clear column for the RBP1 bus; wired as the router finds
 placer:  U14A.2: no clear column for the V2_S1 bus; wired as the router finds
-placer:  U14A.1: no clear column for the V2_BP bus; wired as the router finds
+placer:  U14A.1: no clear column for the RBP2 bus; wired as the router finds
 placer:  U22A.2: no clear column for the V3_S1 bus; wired as the router finds
-placer:  U22A.1: no clear column for the V3_BP bus; wired as the router finds
+placer:  U22A.1: no clear column for the RBP3 bus; wired as the router finds
 placer:  U30A.2: no clear column for the V4_S1 bus; wired as the router finds
-placer:  U30A.1: no clear column for the V4_BP bus; wired as the router finds
+placer:  U30A.1: no clear column for the RBP4 bus; wired as the router finds
 placer:  U38A.2: no clear column for the V5_S1 bus; wired as the router finds
-placer:  U38A.1: no clear column for the V5_BP bus; wired as the router finds
+placer:  U38A.1: no clear column for the RBP5 bus; wired as the router finds
 placer:  U46A.2: no clear column for the V6_S1 bus; wired as the router finds
-placer:  U46A.1: no clear column for the V6_BP bus; wired as the router finds
+placer:  U46A.1: no clear column for the RBP6 bus; wired as the router finds
 placer:  U54A.2: no clear column for the V7_S1 bus; wired as the router finds
-placer:  U54A.1: no clear column for the V7_BP bus; wired as the router finds
+placer:  U54A.1: no clear column for the RBP7 bus; wired as the router finds
 placer:  U62A.2: no clear column for the V8_S1 bus; wired as the router finds
-placer:  U62A.1: no clear column for the V8_BP bus; wired as the router finds
-placer:  U82A.2: no clear column for the MIX_L_SN bus; wired as the router finds
-placer:  U81.6: pinned CV_STROBE port sits on something (free? owner U64, owner U8)
-placer:  U81.5: pinned CVL6 port sits on something (free? owner PORT1940 (CV_STROBE of U81.6), owner U64)
-placer:  U81.4: pinned CVL8 port sits on something (free? owner PORT1941 (CVL6 of U81.5), owner U64)
-placer:  U81.3: pinned CV_LEVEL port sits on something (free? beside tip U64 (V8_BPB), lane U64.4, lane U64.5, lane U64.6)
-placer:  U81.2: pinned CVL7 port sits on something (free? beside tip C134 (V8_BPB), lane U64.4, owner C134, owner PORT1943 (CV_LEVEL of U81.3))
-placer:  U81.1: pinned CVL5 port sits on something (free? beside tip C134 (V8_BPB), lane C134.2, lane U64.4, owner C134)
-placer:  U81.10: pinned CV_A1 port sits on something (free? owner PORT1948 (CV_A2 of U81.9), owner U7)
-placer:  U81.11: pinned CV_A0 port sits on something (free? beside tip C138 (GND), owner PORT1949 (CV_A1 of U81.10), owner U7)
-placer:  U81.12: pinned CVL4 port sits on something (free? beside tip C138 (GND), owner C138, owner PORT1950 (CV_A0 of U81.11), tip C138)
-placer:  U81.13: pinned CVL1 port sits on something (free? owner C138, owner PORT1951 (CVL4 of U81.12))
-placer:  U81.14: pinned CVL2 port sits on something (free? owner C138, owner PORT1952 (CVL1 of U81.13))
-placer:  U81.15: pinned CVL3 port sits on something (free? owner C138, owner PORT1953 (CVL2 of U81.14))
-placer:  R225.1: pinned LP3 port sits on something (free? beside tip PORT1744 (VREF of R168.2) (VREF), beside tip R168 (VREF), owner R168, tip R168)
-placer:  R226.1: pinned LP5 port sits on something (free? lane U61D.8)
-placer:  R227.1: pinned LP7 port sits on something (free? owner U61D)
+placer:  U62A.1: no clear column for the RBP8 bus; wired as the router finds
+placer:  U81A.2: no clear column for the MIX_L_SN bus; wired as the router finds
+placer:  U80.6: pinned CV_STROBE port sits on something (free? owner U64, owner U8)
+placer:  U80.5: pinned CVL6 port sits on something (free? owner PORT1947 (CV_STROBE of U80.6), owner U64)
+placer:  U80.4: pinned CVL8 port sits on something (free? owner PORT1948 (CVL6 of U80.5), owner U64)
+placer:  R223.1: pinned CV_LEVEL port sits on something (free? beside tip U64 (V8_BPB), lane U64.4, lane U64.5, lane U64.6)
+placer:  U80.2: pinned CVL7 port sits on something (free? beside tip C134 (V8_BPB), lane U64.4, owner C134, owner PORT1950 (CV_LEVEL of R223.1))
+placer:  U80.1: pinned CVL5 port sits on something (free? beside tip C134 (V8_BPB), lane C134.2, lane U64.4, owner C134)
+placer:  R224.1: pinned VREF port sits on something (free? beside tip U68B (CVL8), beside tip U68B (V8_HL), lane C142.1, lane U68B.5)
+placer:  R224.2: pinned VRS port sits on something (free? owner U68B)
+placer:  R227.1: pinned LP3 port sits on something (free? beside tip PORT1756 (VREF of R168.2) (VREF), beside tip R168 (VREF), owner R168, tip R168)
+placer:  R228.1: pinned LP5 port sits on something (free? lane U61D.8)
+placer:  R229.1: pinned LP7 port sits on something (free? owner U61D)
+placer:  U1.27: no room for a GND symbol near the pin
 placer:  C3.1: no room for a +3V3 port near the pin
-placer:  C4.1: no room for a +3V3 port near the pin
-placer:  C6.1: no room for a +3V3 port near the pin
+placer:  C6.1: no room for a +3V3A port near the pin
 placer:  C7.1: no room for a +5V port near the pin
 placer:  C8.1: no room for a +3V3 port near the pin
 placer:  H1.5: no room for a GND symbol near the pin
-placer:  U4.24: no room for a GND symbol near the pin
 placer:  U4.28: no room for a GND symbol near the pin
 placer:  C12.1: no room for a +3V3 port near the pin
 placer:  CN2.1: no room for a GND symbol near the pin
@@ -422,14 +424,14 @@ placer:  C149.1: no room for a +3V3 port near the pin
 placer:  C150.1: no room for a +3V3 port near the pin
 placer:  C151.1: no room for a +3V3 port near the pin
 placer:  U73A.2: no room for a VREF symbol near the pin
-placer:  C153.1: no room for a +3V3 port near the pin
+placer:  C153.1: no room for a +3V3A port near the pin
 placer:  C154.1: no room for a +3V3 port near the pin
 placer:  C155.1: no room for a +3V3 port near the pin
 placer:  C156.1: no room for a +3V3 port near the pin
-placer:  C158.1: no room for a BAT port near the pin
+placer:  C157.1: no room for a BAT port near the pin
+placer:  C163.1: no room for a +3V3 port near the pin
 placer:  C164.1: no room for a +3V3 port near the pin
 placer:  C165.1: no room for a +3V3 port near the pin
-placer:  C166.1: no room for a +3V3 port near the pin
 placer:  R29.1: could not reach its V1_HL port; pin left bare
 placer:  R50.1: could not reach its V2_HL port; pin left bare
 placer:  R71.1: could not reach its V3_HL port; pin left bare
@@ -454,81 +456,94 @@ placer:  R155.1: could not reach its V7_HL port; pin left bare
 placer:  R155.1: could not reach its V7_HL port; pin left bare
 placer:  R176.1: could not reach its V8_HL port; pin left bare
 placer:  R176.1: could not reach its V8_HL port; pin left bare
+placer:  U77.4: the sheet drew BAT as a box; drawn as its symbol
 placer:  U1.33: pinned MEAS_A0 port sits on something (free? lane R11.1)
 placer:  C154.1: no room for a +3V3 port near the pin
 placer:  C155.1: no room for a +3V3 port near the pin
 placer:  C156.1: no room for a +3V3 port near the pin
+placer:  C163.1: no room for a +3V3 port near the pin
 placer:  C164.1: no room for a +3V3 port near the pin
 placer:  C165.1: no room for a +3V3 port near the pin
-placer:  C166.1: no room for a +3V3 port near the pin
+placer:  stretched: GND wire 1409 follows C160.2
+placer:  stretched: VBOOST wire 1412 follows C160.1
 placer:  redrawn: +3V3 wire 147: the port of U2.4 moved or is gone
 placer:  R4: its refdes and value were filed on top of each other; both put back where the placer puts them
 placer:  R3: its refdes and value were filed on top of each other; both put back where the placer puts them
 draw:       C16: its labels over it; a wire ran between them and the part
 draw:       C15: its labels over it; a wire ran between them and the part
-draw:    C162 hang-to-ground from U73B.5
-draw:    R220 hang-to-rail from U73B.5
-draw:    R221 hang-to-ground from U73B.5
+draw:    C161 hang-to-ground from U73B.5
+draw:    R218 hang-to-rail from U73B.5
+draw:    R219 hang-to-ground from U73B.5
 draw:    U73B: a follower on VTOP, its input looped to its output
-draw:    C163 hang-to-ground from R222.2
+draw:    C162 hang-to-ground from R220.2
+draw:    C163 bypass from U78.16
+draw:    R221 series-then-flag from U78.3
 draw:    C164 bypass from U79.16
+draw:    R222 series-then-flag from U79.3
 draw:    C165 bypass from U80.16
-draw:    C166 bypass from U81.16
-draw:    C167 hang-to-ground from Y1.1
-draw:    C168 hang-to-ground from Y1.3
-draw:    C170 bridge from U82A.2
-draw:    C171 series-then-flag from U82A.1
-draw:    R223 bridge from U82A.1
-draw:    R224 series-then-flag from U82A.2
-draw:    R225 series-then-flag from U82A.2
-draw:    R226 series-then-flag from U82A.2
-draw:    R227 series-then-flag from U82A.2
-draw:    C172 bridge from U82B.6
-draw:    C173 series-then-flag from U82B.7
-draw:    R228 bridge from U82B.7
-draw:    R229 series-then-flag from U82B.6
-draw:    R230 series-then-flag from U82B.6
-draw:    R231 series-then-flag from U82B.6
-draw:    R232 series-then-flag from U82B.6
-draw:    C169 bypass from U82C.8
-draw:    D5 hang-to-rail from its flag VBOOST, under the block
-draw:    R233 hang-to-rail from R234.1
-overlap: wire LED_RUN crosses PORT910
-overlap: wire LED_RUN crosses PORT911
-overlap: wire LED_RUN crosses PORT912
-overlap: wire LED_RUN crosses PORT913
-overlap: wire LED_RUN crosses PORT914
-overlap: wire LED_RUN crosses PORT915
-overlap: wire LED_RUN runs through text 'MEAS_A0' (PORT910)
-overlap: wire LED_RUN runs through text 'LEVEL2_DAC' (PORT911)
-overlap: wire LED_RUN runs through text 'MEAS_A1' (PORT912)
-overlap: wire LED_RUN runs through text 'RESET6' (PORT913)
-overlap: wire LED_RUN runs through text 'MEAS_A2' (PORT914)
-overlap: wire LED_RUN runs through text 'RESET2' (PORT915)
-overlap: wire +3V3 crosses PORT903
-overlap: wire +3V3 crosses PORT904
-overlap: wire +3V3 crosses PORT905
-overlap: wire +3V3 crosses PORT906
-overlap: wire +3V3 crosses PORT907
-overlap: wire +3V3 crosses PORT908
-overlap: wire +3V3 crosses PORT909
-overlap: wire +3V3 runs through text 'MEAS_LP' (PORT903)
-overlap: wire +3V3 runs through text 'MEAS_RST' (PORT904)
-overlap: wire +3V3 runs through text 'VBAT_SENSE' (PORT905)
-overlap: wire +3V3 runs through text 'CV_STROBE' (PORT906)
-overlap: wire +3V3 runs through text 'RESET1' (PORT907)
-overlap: wire +3V3 runs through text 'OSC_OUT' (PORT908)
-overlap: wire +3V3 runs through text 'OSC_IN' (PORT909)
+draw:    R223 series-then-flag from U80.3
+draw:    VRS: a rail made on the sheet, R224 on the row, C166 under it, its symbol over C166
+draw:    +3V3A: a rail made on the sheet, FB1 on the row, C167 under it, its symbol over C167
+draw:    C168 hang-to-ground from Y1.1
+draw:    C169 hang-to-ground from Y1.3
+draw:    C171 bridge from U81A.2
+draw:    C172 series-then-flag from U81A.1
+draw:    R225 bridge from U81A.1
+draw:    R226 series-then-flag from U81A.2
+draw:    R227 series-then-flag from U81A.2
+draw:    R228 series-then-flag from U81A.2
+draw:    R229 series-then-flag from U81A.2
+draw:    C173 bridge from U81B.6
+draw:    C174 series-then-flag from U81B.7
+draw:    R230 bridge from U81B.7
+draw:    R231 series-then-flag from U81B.6
+draw:    R232 series-then-flag from U81B.6
+draw:    R233 series-then-flag from U81B.6
+draw:    R234 series-then-flag from U81B.6
+draw:    C170 bypass from U81C.8
+draw:    D4 hang-to-rail from its flag VBOOST, under the block
+draw:    C175 bypass from U82.4
+draw:    C176 bypass from U82.5
+draw:    D5 series-then-hang from U82.7
+draw:    R236 hang-to-ground from U82.2
+draw:    R237 hang-to-rail from U82.7 via D5
+draw:    C176: a bypass cap the file does not place; in the decoupling row until a line says which pins it serves (`bypass C176 U82.PIN ...`) or that it is bulk (`bypass C176 bulk`)
+overlap: wire LED_RUN crosses PORT903
+overlap: wire LED_RUN crosses PORT904
+overlap: wire LED_RUN crosses PORT905
+overlap: wire LED_RUN crosses PORT906
+overlap: wire LED_RUN crosses PORT907
+overlap: wire LED_RUN crosses PORT908
+overlap: wire LED_RUN runs through text 'MEAS_A0' (PORT903)
+overlap: wire LED_RUN runs through text 'LEVEL2_DAC' (PORT904)
+overlap: wire LED_RUN runs through text 'MEAS_A1' (PORT905)
+overlap: wire LED_RUN runs through text 'RESET6' (PORT906)
+overlap: wire LED_RUN runs through text 'MEAS_A2' (PORT907)
+overlap: wire LED_RUN runs through text 'RESET2' (PORT908)
+overlap: wire +3V3 crosses PORT896
 overlap: wire +3V3 crosses PORT897
 overlap: wire +3V3 crosses PORT898
 overlap: wire +3V3 crosses PORT899
 overlap: wire +3V3 crosses PORT900
 overlap: wire +3V3 crosses PORT901
 overlap: wire +3V3 crosses PORT902
-overlap: wire +3V3 runs through text 'RESET4' (PORT897)
-overlap: wire +3V3 runs through text 'MEAS_BP' (PORT898)
-overlap: wire +3V3 runs through text 'RESET8' (PORT899)
-overlap: wire +3V3 runs through text 'CV_LEVEL' (PORT900)
-overlap: wire +3V3 runs through text 'CV_RES' (PORT901)
-overlap: wire +3V3 runs through text 'CV_FREQ' (PORT902)
-score:   flags 472  joins 0  snakes 0  crossings 265  wire 10133 grids  sheet 284.4 x 2802.6 grids
+overlap: wire +3V3 runs through text 'MEAS_LP' (PORT896)
+overlap: wire +3V3 runs through text 'MEAS_RST' (PORT897)
+overlap: wire +3V3 runs through text 'VBAT_SENSE' (PORT898)
+overlap: wire +3V3 runs through text 'CV_STROBE' (PORT899)
+overlap: wire +3V3 runs through text 'RESET1' (PORT900)
+overlap: wire +3V3 runs through text 'OSC_OUT' (PORT901)
+overlap: wire +3V3 runs through text 'OSC_IN' (PORT902)
+overlap: wire +3V3 crosses PORT890
+overlap: wire +3V3 crosses PORT891
+overlap: wire +3V3 crosses PORT892
+overlap: wire +3V3 crosses PORT893
+overlap: wire +3V3 crosses PORT894
+overlap: wire +3V3 crosses PORT895
+overlap: wire +3V3 runs through text 'RESET4' (PORT890)
+overlap: wire +3V3 runs through text 'MEAS_BP' (PORT891)
+overlap: wire +3V3 runs through text 'RESET8' (PORT892)
+overlap: wire +3V3 runs through text 'CV_LEVEL' (PORT893)
+overlap: wire +3V3 runs through text 'CV_RES' (PORT894)
+overlap: wire +3V3 runs through text 'CV_FREQ' (PORT895)
+score:   flags 472  joins 0  snakes 0  crossings 269  wire 10222 grids  sheet 284.4 x 2599.6 grids
