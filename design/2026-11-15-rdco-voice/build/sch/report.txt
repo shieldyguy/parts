@@ -1,0 +1,75 @@
+placer:  pin-blocks
+kicad:   3D model at the offset filed, never seated (filed before 8/30): CC0603KRX7R9BB104
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 5.08 mm]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol #PWR26 Pin 1 [Power input, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 5.08 mm]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U2 Pin 7 [Passive, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LEVEL']
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U1 Pin 9 [Passive, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'ABC3']
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 5.08 mm]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol #PWR15 Pin 1 [Power input, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U1 Pin 7 [Passive, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 5.08 mm]
+erc:     missing_unit: Symbol U3 has unplaced units [ C, D ] [Symbol U3 [TLV9064IDR]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Symbol U2 Pin 9 [Passive, Line]]
+erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Vertical Wire, length 10.414 mm]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR07 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR06 Pin 1 [Power input, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LEVEL2']
+kicad:   ERC 19 findings, netlist agrees with the circuit on 26 nets
+claims: C5 overlaps PORT42
+claims: C6 overlaps PORT55
+vocab:   face: C3.2 at (42, -99) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: C4.2 at (95, -101) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   room: C9 stands in the three grids in front of U3A.1 at (59, -110)
+vocab:   clear: U1A.14 at (26, -100) carries a junction on its tip; 1 grid of N1P between a pin and any join
+circuit: U1A pins not on any net: 15
+circuit: U1B pins not on any net: 2
+circuit: U2A pins not on any net: 15
+circuit: U2B pins not on any net: 1, 2
+circuit: block CORE: 22 parts, 6 flags out, 0 bare, 101 x 62 grids
+circuit: block RES: 11 parts, 3 flags out, 0 bare, 46 x 63 grids
+circuit: block RBT: 3 parts, 4 flags out, 0 bare, 14 x 28 grids
+circuit: block RBB: 1 parts, 3 flags out, 0 bare, 8 x 25 grids
+circuit: block RLT: 3 parts, 4 flags out, 0 bare, 14 x 28 grids
+circuit: block RLB: 1 parts, 3 flags out, 0 bare, 8 x 25 grids
+circuit: block RES at (0, 0) grids
+circuit: block CORE at (0, -67) grids
+circuit: block RBT at (108, -86) grids
+circuit: block RLT at (0, -154) grids
+circuit: block RBB at (20, -152) grids
+circuit: block RLB at (34, -152) grids
+placer:  U4.5: pinned VCC port sits on something (free? beside tip C5 (BPT), owner C5)
+placer:  U6.5: pinned VCC port sits on something (free? beside tip C6 (LPT), owner C6)
+draw:    R2 hang-to-ground from U1A.13
+draw:    R3 hang-to-ground from U1A.14
+draw:    R5 series-then-flag from U1B.4
+draw:    R6 hang-to-ground from U1B.3
+draw:    R7 hang-to-ground from U1B.4
+draw:    C1 bridge from U3A.2
+draw:    C3 hang-to-ground from U3A.2
+draw:    C9 bypass from U3A.4
+draw:    C2 bridge from U3B.6
+draw:    C4 hang-to-ground from U3B.6
+draw:    R11 hang-to-ground from U1C.9
+draw:    R12 hang-to-ground from U1D.8
+draw:    C7 bypass from U1E.11
+draw:    R1: the return from U3B.7 into U1A.14, in a lane under the row
+draw:    R4: the return from U3A.1 into U1A.13, in a lane over the row
+draw:    R10 hang-to-ground from U2A.13
+draw:    R8 series-then-flag from U2A.14
+draw:    R9 hang-to-ground from U2A.14
+draw:    R13 hang-to-ground from U2C.9
+draw:    R14 hang-to-ground from U2D.8
+draw:    C8 bypass from U2E.11
+draw:    C10 bypass from U4.5
+draw:    C5 series-then-flag from U4.4
+draw:    C11 bypass from U6.5
+draw:    C6 series-then-flag from U6.4
+overlap: text 'VCC' (PORT42) sits on C5
+overlap: text 'VCC' (PORT55) sits on C6
+overlap: C6 overlaps PORT55
+score:   flags 24  joins 0  snakes 0  crossings 2  wire 586.2 grids  sheet 117.8 x 165 grids

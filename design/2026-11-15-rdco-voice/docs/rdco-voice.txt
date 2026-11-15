@@ -1,0 +1,107 @@
+title Resonant DCO voice: the core, on one 3.3 V rail
+
+plan One voice of the eight-voice resonant DCO: svf-lm13700-3v3's core (LM13700 into op amp
+plan integrators about VREF) with no input and no resonance pot, and a reset on each integrator.
+plan RESET, from the voice's timer, lays two reservoirs (C5, C6) across the integrator capacitors
+plan for 1 us: C5 sits charged between LEVEL2 and VREF, C6 between LEVEL and VREF, and for the
+plan pulse U4/U5 and U6/U7 move each one plate for plate onto C1 and C2. In the synced sine the
+plan capacitors are already at those levels and nothing moves.
+plan ABC sets how fast the pair turns: one sourced current into both OTAs, 23.2 Hz per uA each
+plan (2.2 nF, 22k into 390). ABC3 sets how much it loses: U2A turns BP into a current in R3,
+plan 0.74 % of 1/Q per uA. R4 (3M) gives it back 0.75 %, so zero loss sits near 1 uA.
+plan C3 and C4 (2.2 nF, the integrator's part) take the switches' charge until the op amp answers.
+plan TLV9064, not the block's TLV9002: the integrators must settle inside the reset pulse.
+plan The reasoning and the simulation: ../2026-11-13-resonant-dco (sim/voice33.inc, evidence/results33).
+
+part U1A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U1B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U1C LM13700MX/NOPB                 # buffer, parked
+part U1D LM13700MX/NOPB                 # buffer, parked
+part U1E LM13700MX/NOPB                 # supply pins
+part U2A LM13700MX/NOPB label=LM13700   # the resonance OTA: BP into R3
+part U2B LM13700MX/NOPB                 # spare OTA, parked on VREF with no bias
+part U2C LM13700MX/NOPB                 # buffer, parked
+part U2D LM13700MX/NOPB                 # buffer, parked
+part U2E LM13700MX/NOPB                 # supply pins
+part U3A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U3B TLV9064IDR                     # integrator 2: LP
+part U4 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U5 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U6 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U7 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C1 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C2 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C3 GRM1885C1H222JA01D 2.2nF        # summing node 1 to VREF: takes the switches' charge
+part C4 GRM1885C1H222JA01D 2.2nF        # summing node 2 to VREF
+part C5 CC0603KRX7R9BB104 100nF         # the BP reservoir
+part C6 CC0603KRX7R9BB104 100nF         # the LP reservoir
+part R1 0603WAF2202T5E 22kΩ             # R1 R3: LP onto OTA 1 at 1:57, the loop
+part R3 0603WAF3900T5E 390Ω
+part R2 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R4 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R5 0603WAF2202T5E 22kΩ             # R5 R7: BP onto OTA 2 at 1:57
+part R7 0603WAF3900T5E 390Ω
+part R6 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R8 0603WAF2202T5E 22kΩ             # R8 R9: BP onto the resonance OTA at 1:57
+part R9 0603WAF3900T5E 390Ω
+part R10 0603WAF3900T5E 390Ω            # resonance OTA - input to VREF
+part R11 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R12 0603WAF1004T5E 1MΩ
+part R13 0603WAF1004T5E 1MΩ
+part R14 0603WAF1004T5E 1MΩ
+part C7 CC0603KRX7R9BB104 100nF         # U1 rail
+part C8 CC0603KRX7R9BB104 100nF         # U2 rail
+part C9 CC0603KRX7R9BB104 100nF         # U3 rail
+part C10 CC0603KRX7R9BB104 100nF        # U4 U5 rail
+part C11 CC0603KRX7R9BB104 100nF        # U6 U7 rail
+
+net VCC U1E.11 C7.1 U2E.11 C8.1 U3A.4 C9.1 U4.5 U5.5 C10.1 U6.5 U7.5 C11.1
+net GND U1E.6 C7.2 U2E.6 C8.2 U3A.11 C9.2 U4.2 U5.2 C10.2 U6.2 U7.2 C11.2
+net VREF R2.2 R3.2 R6.2 R7.2 R9.2 R10.2 U3A.3 U3B.5 C3.2 C4.2 U5.3 U7.3 U1C.10 U1D.7 U2C.10 U2D.7 R11.2 R12.2 R13.2 R14.2 U2B.3 U2B.4 U2B.5
+net N1P R1.2 R3.1 U1A.14 U2A.12
+net N1M R2.1 R4.2 U1A.13
+net S1 U1A.12 U3A.2 C1.1 C3.1 U5.1
+net BP U3A.1 C1.2 R4.1 R5.1 R8.1 U4.1
+net N2M R5.2 R7.1 U1B.4
+net N2P R6.1 U1B.3
+net S2 U1B.5 U3B.6 C2.1 C4.1 U7.1
+net LP U3B.7 C2.2 R1.1 U6.1
+net N3P R8.2 R9.1 U2A.14
+net N3M R10.1 U2A.13
+net ABC U1A.16 U1B.1
+net ABC3 U2A.16
+net RESET U4.6 U5.6 U6.6 U7.6
+net LEVEL U6.3
+net LEVEL2 U4.3
+net BPT U4.4 C5.1
+net BPB U5.4 C5.2
+net LPT U6.4 C6.1
+net LPB U7.4 C6.2
+net NC1 U1C.9 R11.1
+net NC2 U1D.8 R12.1
+net NC3 U2C.9 R13.1
+net NC4 U2D.8 R14.1
+
+power VCC GND VREF
+reference VREF down
+
+block CORE U1A U1B U1C U1D U1E U3A U3B C1 C2 C3 C4 R1 R2 R3 R4 R5 R6 R7 R11 R12 C7 C9
+block RES U2A U2B U2C U2D U2E R8 R9 R10 R13 R14 C8
+block RBT U4 C5 C10
+block RBB U5
+block RLT U6 C6 C11
+block RLB U7
+
+bypass C7 U1E.11
+bypass C8 U2E.11
+bypass C9 U3A.4
+bypass C10 U4.5
+bypass C11 U6.5
+
+flag ABC in "frequency: one sourced current into both OTAs, 23.2 Hz per uA each"
+flag ABC3 in "resonance: sourced current, 0.74 % of 1/Q per uA; zero loss near 1 uA"
+flag RESET in "the voice timer's pulse, 3.3 V logic, high for 1 us"
+flag LEVEL in "what LP is reset to: a stiff voltage, VREF +-0.8 V"
+flag LEVEL2 in "what BP is reset to: a stiff voltage, normally VREF"
+flag LP out "the sine, 0.8 V peak about VREF"
+flag BP out "a quarter turn ahead of LP"
