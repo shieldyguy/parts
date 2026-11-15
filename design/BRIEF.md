@@ -11,6 +11,46 @@ circuit's pieces as 3.3 V blocks, and the exponential converter is one of them.
 Next: Open 1 and 2 from Chris; meanwhile the firmware's servo and the real
 converter closed around the new core, then the sheet.
 
+**State (11/15-16, the sheet and the board started).** Chris: "finish the schematic and get the
+layout going", having read the Robbie skill and what it references.
+- The voice (`2026-11-15-rdco-voice`): the resonance OTA moved out to a pair block
+  (`2026-11-15-rdco-res`, one LM13700 for two voices), TLV9002 hold followers in place of a
+  TLV9061 (one BOM line fewer), 1k on each output, placement lines. 82 of 84 pin-blocks rules,
+  three drafter rounds (`design/review.sh`, the tools' own sch_review from a shell). Signed: RBT,
+  OUT. Open, the drafter's words, all drawing: CORE two junction dots close on S1/S2; FHOLD the
+  U9A label inside the feedback loop; LVL the LEVEL label's wire doubles back; PARK and QSRC the
+  unit number sits on the + sign (the TLV9064 symbol); QSRC QE is two flags, not one wire;
+  RBB/RLB/RLT the ground symbol and VCC wire on the 3157's top and bottom pins.
+- The board (`2026-11-15-rdco`): `compose.py` writes `docs/rdco.txt` from the dsp-g474's own
+  circuit file and drawing, eight pasted voices, four RES pairs, REF, VTOP, LVL2, six
+  multiplexers, crystal, mixer into the codec's free LLIN/RLIN (odd voices left, even right),
+  charger-tp4056, boost-ap3012-oled revalued to 4.44 V, a Schottky onto +5V, cell sense, and the
+  MCU pins from `mcu/pins_dsp.py`. 635 part lines, 519 parts. One sheet (sch does not build
+  pages yet): staged in `build/sch`, netlist agrees on 381 nets, not promoted: no tile of the
+  board is signed, and the dsp-g474's own tiles fail rules written after they were signed.
+- The review (process 5) is running on the circuit file: `review-2026-11-15-opus.md` when back.
+- The board: seeded with `--open` beside the staged sheet (`build/sch/rdco.kicad_pcb`, the open
+  tiles in seeded-open.txt), four layers, 180 x 100 mm, M3 ears left and right. Down so far:
+  CN2 and J3 on the top edge where the dsp-g474 has them (so a dock's cables reach as before),
+  H1 at its dsp-g474 spot, J1 on the left edge. Nothing else is placed until the review is back.
+
+## Rulings (11/15-16, mine, the board)
+
+- Four layers. The reason: 519 parts, a QFN-32 codec and an LQFP-64, millivolt signals at 24
+  OTA inputs beside eight timers' edges; ground and +3V3 as planes, never routed.
+- 180 x 100 mm, a first size: the courtyards add to 5900 mm2. To be fitted once placed.
+- The dsp-g474's placement is not copied. `pcb put` refuses it: it predates the standoff ruling
+  (10/24). Its connectors keep their places on the top edge; its blocks are proposed again.
+- J1 (USB-C) moves to the left edge: its dsp-g474 edge is mid-board here. H1 is a vertical
+  header and stays. (An L-shaped outline would keep J1; the outline verb draws rectangles.)
+- The MCU stays the dsp-g474's STM32G473RCT6 (C529361): the G474's pinout without HRTIM, which
+  nothing here uses. The 11/13 brief says G474.
+- No hardware mute and no MCU control of the boost: both pins freed.
+- The boost makes 4.44 V, under USB's 4.7 V and a dock's 5 V, so either wins when present and
+  the cell only carries the board alone. On the cell J3 pin 1 gives a chain about 4.1 V.
+- The mounting hole footprint (KiCad's MountingHole_3.2mm_M3) is filed in the parts library's
+  GS.pretty: this machine has no stock KiCad libraries and `pcb outline --ears` asked for it.
+
 **State (11/15, night).** Chris: "carry on!" (the brief's two opens stand as I
 read them). Since the entry below:
 - The pin map that keeps the dsp-g474's twenty pins passes its check
