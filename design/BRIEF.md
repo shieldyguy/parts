@@ -50,19 +50,19 @@ The name is a placeholder; Chris names it.
     accepts; the 482 via ends off centre are advisory. check_complete is INCOMPLETE for that
     reason alone.
   - The house lines `pcb drc` could not print (it crashes in `house.solder_heat` on this
-    file's `transform`), read by calling its functions one at a time: **planes: 28 of 160
-    +3V3 pads have no via of their own and reach the plane through 283 mm of track**: in
-    each voice the TLV9064's supply pin faces the LM13700 and has no room for a via, so it is
-    fed from the LM13700's pin and bypass capacitor; this is the layout agent's note about the
-    capacitor again. cleanup: 0 staircases, 247 detours left for the copper look. ground: the
-    function raises on this file too; the chain's own count was 225 ground vias, 20 pads
-    served through copper.
+    file's `transform`), read by calling its functions one at a time. planes: it names 28 of
+    160 +3V3 pads as having no via within its 1.5 mm reach. Measured, every one of the 160 has
+    a +3V3 via within 2.5 mm; the voices' op amp and LM13700 supply pins have theirs at 1.67
+    and 1.64 mm, 0.15 mm past the line's reach. The 283 mm of +3V3 on the outer layers is the
+    pad-to-via stubs of 138 vias. **Not a finding.** (I first reported this as the op amp's
+    pin being fed from the LM13700's by track; that was an inference from a picture taken
+    before the plane vias were laid, and it was wrong: Chris saw it in KiCad.) cleanup: 0
+    staircases, 247 detours left for the copper look. ground: the function raises on this
+    file too; the chain's own count was 225 ground vias, 20 pads served through copper.
   - The copper look did not rule: its packet (four layers for every block region) was still
     rendering after 30 minutes and I stopped it.
-  What a second pass would be for, and only that: the voice core re-spaced so the op amp's
-  supply pin gets its via and its capacitor, then the voices routed again. For Chris to say;
-  the board as it stands is complete (every net, DRC clean). The house gates still open are
-  the sheet's sign-off and the copper look.
+  Nothing in the grade asks for a second pass. The board as it stands is complete (every net,
+  DRC clean). The house gates still open are the sheet's sign-off and the copper look.
 
 *The sheet* (`kicad/rdco.kicad_sch`, handed over unsigned): netlist agrees; the drafter went over
 the open tiles three times (12 of 39 fresh; it calls 8 of 32 beautiful). What it found on the
@@ -337,8 +337,9 @@ For Chris (none of these stops the work; each is his call):
    only from USB and the boost feeding J3 pin 1) and its finding 16 (reset BP with one
    shorting switch, dropping LEVEL2).
 3. The size, 210 x 100 mm, and the voices' arrangement: a capped draft copied eight times, with
-   eleven placement lines a voice relaxed (the State entry at the top). A hand-placed core
-   with the TLV9064's bypass capacitor on its pins is what I would expect him to want.
+   eleven placement lines a voice relaxed (the State entry at the top). The layout agent's one
+   note stands as geometry: the TLV9064's bypass capacitor is 7 to 10 mm from the two pins it
+   bridges; both pins have their own plane vias within 1.7 mm.
 4. A voice's own VREF from its parked TLV9064 section: takes the -74 dB path between voices
    away, changes the reviewed core.
 5. The codec stays (the board layer boots unchanged; the voices reach USB audio and effects
