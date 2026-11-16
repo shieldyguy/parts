@@ -11,8 +11,8 @@ erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pi
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Horizontal Wire, length 15.24 mm]
 erc:     endpoint_off_grid: Symbol pin or wire end off connection grid [Wire, length 7.62 mm]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR13 Pin 1 [Power input, Line]]
-erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR54 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR500 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR54 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR64 Pin 1 [Power input, Line]]
 erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR79 Pin 1 [Power input, Line]]
 kicad:   ERC 12 findings, netlist agrees with the circuit on 386 nets
@@ -58,67 +58,67 @@ header:  CN2 pin 0 is open, not ground (0=-, 1=GND, 2=OUT_L, 3=OUT_R, 4=GND, 5=I
 header:  CN2 pin 1 is GND, not a supply (0=-, 1=GND, 2=OUT_L, 3=OUT_R, 4=GND, 5=IN_R, 6=IN_L): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
 header:  J3 pin 1 is +5V, not ground (1=+5V, 2=LINK_TX, 3=LINK_RX_J3, 4=GND, 5=-, 6=-)
 header:  J3 pin 2 is LINK_TX, not a supply (1=+5V, 2=LINK_TX, 3=LINK_RX_J3, 4=GND, 5=-, 6=-): advice, the house header is pin 1 GND, pin 2 the supply (`sch header`); a pinout a cable or mating board fixes keeps its own
-vocab:   face: R25.1 at (21, -570) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R31.1 at (213, -398) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R46.1 at (21, -790) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R52.1 at (213, -618) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R67.1 at (21, -1010) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R73.1 at (213, -838) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R88.1 at (21, -1230) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R94.1 at (213, -1058) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R109.1 at (21, -1450) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R115.1 at (213, -1278) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R130.1 at (21, -1670) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R136.1 at (213, -1498) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R151.1 at (21, -1890) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R157.1 at (213, -1718) is on VTOP and points left; a part's rail pin points at its rail, up
-vocab:   face: R172.1 at (21, -2110) is on VREF and points left; a part's rail pin points at its rail, down
-vocab:   face: R178.1 at (213, -1938) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R25.1 at (49, -470) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R31.1 at (163, -398) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R46.1 at (49, -599) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R52.1 at (163, -527) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R67.1 at (49, -728) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R73.1 at (163, -656) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R88.1 at (49, -857) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R94.1 at (163, -785) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R109.1 at (49, -986) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R115.1 at (163, -914) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R130.1 at (49, -1115) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R136.1 at (163, -1043) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R151.1 at (49, -1244) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R157.1 at (163, -1172) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   face: R172.1 at (49, -1373) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R178.1 at (163, -1301) is on VTOP and points left; a part's rail pin points at its rail, up
 vocab:   face: R224 at (61, -81) sits across VRS and VREF with pin 2 pointing right; ground is the bottom: pin 2 down, pin 1 up
 vocab:   face: FB1 at (61, -99) lies across +3V3A and +3V3; a part between two rails stands, and which of two supplies stands up is what a `face` line settles
 vocab:   face: R235.2 at (148, -16) is on GND and points right; a part's rail pin points at its rail, down
-vocab:   room: C105 stands in the three grids in front of U46A.1 at (203, -1579)
-vocab:   room: C121 stands in the three grids in front of U54A.1 at (203, -1799)
-vocab:   room: C137 stands in the three grids in front of U62A.1 at (203, -2019)
+vocab:   room: C105 stands in the three grids in front of U46A.1 at (153, -1124)
+vocab:   room: C121 stands in the three grids in front of U54A.1 at (153, -1253)
+vocab:   room: C137 stands in the three grids in front of U62A.1 at (153, -1382)
 vocab:   room: C172 stands in the three grids in front of U81A.1 at (103, -65)
 vocab:   room: C174 stands in the three grids in front of U81B.7 at (103, -99)
-vocab:   room: C25 stands in the three grids in front of U6A.1 at (203, -479)
-vocab:   room: C41 stands in the three grids in front of U14A.1 at (203, -699)
-vocab:   room: C57 stands in the three grids in front of U22A.1 at (203, -919)
-vocab:   room: C73 stands in the three grids in front of U30A.1 at (203, -1139)
-vocab:   room: C89 stands in the three grids in front of U38A.1 at (203, -1359)
-vocab:   room: R113 stands in the three grids in front of U44B.7 at (186, -1311)
-vocab:   room: R114 stands in the three grids in front of Q10.1 at (242, -1278)
-vocab:   room: R134 stands in the three grids in front of U52B.7 at (186, -1531)
-vocab:   room: R135 stands in the three grids in front of Q12.1 at (242, -1498)
-vocab:   room: R155 stands in the three grids in front of U60B.7 at (186, -1751)
-vocab:   room: R156 stands in the three grids in front of Q14.1 at (242, -1718)
-vocab:   room: R176 stands in the three grids in front of U68B.7 at (186, -1971)
-vocab:   room: R177 stands in the three grids in front of Q16.1 at (242, -1938)
-vocab:   room: R29 stands in the three grids in front of U12B.7 at (186, -431)
-vocab:   room: R30 stands in the three grids in front of Q2.1 at (242, -398)
-vocab:   room: R50 stands in the three grids in front of U20B.7 at (186, -651)
-vocab:   room: R51 stands in the three grids in front of Q4.1 at (242, -618)
-vocab:   room: R71 stands in the three grids in front of U28B.7 at (186, -871)
-vocab:   room: R72 stands in the three grids in front of Q6.1 at (242, -838)
-vocab:   room: R92 stands in the three grids in front of U36B.7 at (186, -1091)
-vocab:   room: R93 stands in the three grids in front of Q8.1 at (242, -1058)
-vocab:   clear: C113.1 at (192, -1538) carries a junction on its tip; 1 grid of V6_LEVEL between a pin and any join
-vocab:   clear: C129.1 at (192, -1758) carries a junction on its tip; 1 grid of V7_LEVEL between a pin and any join
-vocab:   clear: C145.1 at (192, -1978) carries a junction on its tip; 1 grid of V8_LEVEL between a pin and any join
-vocab:   clear: C33.1 at (192, -438) carries a junction on its tip; 1 grid of V1_LEVEL between a pin and any join
-vocab:   clear: C49.1 at (192, -658) carries a junction on its tip; 1 grid of V2_LEVEL between a pin and any join
-vocab:   clear: C65.1 at (192, -878) carries a junction on its tip; 1 grid of V3_LEVEL between a pin and any join
-vocab:   clear: C81.1 at (192, -1098) carries a junction on its tip; 1 grid of V4_LEVEL between a pin and any join
-vocab:   clear: C97.1 at (192, -1318) carries a junction on its tip; 1 grid of V5_LEVEL between a pin and any join
-vocab:   clear: U14B.7 at (245, -697) carries a junction on its tip; 1 grid of V2_LP between a pin and any join
-vocab:   clear: U22B.7 at (245, -917) carries a junction on its tip; 1 grid of V3_LP between a pin and any join
-vocab:   clear: U30B.7 at (245, -1137) carries a junction on its tip; 1 grid of V4_LP between a pin and any join
-vocab:   clear: U38B.7 at (245, -1357) carries a junction on its tip; 1 grid of V5_LP between a pin and any join
-vocab:   clear: U46B.7 at (245, -1577) carries a junction on its tip; 1 grid of V6_LP between a pin and any join
-vocab:   clear: U54B.7 at (245, -1797) carries a junction on its tip; 1 grid of V7_LP between a pin and any join
-vocab:   clear: U62B.7 at (245, -2017) carries a junction on its tip; 1 grid of V8_LP between a pin and any join
-vocab:   clear: U6B.7 at (245, -477) carries a junction on its tip; 1 grid of V1_LP between a pin and any join
+vocab:   room: C25 stands in the three grids in front of U6A.1 at (153, -479)
+vocab:   room: C41 stands in the three grids in front of U14A.1 at (153, -608)
+vocab:   room: C57 stands in the three grids in front of U22A.1 at (153, -737)
+vocab:   room: C73 stands in the three grids in front of U30A.1 at (153, -866)
+vocab:   room: C89 stands in the three grids in front of U38A.1 at (153, -995)
+vocab:   room: R113 stands in the three grids in front of U44B.7 at (136, -947)
+vocab:   room: R114 stands in the three grids in front of Q10.1 at (192, -914)
+vocab:   room: R134 stands in the three grids in front of U52B.7 at (136, -1076)
+vocab:   room: R135 stands in the three grids in front of Q12.1 at (192, -1043)
+vocab:   room: R155 stands in the three grids in front of U60B.7 at (136, -1205)
+vocab:   room: R156 stands in the three grids in front of Q14.1 at (192, -1172)
+vocab:   room: R176 stands in the three grids in front of U68B.7 at (136, -1334)
+vocab:   room: R177 stands in the three grids in front of Q16.1 at (192, -1301)
+vocab:   room: R29 stands in the three grids in front of U12B.7 at (136, -431)
+vocab:   room: R30 stands in the three grids in front of Q2.1 at (192, -398)
+vocab:   room: R50 stands in the three grids in front of U20B.7 at (136, -560)
+vocab:   room: R51 stands in the three grids in front of Q4.1 at (192, -527)
+vocab:   room: R71 stands in the three grids in front of U28B.7 at (136, -689)
+vocab:   room: R72 stands in the three grids in front of Q6.1 at (192, -656)
+vocab:   room: R92 stands in the three grids in front of U36B.7 at (136, -818)
+vocab:   room: R93 stands in the three grids in front of Q8.1 at (192, -785)
+vocab:   clear: R113.2 at (142, -947) carries a junction on its tip; 1 grid of V5_LEVEL between a pin and any join
+vocab:   clear: R134.2 at (142, -1076) carries a junction on its tip; 1 grid of V6_LEVEL between a pin and any join
+vocab:   clear: R155.2 at (142, -1205) carries a junction on its tip; 1 grid of V7_LEVEL between a pin and any join
+vocab:   clear: R176.2 at (142, -1334) carries a junction on its tip; 1 grid of V8_LEVEL between a pin and any join
+vocab:   clear: R29.2 at (142, -431) carries a junction on its tip; 1 grid of V1_LEVEL between a pin and any join
+vocab:   clear: R50.2 at (142, -560) carries a junction on its tip; 1 grid of V2_LEVEL between a pin and any join
+vocab:   clear: R71.2 at (142, -689) carries a junction on its tip; 1 grid of V3_LEVEL between a pin and any join
+vocab:   clear: R92.2 at (142, -818) carries a junction on its tip; 1 grid of V4_LEVEL between a pin and any join
+vocab:   clear: U14B.7 at (195, -606) carries a junction on its tip; 1 grid of V2_LP between a pin and any join
+vocab:   clear: U22B.7 at (195, -735) carries a junction on its tip; 1 grid of V3_LP between a pin and any join
+vocab:   clear: U30B.7 at (195, -864) carries a junction on its tip; 1 grid of V4_LP between a pin and any join
+vocab:   clear: U38B.7 at (195, -993) carries a junction on its tip; 1 grid of V5_LP between a pin and any join
+vocab:   clear: U46B.7 at (195, -1122) carries a junction on its tip; 1 grid of V6_LP between a pin and any join
+vocab:   clear: U54B.7 at (195, -1251) carries a junction on its tip; 1 grid of V7_LP between a pin and any join
+vocab:   clear: U62B.7 at (195, -1380) carries a junction on its tip; 1 grid of V8_LP between a pin and any join
+vocab:   clear: U6B.7 at (195, -477) carries a junction on its tip; 1 grid of V1_LP between a pin and any join
 vocab:   template: C159 reads series-then-flag from U77.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
 vocab:   template: R12 reads series-then-flag from J3.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
 vocab:   template: R215 reads series-then-flag from U77.3 but does not lie on that pin's axis past its tip; see library/pins/series-then-flag
@@ -546,4 +546,4 @@ overlap: wire +3V3 runs through text 'RESET8' (PORT892)
 overlap: wire +3V3 runs through text 'CV_LEVEL' (PORT893)
 overlap: wire +3V3 runs through text 'CV_RES' (PORT894)
 overlap: wire +3V3 runs through text 'CV_FREQ' (PORT895)
-score:   flags 472  joins 0  snakes 0  crossings 269  wire 10222 grids  sheet 284.4 x 2599.6 grids
+score:   flags 472  joins 0  snakes 0  crossings 269  wire 10174 grids  sheet 249.4 x 1871.6 grids

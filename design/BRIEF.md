@@ -30,17 +30,33 @@ The name is a placeholder; Chris names it.
   dual, whose inputs are on both sides), then five a voice and two on the board at the chain's
   near gate. They are a few mm each and left to the router. What Chris's eye would do instead:
   place the voice core by hand, or let the search run past its cap.
-- **Copper**: `chain-4layer.sh` with `FAN='U1 U4 U74 U75 U76 U78 U79 U80'` and
-  `PLANES='GND:In1.Cu +3V3:In2.Cu'`. With the chain's own fan-out list the SOT-23-8 op amps
-  were fanned too and their stubs blocked 66 near runs; with the list above the near gate
-  passes (381 runs laid). Run 1 stopped at the gate; run 2's result is in the next entry or
-  in `build/pcb/route-2/` (see the README's last lines).
+- **Copper, a first pass, not reviewed**: `chain-4layer.sh` with
+  `FAN='U1 U4 U74 U75 U76 U78 U79 U80'` and `PLANES='GND:In1.Cu +3V3:In2.Cu'` (run 2,
+  `build/pcb/route-2/`, 4110 s). With the chain's own fan-out list the SOT-23-8 op amps were
+  fanned too and their stubs blocked 66 near runs (run 1 stopped at the gate); with the list
+  above the gate passes. The chain ended "every step clean": 381 near runs, 234 easy runs,
+  the USB pair, then KRT's route. On the project board now (`pcb keep`: `routed-1`; the placed
+  board is `sections-placed`): **387 of 387 nets complete, KiCad's DRC 0 errors**, 10134
+  tracks, 1287 vias, GND poured on F.Cu, In1 and B.Cu, +3V3 on In2.
+  The grade (routing.md step 15) is **not passed**: check_complete says INCOMPLETE, blocking 5:
+  five nets carry runs under their class width (LEVEL2 25 mm at 8 mil of 16, VBUS 15 mm at 8
+  to 10 of 20, VRS, VTOP, VREF and +3V3A a few mm each), and check_weird is not clean (482
+  via ends off centre). The chain lists 247 detours for the copper look. `pcb drc` prints its
+  DRC counts and then crashes in the house grade lines (`house.solder_heat`: the same
+  `transform` for `at` as `lock`), so "ground traced", "cleanup" and "taps" were not read.
+  The copper look (`sh ../review.sh pcb kicad/rdco.kicad_pcb copper`) was started at the end
+  of the session: its answer is in `build/pcb/review.txt` if it filed one.
+  Next, by routing.md: the widths (lay LEVEL2 and VBUS by hand or as pours), then the copper
+  look's worst three, each as a part moved; then silk.
 
 *The sheet* (`kicad/rdco.kicad_sch`, handed over unsigned): netlist agrees; the drafter went over
-all 30 open tiles once more (11 of 39 fresh). It calls 8 of the 30 beautiful. The eight voice
-tiles had one finding, the converter drawn far from the core it feeds: moved beside it on the
-voice's own sheet (`2026-11-15-rdco-voice`), the board's sheet rebuilt from it. The rest are
-text and label positions, listed by `sch status .`.
+the open tiles three times (12 of 39 fresh; it calls 8 of 32 beautiful). What it found on the
+eight voice tiles, fixed on the voice's own sheet (`2026-11-15-rdco-voice`) and the board's
+sheet rebuilt from it each time: the converter drawn far from the core it feeds; the LEVEL
+flag's wire doubling back; a reference symbol on a flag; the parked follower alone at the top;
+one of the four reset switches away from the other three. Each look of a voice tile names a
+different thing next, so I stopped there. The rest are text and label positions on the
+board's own and the dsp-g474's tiles, listed by `sch status .`. No `pcb fab` until it is signed.
 
 *Tools findings, not fixed here (tools is Chris's):*
 - `pcb put "lock J1"` raises StopIteration on this KiCad's board file (footprints carry
@@ -60,12 +76,21 @@ text and label positions, listed by `sch status .`.
   parks one TLV9064 section as a follower of VREF; made that voice's own VREF it would take
   the path away (not done: it changes the reviewed core).
 - The timers at the board layer's 160 MHz (`mcu/note_table_dsp.h`): worst case 0.12 cents.
-- Tolerances (12 units, every part, the rail 3.2 to 3.4 V, 0 to 50 C): the eight units drawn
-  under 16 C lock at 0.15 to 0.23 % (one note of one unit did not lock: 1.8 % at note 120).
-  The four drawn over 40 C would not simulate: my op amp model's clamp diode, not the circuit
-  (fixed, held at 27 C; rerun queued, its result in `results33/tolerance.txt`).
-- Sound: `audio/core33/` (`RDCO_CORE=33 python3 audio/render.py`). A4 reads 440.00 Hz, 0.18 %
-  THD to 20 kHz.
+- Tolerances (12 units, every part drawn, the rail 3.2 to 3.4 V, 0 to 50 C, three notes
+  each): worst THD 0.279 %; the servo reported lock in 35 of 36 (the other sat at 0.279 %
+  when its 24 steps ran out). The first run lost every unit over 40 C to my op amp model's
+  clamp diode, not the circuit: held at 27 C now.
+- Temperature, nominal parts, 13 notes at 0 and 50 C: 25 of 26 lock at 0.13 to 0.55 %.
+  **Note 127 at 50 C does not**: the converter needs more than the frequency DAC's top code
+  (3695) for 12.5 kHz when hot, and the servo runs out (THD 3.3 %). By arithmetic, the
+  converter's scale resistor at 430 ohm (470 now) brings both ends inside at 50 C; not
+  changed and not run. Requirement 1 holds on every note at 27 C (`req1_sine_all`).
+- The quick rerun (`sh run_all33.sh quick`) passes everything but `offset33.py`, whose
+  failing corners are the two both-integrators-at-4-mV cases (11 of 13 hold).
+- Sound: `audio/core33/` (`RDCO_CORE=33 python3 audio/render.py 1 2 5`): the sine, the notes
+  and levels, the eight voices. A4 reads 440.00 Hz, 0.18 % THD to 20 kHz. The resonance sweeps
+  and the glide (3, 4, 6a, 6b) stopped on a piece ngspice would not run and are not rendered
+  on this core; `audio/` holds them from the 11/13 core.
 
 **State (11/15).** No sheet yet. The circuit is proven in simulation on ±6 V
 rails with a stand-in exponential converter (`2026-11-13-resonant-dco/`: README,
@@ -308,11 +333,10 @@ Not shown, or shown only in simulation:
 - Requirement 1 at the LM13700's worst-case offset: `evidence/offset33.py`. One amplifier at
   its 4 mV limit holds; both integrators at the limit together defeat the servo in two of the
   four corners, and integrator 2 at +4 mV would not simulate. Typical is 0.4 mV.
-- Temperature: the converter drifts and the servo follows it within its step range; a coarse
-  tuning step for a cold or hot start is not written. The run at 0 and 50 C and the tolerance
-  rerun were queued at the end of 11/15 (`results33/req1_sine_temperature.txt`, `tolerance.txt`:
-  if the tolerance report still shows four units as `nan`, it is the one from before the op amp
-  model's fix).
+- Temperature: the top note at 50 C (the State entry above). Elsewhere the servo pulled in
+  from the 27 C codes at 0 and 50 C by itself, from as much as 124 % THD at the start, so no
+  coarse tuning step was needed in simulation; whether that holds over a real converter's
+  spread at temperature is not shown (the tolerance units are one draw each).
 - The reset switches' kick (280 mV for 50 ns at a summing node) and VRS/VREF under it with
   TI's own TLV9064 model; a DAC through 220 ohm, a multiplexer and 33 nF at the bench; the
   hold capacitors' droop between refreshes on this core (`evidence/cv_refresh.py` is the 11/13
