@@ -61,7 +61,8 @@ The name is a placeholder; Chris names it.
     rendering after 30 minutes and I stopped it.
   What a second pass would be for, and only that: the voice core re-spaced so the op amp's
   supply pin gets its via and its capacitor, then the voices routed again. For Chris to say;
-  the board as it stands is complete and I would build a first article from it.
+  the board as it stands is complete (every net, DRC clean). The house gates still open are
+  the sheet's sign-off and the copper look.
 
 *The sheet* (`kicad/rdco.kicad_sch`, handed over unsigned): netlist agrees; the drafter went over
 the open tiles three times (12 of 39 fresh; it calls 8 of 32 beautiful). What it found on the
