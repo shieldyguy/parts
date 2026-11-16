@@ -1,28 +1,28 @@
 Requirement 6: pitch within 1 cent for every MIDI note
-1. Timer arithmetic, 128 notes, timer clock 170000000 Hz:
-   worst rounding +0.0580 cents (note 127); crystal and aging +-0.0779 cents
-PASS  every note within 1 cent: worst case 0.1359 cents
+1. Timer arithmetic, 128 notes, timer clock 160000000 Hz:
+   worst rounding -0.0422 cents (note 123); crystal and aging +-0.0779 cents
+PASS  every note within 1 cent: worst case 0.1201 cents
 PASS  every period is a whole number of timer ticks (no fractional divider anywhere)
 
 2. Simulated output period, analog pair tuned right and then mistuned by 4 DAC codes (1 %):
 note   f equal Hz   f timer Hz    f out Hz    | pair off by | out vs timer   out vs equal temperament
-   0      8.1758      8.1758      8.1758   |   -0.02 %   | +0.00000 cents   +0.00075 cents
-   0      8.1758      8.1758      8.1758   |   -1.01 %   | -0.00000 cents   +0.00075 cents
-   0      8.1758      8.1758      8.1758   |   +0.99 %   | +0.00000 cents   +0.00075 cents
-  36     65.4064     65.4068     65.4068   |   -0.10 %   | +0.00000 cents   +0.00958 cents
-  36     65.4064     65.4068     65.4068   |   -1.10 %   | +0.00000 cents   +0.00957 cents
-  36     65.4064     65.4068     65.4068   |   +0.90 %   | -0.00000 cents   +0.00957 cents
-  69    440.0000    439.9996    439.9996   |   -0.06 %   | +0.00000 cents   -0.00163 cents
-  69    440.0000    439.9996    439.9996   |   -1.05 %   | -0.00000 cents   -0.00163 cents
-  69    440.0000    439.9996    439.9996   |   +0.95 %   | -0.00000 cents   -0.00163 cents
- 108   4186.0090   4186.0580   4186.0580   |   +0.06 %   | +0.00001 cents   +0.02024 cents
- 108   4186.0090   4186.0580   4186.0580   |   -0.89 %   | +0.00000 cents   +0.02024 cents
- 108   4186.0090   4186.0580   4186.0580   |   +1.03 %   | +0.00001 cents   +0.02024 cents
- 127  12543.8540  12544.2739  12544.2769   |   -0.08 %   | +0.00042 cents   +0.05837 cents
- 127  12543.8540  12544.2739  12544.2756   |   -0.96 %   | +0.00024 cents   +0.05819 cents
- 127  12543.8540  12544.2739  12544.2770   |   +0.81 %   | +0.00043 cents   +0.05839 cents
+   0      8.1758      8.1758      8.1758   |   -0.02 %   | +0.00000 cents   +0.00920 cents
+   0      8.1758      8.1758      8.1758   |   -1.01 %   | +0.00001 cents   +0.00921 cents
+   0      8.1758      8.1758      8.1758   |   +0.99 %   | +0.00000 cents   +0.00920 cents
+  36     65.4064     65.4062     65.4062   |   -0.10 %   | +0.00000 cents   -0.00416 cents
+  36     65.4064     65.4062     65.4062   |   -1.10 %   | +0.00000 cents   -0.00416 cents
+  36     65.4064     65.4062     65.4062   |   +0.91 %   | +0.00000 cents   -0.00416 cents
+  69    440.0000    440.0004    440.0004   |   -0.06 %   | -0.00000 cents   +0.00173 cents
+  69    440.0000    440.0004    440.0004   |   -1.05 %   | -0.00000 cents   +0.00173 cents
+  69    440.0000    440.0004    440.0004   |   +0.95 %   | +0.00000 cents   +0.00173 cents
+ 108   4186.0090   4185.9613   4185.9613   |   +0.07 %   | +0.00001 cents   -0.01973 cents
+ 108   4186.0090   4185.9613   4185.9613   |   -0.89 %   | +0.00000 cents   -0.01973 cents
+ 108   4186.0090   4185.9613   4185.9613   |   +1.03 %   | +0.00000 cents   -0.01973 cents
+ 127  12543.8540  12544.1004  12544.1032   |   -0.09 %   | +0.00039 cents   +0.03439 cents
+ 127  12543.8540  12544.1004  12544.1019   |   -0.97 %   | +0.00022 cents   +0.03422 cents
+ 127  12543.8540  12544.1004  12544.1032   |   +0.80 %   | +0.00039 cents   +0.03440 cents
 
-PASS  the output period is the timer period to within 0.00043 cents, mistuned or not
-PASS  simulated pitch plus crystal tolerance within 1 cent: 0.1363 cents worst
+PASS  the output period is the timer period to within 0.00039 cents, mistuned or not
+PASS  simulated pitch plus crystal tolerance within 1 cent: 0.1123 cents worst
 ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
-(159 s)
+(328 s)

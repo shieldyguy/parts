@@ -286,23 +286,39 @@ the MCU. To be restated once the rails are settled.
 
 ## Open
 
-1. **What "compatible" means.** Above I read it as: this board is a dsp-g474
-   with eight analog voices, pin for pin on the MCU side. The other reading: a
-   separate board with its own G474 that plugs into a dsp-g474's LINK and
-   AUDIO-in as one more buoy. Chris to say.
-2. **Power.** The 11/13 brief fixes one LiPo cell; dsp-g474 is 3.3 V from 5 V
-   and its brief says no battery. A cell cannot make 3.3 V through an LDO
-   below 3.5 V. Proposed: cell to a 5 V boost onto the +5V rail, then the
-   dsp-g474's own LDL1117; the dock's 5 V or USB still win when present.
-3. **The codec.** Kept, so the board layer boots unchanged and the voices can
-   go through the codec's line-in for effects and USB audio. Dropping it saves
-   about 15 parts and breaks "runs the board layer as is".
-4. **Package.** It fits the LQFP-64 by hand count, not yet through
-   `mcu/pins.py`: the board layer holds 19 pins, the voices need 26 more once
-   USB, SWD and the sense pin are shared and MIDI comes over the chain, so 45
-   of 52. Five voice signals sit on board-layer pins today and each has a free
-   alternative: voice 8's timer PB9 to PA7, the bp comparator to COMP4 on PB0,
-   the hold multiplexers' address PC10-12 to PA8-10, a measurement address bit
-   PB10 to PB11, battery sense PC5 to another ADC pin.
-5. **Requirement 1 at the LM13700's worst-case offset**, and everything else
-   under "What I could not show" in the 11/13 README.
+For Chris (none of these stops the work; each is his call):
+1. **What "compatible" means** and **power**: I went on with my readings (this board is a
+   dsp-g474 with eight voices, pin for pin on the MCU side; the cell goes through a boost onto
+   that board's +5V rail). The other reading of compatible: a separate board that plugs into a
+   dsp-g474's LINK and AUDIO-in.
+2. The review's three questions above (a power switch; the cell and its capacity; charging
+   only from USB and the boost feeding J3 pin 1) and its finding 16 (reset BP with one
+   shorting switch, dropping LEVEL2).
+3. The size, 210 x 100 mm, and the voices' arrangement: a capped draft copied eight times, with
+   eleven placement lines a voice relaxed (the State entry at the top). A hand-placed core
+   with the TLV9064's bypass capacitor on its pins is what I would expect him to want.
+4. A voice's own VREF from its parked TLV9064 section: takes the -74 dB path between voices
+   away, changes the reviewed core.
+5. The codec stays (the board layer boots unchanged; the voices reach USB audio and effects
+   through its line inputs).
+
+Not shown, or shown only in simulation:
+- Nothing is built. Every figure is ngspice with the library's LM13700 model and behavioural
+  op amps, switches and comparators written from the data sheets (`sim/models.lib`).
+- Requirement 1 at the LM13700's worst-case offset: `evidence/offset33.py`. One amplifier at
+  its 4 mV limit holds; both integrators at the limit together defeat the servo in two of the
+  four corners, and integrator 2 at +4 mV would not simulate. Typical is 0.4 mV.
+- Temperature: the converter drifts and the servo follows it within its step range; a coarse
+  tuning step for a cold or hot start is not written. The run at 0 and 50 C and the tolerance
+  rerun were queued at the end of 11/15 (`results33/req1_sine_temperature.txt`, `tolerance.txt`:
+  if the tolerance report still shows four units as `nan`, it is the one from before the op amp
+  model's fix).
+- The reset switches' kick (280 mV for 50 ns at a summing node) and VRS/VREF under it with
+  TI's own TLV9064 model; a DAC through 220 ohm, a multiplexer and 33 nF at the bench; the
+  hold capacitors' droop between refreshes on this core (`evidence/cv_refresh.py` is the 11/13
+  core's).
+- The codec's line inputs at 2.9 V peak to peak from four voices: its PGA has to come down;
+  not checked against the NAU88C22's input range in firmware.
+- Firmware for this board: the servo (`mcu/servo.c`) is the 11/13 one, compiled and closed
+  around the simulated voice; the board layer's hooks, the CV refresh DMA on port A, the
+  codec's LLIN/RLIN registers and the crystal's PLL setup are not written.

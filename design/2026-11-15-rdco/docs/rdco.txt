@@ -202,7 +202,7 @@ tuck U2
 tuck U3
 tuck H1
 
-# ---- V1: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V1: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U5A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U5B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U5C LM13700MX/NOPB                 # buffer, parked
@@ -282,7 +282,7 @@ net VREF R25.1
 part U12A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U12B TLV9002IDDFR                   # level hold: follows CVL
 part U12C TLV9002IDDFR                   # the package's supply pins
-part U6C TLV9064IDR                     # resonance hold, with Q2 and R31: Iq = (VTOP - CVQ) / R31
+part U6C TLV9064IDR                     # resonance hold, with Q2 and R31: Iq = (VTOP - CVQ) / 10k
 part U6D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q2 BC856B kind=ic                  # the resonance current source
 part C30 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -315,13 +315,12 @@ net IQ1 Q2.3
 net VTOP R31.1
 net CVF1 U12A.3 C32.1
 net V1_CVF U12A.1 U12A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V1), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V1), brought with the paste
 bypass C24 U5E.11
 bypass C25 U6A.4
 bypass C26 U7.5
 bypass C27 U9.5
 near Q1A.3 U11B.6 R22.2 C28.2
-# near U11B.7 C28.1 R23.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q1A.4 Q1B.5 R23.2
 near Q1B.1 R28.2 R27.1
 near Q1A.2 R28.1
@@ -333,21 +332,16 @@ bypass C29 U11C.8
 bypass C35 U12C.8
 near U5A.12 U6A.2 C20.1
 near U6A.1 C20.2
-near U6B.6 C21.1    # U5B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U6B.7 C21.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U6B.6 C21.1
 near U6A.2 U8.1
 near U8.4 C22.2
 near C22.1 U7.4
-# near U7.1 U6A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U6B.6 U10.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U10.4 C23.2
 near C23.1 U9.4
 near U9.1 U6B.7
 near U5A.13 R15.1 R16.2
-# near U5A.14 R14.1 R13.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R15.2 R14.2
 near U5B.4 R18.1 R17.2
-# near U5B.3 R19.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R18.2 R19.2
 near U5E.11 C24.1
 near U5E.6 C24.2
@@ -361,11 +355,9 @@ near U12A.3 C32.1
 near U12B.5 C30.1
 near U6C.10 C31.1
 near U12B.7 R29.1
-near R29.2 C33.1    # U9.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C34.2 R31.2 Q2.2    # U6C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U6C.8 C34.1 R30.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R29.2 C33.1
+near C34.2 R31.2 Q2.2
 near R30.2 Q2.1
-# near U5C.9 R20.1    # cut 11/15: a parked buffer's 1 M
 near U5D.8 R21.1
 label V1_ABC ABC
 label V1_BPT BPT
@@ -378,7 +370,7 @@ label V1_S1 S1
 label V1_S2 S2
 block V1 U5A U5B U5C U5D U5E U6A U6B U7 U8 U9 U10 C20 C21 C22 C23 R13 R14 R15 R16 R17 R18 R19 R20 R21 C24 C25 C26 C27 U11A U11B U11C Q1A Q1B R22 R23 C28 R24 R25 R26 R27 R28 C29 U12A U12B U12C U6C U6D Q2 C30 C31 C32 R29 C33 R30 C34 R31 C35 R32 R33
 
-# ---- V2: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V2: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U13A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U13B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U13C LM13700MX/NOPB                 # buffer, parked
@@ -458,7 +450,7 @@ net VREF R46.1
 part U20A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U20B TLV9002IDDFR                   # level hold: follows CVL
 part U20C TLV9002IDDFR                   # the package's supply pins
-part U14C TLV9064IDR                     # resonance hold, with Q4 and R52: Iq = (VTOP - CVQ) / R52
+part U14C TLV9064IDR                     # resonance hold, with Q4 and R52: Iq = (VTOP - CVQ) / 10k
 part U14D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q4 BC856B kind=ic                  # the resonance current source
 part C46 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -491,13 +483,12 @@ net IQ2 Q4.3
 net VTOP R52.1
 net CVF2 U20A.3 C48.1
 net V2_CVF U20A.1 U20A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V2), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V2), brought with the paste
 bypass C40 U13E.11
 bypass C41 U14A.4
 bypass C42 U15.5
 bypass C43 U17.5
 near Q3A.3 U19B.6 R43.2 C44.2
-# near U19B.7 C44.1 R44.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q3A.4 Q3B.5 R44.2
 near Q3B.1 R49.2 R48.1
 near Q3A.2 R49.1
@@ -509,21 +500,16 @@ bypass C45 U19C.8
 bypass C51 U20C.8
 near U13A.12 U14A.2 C36.1
 near U14A.1 C36.2
-near U14B.6 C37.1    # U13B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U14B.7 C37.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U14B.6 C37.1
 near U14A.2 U16.1
 near U16.4 C38.2
 near C38.1 U15.4
-# near U15.1 U14A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U14B.6 U18.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U18.4 C39.2
 near C39.1 U17.4
 near U17.1 U14B.7
 near U13A.13 R36.1 R37.2
-# near U13A.14 R35.1 R34.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R36.2 R35.2
 near U13B.4 R39.1 R38.2
-# near U13B.3 R40.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R39.2 R40.2
 near U13E.11 C40.1
 near U13E.6 C40.2
@@ -537,15 +523,13 @@ near U20A.3 C48.1
 near U20B.5 C46.1
 near U14C.10 C47.1
 near U20B.7 R50.1
-near R50.2 C49.1    # U17.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C50.2 R52.2 Q4.2    # U14C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U14C.8 C50.1 R51.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R50.2 C49.1
+near C50.2 R52.2 Q4.2
 near R51.2 Q4.1
-# near U13C.9 R41.1    # cut 11/15: a parked buffer's 1 M
 near U13D.8 R42.1
 block V2 U13A U13B U13C U13D U13E U14A U14B U15 U16 U17 U18 C36 C37 C38 C39 R34 R35 R36 R37 R38 R39 R40 R41 R42 C40 C41 C42 C43 U19A U19B U19C Q3A Q3B R43 R44 C44 R45 R46 R47 R48 R49 C45 U20A U20B U20C U14C U14D Q4 C46 C47 C48 R50 C49 R51 C50 R52 C51 R53 R54
 
-# ---- V3: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V3: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U21A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U21B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U21C LM13700MX/NOPB                 # buffer, parked
@@ -625,7 +609,7 @@ net VREF R67.1
 part U28A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U28B TLV9002IDDFR                   # level hold: follows CVL
 part U28C TLV9002IDDFR                   # the package's supply pins
-part U22C TLV9064IDR                     # resonance hold, with Q6 and R73: Iq = (VTOP - CVQ) / R73
+part U22C TLV9064IDR                     # resonance hold, with Q6 and R73: Iq = (VTOP - CVQ) / 10k
 part U22D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q6 BC856B kind=ic                  # the resonance current source
 part C62 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -658,13 +642,12 @@ net IQ3 Q6.3
 net VTOP R73.1
 net CVF3 U28A.3 C64.1
 net V3_CVF U28A.1 U28A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V3), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V3), brought with the paste
 bypass C56 U21E.11
 bypass C57 U22A.4
 bypass C58 U23.5
 bypass C59 U25.5
 near Q5A.3 U27B.6 R64.2 C60.2
-# near U27B.7 C60.1 R65.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q5A.4 Q5B.5 R65.2
 near Q5B.1 R70.2 R69.1
 near Q5A.2 R70.1
@@ -676,21 +659,16 @@ bypass C61 U27C.8
 bypass C67 U28C.8
 near U21A.12 U22A.2 C52.1
 near U22A.1 C52.2
-near U22B.6 C53.1    # U21B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U22B.7 C53.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U22B.6 C53.1
 near U22A.2 U24.1
 near U24.4 C54.2
 near C54.1 U23.4
-# near U23.1 U22A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U22B.6 U26.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U26.4 C55.2
 near C55.1 U25.4
 near U25.1 U22B.7
 near U21A.13 R57.1 R58.2
-# near U21A.14 R56.1 R55.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R57.2 R56.2
 near U21B.4 R60.1 R59.2
-# near U21B.3 R61.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R60.2 R61.2
 near U21E.11 C56.1
 near U21E.6 C56.2
@@ -704,15 +682,13 @@ near U28A.3 C64.1
 near U28B.5 C62.1
 near U22C.10 C63.1
 near U28B.7 R71.1
-near R71.2 C65.1    # U25.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C66.2 R73.2 Q6.2    # U22C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U22C.8 C66.1 R72.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R71.2 C65.1
+near C66.2 R73.2 Q6.2
 near R72.2 Q6.1
-# near U21C.9 R62.1    # cut 11/15: a parked buffer's 1 M
 near U21D.8 R63.1
 block V3 U21A U21B U21C U21D U21E U22A U22B U23 U24 U25 U26 C52 C53 C54 C55 R55 R56 R57 R58 R59 R60 R61 R62 R63 C56 C57 C58 C59 U27A U27B U27C Q5A Q5B R64 R65 C60 R66 R67 R68 R69 R70 C61 U28A U28B U28C U22C U22D Q6 C62 C63 C64 R71 C65 R72 C66 R73 C67 R74 R75
 
-# ---- V4: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V4: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U29A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U29B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U29C LM13700MX/NOPB                 # buffer, parked
@@ -792,7 +768,7 @@ net VREF R88.1
 part U36A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U36B TLV9002IDDFR                   # level hold: follows CVL
 part U36C TLV9002IDDFR                   # the package's supply pins
-part U30C TLV9064IDR                     # resonance hold, with Q8 and R94: Iq = (VTOP - CVQ) / R94
+part U30C TLV9064IDR                     # resonance hold, with Q8 and R94: Iq = (VTOP - CVQ) / 10k
 part U30D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q8 BC856B kind=ic                  # the resonance current source
 part C78 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -825,13 +801,12 @@ net IQ4 Q8.3
 net VTOP R94.1
 net CVF4 U36A.3 C80.1
 net V4_CVF U36A.1 U36A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V4), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V4), brought with the paste
 bypass C72 U29E.11
 bypass C73 U30A.4
 bypass C74 U31.5
 bypass C75 U33.5
 near Q7A.3 U35B.6 R85.2 C76.2
-# near U35B.7 C76.1 R86.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q7A.4 Q7B.5 R86.2
 near Q7B.1 R91.2 R90.1
 near Q7A.2 R91.1
@@ -843,21 +818,16 @@ bypass C77 U35C.8
 bypass C83 U36C.8
 near U29A.12 U30A.2 C68.1
 near U30A.1 C68.2
-near U30B.6 C69.1    # U29B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U30B.7 C69.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U30B.6 C69.1
 near U30A.2 U32.1
 near U32.4 C70.2
 near C70.1 U31.4
-# near U31.1 U30A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U30B.6 U34.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U34.4 C71.2
 near C71.1 U33.4
 near U33.1 U30B.7
 near U29A.13 R78.1 R79.2
-# near U29A.14 R77.1 R76.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R78.2 R77.2
 near U29B.4 R81.1 R80.2
-# near U29B.3 R82.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R81.2 R82.2
 near U29E.11 C72.1
 near U29E.6 C72.2
@@ -871,15 +841,13 @@ near U36A.3 C80.1
 near U36B.5 C78.1
 near U30C.10 C79.1
 near U36B.7 R92.1
-near R92.2 C81.1    # U33.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C82.2 R94.2 Q8.2    # U30C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U30C.8 C82.1 R93.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R92.2 C81.1
+near C82.2 R94.2 Q8.2
 near R93.2 Q8.1
-# near U29C.9 R83.1    # cut 11/15: a parked buffer's 1 M
 near U29D.8 R84.1
 block V4 U29A U29B U29C U29D U29E U30A U30B U31 U32 U33 U34 C68 C69 C70 C71 R76 R77 R78 R79 R80 R81 R82 R83 R84 C72 C73 C74 C75 U35A U35B U35C Q7A Q7B R85 R86 C76 R87 R88 R89 R90 R91 C77 U36A U36B U36C U30C U30D Q8 C78 C79 C80 R92 C81 R93 C82 R94 C83 R95 R96
 
-# ---- V5: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V5: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U37A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U37B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U37C LM13700MX/NOPB                 # buffer, parked
@@ -959,7 +927,7 @@ net VREF R109.1
 part U44A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U44B TLV9002IDDFR                   # level hold: follows CVL
 part U44C TLV9002IDDFR                   # the package's supply pins
-part U38C TLV9064IDR                     # resonance hold, with Q10 and R115: Iq = (VTOP - CVQ) / R115
+part U38C TLV9064IDR                     # resonance hold, with Q10 and R115: Iq = (VTOP - CVQ) / 10k
 part U38D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q10 BC856B kind=ic                  # the resonance current source
 part C94 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -992,13 +960,12 @@ net IQ5 Q10.3
 net VTOP R115.1
 net CVF5 U44A.3 C96.1
 net V5_CVF U44A.1 U44A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V5), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V5), brought with the paste
 bypass C88 U37E.11
 bypass C89 U38A.4
 bypass C90 U39.5
 bypass C91 U41.5
 near Q9A.3 U43B.6 R106.2 C92.2
-# near U43B.7 C92.1 R107.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q9A.4 Q9B.5 R107.2
 near Q9B.1 R112.2 R111.1
 near Q9A.2 R112.1
@@ -1010,21 +977,16 @@ bypass C93 U43C.8
 bypass C99 U44C.8
 near U37A.12 U38A.2 C84.1
 near U38A.1 C84.2
-near U38B.6 C85.1    # U37B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U38B.7 C85.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U38B.6 C85.1
 near U38A.2 U40.1
 near U40.4 C86.2
 near C86.1 U39.4
-# near U39.1 U38A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U38B.6 U42.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U42.4 C87.2
 near C87.1 U41.4
 near U41.1 U38B.7
 near U37A.13 R99.1 R100.2
-# near U37A.14 R98.1 R97.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R99.2 R98.2
 near U37B.4 R102.1 R101.2
-# near U37B.3 R103.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R102.2 R103.2
 near U37E.11 C88.1
 near U37E.6 C88.2
@@ -1038,15 +1000,13 @@ near U44A.3 C96.1
 near U44B.5 C94.1
 near U38C.10 C95.1
 near U44B.7 R113.1
-near R113.2 C97.1    # U41.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C98.2 R115.2 Q10.2    # U38C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U38C.8 C98.1 R114.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R113.2 C97.1
+near C98.2 R115.2 Q10.2
 near R114.2 Q10.1
-# near U37C.9 R104.1    # cut 11/15: a parked buffer's 1 M
 near U37D.8 R105.1
 block V5 U37A U37B U37C U37D U37E U38A U38B U39 U40 U41 U42 C84 C85 C86 C87 R97 R98 R99 R100 R101 R102 R103 R104 R105 C88 C89 C90 C91 U43A U43B U43C Q9A Q9B R106 R107 C92 R108 R109 R110 R111 R112 C93 U44A U44B U44C U38C U38D Q10 C94 C95 C96 R113 C97 R114 C98 R115 C99 R116 R117
 
-# ---- V6: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V6: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U45A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U45B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U45C LM13700MX/NOPB                 # buffer, parked
@@ -1126,7 +1086,7 @@ net VREF R130.1
 part U52A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U52B TLV9002IDDFR                   # level hold: follows CVL
 part U52C TLV9002IDDFR                   # the package's supply pins
-part U46C TLV9064IDR                     # resonance hold, with Q12 and R136: Iq = (VTOP - CVQ) / R136
+part U46C TLV9064IDR                     # resonance hold, with Q12 and R136: Iq = (VTOP - CVQ) / 10k
 part U46D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q12 BC856B kind=ic                  # the resonance current source
 part C110 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -1159,13 +1119,12 @@ net IQ6 Q12.3
 net VTOP R136.1
 net CVF6 U52A.3 C112.1
 net V6_CVF U52A.1 U52A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V6), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V6), brought with the paste
 bypass C104 U45E.11
 bypass C105 U46A.4
 bypass C106 U47.5
 bypass C107 U49.5
 near Q11A.3 U51B.6 R127.2 C108.2
-# near U51B.7 C108.1 R128.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q11A.4 Q11B.5 R128.2
 near Q11B.1 R133.2 R132.1
 near Q11A.2 R133.1
@@ -1177,21 +1136,16 @@ bypass C109 U51C.8
 bypass C115 U52C.8
 near U45A.12 U46A.2 C100.1
 near U46A.1 C100.2
-near U46B.6 C101.1    # U45B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U46B.7 C101.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U46B.6 C101.1
 near U46A.2 U48.1
 near U48.4 C102.2
 near C102.1 U47.4
-# near U47.1 U46A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U46B.6 U50.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U50.4 C103.2
 near C103.1 U49.4
 near U49.1 U46B.7
 near U45A.13 R120.1 R121.2
-# near U45A.14 R119.1 R118.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R120.2 R119.2
 near U45B.4 R123.1 R122.2
-# near U45B.3 R124.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R123.2 R124.2
 near U45E.11 C104.1
 near U45E.6 C104.2
@@ -1205,15 +1159,13 @@ near U52A.3 C112.1
 near U52B.5 C110.1
 near U46C.10 C111.1
 near U52B.7 R134.1
-near R134.2 C113.1    # U49.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C114.2 R136.2 Q12.2    # U46C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U46C.8 C114.1 R135.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R134.2 C113.1
+near C114.2 R136.2 Q12.2
 near R135.2 Q12.1
-# near U45C.9 R125.1    # cut 11/15: a parked buffer's 1 M
 near U45D.8 R126.1
 block V6 U45A U45B U45C U45D U45E U46A U46B U47 U48 U49 U50 C100 C101 C102 C103 R118 R119 R120 R121 R122 R123 R124 R125 R126 C104 C105 C106 C107 U51A U51B U51C Q11A Q11B R127 R128 C108 R129 R130 R131 R132 R133 C109 U52A U52B U52C U46C U46D Q12 C110 C111 C112 R134 C113 R135 C114 R136 C115 R137 R138
 
-# ---- V7: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V7: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U53A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U53B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U53C LM13700MX/NOPB                 # buffer, parked
@@ -1293,7 +1245,7 @@ net VREF R151.1
 part U60A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U60B TLV9002IDDFR                   # level hold: follows CVL
 part U60C TLV9002IDDFR                   # the package's supply pins
-part U54C TLV9064IDR                     # resonance hold, with Q14 and R157: Iq = (VTOP - CVQ) / R157
+part U54C TLV9064IDR                     # resonance hold, with Q14 and R157: Iq = (VTOP - CVQ) / 10k
 part U54D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q14 BC856B kind=ic                  # the resonance current source
 part C126 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -1326,13 +1278,12 @@ net IQ7 Q14.3
 net VTOP R157.1
 net CVF7 U60A.3 C128.1
 net V7_CVF U60A.1 U60A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V7), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V7), brought with the paste
 bypass C120 U53E.11
 bypass C121 U54A.4
 bypass C122 U55.5
 bypass C123 U57.5
 near Q13A.3 U59B.6 R148.2 C124.2
-# near U59B.7 C124.1 R149.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q13A.4 Q13B.5 R149.2
 near Q13B.1 R154.2 R153.1
 near Q13A.2 R154.1
@@ -1344,21 +1295,16 @@ bypass C125 U59C.8
 bypass C131 U60C.8
 near U53A.12 U54A.2 C116.1
 near U54A.1 C116.2
-near U54B.6 C117.1    # U53B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U54B.7 C117.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U54B.6 C117.1
 near U54A.2 U56.1
 near U56.4 C118.2
 near C118.1 U55.4
-# near U55.1 U54A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U54B.6 U58.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U58.4 C119.2
 near C119.1 U57.4
 near U57.1 U54B.7
 near U53A.13 R141.1 R142.2
-# near U53A.14 R140.1 R139.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R141.2 R140.2
 near U53B.4 R144.1 R143.2
-# near U53B.3 R145.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R144.2 R145.2
 near U53E.11 C120.1
 near U53E.6 C120.2
@@ -1372,15 +1318,13 @@ near U60A.3 C128.1
 near U60B.5 C126.1
 near U54C.10 C127.1
 near U60B.7 R155.1
-near R155.2 C129.1    # U57.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C130.2 R157.2 Q14.2    # U54C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U54C.8 C130.1 R156.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R155.2 C129.1
+near C130.2 R157.2 Q14.2
 near R156.2 Q14.1
-# near U53C.9 R146.1    # cut 11/15: a parked buffer's 1 M
 near U53D.8 R147.1
 block V7 U53A U53B U53C U53D U53E U54A U54B U55 U56 U57 U58 C116 C117 C118 C119 R139 R140 R141 R142 R143 R144 R145 R146 R147 C120 C121 C122 C123 U59A U59B U59C Q13A Q13B R148 R149 C124 R150 R151 R152 R153 R154 C125 U60A U60B U60C U54C U54D Q14 C126 C127 C128 R155 C129 R156 C130 R157 C131 R158 R159
 
-# ---- V8: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
+# ---- V8: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-15
 part U61A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
 part U61B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
 part U61C LM13700MX/NOPB                 # buffer, parked
@@ -1460,7 +1404,7 @@ net VREF R172.1
 part U68A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
 part U68B TLV9002IDDFR                   # level hold: follows CVL
 part U68C TLV9002IDDFR                   # the package's supply pins
-part U62C TLV9064IDR                     # resonance hold, with Q16 and R178: Iq = (VTOP - CVQ) / R178
+part U62C TLV9064IDR                     # resonance hold, with Q16 and R178: Iq = (VTOP - CVQ) / 10k
 part U62D TLV9064IDR                     # spare section, parked: a follower of VREF
 part Q16 BC856B kind=ic                  # the resonance current source
 part C142 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
@@ -1493,13 +1437,12 @@ net IQ8 Q16.3
 net VTOP R178.1
 net CVF8 U68A.3 C144.1
 net V8_CVF U68A.1 U68A.2
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-voice (V8), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V8), brought with the paste
 bypass C136 U61E.11
 bypass C137 U62A.4
 bypass C138 U63.5
 bypass C139 U65.5
 near Q15A.3 U67B.6 R169.2 C140.2
-# near U67B.7 C140.1 R170.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near Q15A.4 Q15B.5 R170.2
 near Q15B.1 R175.2 R174.1
 near Q15A.2 R175.1
@@ -1511,21 +1454,16 @@ bypass C141 U67C.8
 bypass C147 U68C.8
 near U61A.12 U62A.2 C132.1
 near U62A.1 C132.2
-near U62B.6 C133.1    # U61B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
-# near U62B.7 C133.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near U62B.6 C133.1
 near U62A.2 U64.1
 near U64.4 C134.2
 near C134.1 U63.4
-# near U63.1 U62A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
-# near U62B.6 U66.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
 near U66.4 C135.2
 near C135.1 U65.4
 near U65.1 U62B.7
 near U61A.13 R162.1 R163.2
-# near U61A.14 R161.1 R160.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
 near R162.2 R161.2
 near U61B.4 R165.1 R164.2
-# near U61B.3 R166.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
 near R165.2 R166.2
 near U61E.11 C136.1
 near U61E.6 C136.2
@@ -1539,15 +1477,13 @@ near U68A.3 C144.1
 near U68B.5 C142.1
 near U62C.10 C143.1
 near U68B.7 R176.1
-near R176.2 C145.1    # U65.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
-near C146.2 R178.2 Q16.2    # U62C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
-# near U62C.8 C146.1 R177.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R176.2 C145.1
+near C146.2 R178.2 Q16.2
 near R177.2 Q16.1
-# near U61C.9 R167.1    # cut 11/15: a parked buffer's 1 M
 near U61D.8 R168.1
 block V8 U61A U61B U61C U61D U61E U62A U62B U63 U64 U65 U66 C132 C133 C134 C135 R160 R161 R162 R163 R164 R165 R166 R167 R168 C136 C137 C138 C139 U67A U67B U67C Q15A Q15B R169 R170 C140 R171 R172 R173 R174 R175 C141 U68A U68B U68C U62C U62D Q16 C142 C143 C144 R176 C145 R177 C146 R178 C147 R179 R180
 
-# ---- RESA: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res pasted from the library on 2026-11-15
+# ---- RESA: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-15
 part U69A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
 part U69B LM13700MX/NOPB                 # voice B's, pins 1-5
 part U69C LM13700MX/NOPB                 # buffer, parked
@@ -1577,7 +1513,7 @@ net RES2 U69B.5
 net IQ2 U69B.1
 net RESA_NC1 U69C.9 R187.1
 net RESA_NC2 U69D.8 R188.1
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res (RESA), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESA), brought with the paste
 bypass C148 U69E.11
 near U69A.14 R182.1 R181.2
 near U69A.13 R183.1
@@ -1587,7 +1523,7 @@ near U69E.11 C148.1
 near U69E.6 C148.2
 block RESA U69A U69B U69C U69D U69E R181 R182 R183 R184 R185 R186 R187 R188 C148
 
-# ---- RESB: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res pasted from the library on 2026-11-15
+# ---- RESB: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-15
 part U70A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
 part U70B LM13700MX/NOPB                 # voice B's, pins 1-5
 part U70C LM13700MX/NOPB                 # buffer, parked
@@ -1617,7 +1553,7 @@ net RES4 U70B.5
 net IQ4 U70B.1
 net RESB_NC1 U70C.9 R195.1
 net RESB_NC2 U70D.8 R196.1
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res (RESB), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESB), brought with the paste
 bypass C149 U70E.11
 near U70A.14 R190.1 R189.2
 near U70A.13 R191.1
@@ -1627,7 +1563,7 @@ near U70E.11 C149.1
 near U70E.6 C149.2
 block RESB U70A U70B U70C U70D U70E R189 R190 R191 R192 R193 R194 R195 R196 C149
 
-# ---- RESC: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res pasted from the library on 2026-11-15
+# ---- RESC: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-15
 part U71A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
 part U71B LM13700MX/NOPB                 # voice B's, pins 1-5
 part U71C LM13700MX/NOPB                 # buffer, parked
@@ -1657,7 +1593,7 @@ net RES6 U71B.5
 net IQ6 U71B.1
 net RESC_NC1 U71C.9 R203.1
 net RESC_NC2 U71D.8 R204.1
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res (RESC), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESC), brought with the paste
 bypass C150 U71E.11
 near U71A.14 R198.1 R197.2
 near U71A.13 R199.1
@@ -1667,7 +1603,7 @@ near U71E.11 C150.1
 near U71E.6 C150.2
 block RESC U71A U71B U71C U71D U71E R197 R198 R199 R200 R201 R202 R203 R204 C150
 
-# ---- RESD: /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res pasted from the library on 2026-11-15
+# ---- RESD: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-15
 part U72A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
 part U72B LM13700MX/NOPB                 # voice B's, pins 1-5
 part U72C LM13700MX/NOPB                 # buffer, parked
@@ -1697,7 +1633,7 @@ net RES8 U72B.5
 net IQ8 U72B.1
 net RESD_NC1 U72C.9 R211.1
 net RESD_NC2 U72D.8 R212.1
-# lines of library block /home/user/parts/design/2026-11-15-rdco/../2026-11-15-rdco-res (RESD), brought with the paste
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESD), brought with the paste
 bypass C151 U72E.11
 near U72A.14 R206.1 R205.2
 near U72A.13 R207.1
@@ -1841,7 +1777,7 @@ net VTOP_MID R218.2 R219.1 C161.1 U73B.5
 net GND R219.2 C161.2
 net VTOP U73B.7 U73B.6
 block VTOP U73B R218 R219 C161
-near U73B.5 C161.1    # 11/15: R218.2 and R219.1 not easy runs as placed; left to the router
+near U73B.5 C161.1
 
 # ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 4.7k into 10 uF:
 # the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)
@@ -1947,7 +1883,7 @@ net OSC_OUT Y1.3 C169.1
 net GND Y1.2 Y1.4 C168.2 C169.2
 block XTAL Y1 C168 C169
 near U1.5 Y1.1 C168.1
-near Y1.3 C169.1    # 11/15: U1.6 is behind the crystal's own ground pad from here; 3 mm, left to the router
+near Y1.3 C169.1
 
 # ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec's free line inputs
 part U81A TLV9002IDDFR label=TLV9002     # left

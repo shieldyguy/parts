@@ -9,10 +9,10 @@ b. bp reset level:
    1.3503 V -> -0.07 mV -> +2.96 mV
    1.5501 V -> -0.09 mV -> +2.93 mV
    1.7499 V -> -0.09 mV -> +2.93 mV
-   1.9497 V -> -0.07 mV -> +2.95 mV
+   1.9497 V -> -0.07 mV -> +2.96 mV
 c. the hard case, pair ringing at 3.3 times the pitch:
-   note 127 lp: found -0.426 V from its level, left -1.54 mV from it; within 1 mV after 214 ns of a 1000 ns pulse
-   note 127 bp: found +0.293 V from its level, left -3.71 mV from it; within 1 mV after 183 ns of a 1000 ns pulse
+   note 127 lp: found -0.426 V from its level, left -1.54 mV from it; within 1 mV after 213 ns of a 1000 ns pulse
+   note 127 bp: found +0.293 V from its level, left -3.71 mV from it; within 1 mV after 184 ns of a 1000 ns pulse
    note  96 lp: found -0.617 V from its level, left -1.43 mV from it; within 1 mV after 239 ns of a 1000 ns pulse
    note  96 bp: found -0.266 V from its level, left -1.80 mV from it; within 1 mV after 196 ns of a 1000 ns pulse
 
@@ -25,4 +25,4 @@ PASS  sine: capacitors within 0.09 mV of the level asked for at the end of the p
 PASS  hard case: within 3.7 mV (0.5 % of a 0.8 V level)
 PASS  the slowest reset was within 1 mV of where it ended after 24 % of the pulse
 ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
-(43 s)
+(40 s)
