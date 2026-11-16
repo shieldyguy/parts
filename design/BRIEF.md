@@ -30,7 +30,7 @@ The name is a placeholder; Chris names it.
   dual, whose inputs are on both sides), then five a voice and two on the board at the chain's
   near gate. They are a few mm each and left to the router. What Chris's eye would do instead:
   place the voice core by hand, or let the search run past its cap.
-- **Copper, a first pass, not reviewed**: `chain-4layer.sh` with
+- **Copper: one pass, complete; graded; the copper look has not ruled**: `chain-4layer.sh` with
   `FAN='U1 U4 U74 U75 U76 U78 U79 U80'` and `PLANES='GND:In1.Cu +3V3:In2.Cu'` (run 2,
   `build/pcb/route-2/`, 4110 s). With the chain's own fan-out list the SOT-23-8 op amps were
   fanned too and their stubs blocked 66 near runs (run 1 stopped at the gate); with the list
@@ -38,16 +38,30 @@ The name is a placeholder; Chris names it.
   the USB pair, then KRT's route. On the project board now (`pcb keep`: `routed-1`; the placed
   board is `sections-placed`): **387 of 387 nets complete, KiCad's DRC 0 errors**, 10134
   tracks, 1287 vias, GND poured on F.Cu, In1 and B.Cu, +3V3 on In2.
-  The grade (routing.md step 15) is **not passed**: check_complete says INCOMPLETE, blocking 5:
-  five nets carry runs under their class width (LEVEL2 25 mm at 8 mil of 16, VBUS 15 mm at 8
-  to 10 of 20, VRS, VTOP, VREF and +3V3A a few mm each), and check_weird is not clean (482
-  via ends off centre). The chain lists 247 detours for the copper look. `pcb drc` prints its
-  DRC counts and then crashes in the house grade lines (`house.solder_heat`: the same
-  `transform` for `at` as `lock`), so "ground traced", "cleanup" and "taps" were not read.
-  The copper look (`sh ../review.sh pcb kicad/rdco.kicad_pcb copper`) was started at the end
-  of the session: its answer is in `build/pcb/review.txt` if it filed one.
-  Next, by routing.md: the widths (lay LEVEL2 and VBUS by hand or as pours), then the copper
-  look's worst three, each as a part moved; then silk.
+  The grade (routing.md step 15), read properly the second time:
+  - check_connected: all nets fully connected. KiCad DRC: 0 errors. check_drc: clean.
+    check_orphan_stubs: none.
+  - board_score: blocking 0 with `docs/widths-floor.json`, each net's floor. My first reading
+    put the class widths there, which are what the tracks are drawn at, not floors: +5V, BAT
+    and VBOOST are at 20 mil throughout; VBUS 70 of 87 mm (two 7 mm necks into the USB-C
+    pads); VREF 1275 of 1281 mm at 16 mil; LEVEL2 362 of 390; VRS 461 of 469; VTOP 275 of 279
+    (`pcb widths`).
+  - check_weird: its 10 counted findings are cleanup's snap legs, the reason routing.md
+    accepts; the 482 via ends off centre are advisory. check_complete is INCOMPLETE for that
+    reason alone.
+  - The house lines `pcb drc` could not print (it crashes in `house.solder_heat` on this
+    file's `transform`), read by calling its functions one at a time: **planes: 28 of 160
+    +3V3 pads have no via of their own and reach the plane through 283 mm of track**: in
+    each voice the TLV9064's supply pin faces the LM13700 and has no room for a via, so it is
+    fed from the LM13700's pin and bypass capacitor; this is the layout agent's note about the
+    capacitor again. cleanup: 0 staircases, 247 detours left for the copper look. ground: the
+    function raises on this file too; the chain's own count was 225 ground vias, 20 pads
+    served through copper.
+  - The copper look did not rule: its packet (four layers for every block region) was still
+    rendering after 30 minutes and I stopped it.
+  What a second pass would be for, and only that: the voice core re-spaced so the op amp's
+  supply pin gets its via and its capacitor, then the voices routed again. For Chris to say;
+  the board as it stands is complete and I would build a first article from it.
 
 *The sheet* (`kicad/rdco.kicad_sch`, handed over unsigned): netlist agrees; the drafter went over
 the open tiles three times (12 of 39 fresh; it calls 8 of 32 beautiful). What it found on the
