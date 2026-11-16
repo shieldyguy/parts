@@ -88,7 +88,9 @@ board's own and the dsp-g474's tiles, listed by `sch status .`. No `pcb fab` unt
 - The quick rerun (`sh run_all33.sh quick`) passes everything but `offset33.py`, whose
   failing corners are the two both-integrators-at-4-mV cases (11 of 13 hold).
 - Sound: `audio/core33/` (`RDCO_CORE=33 python3 audio/render.py 1 2 5`): the sine, the notes
-  and levels, the eight voices. A4 reads 440.00 Hz, 0.18 % THD to 20 kHz. The resonance sweeps
+  and levels, the eight voices. A4 reads 440.00 Hz, 0.18 % THD to 20 kHz; a line at -92 dB
+  beside it is the renderer stitching pieces that each start unsettled, not the voice
+  (requirement 5's own run finds nothing above -127 dB). The resonance sweeps
   and the glide (3, 4, 6a, 6b) stopped on a piece ngspice would not run and are not rendered
   on this core; `audio/` holds them from the 11/13 core.
 
