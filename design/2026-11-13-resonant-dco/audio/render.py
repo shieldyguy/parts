@@ -127,40 +127,54 @@ def simulate_piece(a):
     t_org = part[0][0]
     wmin = min(r[1] for r in part)
     times = [r[0] - t_org for r in part]
-    cv = {k: [(0.0, bench.dac(part[0][2 + k]))] for k in range(3)}
-    for r in part[1:]:
-        for k in range(3):
-            v = bench.dac(r[2 + k])
-            if cv[k][-1][1] != v:
-                cv[k].append((r[0] - t_org + 0.2e-6, cv[k][-1][1]))
-                cv[k].append((r[0] - t_org + 1.2e-6, v))
     tstop = t_end - t_org + 20e-6
-    for k in range(3):
-        cv[k].append((tstop + 1e-3, cv[k][-1][1]))
-    edge = [5e-9]
-    step = [6 * wmin]
-
-    def edit(text):
-        text = rdco.use_reset_times(text, times, wmin, 3.3, edge[0])
-        for name, k in (('VCF dcf', 0), ('VCQ dcq', 1), ('VCL dcl', 2)):
-            text = re.sub(r'^%s 0 \{\w+\}$' % name, '%s 0 %s' % (name, pwl(cv[k])), text, count=1, flags=re.M)
-        return text.replace('write play.raw', 'write %s.raw' % tag)
-
     raw = os.path.join(ROOT, 'sim', tag + '.raw')
-    start = dict(cvf=cv[0][0][1], cvq=cv[1][0][1], cvl=cv[2][0][1])
-    for attempt in range(16):
-        try:
-            rdco.run(DECK, dict(tstop=tstop, tstep=step[0], **start), edit=edit, timeout=3600)
-            d = rdco.read_raw(raw)
-            os.unlink(raw)
-            rdco.check_reset_times(d['time'], d['v(reset)'], [t for t in times if 0 < t < tstop - 5e-6], wmin)
+    d = None
+    # Some pairs of DAC codes ngspice will not get through whatever the step (evidence: bench.lock steps
+    # past them too). A piece that stalls is run again with its resonance codes one or two codes off: that
+    # is 0.06 % of 1/Q a code, and it is counted (NUDGED).
+    for nudge in (0, 1, -1, 2, -2, 3, -3):
+        shifted = [r[:3] + (r[3] + nudge,) + r[4:] for r in part]
+        cv = {k: [(0.0, bench.dac(shifted[0][2 + k]))] for k in range(3)}
+        for r in shifted[1:]:
+            for k in range(3):
+                v = bench.dac(r[2 + k])
+                if cv[k][-1][1] != v:
+                    cv[k].append((r[0] - t_org + 0.2e-6, cv[k][-1][1]))
+                    cv[k].append((r[0] - t_org + 1.2e-6, v))
+        for k in range(3):
+            cv[k].append((tstop + 1e-3, cv[k][-1][1]))
+        edge = [5e-9]
+        step = [6 * wmin]
+
+        def edit(text):
+            text = rdco.use_reset_times(text, times, wmin, 3.3, edge[0])
+            for name, k in (('VCF dcf', 0), ('VCQ dcq', 1), ('VCL dcl', 2)):
+                text = re.sub(r'^%s 0 \{\w+\}$' % name, '%s 0 %s' % (name, pwl(cv[k])), text, count=1, flags=re.M)
+            return text.replace('write play.raw', 'write %s.raw' % tag)
+
+        start = dict(cvf=cv[0][0][1], cvq=cv[1][0][1], cvl=cv[2][0][1])
+        for attempt in range(6 if nudge else 10):
+            try:
+                if os.path.exists(raw):
+                    os.unlink(raw)
+                rdco.run(DECK, dict(tstop=tstop, tstep=step[0], **start), edit=edit, timeout=3600)
+                d = rdco.read_raw(raw)
+                os.unlink(raw)
+                rdco.check_reset_times(d['time'], d['v(reset)'], [t for t in times if 0 < t < tstop - 5e-6], wmin)
+                break
+            except rdco.SkippedReset:
+                rdco.SKIPS += 1
+                step[0] *= 0.5
+                d = None
+            except (rdco.Stalled, FileNotFoundError):
+                edge[0] *= 1.07                     # see rdco.Stalled
+                step[0] *= 0.93
+                d = None
+        if d is not None:
+            if nudge:
+                rdco.STALLS += 1000                 # thousands: pieces whose resonance codes were nudged
             break
-        except rdco.SkippedReset:
-            rdco.SKIPS += 1
-            step[0] *= 0.5
-        except rdco.Stalled:
-            edge[0] *= 1.07                     # see rdco.Stalled
-            step[0] *= 0.93
     else:
         raise RuntimeError('ngspice would not get through %s' % tag)
     fs = FS * OVER
@@ -278,6 +292,7 @@ def fade(level=0.8, edge=0.03):
     return lambda u: level * min(1.0, u / edge, (1 - u) / edge)
 
 
+C3 = 130.8128
 CHORD = [48, 55, 60, 64, 67, 72, 76, 84]
 ARP = [36, 48, 55, 60, 64, 67, 72, 79, 84, 96]
 
@@ -301,6 +316,13 @@ TRACKS = {
            [[seg(2.5, lambda u: 84 + 32 * u, ratio=2.7, damp=0.05, level=0.6)]]),
     '6b': ('6b_glide_aliased_control.wav', 'CONTROL, not the design: the same glide with resets from a 48 kHz phase accumulator',
            [[seg(2.5, lambda u: 84 + 32 * u, ratio=2.7, damp=0.05, level=0.6)]]),
+    # three voices on C3, reset together, each ringing at one formant of "a" then "e": the sketch
+    # audio/sketch.py makes of this (2_vowels) is the formula; this is the circuit
+    '7': ('7_vowel_a_e.wav', 'three voices on C3, each ringing at one formant: "a" gliding to "e"',
+          [[seg(1.0, 48, ratio=F0 / C3, damp=BWF / F0, level=fade(LV, 0.08)),
+            seg(0.3, 48, ratio=(lambda u, F0=F0, F1=F1: (F0 + (F1 - F0) * u) / C3), damp=(lambda u, F0=F0, F1=F1, BWF=BWF: BWF / (F0 + (F1 - F0) * u)), level=LV),
+            seg(1.0, 48, ratio=F1 / C3, damp=BWF / F1, level=(lambda u, LV=LV: LV * min(1.0, (1 - u) / 0.15)))]
+           for F0, F1, BWF, LV in ((730.0, 530.0, 80.0, 0.8), (1090.0, 1840.0, 100.0, 0.4), (2440.0, 2480.0, 150.0, 0.13))]),
 }
 
 
@@ -339,7 +361,7 @@ def main():
         os.makedirs(DEST, exist_ok=True)
         write_wav(os.path.join(DEST, name), y, gain)
         print('%-32s %5.2f s  peak %.3f V  %s' % (name, m / FS, float(np.max(np.abs(y))), what), flush=True)
-    print('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d' % (stalls, skips))
+    print('ngspice runs that stalled and were retried: %d; repeated for a skipped reset: %d; pieces run with the resonance code nudged: %d' % (stalls % 1000, skips, stalls // 1000))
 
 
 if __name__ == '__main__':

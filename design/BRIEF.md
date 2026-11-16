@@ -102,6 +102,14 @@ board's own and the dsp-g474's tiles, listed by `sch status .`. No `pcb fab` unt
   changed and not run. Requirement 1 holds on every note at 27 C (`req1_sine_all`).
 - The quick rerun (`sh run_all33.sh quick`) passes everything but `offset33.py`, whose
   failing corners are the two both-integrators-at-4-mV cases (11 of 13 hold).
+- Sketches (11/16): `audio/sketch.py` renders a patch in seconds from the voice's own equations
+  (two integrators, damping, a reset), with the board's four controls and ranges: vowels (three
+  voices reset together, each ringing at one formant), struck pings and bars (a voice reset once
+  and left to ring), strikes speeding up into a pitch. Not the circuit. Checked against it: at
+  two resonant settings the formula follows the simulated circuit to 2.4 % rms over a period,
+  and the vowel "a" from three simulated voices (`audio/core33/7_vowel_a_e.wav`) matches the
+  formula's to 0.9 dB a harmonic on average, 3.4 dB at worst. `audio/render.py` now steps past
+  a code pair ngspice stalls on (one resonance code, counted).
 - Sound: `audio/core33/` (`RDCO_CORE=33 python3 audio/render.py 1 2 5`): the sine, the notes
   and levels, the eight voices. A4 reads 440.00 Hz, 0.18 % THD to 20 kHz; a line at -92 dB
   beside it is the renderer stitching pieces that each start unsettled, not the voice
