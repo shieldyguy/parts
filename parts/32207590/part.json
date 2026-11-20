@@ -1,0 +1,464 @@
+{
+ "lcsc_id": "C17450009",
+ "manufacturer": "YAGEO",
+ "mpn": "32207590",
+ "description": "Temperature Sensors. 32207590",
+ "datasheet_url": "https://pcbparts.dev/mcp/datasheet/C17450009",
+ "jlcpcb_part_number": "C17450009",
+ "jlcpcb_basic_part": false,
+ "package": "SENSOR-SMD_L3.2-W1.6_32207590",
+ "ref_des": "TH",
+ "component_type": "Sensors",
+ "category": "Temperature Sensors",
+ "value": "Pt100",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -4.0,
+    "width": 20.0,
+    "height": 8.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -10.0,
+      6.0
+     ],
+     [
+      -5.0,
+      6.0
+     ],
+     [
+      9.0,
+      -8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "SENSOR-SMD_L3.2-W1.6_32207590",
+  "pads": [
+   {
+    "number": "1",
+    "x": -5.821999999999662,
+    "y": 0.0,
+    "width": 4.754,
+    "height": 6.6969,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 5.822000000000116,
+    "y": 0.0,
+    "width": 4.754,
+    "height": 6.6969,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 3.7449000000001433,
+    "y1": 4.248300000000199,
+    "x2": 9.098899999999958,
+    "y2": 4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 9.098899999999958,
+    "y1": 4.248300000000199,
+    "x2": 9.098899999999958,
+    "y2": -4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 9.098899999999958,
+    "y1": -4.248300000000199,
+    "x2": 3.7449000000001433,
+    "y2": -4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -3.7448999999996886,
+    "y1": 4.248300000000199,
+    "x2": -9.098899999999958,
+    "y2": 4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -9.098899999999958,
+    "y1": 4.248300000000199,
+    "x2": -9.098899999999958,
+    "y2": -4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -9.098899999999958,
+    "y1": -4.248300000000199,
+    "x2": -3.7448999999996886,
+    "y2": -4.248300000000199,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -6.101999999999862,
+    "cy": 3.099999999999909,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      6.102400000000216,
+      3.1003999999998086
+     ],
+     [
+      6.102400000000216,
+      -3.1003999999998086
+     ],
+     [
+      4.330699999999979,
+      -3.1003999999998086
+     ],
+     [
+      4.330699999999979,
+      3.1003999999998086
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -6.102399999999761,
+      3.1003999999998086
+     ],
+     [
+      -6.102399999999761,
+      -3.1003999999998086
+     ],
+     [
+      -4.330699999999979,
+      -3.1003999999998086
+     ],
+     [
+      -4.330699999999979,
+      3.1003999999998086
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -6.102399999999761,
+      3.1003999999998086
+     ],
+     [
+      -6.102399999999761,
+      -3.1003999999998086
+     ],
+     [
+      6.102400000000216,
+      -3.1003999999998086
+     ],
+     [
+      6.102400000000216,
+      3.1003999999998086
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.4448999999999614,
+      2.954699999999775
+     ],
+     [
+      -3.4448999999999614,
+      1.5322000000001026
+     ],
+     [
+      -3.838600000000042,
+      1.1385000000000218
+     ],
+     [
+      -4.667599999999766,
+      1.1385000000000218
+     ],
+     [
+      -5.0612999999998465,
+      0.7447999999999411
+     ],
+     [
+      -5.0612999999998465,
+      -0.7447999999999411
+     ],
+     [
+      -4.667599999999766,
+      -1.1385000000000218
+     ],
+     [
+      -3.838600000000042,
+      -1.1385000000000218
+     ],
+     [
+      -3.4448999999999614,
+      -1.5322000000001026
+     ],
+     [
+      -3.4448999999999614,
+      -2.954699999999775
+     ],
+     [
+      -3.838600000000042,
+      -3.348399999999856
+     ],
+     [
+      -7.805199999999786,
+      -3.348399999999856
+     ],
+     [
+      -8.198899999999867,
+      -2.954699999999775
+     ],
+     [
+      -8.198899999999867,
+      2.954699999999775
+     ],
+     [
+      -7.805199999999786,
+      3.348399999999856
+     ],
+     [
+      -3.838600000000042,
+      3.348399999999856
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.4448999999999614,
+      2.954699999999775
+     ],
+     [
+      3.4448999999999614,
+      1.5322000000001026
+     ],
+     [
+      3.838600000000042,
+      1.1385000000000218
+     ],
+     [
+      4.6676000000002205,
+      1.1385000000000218
+     ],
+     [
+      5.061300000000301,
+      0.7447999999999411
+     ],
+     [
+      5.061300000000301,
+      -0.7447999999999411
+     ],
+     [
+      4.6676000000002205,
+      -1.1385000000000218
+     ],
+     [
+      3.838600000000042,
+      -1.1385000000000218
+     ],
+     [
+      3.4448999999999614,
+      -1.5322000000001026
+     ],
+     [
+      3.4448999999999614,
+      -2.954699999999775
+     ],
+     [
+      3.838600000000042,
+      -3.348399999999856
+     ],
+     [
+      7.805200000000241,
+      -3.348399999999856
+     ],
+     [
+      8.198900000000322,
+      -2.954699999999775
+     ],
+     [
+      8.198900000000322,
+      2.954699999999775
+     ],
+     [
+      7.805200000000241,
+      3.348399999999856
+     ],
+     [
+      3.838600000000042,
+      3.348399999999856
+     ]
+    ],
+    "layer": "top_paste",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/bd01bcba2c8c49eb8e9eb498f5cb3604",
+  "step_file_path": "model/32207590.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.000500000000000056,
+   "y": -8.326672684688674e-16,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 3.2009842,
+  "height": 1.5999968,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C17450009",
+  "by": "claude-fable-5-2",
+  "converter": "copied from 32207595: EasyEDA has no record of C17450009; both are the SMD 1206 body of one datasheet",
+  "date": "2026-11-20"
+ },
+ "specs": {
+  "Operating Temperature": "-",
+  "Standby Current": "-",
+  "Detection Temperature Range": "-50℃~+130℃",
+  "Voltage - Supply": "-",
+  "Tolerance": "±0.3℃",
+  "Features": "-",
+  "Temperature Conversion Time": "-",
+  "Interface": "-",
+  "Temperature Resolution": "-"
+ },
+ "ratings": {
+  "tolerance": "±0.3℃"
+ },
+ "jlc_package": "1206",
+ "params": {
+  "kind": "thermistor",
+  "type": "platinum",
+  "resistance": 100,
+  "ref_temp": 0,
+  "tcr": 3850,
+  "tolerance_class": "f0.3",
+  "class_temp": [
+   -50,
+   130
+  ],
+  "temp": [
+   -50,
+   130
+  ],
+  "current_max": 0.001,
+  "dissipation_constant": 0.0025,
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "claude-fable-5-2",
+  "from": "datasheet p.1 (YAGEO Nexensos 20002221225 Part 001 Version 02, 03/2023): order number table, TCR, measuring current 0.3 to 1 mA, self-heating 0.4 K/mW at 0 C",
+  "date": "2026-11-20"
+ },
+ "jlc_checked": {
+  "date": "2026-11-20",
+  "library": "extended",
+  "stock": 979,
+  "price_1": 2.2279,
+  "price_100": 1.5049,
+  "currency": "USD"
+ }
+}

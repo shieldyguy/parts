@@ -1,0 +1,8 @@
+* PTS080501B500RP100 (Vishay): resistance against temperature.
+* Pins in the order of the filed symbol: 1 2.
+* The resistance follows the simulation temperature (.temp, .options temp, a dc sweep of temp); dtemp is degrees added for this part alone.
+* Resistance against temperature: IEC 60751, R0 = 500 ohm at 0 C, A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12 below 0 C.
+* Not modelled: tolerance, self-heating, thermal time constant.
+.subckt PTS080501B500RP100 1 2 params: dtemp=0
+R1 1 2 r='500*(1+3.9083e-3*(temper+dtemp)-5.775e-7*(temper+dtemp)*(temper+dtemp)-4.183e-12*((temper+dtemp)-100)*(temper+dtemp)*(temper+dtemp)*(temper+dtemp)*u(-(temper+dtemp)))'
+.ends PTS080501B500RP100
