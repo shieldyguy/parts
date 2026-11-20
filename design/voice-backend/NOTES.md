@@ -42,19 +42,20 @@ Commands used all the time:
 
 ## The circuit now
 
-Twelve blocks, each drawn by the placer with no coordinate moves:
+Thirteen blocks, each drawn by the placer with no coordinate moves:
 
 | Block | What | From |
 |---|---|---|
 | POWERIN | cell connector J1, reverse-polarity P-FET Q1 on the row, 10 uF bulk | `powerin-lipo-pfet` (new) |
 | REF2V5 | CJ431 shunt U1, 470 ohm feed, 10 uF | `vref-cj431-2v5` (new) |
-| VREF | 2/3 REF divider and follower U8B (the expo package's free half) | `vref-tlv9002-3v3`, redrawn |
+| VREF | 2/3 REF divider and follower U9B (the expo package's free half) | `vref-tlv9002-3v3`, redrawn |
 | VRS | 100 ohm + 10 uF copy of VREF for the audio stages | made-rail row |
 | CUTOFF | cutoff pot between R50 5.6k to REF and R51 30k to ground | pot block |
-| EXPO | summer U8A and the two-transistor expo Q5/Q6 | `expo-2t-3v3` pasted as drawn, R52-R57 revalued |
+| EXPO | summer U9A and the two-transistor expo Q5/Q6 | `expo-2t-3v3` pasted as drawn, R52-R57 revalued |
 | SVF | LM13700 + TLV9002 state-variable filter | `svf-lm13700-3v3`, redrawn |
 | RES | resonance pot and its 560 ohm foot | pot block |
 | VCA | LM13700 half, servo, output stage, NULL trimmer | `vca-lm13700-3v3`, redrawn |
+| NULL | the VCA's offset trimmer | pot block |
 | DIRT | DIRT pot as a rheostat with 360 ohm | pot block |
 | IO | 7-pin header | |
 | OUTS | 1k in series with LP_OUT and BP_OUT | |
@@ -62,7 +63,7 @@ Twelve blocks, each drawn by the placer with no coordinate moves:
 The expo on 11/14: the library's `expo-2t-3v3` was pasted with its own values and simulated
 (pot alone 19.6 Hz to 20.7 kHz with 47 pF integrators, CUTOFF_CV idling at VREF). Chris chose
 the revalued set back for the 0 V idle and the pot's spare octaves; the library's new drawing
-stays. The refdes are no longer in block order (U8, Q5/Q6, R50-R58, C17 are the paste's).
+stays. The refdes are no longer in block order (U9, Q5/Q6, R50-R58, C17 are the paste's).
 
 Parts removed since the first simulated version, and why (their numbers at the time):
 
@@ -75,6 +76,16 @@ Parts removed since the first simulated version, and why (their numbers at the t
 Numbers, 3.6 V, 27 C: pot 0 / 0.5 / 1 gives 9.7 Hz / 384 Hz / 43 kHz; LP 0.19 % THD at mid;
 cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per volt from 0 V.
 
+## The circuit review, 11/15
+
+`review-2026-11-15-opus.md`. Applied: R34 51k to 100k (F1), R1 470 to 360 ohm (F2), R38 100k to
+75k (F3), the README's current figures (F4). Two of its findings were misses in my verification:
+the VCA had been fed 1.2 V p-p, not the 2.1 V p-p the filter delivers, and the worst-case current
+had CUTOFF_CV at 0 V. verify.py now does both properly and isolates the VCA from the filter's
+loop (forcing LP otherwise overdrives the first integrator through R18 at low frequency).
+Not applied, for Chris: the three questions at the top of the review; F5-F7 need a bench; F8 (a
+basic-part MMBT3906, pins.md for seven parts).
+
 ## What is not done
 
 1. **Full verification: done 11/14** on the current circuit (`sim/results.md`, figures 07/08).
@@ -83,19 +94,20 @@ cell 2.7 mA with the op amps' own current counted. CUTOFF_CV 2.95 octaves per vo
    DIRT's wiper tie is now drawn by the placer with one bend; the other three were the checker's
    to learn (a pass FET's bulk hangs from its row; an amplifier's own reference input keeps its
    symbol by the pin; a row that runs through series parts to a flag is a flagged row).
-3. **Drafter review (sch_review, run here with `claude -p`), four rounds on 11/14.** Signed:
-   EXPO (the library block's own signature), REF2V5, VRS, IO. Open, in the drafter's words:
-   - CUTOFF, RES, DIRT: the frame pin is gone (hidden in the RK09L symbols, 11/14). The round after,
-     the drafter asked for the pot stood vertical in its column (CUTOFF, DIRT) and for one resistor
-     style on the sheet (RES: the pot is a zigzag, the resistors rectangles).
-   - SVF: R15 and R17's reference and value are drawn twice by KiCad's export (they look bold).
-     The sheet holds one copy of each; cause not found.
-   - VREF: the VREF symbol hangs down from the follower's output; it wants to leave to the right.
-   - VCA: R31's feedback loops over the amplifier. POWERIN: Q1's symbol is small and its label
-     sits on the body diode. OUTS: the two rows do not share columns. IO: the answer was thin.
-   The first asks each round were applied with `sch edit` (pin numbers, label sides); the drafter
-   then named a different first. Signatures in `build/sch/review.txt` from before 11/14 are not
-   to be trusted.
+3. **Drafter review: all thirteen tiles signed on 11/14** (sch_review, run here with `claude -p`;
+   EXPO rides on the library block's signature). The sheet is promoted to `kicad/`; `sch status`
+   says the next step is `pcb seed kicad/voice-backend.kicad_sch`. What it took, beyond label
+   sides and pin numbers:
+   - the pots stand (a placer rule), their frame pin is hidden and their symbols are boxes like
+     the resistors (parts library);
+   - the VREF symbol leaves along the follower's output row;
+   - the header, the output resistors and the NULL trimmer are tiles of their own;
+   - the VCA servo is drawn as one inverting stage: R32 and R31 on one row, U6A under it, R33
+     lifted over the emitter node (templates.loop_through with tools main's near-return);
+   - a tapped flag's room is counted from where it tees off (VCA_INP against R34);
+   - KiCad's export drew a part's labels twice when two symbols' boxes overlapped; the tile
+     pictures now show one copy (kicad_cli.drop_repeated_text), so SVF's labels are the default.
+   The design was redrawn three times during the day to follow rules tools main added.
 4. **Refdes renumbered 11/14** in block order (J1 Q1 C1 the cell, R1 U1 C2 the 2.5 V
    reference, then VREF, VRS, CUTOFF, EXPO, SVF, RES, VCA, DIRT, IO). NULL is now RV3 and DIRT
    RV4; the expo pair is Q2/Q3; the VCA's source is Q4. Older notes and commit messages use
