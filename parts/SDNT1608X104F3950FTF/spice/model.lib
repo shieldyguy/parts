@@ -1,0 +1,8 @@
+* SDNT1608X104F3950FTF (Sunlord): resistance against temperature.
+* Pins in the order of the filed symbol: 1 2.
+* The resistance follows the simulation temperature (.temp, .options temp, a dc sweep of temp); dtemp is degrees added for this part alone.
+* Resistance against temperature: R25 = 100k ohm at 25 C and the B constant 3950 K (25/50 C).
+* Not modelled: tolerance, self-heating, thermal time constant.
+.subckt SDNT1608X104F3950FTF 1 2 params: dtemp=0
+R1 1 2 r='100k*exp(3950*(1/((temper+dtemp)+273.15)-1/298.15))'
+.ends SDNT1608X104F3950FTF

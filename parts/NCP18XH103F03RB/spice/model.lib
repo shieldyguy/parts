@@ -1,0 +1,10 @@
+* NCP18XH103F03RB (Murata): resistance against temperature.
+* Pins in the order of the filed symbol: 1 2.
+* The resistance follows the simulation temperature (.temp, .options temp, a dc sweep of temp); dtemp is degrees added for this part alone.
+* Resistance against temperature: the datasheet's centre-value table, -40 C to 125 C in 5 C steps, interpolated.
+* Not modelled: tolerance, self-heating, thermal time constant.
+.subckt NCP18XH103F03RB 1 2 params: dtemp=0
+R1 1 2 r='exp(pwl((temper+dtemp),-40,12.18409,-35,11.90612,-30,11.63821,-25,11.38007,-20,11.13074,-15,10.89024,-10,10.65740,-5,10.43093,0,10.21167,5,
++ 9.99975,10,9.79401,15,9.59383,20,9.39939,25,9.21034,30,9.02582,35,8.84621,40,8.67146,45,8.50045,50,8.33351,55,8.17047,60,8.01102,65,7.85787,70,
++ 7.70886,75,7.56268,80,7.41998,85,7.28070,90,7.14520,95,7.01212,100,6.88141,105,6.75460,110,6.63068,115,6.51026,120,6.39024,125,6.27476))'
+.ends NCP18XH103F03RB
