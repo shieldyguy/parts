@@ -1,0 +1,239 @@
+(footprint "PSPMAA0503-1R0M-ANP"
+	(version 20241229)
+	(generator "lcsc2kicad")
+	(generator_version "0.1")
+	(layer "F.Cu")
+	(descr "IND-SMD_L5.4-W5.2_PSPMAA0503")
+	(tags "")
+	(property "Reference" "REF**"
+		(at 0 -3.8 0)
+		(layer "F.SilkS")
+		(uuid "cae1bc44-772a-4ecd-bd41-fc06c581a4ce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PSPMAA0503-1R0M-ANP"
+		(at 0 3.8 0)
+		(layer "F.Fab")
+		(uuid "06a4864c-cbce-42a6-a196-70659a353b84")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "37b7a65d-4f04-4d46-a8f1-bc7f917f3a75")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "IND-SMD_L5.4-W5.2_PSPMAA0503"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0da26e73-94b5-4fd5-82d8-d0171a013593")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.7 -2.6)
+		(end 2.7 -2.6)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "556f805f-069f-433e-8e21-7b07c2d9ce53")
+	)
+	(fp_line
+		(start 2.7 1.4812)
+		(end 2.7 2.6)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f67e6e07-8399-46a3-905c-d28bea6376f9")
+	)
+	(fp_line
+		(start 2.7 -2.6)
+		(end 2.7 -1.4812)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a9e679ca-4a96-4b70-902a-42fa6db8d11d")
+	)
+	(fp_line
+		(start -2.7 1.4812)
+		(end -2.7 2.6)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e473cf19-0634-4ba0-a28f-17d73a5c8daa")
+	)
+	(fp_line
+		(start -2.7 -2.6)
+		(end -2.7 -1.4812)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e6d42e9b-fe92-4d0c-98f4-0f9ca0b2df23")
+	)
+	(fp_line
+		(start 2.7 2.6)
+		(end -2.7 2.6)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e700b1f4-0929-4fbd-9927-6c8b3c876f74")
+	)
+	(fp_circle
+		(center -2.7 2.6)
+		(end -2.67 2.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "71dfaf7e-6b6f-4343-b91b-7c806706900b")
+	)
+	(fp_poly
+		(pts
+			(xy -2.7 2.6)
+			(xy -2.7 -2.6)
+			(xy 2.7 -2.6)
+			(xy 2.7 2.6)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "1a1eabf9-419e-49b2-9176-24a52962a575")
+	)
+	(fp_poly
+		(pts
+			(xy 1.5 -1.1)
+			(xy 2.7 -1.1)
+			(xy 2.7 1.1)
+			(xy 1.5 1.1)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "3d4d8b3c-0e6f-4190-b6a5-326eb9fbd165")
+	)
+	(fp_poly
+		(pts
+			(xy -2.7 -1.1)
+			(xy -1.5 -1.1)
+			(xy -1.5 1.1)
+			(xy -2.7 1.1)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "cf72bbc7-d227-432c-b543-0a500f8940da")
+	)
+	(fp_line
+		(start -3.5 -2.85)
+		(end 3.5 -2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "de5be1ba-0cc1-4611-a749-37b2633f4e7e")
+	)
+	(fp_line
+		(start 3.5 -2.85)
+		(end 3.5 2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "026dba25-2a98-4794-839f-b19993179be5")
+	)
+	(fp_line
+		(start 3.5 2.85)
+		(end -3.5 2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "36fa9c48-325d-43e5-816f-6d0f977da214")
+	)
+	(fp_line
+		(start -3.5 2.85)
+		(end -3.5 -2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a36873e4-bf51-4213-9bca-f8471d262e7f")
+	)
+	(pad "1" smd rect
+		(at -2.1501 0)
+		(size 2.2 2.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "9fdacded-25fd-4410-8119-c81a6057ec32")
+	)
+	(pad "2" smd rect
+		(at 2.1501 0)
+		(size 2.2 2.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "b16e96fe-baa7-423a-a3d8-d9bc9c9e526e")
+	)
+	(model "${GS_LIB}/GS.3dshapes/PSPMAA0503-1R0M-ANP.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)
