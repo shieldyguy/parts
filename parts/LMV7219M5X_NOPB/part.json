@@ -1,0 +1,603 @@
+{
+ "lcsc_id": "C283912",
+ "manufacturer": "Texas Instruments",
+ "mpn": "LMV7219M5X/NOPB",
+ "description": "Comparators. LMV7219M5X/NOPB",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C283912",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Comparators",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "OUT",
+    "x": -10.0,
+    "y": 50.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "V-",
+    "x": 0.0,
+    "y": 50.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "+IN",
+    "x": 10.0,
+    "y": 50.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "-IN",
+    "x": 10.0,
+    "y": -50.0,
+    "length": 10.0,
+    "orientation": "up",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "V+",
+    "x": -10.0,
+    "y": -50.0,
+    "length": 10.0,
+    "orientation": "up",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -20.0,
+    "y": -40.0,
+    "width": 40.0,
+    "height": 80.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "pads": [
+   {
+    "number": "5",
+    "x": -5.11850000000004,
+    "y": 3.7399999999997817,
+    "width": 4.3307,
+    "height": 2.3622,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -5.11850000000004,
+    "y": -3.7400000000002365,
+    "width": 4.3307,
+    "height": 2.3622,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 5.11850000000004,
+    "y": -3.7400000000002365,
+    "width": 4.3307,
+    "height": 2.3622,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 5.11850000000004,
+    "y": 0.0,
+    "width": 4.3307,
+    "height": 2.3622,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 5.11850000000004,
+    "y": 3.7399999999997817,
+    "width": 4.3307,
+    "height": 2.3622,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 3.54320000000007,
+    "y1": 5.527999999999793,
+    "x2": 3.54320000000007,
+    "y2": 6.102599999999711,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": 3.54320000000007,
+    "y1": 1.7878999999998086,
+    "x2": 3.54320000000007,
+    "y2": 1.9519999999997708,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": 3.54320000000007,
+    "y1": -1.9520000000002256,
+    "x2": 3.54320000000007,
+    "y2": -1.788000000000011,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": 3.54320000000007,
+    "y1": -6.102200000000266,
+    "x2": 3.54320000000007,
+    "y2": -5.528000000000247,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": -3.543499999999767,
+    "y1": 5.527999999999793,
+    "x2": -3.543499999999767,
+    "y2": 6.102599999999711,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": -3.543499999999767,
+    "y1": -1.9520000000002256,
+    "x2": -3.543499999999767,
+    "y2": 1.952099999999973,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": -3.543499999999767,
+    "y1": -6.102200000000266,
+    "x2": -3.543499999999767,
+    "y2": -5.527900000000045,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": -3.543499999999767,
+    "y1": -6.102200000000266,
+    "x2": 3.54320000000007,
+    "y2": -6.102200000000266,
+    "layer": "top_silk",
+    "width": 0.3937
+   },
+   {
+    "x1": -3.543499999999767,
+    "y1": 6.102599999999711,
+    "x2": 3.54320000000007,
+    "y2": 6.102599999999711,
+    "layer": "top_silk",
+    "width": 0.3937
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 5.511500000000069,
+    "cy": 5.708999999999833,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 5.500500000000102,
+    "cy": 4.0,
+    "radius": 0.787,
+    "layer": "assembly",
+    "line_width": 1.5748
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      3.110200000000077,
+      4.527399999999943
+     ],
+     [
+      3.110200000000077,
+      2.95259999999962
+     ],
+     [
+      3.7795000000000982,
+      2.95259999999962
+     ],
+     [
+      3.7795000000000982,
+      4.527399999999943
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.7402000000001863,
+      4.527399999999943
+     ],
+     [
+      3.7402000000001863,
+      2.95259999999962
+     ],
+     [
+      5.511800000000221,
+      2.95259999999962
+     ],
+     [
+      5.511800000000221,
+      4.527399999999943
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.110200000000077,
+      0.7873999999997068
+     ],
+     [
+      3.110200000000077,
+      -0.7874000000001615
+     ],
+     [
+      3.7795000000000982,
+      -0.7874000000001615
+     ],
+     [
+      3.7795000000000982,
+      0.7873999999997068
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.7402000000001863,
+      0.7873999999997068
+     ],
+     [
+      3.7402000000001863,
+      -0.7874000000001615
+     ],
+     [
+      5.511800000000221,
+      -0.7874000000001615
+     ],
+     [
+      5.511800000000221,
+      0.7873999999997068
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.110200000000077,
+      -2.952600000000075
+     ],
+     [
+      3.110200000000077,
+      -4.527400000000398
+     ],
+     [
+      3.7795000000000982,
+      -4.527400000000398
+     ],
+     [
+      3.7795000000000982,
+      -2.952600000000075
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.7402000000001863,
+      -2.952600000000075
+     ],
+     [
+      3.7402000000001863,
+      -4.527400000000398
+     ],
+     [
+      5.511800000000221,
+      -4.527400000000398
+     ],
+     [
+      5.511800000000221,
+      -2.952600000000075
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.7794999999996435,
+      -2.952600000000075
+     ],
+     [
+      -3.7794999999996435,
+      -4.527400000000398
+     ],
+     [
+      -3.110200000000077,
+      -4.527400000000398
+     ],
+     [
+      -3.110200000000077,
+      -2.952600000000075
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.511799999999766,
+      -2.952600000000075
+     ],
+     [
+      -5.511799999999766,
+      -4.527400000000398
+     ],
+     [
+      -3.7401999999997315,
+      -4.527400000000398
+     ],
+     [
+      -3.7401999999997315,
+      -2.952600000000075
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.7794999999996435,
+      4.527399999999943
+     ],
+     [
+      -3.7794999999996435,
+      2.95259999999962
+     ],
+     [
+      -3.110200000000077,
+      2.95259999999962
+     ],
+     [
+      -3.110200000000077,
+      4.527399999999943
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.511799999999766,
+      4.527399999999943
+     ],
+     [
+      -5.511799999999766,
+      2.95259999999962
+     ],
+     [
+      -3.7401999999997315,
+      2.95259999999962
+     ],
+     [
+      -3.7401999999997315,
+      4.527399999999943
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.1493000000000393,
+      -5.708399999999983
+     ],
+     [
+      3.1499000000003434,
+      -5.708399999999983
+     ],
+     [
+      3.1499000000003434,
+      5.708999999999833
+     ],
+     [
+      -3.1493000000000393,
+      5.708999999999833
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/460193f9bf2d42e58cf3c2f675b07dc6",
+  "step_file_path": "model/LMV7219M5X_NOPB.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 180.0
+  },
+  "offset": {
+   "x": -1.0877048587575128e-31,
+   "y": -1.2699999911047755e-05,
+   "z": 0.04908319978594287
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": -1.2699999910159576e-05
+  },
+  "width": 2.8999941999999996,
+  "height": 2.7847543999999997,
+  "seated": true,
+  "seat_note": "AUTO-FLAG: vertex-filtered bbox 3.013x2.900 mm disagrees with EasyEDA's declared 2.900x2.785 mm by 0.161 mm (tolerance 0.1). Offset is the best automatic guess."
+ },
+ "_filed": {
+  "from": "C283912",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-40\u2103~+85\u2103",
+  "Vos - Input Offset Voltage": "1mV",
+  "Output Type": "Push-pull",
+  "Input Offset Current(Ios)": "200nA",
+  "Input Offset Voltage Drift(Vos TC)": "-",
+  "Single Supply": "2.7V~5V",
+  "Input Hysteresis Voltage (Vhys)": "7.5mV",
+  "Response Time (tr)": "1.3ns",
+  "Common Mode Rejection Ratio(CMRR)": "85dB",
+  "Rail to Rail": "Rail-to-rail output",
+  "Number of Channels": "Single-channel",
+  "Maximum Power Supply Range (Vdd-Vss)": "-",
+  "Quiescent Current": "1.1mA",
+  "Features": "Built-in hysteresis\u3001Threshold detection",
+  "Ib - Input Bias Current": "200nA",
+  "Propagation Delay Time": "7ns",
+  "Input Offset Current Drift (Ios TC)": "-",
+  "Output Mode": "TTL\u3001CMOS",
+  "Dual Supply": "-"
+ },
+ "ratings": {},
+ "jlc_package": "SOT-23-5",
+ "params": {
+  "kind": "comparator",
+  "mount": "smd",
+  "channels": 1,
+  "supply": [
+   2.7,
+   5
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "output": "push_pull",
+  "delay": 7e-09,
+  "iq": 0.0011,
+  "vos": 0.001,
+  "rail_to_rail": "out"
+ },
+ "params_filed": {
+  "by": "opus-5-vco-fill",
+  "from": "TI SNOS458I p.4 (recommended operating: V+ 2.7-5 V, TA -40 to +85 C), p.1 (single push-pull rail-to-rail-output comparator), p.7 (5 V table: tPD 7 ns typ at 50 mV overdrive, IS 1.1 mA typ no load), p.6 (5 V table: VOS 1 mV typ at 25 C); JLC spec table agrees",
+  "date": "2026-11-24"
+ }
+}
