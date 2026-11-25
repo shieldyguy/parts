@@ -1,0 +1,14 @@
+Refresh of a held control voltage: 8 channels, 5 us each, 25 kHz frame, 33 nF C0G
+leakage             | static error | ripple p-p | 25 kHz line | as AM on a 0.8 V level
+1 nA (typ, 25 C)    |   -224.6 uV |     80.0 uV |     4.26 uV | sidebands at 25 kHz +- f0: -111 dBc
+25 nA (max, 25 C)   |   -308.8 uV |    107.5 uV |    10.62 uV | sidebands at 25 kHz +- f0: -104 dBc
+800 nA (max, 85 C)  |  -3029.3 uV |    997.0 uV |   308.04 uV | sidebands at 25 kHz +- f0: -74 dBc
+
+The same ripple on the frequency voltage moves the resonant frequency by
+  0.05324 % (25 nA case), and in the synced sine that only changes how far the
+  reset has to correct, which is second order: nothing to count.
+Where the lines land: 25 kHz - f0 is above 20 kHz for every note below 5 kHz.
+For the top notes it falls in the audio band, e.g. 12 456 Hz beside note 127.
+PASS  refresh line beside the note, 25 C worst-case leakage: -104 dBc (typical -111 dBc)
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(4 s)

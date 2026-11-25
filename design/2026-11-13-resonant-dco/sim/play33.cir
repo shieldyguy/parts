@@ -1,0 +1,49 @@
+* play33.cir -- one voice on the house 3.3 V core, played: its three DAC
+* voltages and its timer's reset pulses given against time. audio/render.py
+* (RDCO_CORE=33) writes those in and turns lp into a sound file.
+.param cvf=1.65       ; where the three DAC voltages start; the lines below are replaced by lists against time
+.param cvq=2.889
+.param cvl=2.45
+.param level2=1.65
+.param vref=1.65
+.param vtop=2.9
+.param vpos=3.3
+.param avdd=3.3
+.param tc=27
+.param tstop=30m
+.param tstep=1u
+.include channel33.inc
+VP vps 0 {vpos}
+RVP vps vcc 1
+CVP vcc 0 100n
+VR vrs 0 {vref}
+RVR vrs vref 1
+CVR vref 0 1u
+VT vtop 0 {vtop}
+VCF dcf 0 {cvf}
+VCQ dcq 0 {cvq}
+VCL dcl 0 {cvl}
+RMF dcf cvf 120
+RMQ dcq cvq 120
+RML dcl cvl 120
+CHF cvf 0 33n
+CHQ cvq 0 33n
+CHL cvl 0 33n
+VL2 dl2 0 {level2}
+RL2 dl2 level2 22
+CL2 level2 0 1u
+VRST reset 0 PULSE(0 {avdd} 0 5n 5n 1u 2.2727m)
+X1 reset cvf cvq cvl level2 lp bp vref vref vtop vcc CHANNEL33
+.ic v(bp)={level2} v(lp)={cvl} v(x1.xv.s1)={vref} v(x1.xv.s2)={vref} v(x1.level)={cvl} v(level2)={level2} v(x1.xv.p1)={level2} v(x1.xv.q1)={vref} v(x1.xv.p2)={cvl} v(x1.xv.q2)={vref} v(vcc)={vpos} v(vref)={vref} v(cvf)={cvf} v(cvq)={cvq} v(cvl)={cvl}
+* (looser than the measuring decks: this is for listening. gmin 1e-10 S is 100 pA per volt.)
+.options reltol=1e-4 abstol=1e-11 vntol=1e-6 method=gear maxord=2 itl4=200 gmin=1e-10 trtol=10
+.temp {tc}
+.save v(lp) v(reset)
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write play.raw v(lp) v(reset)
+quit
+.endc
+.end

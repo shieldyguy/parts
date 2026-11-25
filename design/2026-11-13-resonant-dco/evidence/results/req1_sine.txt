@@ -1,0 +1,21 @@
+Requirement 1: sine at the commanded frequency, THD < 1 % with the sync counted
+start: frequency code +24 from nominal, resonance code -60
+note     f Hz    T C  level V | THD at start | servo steps | codes f, q | THD %   to 20 kHz | left: detune %  1/Q %
+   0     8.176    27   -0.80   |     6.72 %   |      4 ok   |  501 3587  | 0.142    0.142    |   +0.056      +0.039
+  12    16.352    27   -0.80   |     6.59 %   |      4 ok   |  781 3586  | 0.170    0.170    |   -0.043      +0.024
+  24    32.703    27   -0.80   |     6.47 %   |      4 ok   | 1062 3585  | 0.139    0.139    |   +0.110      +0.031
+  36    65.406    27   -0.80   |     6.36 %   |      4 ok   | 1342 3585  | 0.148    0.148    |   +0.020      +0.020
+  48   130.813    27   -0.80   |     6.25 %   |      3 ok   | 1622 3585  | 0.184    0.184    |   -0.070      +0.013
+  60   261.626    27   -0.80   |     6.14 %   |      4 ok   | 1903 3585  | 0.136    0.136    |   +0.081      +0.008
+  69   440.000    27   -0.80   |     6.04 %   |      4 ok   | 2113 3584  | 0.155    0.155    |   +0.007      +0.032
+  72   523.251    27   -0.80   |     6.01 %   |      4 ok   | 2183 3584  | 0.165    0.164    |   -0.020      +0.030
+  84  1046.502    27   -0.80   |     5.84 %   |      4 ok   | 2464 3584  | 0.138    0.137    |   +0.104      +0.018
+  96  2093.005    27   -0.80   |     5.61 %   |      4 ok   | 2744 3583  | 0.179    0.178    |   -0.055      +0.022
+ 108  4186.009    27   -0.80   |     5.24 %   |      3 ok   | 3025 3582  | 0.172    0.169    |   -0.045      +0.002
+ 120  8372.018    27   -0.80   |     4.64 %   |      4 ok   | 3307 3578  | 0.141    0.029    |   +0.061      +0.018
+ 127 12543.854    27   -0.80   |     4.04 %   |      4 ok   | 3472 3575  | 0.140    0.000    |   +0.111      +0.003
+
+PASS  the servo locked on all 13 cases
+PASS  worst THD at lock 0.184 % (note 48, 27 C, -0.80 V): under 1 %
+ngspice: 2 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(83 s)

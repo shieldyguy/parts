@@ -1,0 +1,1699 @@
+{
+ "PA0": {
+  "additional": [
+   "ADC12_IN1",
+   "COMP1_INM",
+   "COMP3_INP",
+   "RTC_TAMP2",
+   "WKUP1"
+  ],
+  "af": {
+   "1": "TIM2_CH1",
+   "10": "TIM8_ETR",
+   "14": "TIM2_ETR",
+   "15": "EVENTOUT",
+   "2": "TIM5_CH1",
+   "7": "USART2_CTS",
+   "8": "COMP1_OUT",
+   "9": "TIM8_BKIN"
+  },
+  "af_names": [
+   "TIM2_CH1",
+   "TIM5_CH1",
+   "USART2_CTS",
+   "COMP1_OUT",
+   "TIM8_BKIN",
+   "TIM8_ETR",
+   "TIM2_ETR",
+   "EVENTOUT"
+  ],
+  "lqfp64": 12,
+  "name": "PA0",
+  "page": 60,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA1": {
+  "additional": [
+   "ADC12_IN2",
+   "COMP1_INP",
+   "OPAMP1_VINP",
+   "OPAMP3_VINP",
+   "OPAMP6_VINM"
+  ],
+  "af": {
+   "0": "RTC_REFIN",
+   "1": "TIM2_CH2",
+   "15": "EVENTOUT",
+   "2": "TIM5_CH2",
+   "7": "USART2_RTS_DE",
+   "9": "TIM15_CH1N"
+  },
+  "af_names": [
+   "RTC_REFIN",
+   "TIM2_CH2",
+   "TIM5_CH2",
+   "USART2_RTS_DE",
+   "TIM15_CH1N",
+   "EVENTOUT"
+  ],
+  "lqfp64": 13,
+  "name": "PA1",
+  "page": 60,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA10": {
+  "additional": [
+   "UCPD1_DBCC2"
+  ],
+  "af": {
+   "1": "TIM17_BKIN",
+   "10": "TIM2_CH4",
+   "11": "TIM8_BKIN",
+   "12": "SAI1_D1",
+   "13": "HRTIM1_CHB1",
+   "14": "SAI1_SD_A",
+   "15": "EVENTOUT",
+   "3": "USB_CRS_SYNC",
+   "4": "I2C2_SMBA",
+   "5": "SPI2_MISO",
+   "6": "TIM1_CH3",
+   "7": "USART1_RX",
+   "8": "COMP6_OUT"
+  },
+  "af_names": [
+   "TIM17_BKIN",
+   "USB_CRS_SYNC",
+   "I2C2_SMBA",
+   "SPI2_MISO",
+   "TIM1_CH3",
+   "USART1_RX",
+   "COMP6_OUT",
+   "TIM2_CH4",
+   "TIM8_BKIN",
+   "SAI1_D1",
+   "HRTIM1_CHB1",
+   "SAI1_SD_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 44,
+  "name": "PA10",
+  "page": 67,
+  "structure": "FT_fd a",
+  "type": "I/O"
+ },
+ "PA11": {
+  "additional": [
+   "USB_DM"
+  ],
+  "af": {
+   "10": "TIM4_CH1",
+   "11": "TIM1_CH4",
+   "12": "TIM1_BKIN2",
+   "13": "HRTIM1_CHB2",
+   "15": "EVENTOUT",
+   "5": "SPI2_MOSI/I2S2_SD",
+   "6": "TIM1_CH1N",
+   "7": "USART1_CTS",
+   "8": "COMP1_OUT",
+   "9": "FDCAN1_RX"
+  },
+  "af_names": [
+   "SPI2_MOSI/I2S2_SD",
+   "TIM1_CH1N",
+   "USART1_CTS",
+   "COMP1_OUT",
+   "FDCAN1_RX",
+   "TIM4_CH1",
+   "TIM1_CH4",
+   "TIM1_BKIN2",
+   "HRTIM1_CHB2",
+   "EVENTOUT"
+  ],
+  "lqfp64": 45,
+  "name": "PA11",
+  "page": 68,
+  "structure": "FT_u",
+  "type": "I/O"
+ },
+ "PA12": {
+  "additional": [
+   "USB_DP"
+  ],
+  "af": {
+   "1": "TIM16_CH1",
+   "10": "TIM4_CH2",
+   "11": "TIM1_ETR",
+   "13": "HRTIM1_FLT1",
+   "15": "EVENTOUT",
+   "5": "I2SCKIN",
+   "6": "TIM1_CH2N",
+   "7": "USART1_RTS_DE",
+   "8": "COMP2_OUT",
+   "9": "FDCAN1_TX"
+  },
+  "af_names": [
+   "TIM16_CH1",
+   "I2SCKIN",
+   "TIM1_CH2N",
+   "USART1_RTS_DE",
+   "COMP2_OUT",
+   "FDCAN1_TX",
+   "TIM4_CH2",
+   "TIM1_ETR",
+   "HRTIM1_FLT1",
+   "EVENTOUT"
+  ],
+  "lqfp64": 46,
+  "name": "PA12",
+  "page": 68,
+  "structure": "FT_u",
+  "type": "I/O"
+ },
+ "PA13": {
+  "additional": [],
+  "af": {
+   "0": "SWDIO-JTMS",
+   "1": "TIM16_CH1N",
+   "10": "TIM4_CH3",
+   "13": "SAI1_SD_B",
+   "15": "EVENTOUT",
+   "3": "I2C4_SCL",
+   "4": "I2C1_SCL",
+   "5": "IR_OUT",
+   "7": "USART3_CTS"
+  },
+  "af_names": [
+   "SWDIO-JTMS",
+   "TIM16_CH1N",
+   "I2C4_SCL",
+   "I2C1_SCL",
+   "IR_OUT",
+   "USART3_CTS",
+   "TIM4_CH3",
+   "SAI1_SD_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 49,
+  "name": "PA13",
+  "page": 68,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PA14": {
+  "additional": [],
+  "af": {
+   "0": "SWCLK-JTCK",
+   "1": "LPTIM1_OUT",
+   "13": "SAI1_FS_B",
+   "15": "EVENTOUT",
+   "3": "I2C4_SMBA",
+   "4": "I2C1_SDA",
+   "5": "TIM8_CH2",
+   "6": "TIM1_BKIN",
+   "7": "USART2_TX"
+  },
+  "af_names": [
+   "SWCLK-JTCK",
+   "LPTIM1_OUT",
+   "I2C4_SMBA",
+   "I2C1_SDA",
+   "TIM8_CH2",
+   "TIM1_BKIN",
+   "USART2_TX",
+   "SAI1_FS_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 50,
+  "name": "PA14",
+  "page": 68,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PA15": {
+  "additional": [],
+  "af": {
+   "0": "JTDI",
+   "1": "TIM2_CH1",
+   "11": "FDCAN3_TX",
+   "13": "HRTIM1_FLT2",
+   "14": "TIM2_ETR",
+   "15": "EVENTOUT",
+   "2": "TIM8_CH1",
+   "4": "I2C1_SCL",
+   "5": "SPI1_NSS",
+   "6": "SPI3_NSS/I2S3_WS",
+   "7": "USART2_RX",
+   "8": "UART4_RTS_DE",
+   "9": "TIM1_BKIN"
+  },
+  "af_names": [
+   "JTDI",
+   "TIM2_CH1",
+   "TIM8_CH1",
+   "I2C1_SCL",
+   "SPI1_NSS",
+   "SPI3_NSS/I2S3_WS",
+   "USART2_RX",
+   "UART4_RTS_DE",
+   "TIM1_BKIN",
+   "FDCAN3_TX",
+   "HRTIM1_FLT2",
+   "TIM2_ETR",
+   "EVENTOUT"
+  ],
+  "lqfp64": 51,
+  "name": "PA15",
+  "page": 69,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PA2": {
+  "additional": [
+   "ADC1_IN3",
+   "COMP2_INM",
+   "OPAMP1_VOUT",
+   "WKUP4/LSCO"
+  ],
+  "af": {
+   "1": "TIM2_CH3",
+   "10": "QUADSPI1_BK1_NCS",
+   "12": "LPUART1_TX",
+   "14": "UCPD1_FRSTX",
+   "15": "EVENTOUT",
+   "2": "TIM5_CH3",
+   "7": "USART2_TX",
+   "8": "COMP2_OUT",
+   "9": "TIM15_CH1"
+  },
+  "af_names": [
+   "TIM2_CH3",
+   "TIM5_CH3",
+   "USART2_TX",
+   "COMP2_OUT",
+   "TIM15_CH1",
+   "QUADSPI1_BK1_NCS",
+   "LPUART1_TX",
+   "UCPD1_FRSTX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 14,
+  "name": "PA2",
+  "page": 61,
+  "structure": "FT_a",
+  "type": "I/O"
+ },
+ "PA3": {
+  "additional": [
+   "ADC1_IN4",
+   "COMP2_INP",
+   "OPAMP1_VINM/OPAMP1_VINP",
+   "OPAMP5_VINM"
+  ],
+  "af": {
+   "1": "TIM2_CH4",
+   "10": "QUADSPI1_CLK",
+   "12": "LPUART1_RX",
+   "13": "SAI1_MCLK_A",
+   "15": "EVENTOUT",
+   "2": "TIM5_CH4",
+   "3": "SAI1_CK1",
+   "7": "USART2_RX",
+   "9": "TIM15_CH2"
+  },
+  "af_names": [
+   "TIM2_CH4",
+   "TIM5_CH4",
+   "SAI1_CK1",
+   "USART2_RX",
+   "TIM15_CH2",
+   "QUADSPI1_CLK",
+   "LPUART1_RX",
+   "SAI1_MCLK_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 17,
+  "name": "PA3",
+  "page": 61,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA4": {
+  "additional": [
+   "ADC2_IN17",
+   "DAC1_OUT1",
+   "COMP1_INM"
+  ],
+  "af": {
+   "13": "SAI1_FS_B",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH2",
+   "5": "SPI1_NSS",
+   "6": "SPI3_NSS/I2S3_WS",
+   "7": "USART2_CK"
+  },
+  "af_names": [
+   "TIM3_CH2",
+   "SPI1_NSS",
+   "SPI3_NSS/I2S3_WS",
+   "USART2_CK",
+   "SAI1_FS_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 18,
+  "name": "PA4",
+  "page": 61,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA5": {
+  "additional": [
+   "ADC2_IN13",
+   "DAC1_OUT2",
+   "COMP2_INM",
+   "OPAMP2_VINM"
+  ],
+  "af": {
+   "1": "TIM2_CH1",
+   "14": "UCPD1_FRSTX",
+   "15": "EVENTOUT",
+   "2": "TIM2_ETR",
+   "5": "SPI1_SCK"
+  },
+  "af_names": [
+   "TIM2_CH1",
+   "TIM2_ETR",
+   "SPI1_SCK",
+   "UCPD1_FRSTX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 19,
+  "name": "PA5",
+  "page": 61,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA6": {
+  "additional": [
+   "ADC2_IN3",
+   "DAC2_OUT1",
+   "OPAMP2_VOUT"
+  ],
+  "af": {
+   "1": "TIM16_CH1",
+   "10": "QUADSPI1_BK1_IO3",
+   "12": "LPUART1_CTS",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH1",
+   "4": "TIM8_BKIN",
+   "5": "SPI1_MISO",
+   "6": "TIM1_BKIN",
+   "8": "COMP1_OUT"
+  },
+  "af_names": [
+   "TIM16_CH1",
+   "TIM3_CH1",
+   "TIM8_BKIN",
+   "SPI1_MISO",
+   "TIM1_BKIN",
+   "COMP1_OUT",
+   "QUADSPI1_BK1_IO3",
+   "LPUART1_CTS",
+   "EVENTOUT"
+  ],
+  "lqfp64": 20,
+  "name": "PA6",
+  "page": 61,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA7": {
+  "additional": [
+   "ADC2_IN4",
+   "COMP2_INP",
+   "OPAMP1_VINP",
+   "OPAMP2_VINP"
+  ],
+  "af": {
+   "1": "TIM17_CH1",
+   "10": "QUADSPI1_BK1_IO2",
+   "14": "UCPD1_FRSTX",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH2",
+   "4": "TIM8_CH1N",
+   "5": "SPI1_MOSI",
+   "6": "TIM1_CH1N",
+   "8": "COMP2_OUT"
+  },
+  "af_names": [
+   "TIM17_CH1",
+   "TIM3_CH2",
+   "TIM8_CH1N",
+   "SPI1_MOSI",
+   "TIM1_CH1N",
+   "COMP2_OUT",
+   "QUADSPI1_BK1_IO2",
+   "UCPD1_FRSTX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 21,
+  "name": "PA7",
+  "page": 61,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PA8": {
+  "additional": [
+   "ADC5_IN1",
+   "OPAMP5_VOUT"
+  ],
+  "af": {
+   "0": "MCO",
+   "10": "TIM4_ETR",
+   "11": "FDCAN3_RX",
+   "12": "SAI1_CK2",
+   "13": "HRTIM1_CHA1",
+   "14": "SAI1_SCK_A",
+   "15": "EVENTOUT",
+   "2": "I2C3_SCL",
+   "4": "I2C2_SDA",
+   "5": "I2S2_MCK",
+   "6": "TIM1_CH1",
+   "7": "USART1_CK",
+   "8": "COMP7_OUT"
+  },
+  "af_names": [
+   "MCO",
+   "I2C3_SCL",
+   "I2C2_SDA",
+   "I2S2_MCK",
+   "TIM1_CH1",
+   "USART1_CK",
+   "COMP7_OUT",
+   "TIM4_ETR",
+   "FDCAN3_RX",
+   "SAI1_CK2",
+   "HRTIM1_CHA1",
+   "SAI1_SCK_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 42,
+  "name": "PA8",
+  "page": 67,
+  "structure": "FT_a",
+  "type": "I/O"
+ },
+ "PA9": {
+  "additional": [
+   "ADC5_IN2",
+   "UCPD1_DBCC1"
+  ],
+  "af": {
+   "10": "TIM2_CH3",
+   "13": "HRTIM1_CHA2",
+   "14": "SAI1_FS_A",
+   "15": "EVENTOUT",
+   "2": "I2C3_SMBA",
+   "4": "I2C2_SCL",
+   "5": "I2S3_MCK",
+   "6": "TIM1_CH2",
+   "7": "USART1_TX",
+   "8": "COMP5_OUT",
+   "9": "TIM15_BKIN"
+  },
+  "af_names": [
+   "I2C3_SMBA",
+   "I2C2_SCL",
+   "I2S3_MCK",
+   "TIM1_CH2",
+   "USART1_TX",
+   "OMP5_OUT",
+   "TIM15_BKIN",
+   "TIM2_CH3",
+   "HRTIM1_CHA2",
+   "SAI1_FS_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 43,
+  "name": "PA9",
+  "page": 67,
+  "structure": "FT_fd a",
+  "type": "I/O"
+ },
+ "PB0": {
+  "additional": [
+   "ADC3_IN12/ADC1_IN15",
+   "COMP4_INP",
+   "OPAMP2_VINP",
+   "OPAMP3_VINP"
+  ],
+  "af": {
+   "10": "QUADSPI1_BK1_IO1",
+   "13": "HRTIM1_FLT5",
+   "14": "UCPD1_FRSTX",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH3",
+   "4": "TIM8_CH2N",
+   "6": "TIM1_CH2N"
+  },
+  "af_names": [
+   "TIM3_CH3",
+   "TIM8_CH2N",
+   "TIM1_CH2N",
+   "QUADSPI1_BK1_IO1",
+   "HRTIM1_FLT5",
+   "UCPD1_FRSTX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 24,
+  "name": "PB0",
+  "page": 62,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB1": {
+  "additional": [
+   "ADC3_IN1/ADC1_IN12",
+   "COMP1_INP",
+   "OPAMP3_VOUT",
+   "OPAMP6_VINM"
+  ],
+  "af": {
+   "10": "QUADSPI1_BK1_IO0",
+   "12": "LPUART1_RTS_DE",
+   "13": "HRTIM1_SCOUT",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH4",
+   "4": "TIM8_CH3N",
+   "6": "TIM1_CH3N",
+   "8": "COMP4_OUT"
+  },
+  "af_names": [
+   "TIM3_CH4",
+   "TIM8_CH3N",
+   "TIM1_CH3N",
+   "COMP4_OUT",
+   "QUADSPI1_BK1_IO0",
+   "LPUART1_RTS_DE",
+   "HRTIM1_SCOUT",
+   "EVENTOUT"
+  ],
+  "lqfp64": 25,
+  "name": "PB1",
+  "page": 62,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB10": {
+  "additional": [
+   "COMP5_INM",
+   "OPAMP3_VINM",
+   "OPAMP4_VINM"
+  ],
+  "af": {
+   "1": "TIM2_CH3",
+   "10": "QUADSPI1_CLK",
+   "12": "TIM1_BKIN",
+   "13": "HRTIM1_FLT3",
+   "14": "SAI1_SCK_A",
+   "15": "EVENTOUT",
+   "7": "USART3_TX",
+   "8": "LPUART1_RX"
+  },
+  "af_names": [
+   "TIM2_CH3",
+   "USART3_TX",
+   "LPUART1_RX",
+   "QUADSPI1_CLK",
+   "TIM1_BKIN",
+   "HRTIM1_FLT3",
+   "SAI1_SCK_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 30,
+  "name": "PB10",
+  "page": 64,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB11": {
+  "additional": [
+   "ADC12_IN14",
+   "COMP6_INP",
+   "OPAMP4_VINP",
+   "OPAMP6_VOUT"
+  ],
+  "af": {
+   "1": "TIM2_CH4",
+   "10": "QUADSPI1_BK1_NCS",
+   "13": "HRTIM1_FLT4",
+   "15": "EVENTOUT",
+   "7": "USART3_RX",
+   "8": "LPUART1_TX"
+  },
+  "af_names": [
+   "TIM2_CH4",
+   "USART3_RX",
+   "LPUART1_TX",
+   "QUADSPI1_BK1_NCS",
+   "HRTIM1_FLT4",
+   "EVENTOUT"
+  ],
+  "lqfp64": 33,
+  "name": "PB11",
+  "page": 64,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB12": {
+  "additional": [
+   "ADC4_IN3/ADC1_IN11",
+   "COMP7_INM",
+   "OPAMP4_VOUT",
+   "OPAMP6_VINP"
+  ],
+  "af": {
+   "13": "HRTIM1_CHC1",
+   "15": "EVENTOUT",
+   "2": "TIM5_ETR",
+   "4": "I2C2_SMBA",
+   "5": "SPI2_NSS/I2S2_WS",
+   "6": "TIM1_BKIN",
+   "7": "USART3_CK",
+   "8": "LPUART1_RTS_DE",
+   "9": "FDCAN2_RX"
+  },
+  "af_names": [
+   "TIM5_ETR",
+   "I2C2_SMBA",
+   "SPI2_NSS/I2S2_WS",
+   "TIM1_BKIN",
+   "USART3_CK",
+   "LPUART1_RTS_DE",
+   "FDCAN2_RX",
+   "HRTIM1_CHC1",
+   "EVENTOUT"
+  ],
+  "lqfp64": 34,
+  "name": "PB12",
+  "page": 64,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB13": {
+  "additional": [
+   "ADC3_IN5",
+   "COMP5_INP",
+   "OPAMP3_VINP",
+   "OPAMP4_VINP",
+   "OPAMP6_VINP"
+  ],
+  "af": {
+   "13": "HRTIM1_CHC2",
+   "15": "EVENTOUT",
+   "5": "SPI2_SCK/I2S2_CK",
+   "6": "TIM1_CH1N",
+   "7": "USART3_CTS",
+   "8": "LPUART1_CTS",
+   "9": "FDCAN2_TX"
+  },
+  "af_names": [
+   "SPI2_SCK/I2S2_CK",
+   "TIM1_CH1N",
+   "USART3_CTS",
+   "LPUART1_CTS",
+   "FDCAN2_TX",
+   "HRTIM1_CHC2",
+   "EVENTOUT"
+  ],
+  "lqfp64": 35,
+  "name": "PB13",
+  "page": 64,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB14": {
+  "additional": [
+   "ADC4_IN4/ADC1_IN5",
+   "COMP7_INP",
+   "OPAMP2_VINP",
+   "OPAMP5_VINP"
+  ],
+  "af": {
+   "1": "TIM15_CH1",
+   "13": "HRTIM1_CHD1",
+   "15": "EVENTOUT",
+   "5": "SPI2_MISO",
+   "6": "TIM1_CH2N",
+   "7": "USART3_RTS_DE",
+   "8": "COMP4_OUT"
+  },
+  "af_names": [
+   "TIM15_CH1",
+   "SPI2_MISO",
+   "TIM1_CH2N",
+   "USART3_RTS_DE",
+   "COMP4_OUT",
+   "HRTIM1_CHD1",
+   "EVENTOUT"
+  ],
+  "lqfp64": 36,
+  "name": "PB14",
+  "page": 65,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB15": {
+  "additional": [
+   "ADC4_IN5/ADC2_IN15",
+   "COMP6_INM",
+   "OPAMP5_VINM"
+  ],
+  "af": {
+   "0": "RTC_REFIN",
+   "1": "TIM15_CH2",
+   "13": "HRTIM1_CHD2",
+   "15": "EVENTOUT",
+   "2": "TIM15_CH1N",
+   "3": "COMP3_OUT",
+   "4": "TIM1_CH3N",
+   "5": "SPI2_MOSI/I2S2_SD"
+  },
+  "af_names": [
+   "RTC_REFIN",
+   "TIM15_CH2",
+   "TIM15_CH1N",
+   "COMP3_OUT",
+   "TIM1_CH3N",
+   "SPI2_MOSI/I2S2_SD",
+   "HRTIM1_CHD2",
+   "EVENTOUT"
+  ],
+  "lqfp64": 37,
+  "name": "PB15",
+  "page": 65,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB2": {
+  "additional": [
+   "ADC2_IN12",
+   "COMP4_INM",
+   "OPAMP3_VINM"
+  ],
+  "af": {
+   "0": "RTC_OUT2",
+   "1": "LPTIM1_OUT",
+   "10": "QUADSPI1_BK2_IO1",
+   "13": "HRTIM1_SCIN",
+   "15": "EVENTOUT",
+   "2": "TIM5_CH1",
+   "3": "TIM20_CH1",
+   "4": "I2C3_SMBA"
+  },
+  "af_names": [
+   "RTC_OUT2",
+   "LPTIM1_OUT",
+   "TIM5_CH1",
+   "TIM20_CH1",
+   "I2C3_SMBA",
+   "QUADSPI1_BK2_IO1",
+   "HRTIM1_SCIN",
+   "EVENTOUT"
+  ],
+  "lqfp64": 26,
+  "name": "PB2",
+  "page": 62,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PB3": {
+  "additional": [],
+  "af": {
+   "0": "JTDO-TRACESWO",
+   "1": "TIM2_CH2",
+   "10": "TIM3_ETR",
+   "11": "FDCAN3_RX",
+   "12": "HRTIM1_SCOUT",
+   "13": "HRTIM1_EEV9",
+   "14": "SAI1_SCK_B",
+   "15": "EVENTOUT",
+   "2": "TIM4_ETR",
+   "3": "USB_CRS_SYNC",
+   "4": "TIM8_CH1N",
+   "5": "SPI1_SCK",
+   "6": "SPI3_SCK/I2S3_CK",
+   "7": "USART2_TX"
+  },
+  "af_names": [
+   "JTDO-TRACESWO",
+   "TIM2_CH2",
+   "TIM4_ETR",
+   "UCPD1_CRS_SYNC",
+   "TIM8_CH1N",
+   "SPI1_SCK",
+   "SPI3_SCK/I2S3_CK",
+   "USART2_TX",
+   "TIM3_ETR",
+   "FDCAN3_RX",
+   "HRTIM1_SCOUT",
+   "HRTIM1_EEV9",
+   "SAI1_SCK_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 56,
+  "name": "PB3",
+  "page": 71,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PB4": {
+  "additional": [
+   "UCPD1_CC2"
+  ],
+  "af": {
+   "0": "JTRST",
+   "1": "TIM16_CH1",
+   "10": "TIM17_BKIN",
+   "11": "FDCAN3_TX",
+   "13": "HRTIM1_EEV7",
+   "14": "SAI1_MCLK_B",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH1",
+   "4": "TIM8_CH2N",
+   "5": "SPI1_MISO",
+   "6": "SPI3_MISO",
+   "7": "USART2_RX",
+   "8": "UART5_RTS_DE"
+  },
+  "af_names": [
+   "JTRST",
+   "TIM16_CH1",
+   "TIM3_CH1",
+   "TIM8_CH2N",
+   "SPI1_MISO",
+   "SPI3_MISO",
+   "USART2_RX",
+   "UART5_RTS_DE",
+   "TIM17_BKIN",
+   "FDCAN3_TX",
+   "HRTIM1_EEV7",
+   "SAI1_MCLK_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 57,
+  "name": "PB4",
+  "page": 71,
+  "structure": "FT_c",
+  "type": "I/O"
+ },
+ "PB5": {
+  "additional": [],
+  "af": {
+   "1": "TIM16_BKIN",
+   "10": "TIM17_CH1",
+   "11": "LPTIM1_IN1",
+   "12": "SAI1_SD_B",
+   "13": "HRTIM1_EEV6",
+   "14": "UART5_CTS",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH2",
+   "3": "TIM8_CH3N",
+   "4": "I2C1_SMBA",
+   "5": "SPI1_MOSI",
+   "6": "SPI3_MOSI/I2S3_SD",
+   "7": "USART2_CK",
+   "8": "I2C3_SDA",
+   "9": "FDCAN2_RX"
+  },
+  "af_names": [
+   "TIM16_BKIN",
+   "TIM3_CH2",
+   "TIM8_CH3N",
+   "I2C1_SMBA",
+   "SPI1_MOSI",
+   "SPI3_MOSI/I2S3_SD",
+   "USART2_CK",
+   "I2C3_SDA",
+   "FDCAN2_RX",
+   "TIM17_CH1",
+   "LPTIM1_IN1",
+   "SAI1_SD_B",
+   "HRTIM1_EEV6",
+   "UART5_CTS",
+   "EVENTOUT"
+  ],
+  "lqfp64": 58,
+  "name": "PB5",
+  "page": 71,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PB6": {
+  "additional": [
+   "UCPD1_CC1"
+  ],
+  "af": {
+   "1": "TIM16_CH1N",
+   "10": "TIM8_BKIN2",
+   "11": "LPTIM1_ETR",
+   "12": "HRTIM1_SCIN",
+   "13": "HRTIM1_EEV4",
+   "14": "SAI1_FS_B",
+   "15": "EVENTOUT",
+   "2": "TIM4_CH1",
+   "5": "TIM8_CH1",
+   "6": "TIM8_ETR",
+   "7": "USART1_TX",
+   "8": "COMP4_OUT",
+   "9": "FDCAN2_TX"
+  },
+  "af_names": [
+   "TIM16_CH1N",
+   "TIM4_CH1",
+   "TIM8_CH1",
+   "TIM8_ETR",
+   "USART1_TX",
+   "COMP4_OUT",
+   "FDCAN2_TX",
+   "TIM8_BKIN2",
+   "LPTIM1_ETR",
+   "HRTIM1_SCIN",
+   "HRTIM1_EEV4",
+   "SAI1_FS_B",
+   "EVENTOUT"
+  ],
+  "lqfp64": 59,
+  "name": "PB6",
+  "page": 72,
+  "structure": "FT_c",
+  "type": "I/O"
+ },
+ "PB7": {
+  "additional": [
+   "PVD_IN"
+  ],
+  "af": {
+   "1": "TIM17_CH1N",
+   "10": "TIM3_CH4",
+   "11": "LPTIM1_IN2",
+   "12": "FMC_NL",
+   "13": "HRTIM1_EEV3",
+   "14": "UART4_CTS",
+   "15": "EVENTOUT",
+   "2": "TIM4_CH2",
+   "3": "I2C4_SDA",
+   "4": "I2C1_SDA",
+   "5": "TIM8_BKIN",
+   "7": "USART1_RX",
+   "8": "COMP3_OUT"
+  },
+  "af_names": [
+   "TIM17_CH1N",
+   "TIM4_CH2",
+   "I2C4_SDA",
+   "I2C1_SDA",
+   "TIM8_BKIN",
+   "USART1_RX",
+   "COMP3_OUT",
+   "TIM3_CH4",
+   "LPTIM1_IN2",
+   "FMC_NL",
+   "HRTIM1_EEV3",
+   "UART4_CTS",
+   "EVENTOUT"
+  ],
+  "lqfp64": 60,
+  "name": "PB7",
+  "page": 72,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PB8": {
+  "additional": [],
+  "af": {
+   "1": "TIM16_CH1",
+   "10": "TIM8_CH2",
+   "12": "TIM1_BKIN",
+   "13": "HRTIM1_EEV8",
+   "14": "SAI1_MCLK_A",
+   "15": "EVENTOUT",
+   "2": "TIM4_CH3",
+   "3": "SAI1_CK1",
+   "4": "I2C1_SCL",
+   "7": "USART3_RX",
+   "8": "COMP1_OUT",
+   "9": "FDCAN1_RX"
+  },
+  "af_names": [
+   "TIM16_CH1",
+   "TIM4_CH3",
+   "SAI1_CK1",
+   "I2C1_SCL",
+   "USART3_RX",
+   "COMP1_OUT",
+   "FDCAN1_RX",
+   "TIM8_CH2",
+   "TIM1_BKIN",
+   "HRTIM1_EEV8",
+   "SAI1_MCLK_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 61,
+  "name": "PB8-BOOT0",
+  "page": 72,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PB9": {
+  "additional": [],
+  "af": {
+   "1": "TIM17_CH1",
+   "10": "TIM8_CH3",
+   "12": "TIM1_CH3N",
+   "13": "HRTIM1_EEV5",
+   "14": "SAI1_FS_A",
+   "15": "EVENTOUT",
+   "2": "TIM4_CH4",
+   "3": "SAI1_D2",
+   "4": "I2C1_SDA",
+   "6": "IR_OUT",
+   "7": "USART3_TX",
+   "8": "COMP2_OUT",
+   "9": "FDCAN1_TX"
+  },
+  "af_names": [
+   "TIM17_CH1",
+   "TIM4_CH4",
+   "SAI1_D2",
+   "I2C1_SDA",
+   "IR_OUT",
+   "USART3_TX",
+   "COMP2_OUT",
+   "FDCAN1_TX",
+   "TIM8_CH3",
+   "TIM1_CH3N",
+   "HRTIM1_EEV5",
+   "SAI1_FS_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 62,
+  "name": "PB9",
+  "page": 72,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PC0": {
+  "additional": [
+   "ADC12_IN6",
+   "COMP3_INM"
+  ],
+  "af": {
+   "1": "LPTIM1_IN1",
+   "15": "EVENTOUT",
+   "2": "TIM1_CH1",
+   "8": "LPUART1_RX"
+  },
+  "af_names": [
+   "LPTIM1_IN1",
+   "TIM1_CH1",
+   "LPUART1_RX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 8,
+  "name": "PC0",
+  "page": 60,
+  "structure": "FT_a",
+  "type": "I/O"
+ },
+ "PC1": {
+  "additional": [
+   "ADC12_IN7",
+   "COMP3_INP"
+  ],
+  "af": {
+   "1": "LPTIM1_OUT",
+   "10": "QUADSPI1_BK2_IO0",
+   "13": "SAI1_SD_A",
+   "15": "EVENTOUT",
+   "2": "TIM1_CH2",
+   "8": "LPUART1_TX"
+  },
+  "af_names": [
+   "LPTIM1_OUT",
+   "TIM1_CH2",
+   "LPUART1_TX",
+   "QUADSPI1_BK2_IO0",
+   "SAI1_SD_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 9,
+  "name": "PC1",
+  "page": 60,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PC10": {
+  "additional": [],
+  "af": {
+   "13": "HRTIM1_FLT6",
+   "15": "EVENTOUT",
+   "4": "TIM8_CH1N",
+   "5": "UART4_TX",
+   "6": "SPI3_SCK/I2S3_CK",
+   "7": "USART3_TX"
+  },
+  "af_names": [
+   "TIM8_CH1N",
+   "UART4_TX",
+   "SPI3_SCK/I2S3_CK",
+   "USART3_TX",
+   "HRTIM1_FLT6",
+   "EVENTOUT"
+  ],
+  "lqfp64": 52,
+  "name": "PC10",
+  "page": 69,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PC11": {
+  "additional": [],
+  "af": {
+   "15": "EVENTOUT",
+   "3": "HRTIM1_EEV2",
+   "4": "TIM8_CH2N",
+   "5": "UART4_RX",
+   "6": "SPI3_MISO",
+   "7": "USART3_RX",
+   "8": "I2C3_SDA"
+  },
+  "af_names": [
+   "HRTIM1_EEV2",
+   "TIM8_CH2N",
+   "UART4_RX",
+   "SPI3_MISO",
+   "USART3_RX",
+   "I2C3_SDA",
+   "EVENTOUT"
+  ],
+  "lqfp64": 53,
+  "name": "PC11",
+  "page": 69,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PC12": {
+  "additional": [],
+  "af": {
+   "1": "TIM5_CH2",
+   "14": "UCPD1_FRSTX",
+   "15": "EVENTOUT",
+   "3": "HRTIM1_EEV1",
+   "4": "TIM8_CH3N",
+   "5": "UART5_TX",
+   "6": "SPI3_MOSI/I2S3_SD",
+   "7": "USART3_CK"
+  },
+  "af_names": [
+   "TIM5_CH2",
+   "HRTIM1_EEV1",
+   "TIM8_CH3N",
+   "UART5_TX",
+   "SPI3_MOSI/I2S3_SD",
+   "USART3_CK",
+   "UCPD1_FRSTX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 54,
+  "name": "PC12",
+  "page": 69,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PC13": {
+  "additional": [
+   "WKUP2",
+   "RTC_TAMP1",
+   "RTC_TS",
+   "RTC_OUT1"
+  ],
+  "af": {
+   "15": "EVENTOUT",
+   "2": "TIM1_BKIN",
+   "4": "TIM1_CH1N",
+   "6": "TIM8_CH4N"
+  },
+  "af_names": [
+   "TIM1_BKIN",
+   "TIM1_CH1N",
+   "TIM8_CH4N",
+   "EVENTOUT"
+  ],
+  "lqfp64": 2,
+  "name": "PC13",
+  "page": 58,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PC14": {
+  "additional": [
+   "OSC32_IN"
+  ],
+  "af": {
+   "15": "EVENTOUT"
+  },
+  "af_names": [
+   "EVENTOUT"
+  ],
+  "lqfp64": 3,
+  "name": "PC14-OSC32_IN",
+  "page": 58,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PC15": {
+  "additional": [
+   "OSC32_OUT"
+  ],
+  "af": {
+   "15": "EVENTOUT"
+  },
+  "af_names": [
+   "EVENTOUT"
+  ],
+  "lqfp64": 4,
+  "name": "PC15-OSC32_OUT",
+  "page": 58,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PC2": {
+  "additional": [
+   "ADC12_IN8"
+  ],
+  "af": {
+   "1": "LPTIM1_IN2",
+   "10": "QUADSPI1_BK2_IO1",
+   "15": "EVENTOUT",
+   "2": "TIM1_CH3",
+   "3": "COMP3_OUT",
+   "6": "TIM20_CH2"
+  },
+  "af_names": [
+   "LPTIM1_IN2",
+   "TIM1_CH3",
+   "COMP3_OUT",
+   "TIM20_CH2",
+   "QUADSPI1_BK2_IO1",
+   "EVENTOUT"
+  ],
+  "lqfp64": 10,
+  "name": "PC2",
+  "page": 60,
+  "structure": "FT_a",
+  "type": "I/O"
+ },
+ "PC3": {
+  "additional": [
+   "ADC12_IN9",
+   "OPAMP5_VINP"
+  ],
+  "af": {
+   "1": "LPTIM1_ETR",
+   "10": "QUADSPI1_BK2_IO2",
+   "13": "SAI1_SD_A",
+   "15": "EVENTOUT",
+   "2": "TIM1_CH4",
+   "3": "SAI1_D1",
+   "6": "TIM1_BKIN2"
+  },
+  "af_names": [
+   "LPTIM1_ETR",
+   "TIM1_CH4",
+   "SAI1_D1",
+   "TIM1_BKIN2",
+   "QUADSPI1_BK2_IO2",
+   "SAI1_SD_A",
+   "EVENTOUT"
+  ],
+  "lqfp64": 11,
+  "name": "PC3",
+  "page": 60,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PC4": {
+  "additional": [
+   "ADC2_IN5"
+  ],
+  "af": {
+   "10": "QUADSPI1_BK2_IO3",
+   "15": "EVENTOUT",
+   "2": "TIM1_ETR",
+   "4": "I2C2_SCL",
+   "7": "USART1_TX"
+  },
+  "af_names": [
+   "TIM1_ETR",
+   "I2C2_SCL",
+   "USART1_TX",
+   "QUADSPI1_BK2_IO3",
+   "EVENTOUT"
+  ],
+  "lqfp64": 22,
+  "name": "PC4",
+  "page": 62,
+  "structure": "FT_fa",
+  "type": "I/O"
+ },
+ "PC5": {
+  "additional": [
+   "ADC2_IN11",
+   "OPAMP1_VINM",
+   "OPAMP2_VINM",
+   "WKUP5"
+  ],
+  "af": {
+   "13": "HRTIM1_EEV10",
+   "15": "EVENTOUT",
+   "2": "TIM15_BKIN",
+   "3": "SAI1_D3",
+   "6": "TIM1_CH4N",
+   "7": "USART1_RX"
+  },
+  "af_names": [
+   "TIM15_BKIN",
+   "SAI1_D3",
+   "TIM1_CH4N",
+   "USART1_RX",
+   "HRTIM1_EEV10",
+   "EVENTOUT"
+  ],
+  "lqfp64": 23,
+  "name": "PC5",
+  "page": 62,
+  "structure": "TT_a",
+  "type": "I/O"
+ },
+ "PC6": {
+  "additional": [],
+  "af": {
+   "13": "HRTIM1_CHF1",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH1",
+   "3": "HRTIM1_EEV10",
+   "4": "TIM8_CH1",
+   "6": "I2S2_MCK",
+   "7": "COMP6_OUT",
+   "8": "I2C4_SCL"
+  },
+  "af_names": [
+   "TIM3_CH1",
+   "HRTIM1_EEV10",
+   "TIM8_CH1",
+   "I2S2_MCK",
+   "COMP6_OUT",
+   "I2C4_SCL",
+   "HRTIM1_CHF1",
+   "EVENTOUT"
+  ],
+  "lqfp64": 38,
+  "name": "PC6",
+  "page": 66,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PC7": {
+  "additional": [],
+  "af": {
+   "13": "HRTIM1_CHF2",
+   "15": "EVENTOUT",
+   "2": "TIM3_CH2",
+   "3": "HRTIM1_FLT5",
+   "4": "TIM8_CH2",
+   "6": "I2S3_MCK",
+   "7": "COMP5_OUT",
+   "8": "I2C4_SDA"
+  },
+  "af_names": [
+   "TIM3_CH2",
+   "HRTIM1_FLT5",
+   "TIM8_CH2",
+   "I2S3_MCK",
+   "COMP5_OUT",
+   "I2C4_SDA",
+   "HRTIM1_CHF2",
+   "EVENTOUT"
+  ],
+  "lqfp64": 39,
+  "name": "PC7",
+  "page": 66,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PC8": {
+  "additional": [],
+  "af": {
+   "15": "EVENTOUT",
+   "2": "TIM3_CH3",
+   "3": "HRTIM1_CHE1",
+   "4": "TIM8_CH3",
+   "6": "TIM20_CH3",
+   "7": "COMP7_OUT",
+   "8": "I2C3_SCL"
+  },
+  "af_names": [
+   "TIM3_CH3",
+   "HRTIM1_CHE1",
+   "TIM8_CH3",
+   "TIM20_CH3",
+   "COMP7_OUT",
+   "I2C3_SCL",
+   "EVENTOUT"
+  ],
+  "lqfp64": 40,
+  "name": "PC8",
+  "page": 66,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PC9": {
+  "additional": [],
+  "af": {
+   "15": "EVENTOUT",
+   "2": "TIM3_CH4",
+   "3": "HRTIM1_CHE2",
+   "4": "TIM8_CH4",
+   "5": "I2SCKIN",
+   "6": "TIM8_BKIN2",
+   "8": "I2C3_SDA"
+  },
+  "af_names": [
+   "TIM3_CH4",
+   "RTIM1_CHE2",
+   "TIM8_CH4",
+   "I2SCKIN",
+   "TIM8_BKIN2",
+   "I2C3_SDA",
+   "EVENTOUT"
+  ],
+  "lqfp64": 41,
+  "name": "PC9",
+  "page": 67,
+  "structure": "FT_f",
+  "type": "I/O"
+ },
+ "PD2": {
+  "additional": [],
+  "af": {
+   "15": "EVENTOUT",
+   "2": "TIM3_ETR",
+   "4": "TIM8_BKIN",
+   "5": "UART5_RX"
+  },
+  "af_names": [
+   "TIM3_ETR",
+   "TIM8_BKIN",
+   "UART5_RX",
+   "EVENTOUT"
+  ],
+  "lqfp64": 55,
+  "name": "PD2",
+  "page": 70,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "PF0": {
+  "additional": [
+   "ADC1_IN10",
+   "OSC_IN"
+  ],
+  "af": {
+   "15": "EVENTOUT",
+   "4": "I2C2_SDA",
+   "5": "SPI2_NSS/I2S2_WS",
+   "6": "TIM1_CH3N"
+  },
+  "af_names": [
+   "I2C2_SDA",
+   "SPI2_NSS/I2S2_WS",
+   "TIM1_CH3N",
+   "EVENTOUT"
+  ],
+  "lqfp64": 5,
+  "name": "PF0-OSC_IN",
+  "page": 59,
+  "structure": "FT_fa",
+  "type": "I/O"
+ },
+ "PF1": {
+  "additional": [
+   "ADC2_IN10",
+   "COMP3_INM",
+   "OSC_OUT"
+  ],
+  "af": {
+   "15": "EVENTOUT",
+   "5": "SPI2_SCK/I2S2_CK"
+  },
+  "af_names": [
+   "SPI2_SCK/I2S2_CK",
+   "EVENTOUT"
+  ],
+  "lqfp64": 6,
+  "name": "PF1-OSC_OUT",
+  "page": 59,
+  "structure": "FT_a",
+  "type": "I/O"
+ },
+ "PG10": {
+  "additional": [
+   "NRST"
+  ],
+  "af": {
+   "0": "MCO",
+   "15": "EVENTOUT"
+  },
+  "af_names": [
+   "MCO",
+   "EVENTOUT"
+  ],
+  "lqfp64": 7,
+  "name": "PG10-NRST",
+  "page": 60,
+  "structure": "FT",
+  "type": "I/O"
+ },
+ "VBAT": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 1,
+  "name": "VBAT",
+  "page": 58,
+  "structure": "-",
+  "type": "S"
+ },
+ "VDD": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 16,
+  "name": "VDD",
+  "page": 61,
+  "structure": "-",
+  "type": "S"
+ },
+ "VDDA": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 29,
+  "name": "VDDA",
+  "page": 62,
+  "structure": "-",
+  "type": "S"
+ },
+ "VDD_32": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 32,
+  "name": "VDD",
+  "page": 64,
+  "structure": "-",
+  "type": "S"
+ },
+ "VDD_48": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 48,
+  "name": "VDD",
+  "page": 68,
+  "structure": "-",
+  "type": "S"
+ },
+ "VDD_64": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 64,
+  "name": "VDD",
+  "page": 73,
+  "structure": "-",
+  "type": "S"
+ },
+ "VREF+": {
+  "additional": [
+   "VREFBUF_OUT"
+  ],
+  "af_names": [],
+  "lqfp64": 28,
+  "name": "VREF+",
+  "page": 62,
+  "structure": "-",
+  "type": "S"
+ },
+ "VSS": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 15,
+  "name": "VSS",
+  "page": 61,
+  "structure": "-",
+  "type": "S"
+ },
+ "VSSA": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 27,
+  "name": "VSSA",
+  "page": 62,
+  "structure": "-",
+  "type": "S"
+ },
+ "VSS_31": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 31,
+  "name": "VSS",
+  "page": 64,
+  "structure": "-",
+  "type": "S"
+ },
+ "VSS_47": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 47,
+  "name": "VSS",
+  "page": 68,
+  "structure": "-",
+  "type": "S"
+ },
+ "VSS_63": {
+  "additional": [],
+  "af_names": [],
+  "lqfp64": 63,
+  "name": "VSS",
+  "page": 73,
+  "structure": "-",
+  "type": "S"
+ }
+}

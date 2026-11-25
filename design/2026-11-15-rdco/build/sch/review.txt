@@ -1,0 +1,193 @@
+# One tile per entry. Look at the picture, then answer all three lines. The hash is the tile's
+# content: a changed tile keeps its answers and marks them (stale: HASH); look again and rewrite.
+# A closing answer says `move first: nothing` and names a part in the tile; a fault no
+# command reaches is an `outside:` line, and a tile it keeps from beautiful stays open.
+# `looked by` is who looked: the drafter agent, through sch_review. The gate is here so that
+# somebody actually looked, and until 9/10 the record could not tell a drafter's look from the
+# builder writing its own pass.
+
+tile block-AUDIO d597bbf4
+  beautiful: yes, as far as I can tell. The thing I objected to is how the house draws ground, and I named nothing else.
+  move first: nothing: ruled by pin-blocks.md: the ground trunk running down through the OUT_L, OUT_R, IN_R and IN_L wires. The rules put ground on one vertical bus in the first column past the connector's pins. Each ground pin runs straight over to that bus, and the bus runs down to one ground symbol on the baseline. The signal rows then run out past that column, so they have to cross it. The rules say "A crossing is free," so these crossings are allowed and need no junction dots. The fix I suggested, giving pins 1 and 4 their own ground symbols, would break the one-bus rule.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the ground trunk running down through the OUT_L, OUT_R, IN_R and IN_L wires. The rules put ground on one vertical bus in the first column past the connector's pins. Each ground pin runs straight over to that bus, and the bus runs down to one ground symbol on the baseline. The signal rows then run out past that column, so they have to cross it. The rules say "A crossing is free," so these crossings are allowed and need no junction dots. The fix I suggested, giving pins 1 and 4 their own ground symbols, would break the one-bus rule.
+tile block-AVDD da8ae35c
+  beautiful: yes: the filter reads cleanly left to right. +3V3 comes down and turns into FB1, the junction dot sits right under +3V3A, and C167 drops straight down to ground with its labels lined up on the right.
+  move first: FB1 has a reference but no value. No rule covers part values. Put the bead spec, such as `600Ω@100MHz`, under the "FB1" label so it matches C167, which shows both its value and its voltage rating.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: drawing FB1 as a plain inductor. "A part's symbol is drawn as its kind is always drawn" means the symbol comes from the library, not from this tile's layout. If the library draws beads this way, this is the house look. If it has a separate bead symbol, the fix goes in FB1's kind, not here. I'm not certain which is true.; also: The wire from +3V3 down to FB1 is about twice as long as the +3V3A drop to the junction. The rail-row rule only covers symbols of the same net over a chip, and these are two different nets with no chip, so no rule covers it. Moving +3V3 down to the same height as +3V3A would balance the top of the tile.
+tile block-BOOST 5923624f
+  beautiful: no: C159's value "30pF 50V" runs into R215's reference and reads "50VR215". There's also a doubled junction dot at VBOOST, and the ground symbols on one side aren't on one baseline.
+  move first: the C159 and R215 labels. Put "30pF 50V" above C159, and "R215" under the resistor next to "51kΩ", so each label clearly belongs to one part.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: U77 GND's long drop. The rules make ground one vertical bus in the first column, running down to the side's baseline. A long, lonely drop there is how we draw it.; C158 standing alone above the chip. That spot is where a `bypass C bulk` cap or a cap with no line goes. If C158 is meant to decouple VIN, the fix is to declare `bypass C158 U77.<VIN>` in the file, not to move it in the drawing.; R217's BAT stub far to the right. The column count decides where it goes.
+tile block-BOOT 6e68599b
+  beautiful: no. The BOOT0 run is long and empty, with the label turned sideways at its far end, so the switch and its signal don't read as one compact cell.
+  move first: Pull BOOT0 up close to SW2. Shorten the run, lay the flag horizontal right off the switch's output pin so it reads left to right, and trim the +3V3 stub to its minimum.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: using the 4-pin symbol rather than a 2-pin one. The rules say "A part's symbol is drawn as its kind is always drawn", so I shouldn't ask for a different symbol.; the X marks at different heights. On a 4-pin tact switch, each pair of pins is joined inside. If you use one pin from each pair, the two unused pins end up diagonal. That's part of the symbol, not lopsided drawing.
+tile block-CELL 6eeb9cd8
+  beautiful: no: J4 is a blank box. The wires touch its edge with no pin numbers or +/− marks, so you can't tell the battery's polarity. That matters here, because Q17 is there to protect against a reversed battery.
+  move first: J4: it should have proper pin stubs labeled 1/+ (top, going to Q17 pin 3) and 2/− (bottom, going to ground), and the box should shrink to fit its two pins instead of sitting there as a big empty rectangle.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: J4's bottom wire going right and then down to its own ground symbol. A ground pin runs straight over to the ground bus in the first column, two grids past the tips (`GND_OUT`), and the bus drops to one ground symbol on the side's baseline. A straight drop from the pin would break that.; The J4 ground sitting at x≈300. That is the first column past the connector's pins, on the shared baseline with the other two grounds, so it is where the rules put it. Pulling it in under J4 would break the rule. I haven't checked that x≈300 really is `GND_OUT` from J4's tips. If it isn't, that's a separate finding.; also: Q17's gate pin number "1" is turned sideways and sits on the gate wire under the FET body. It should be upright beside the pin, or hidden like the other pin numbers.; Q17's source and drain pin numbers "3" and "2" float above the wire, while pin 1 is turned sideways. Either hide them or make all three match. Mixing visible pin numbers with a sideways one looks unfinished. The rules don't cover how pin numbers are shown.
+tile block-CHG 4a34871a
+  beautiful: no, but only if C176 is declared on U82.5 (or BAT is a boxed name). If C176 is bulk or has no line, it's drawn as the rules say and this line becomes yes.
+  move first: if C176 is declared on U82.5, it should stand in its own column off pin 5, right after the ground bus (power next to ground). Its ground goes on the side's baseline and it goes up to its own BAT rail symbol on the rail row. If it isn't declared, nothing here is wrong. If BAT is a boxed name, it should be a rail symbol.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: C176 sitting in the row above the chip. That is the rule for a `bypass C176 bulk` cap or a cap with no `bypass` line. It's only a fault if the file says `bypass C176 U82.5`, and I haven't checked the block file to see which it is.; C176 having its own BAT symbol. Even a cap declared on its pin goes up to its own rail symbol, so "one BAT net, one label" isn't the house way. If BAT is drawn as a boxed name rather than a rail symbol, that part is a fault ("never a boxed name").
+tile block-CODEC a0e93f13
+  beautiful: no: CODEC_LLIN and CODEC_RLIN each loop down and back up to their labels, while IN_L and IN_R beside them are straight runs.
+  move first: LLIN/GPIO2 (pin 3) and RLIN/GPIO3 (pin 6) to CODEC_LLIN / CODEC_RLIN. Each wire drops below the pins, runs right, then climbs back up to its label: two or more bends where none is needed. Put the CODEC_LLIN and CODEC_RLIN labels on the pin rows and run each one out along its row as a single straight wire, like IN_L and IN_R. Once both are straight, the crossing goes away too.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the two wires crossing ("A crossing is free.")
+tile block-HMF 345d62b5
+  beautiful: no. The wiring follows the rules, but R221's ref and value are printed on top of the CVF7 and CVF8 wires, so those rows are hard to read.
+  move first: R221's labels. Put "R221" and "220Ω" in clear space next to the resistor body, off the neighbouring row wires, or space those rows further apart so the text fits between them.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the +3V3 / C163 wire running down through S2–A2. The rules say a crossing is free. They also say a declared bypass cap (`bypass C163 U78.16`) stands in its own column on the ground baseline, up to its own rail symbol. Only a `bulk` cap, or one with no line, stands above the chip. So my fix of moving C163 above U78 goes against the rules, and the long run down is how we draw it.; pin 8 GND going left and far down. Ground is one vertical bus in the first column, down to one symbol on the side's baseline. A short stub to its own symbol under the pin would break that.
+tile block-HML aeec23b5
+  beautiful: no: R223's name and value sit on the CVL7 and CVL8 wires, so they read like labels for those nets.
+  move first: R223's text. Move it clear of the neighbouring row wires so it reads as the resistor's own.
+  looked by: drafter, by sch_review, round 1
+tile block-HMQ 177fea0b
+  beautiful: yes
+  move first: nothing: ruled by pin-blocks.md: the +3V3/C164 line crossing the seven right-side signal wires. C164 is declared on U.16, so the rules put it in its own column off those pins, out past the ground and rail buses and before the flag column. It stands on the ground baseline and runs up to its own rail symbol on the rail row. Its line has to cross the signal rows to get there, and "a crossing is free." Only the VDD dot is a junction, so the crossings don't read as connections.; my fix of moving the cap above the chip. Only a `bypass C bulk` cap, or a cap with no line, stands in the row above the chip. A short stub up and to the right would add bends that the rules don't ask for.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the +3V3/C164 line crossing the seven right-side signal wires. C164 is declared on U.16, so the rules put it in its own column off those pins, out past the ground and rail buses and before the flag column. It stands on the ground baseline and runs up to its own rail symbol on the rail row. Its line has to cross the signal rows to get there, and "a crossing is free." Only the VDD dot is a junction, so the crossings don't read as connections.; my fix of moving the cap above the chip. Only a `bypass C bulk` cap, or a cap with no line, stands in the row above the chip. A short stub up and to the right would add bends that the rules don't ask for.
+tile block-LDO 4853c81f
+  beautiful: yes. I raised only that one thing, and the rules cover it.
+  move first: nothing: ruled by pin-blocks.md: the U2 GND wire crossing the pin 2 and pin 3 wires. This is the ground bus drawn by the rules. Pin 1 runs straight over to the ground column. That column is the first one past the pins, two grids out. The bus then drops to a single ground symbol on the baseline. The pin 2 and pin 3 rows run out through that column, so they cross the bus. The rules say "A crossing is free." The wire bends only once on its way to ground, so it's not the "bends more than once" fault. My suggested fix was to move GND to the bottom edge or reorder the pins. That would redraw the part's symbol, and the rules keep a part drawn the way its kind is always drawn.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the U2 GND wire crossing the pin 2 and pin 3 wires. This is the ground bus drawn by the rules. Pin 1 runs straight over to the ground column. That column is the first one past the pins, two grids out. The bus then drops to a single ground symbol on the baseline. The pin 2 and pin 3 rows run out through that column, so they cross the bus. The rules say "A crossing is free." The wire bends only once on its way to ground, so it's not the "bends more than once" fault. My suggested fix was to move GND to the bottom edge or reorder the pins. That would redraw the part's symbol, and the rules keep a part drawn the way its kind is always drawn.
+tile block-LINK 2ff64ddd
+  beautiful: no. R12 loops off pin 3 instead of running along its row, and that makes the tile tall. +5V and GND bend in two different columns when they could share one.
+  move first: R12. Lay it level in line with pin 3, with LINK_RX at its end like TX. That fixes the loop and the sideways label, and it brings up the baseline, so the ground drop gets short the way the rules intend.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the long ground drop from J3 pin 4. The rules say ground is "one vertical bus in the first column, down to one ground symbol on the side's baseline." A ground symbol just under pin 4, as I suggested, would break that rule. The long empty wire is only a side effect of how low the baseline is, and R12 is what pushes it down there.
+tile block-LVL2 a42c05ff
+  beautiful: yes: it's a clean RC low-pass. The signal runs left to right from LEVEL2_DAC through R220 to LEVEL2. C162 drops straight down to ground under a clear junction dot, and every label sits next to its own part.
+  move first: nothing: C162 stands well. It hangs directly under the junction, its ref, value and voltage are stacked neatly to its right, and the ground symbol is centered on its lead.
+  looked by: drafter, by sch_review, round 1
+  note: also: the units don't match. R220 says "4.7kΩ" with a real Ω symbol, but C162 says "10uF" with a plain "u". Use either "10µF" or "4.7k" so they agree.
+tile block-MBP f7c6059f
+  sealed: sealed by the library block mux-tmux1308: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-MCU 907e8139
+  beautiful: no: The PC7 RUN LED wire (R11/D2) runs down through the stacked labels from RESET2 to MEAS_A0. The flags on both sides of U1 don't stand in one column.
+  move first: the PC7 (pin 39) wire to R11. R11/D2 should hang in their own column inside the flag column, before the labels, not out at x≈1193 dropping through them. Wires it crosses on the way down are fine. Then line the flags on each side up in that side's single flag column.
+  looked by: drafter, by sch_review, round 1
+tile block-MIX bc873e63
+  beautiful: yes
+  move first: nothing: ruled by pin-blocks.md: R225 and C171 sit on the LP5/LP7 input rows, so the path reads as one series run (an inverting summer: feedback lies on the signal row, the amplifier hangs below); R230 and C173 do the same in the bottom channel (same rule)
+  looked by: drafter, by sch_review, round 1
+  note: ruled: R225 and C171 sit on the LP5/LP7 input rows, so the path reads as one series run (an inverting summer: feedback lies on the signal row, the amplifier hangs below); R230 and C173 do the same in the bottom channel (same rule)
+tile block-MLP b760c93e
+  sealed: sealed by the library block mux-tmux1308: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-MRST 6bc64773
+  sealed: sealed by the library block mux-tmux1308: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-OUTFILT 71496545
+  beautiful: no: the OUT_R label sticks straight up above the R6/C19 junction, while its twin OUT_L sits flat to the right of R5's junction. The two matching channels don't look the same.
+  move first: OUT_R label. It should come off the right side of the R6/C19 junction on a short horizontal wire, reading left to right, the same way OUT_L does. Then the R channel copies the L channel exactly.
+  looked by: drafter, by sch_review, round 1
+  note: also: the C19 and C18 ground wires are long, with a lot of empty space above each ground symbol. Shortening them would tighten each channel.; there's a large gap between the R and L channels. Once OUT_R is moved, they could sit closer together.
+tile block-PROG a691f9e8
+  sealed: sealed by the library block prog-stdc14: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-PWR 053a16a3
+  beautiful: no: it's clean and readable, but D4 has no value, and R235 lies sideways when it should hang straight down to ground.
+  move first: D4: it should show its part value under the reference (for example a Schottky like `SS14` or `BAT54`), with "D4" moved slightly right so it doesn't touch the cathode bar.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the long wire from VBOOST to D4's anode. The flag goes in its side's one counted flag column, so the column count sets how long the run is. The run is straight, and the rules only flag a wire that bends more than once.; the two circuits sitting off-center. Columns are placed by counting out from the pins, and the baseline rule lines things up vertically, not horizontally. No rule puts parts on a shared vertical axis, so the sideways offset comes from the count.; also: R235: turn it upright under VBAT_SENSE so its ground is a short straight drop instead of a right-then-down detour.
+tile block-REF 21685344
+  sealed: sealed by the library block vref-tlv9002-3v3: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-RESA 35fe24df
+  beautiful: no: The two OTA sections (U69A with R181/R182/R183, and U69B with R184/R185/R186) are clean mirror copies of each other. The housekeeping cells below them don't line up. U69C sits alone on the far right at mid-height, U69D sits bottom-left, and U69E with C148 sits between them. Their lowest ground and VREF symbols stand on three different rows, and the 11/14 rule says they should share one.
+  move first: U69C sits off to the right of U69B at mid-height, not on the housekeeping baseline. It should go in the bottom row next to U69D, drawn the same way: VREF on the base to the left, and R187 a short stub below pin 9, the same distance R188 hangs below pin 8. Then the two unused buffers read as a pair and their VREF symbols stand on one row. U69E's ground and C148's ground should come down to that same row. This also clears the empty space on the right.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: none. Neither the mirrored OTA sections nor how each part is drawn needed excusing.
+tile block-RESB 592bfac5
+  beautiful: no. The two OTA stages match each other and are clean, but the spare buffers are scattered when they should stand on one baseline. The block reads as two neat stages plus leftovers.
+  move first: U70C is stranded on the right, off the baseline the rules require for unused sections. It should sit on the bottom row with U70D, U70E and C149, the way U70D is drawn: base tied to VREF on the left, emitter down through R195 to VREF. Their lowest VREF and ground symbols should end up on one row.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the short IQ3 and IQ4 stubs. Pins 1 and 16 are the Iabc pins, and nothing hangs on them. With no bus on that side, the flag takes the first column, two grids past the tips (`GND_OUT`). RES3 and RES4 stand further out because parts sit on their rows first and the flag comes after them. The short stub is the rules working as intended.
+tile block-RESC 527fc6d9
+  beautiful: no. The two OTA halves are clean and match each other, but one housekeeping cell (U71C) is off the shared baseline.
+  move first: U71C/R203 should drop onto the housekeeping baseline beside U71D, same orientation and with its VREF symbol on the same row, so the two unused buffers read as a pair next to U71E and C150.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: U71E and C150 going to GND next to the VREF parts. A supply unit's cap stands its ground on one row with the unit's own ground (11/14). The ground symbol already tells them apart from VREF, and housekeeping cells are meant to share one baseline. So the extra separation or note I suggested isn't how we draw.
+tile block-RESD 62a0ef5a
+  beautiful: no: the two OTA stages (U72A, U72B) read cleanly, but the spare buffer U72C sits alone on the right, level with U72B, off the housekeeping baseline that U72D and U72E/C151 stand on, so the sheet looks scattered.
+  move first: U72C (with R211) should come down onto the housekeeping baseline, its VREF symbol on the same row as U72D/R212's, beside U72D. That makes one row of unused buffers with U72E/C151.
+  looked by: drafter, by sch_review, round 1
+tile block-USB 61649557
+  sealed: sealed by the library block usb-c-esd-5v: its own drawing, signed in the library; the drafter does not look
+  beautiful: 
+  move first: 
+  looked by: 
+tile block-V1 b24f903c
+  beautiful: no: the sheet still reads as an exploded view, with the housekeeping cells off their shared baseline, R16's tall return boxing in the filter, the Q1 pair drawn mismatched, and U7–U10 crowded into a corner.
+  move first: the power units U12C, U11C, U5E and the spare U6D are scattered along the left and bottom edges. They should stand together on one baseline. Each cap (C35, C29, C24) should sit beside its unit with its ground on the same row as the unit's ground, all facing the same way, with +3V3 on top and ground below.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: Q1B's collector going straight into the ABC flag with no wire. A collector output that leaves the block carries its flag in line with the pin, pointing the way the pin does.; the vertical net labels (ABC, S1, S2, RBP1) at different heights. Each flag stands on its own pin or at the end of its part's lead-in, so the heights come from where the nodes are. No rule asks them to line up at one height.
+tile block-V2 c3e8188f
+  beautiful: no: the groups are scattered across a mostly empty page with no left-to-right flow between them.
+  move first: The expo converter is far from U13A, the part it drives through V2_ABC. Placing it right beside U13A would give the page its main left-to-right flow and pull the other groups in after it.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: R37 along the top of U13A/U14A/U13B. This is the house integrator: the feedback parts lie on the signal row and the amplifiers hang below.; also: The expo converter (U19A → Q3A/Q3B → U19B) is far from U13A, which it feeds through V2_ABC. It should sit right next to U13A.; U14A has its supply pins (4, 11) drawn on its body, and its +3V3 drops into the C36/R38 corridor. It should get a separate supply unit like U19C and U20C.; R53 and R54 sit alone mid-page as jumpers from one label to another. They should go next to the circuit they connect.; The power units (U19C, U20C, U13E) and the U15–U18 RESET packages are scattered around the edges. This breaks a rule: housekeeping cells should stand on one baseline.; U20B → R50 → C49 (V2_LEVEL) is stranded mid-page. It should move next to whatever uses it.
+tile block-V3 cebef1e2
+  beautiful: no. Each circuit is drawn neatly, but the sheet doesn't hold together. The blocks are scattered across a mostly empty page, out of signal order. Inside the filter, U22A is boxed in by feedback loops the rules say shouldn't be there, and R74/R75 are flagged where they should be wired.
+  move first: U22C/Q6 (with R72, R73, C63, C66) is stranded at the top right. Move it into the control-voltage chain so the sheet reads left to right: U28A → U27A → Q5B/Q5A, U27B → U22C/Q6 → U21A → U22A → U21B → U22B. Then pull the whole block up to fill the empty top-left half. While re-placing the filter, straighten R58 and R55 by the amplifier and return rules, and wire R74/R75 in.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: where C54/C55/C58/C59 stand. A declared bypass cap gets its own column off its pins, next to ground, on the ground baseline.
+tile block-V4 b1bfe1fd
+  beautiful: no. The signal path doesn't read as one band. U36B floats alone mid-sheet, U36A is stranded away from its input, the switches are packed into a corner, and the Q7 matched pair is drawn with a wire that climbs up and across instead of side by side.
+  move first: Q7A and Q7B. Stand them side by side, the same way up, with the shared emitter as one wire across them and U35A beside them. That's a rule the drawing currently breaks. After that, move U36A to the V4_CVF input and put U36B in line with the switch row it feeds.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: the exponential converter sits far from U29A. V4_ABC is a collector current leaving the converter, so it's drawn as a flag in line with the pin, pointing at what it feeds. Joining them across the sheet by that flag is the house way. Only a part that reads one half and drives its tail or base must stand beside it, and U35A does that for Q7, not U29A.; the power parts and their caps are spread out. Each bypass cap stands in its own column beside its own power pin ("power next to ground"), and the supply units under a signal path stand on one baseline. A shared power strip would break the cap-beside-its-pin rule.; U29C, U29D and U30D hang below the filter. Unused sections are housekeeping cells under the signal path and stand on that one baseline.; the R76 and R79 loops run long. I already said they work, and a return goes round when its near side is held. Once the parts move closer, the loops get shorter on their own.
+tile block-V5 9b5c092b
+  beautiful: no. The state-variable filter (U37A, U38A, U37B, U38B) is clean. The exponential converter isn't drawn as a pair, the reset chips are crammed into a corner, and the power units are stranded far from their chips.
+  move first: the Q9A/Q9B pair. They should stand side by side, the same way up, with their emitters joined by one tail wire. Each collector should go straight up to its own load with no wire over the other transistor. V5_ABC stays in line with its pin, as it is now. Then the converter reads left to right: R111/R112 divider → pair → U43B.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: V5_ABC as a sideways flag right under Q9B's emitter. Per the rules, a transistor output that leaves the block keeps its flag in line with the pin, pointing the way the pin points, and the flag is not turned level. I was wrong to ask for a horizontal flag, so I'm dropping that.
+tile block-V6 6e6759f8
+  beautiful: no. The VCO core in w1 (U45A, Q11A/Q11B, U51A/B) reads well left to right. The rest is still loose: the switch cluster is rotated with vertical labels, the gaps are large, and the U45C/D buffers aren't next to anything.
+  move first: U48/U50/U47/U49 are rotated, so all their net labels are vertical text packed together. Draw the switches upright with horizontal labels, then pull the RESET cluster in toward the core it serves.
+  looked by: drafter, by sch_review, round 1
+  note: ruled: U47's +3V3 wire to C106 crossing the pin-4 Z / V6_BPT wire. "A crossing is free," and the line has no dot, so this is drawn the house way.; the request to put U52C, U51C and U45E with C115/C109/C104 together as one power block. The rules put supply units under the signal path on one baseline, so a separate power block isn't the house way. One check I couldn't make, because I can't see the sheet from here: if their lowest ground symbols are not on one row, that breaks the baseline rule and should be raised.
+tile block-V7 efb559d7
+  beautiful: no. The stages are scattered across the sheet. The filter (U53A, U54A, U53B, U54B) is packed at the bottom with empty space above it. The parts that feed it sit as separate islands: the expo converter (U59A, Q13A/B, U59B) far left, the level buffer U60B in the middle, and the reset ICs U55–U58 top right.
+  move first: R139, the 22kΩ return from V7_LP to U53A pin 14. It runs under the whole filter and bends more than once to reach RES7, where it should be as short and straight as the node allows. Moving the filter up into the empty middle band would give it room for a shorter path. Then the row would read RES7 → U53A → U54A → U53B → U54B → V7_LP. Whether it should then run above or below the stages is a question for the rules, not for me to choose.
+  looked by: drafter, by sch_review, round 1
+tile block-V8 97c6e525
+  beautiful: no: the U61A/U62A/U61B filter core looks clean on its own, but the block as a whole is scattered. U68B sits alone in the middle of a big empty area, and half the page is blank while the parts are packed along the bottom edge.
+  move first: U68B with C142, R176 and C145 (the CVL8 → V8_LEVEL buffer). It floats near the centre with nothing around it. It should sit next to the circuit it feeds: either at the output end beside U62B/V8_LP, or in a row of small buffers with U68A (CV8 → V8_CV). Then the empty band between the top row and the filter row would close up.
+  looked by: drafter, by sch_review, round 1
+tile block-VRS 691d51b1
+  beautiful: yes: it reads instantly as an RC filter. R224 runs level from VREF into the junction dot, and C166 drops straight down from that node to ground.
+  move first: nothing: the junction dot at the R224/C166/VRS node holds up. It's the only place three wires meet, it sits right under the VRS flag, and it makes VRS the filtered side of R224 without any doubt.
+  looked by: drafter, by sch_review, round 1
+  note: also: the wire from C166 down to ground is about twice as long as the cap's top lead. Shortening it by about 40% would pull the ground symbol up and tighten the tile.; VREF and VRS sit at the same height, which is good. But VREF's wire turns a corner on its way down, so it looks a little less settled than VRS's straight drop. If there's room, sliding R224 left so VREF sits straight above its end would fix that, though it's optional.
+tile block-VTOP 12e031a0
+  beautiful: yes: it reads in one pass from left to right. The R218/R219 divider stands as a clean vertical spine from +3V3A down to ground, C161 hangs off the same node, and its ground sits level with R219's.
+  move first: nothing: the U73B follower stands. The feedback wire goes cleanly over the top, from the pin-7 junction back to pin 6. The minus input is on top and the plus input on the bottom, so the wires never cross.
+  looked by: drafter, by sch_review, round 1
+  note: also: the U73B reference text sits inside the feedback loop, close to the top wire. It would breathe better if it moved below the triangle next to TLV9002, or if the loop were raised one grid step.; the stretch of wire from the divider node to pin 5 is long and empty. Moving the op-amp about two grid steps left would tighten the tile.
+tile block-XTAL a17b3bf2
+  beautiful: no: the signal comes into Y1 on its lower-left pin and leaves from its upper-right pin. That puts OSC_IN and OSC_OUT on different rows, so the drawing reads as a diagonal zig-zag when it should be one straight line.
+  move first: the pin placement on Y1. OSC_IN → Y1 → OSC_OUT should run along a single horizontal line, with both load caps hanging off it at the same height. The fix is a 4-pin crystal symbol (or a rotation) that puts the two crystal pins opposite each other on one row and the two case-ground pins on the bottom edge. The grounds would then drop straight down from the body.
+  looked by: drafter, by sch_review, round 1
+  note: also: the left case-ground wire starts at Y1's top-left pin and runs out and down past the OSC_IN line. It reads like a stray wire wrapped around the body.; the right case-ground leaves at the OSC_IN height on the right side. It runs parallel to C169's wire and sits right next to it, so the two are easy to confuse.; there are four ground symbols in a row. Tie the two case grounds together into one ground symbol right under Y1, so the bottom only has three.; the OSC_IN and OSC_OUT labels sit at different heights, so they don't line up as a pair. Fixing the main problem fixes this too.

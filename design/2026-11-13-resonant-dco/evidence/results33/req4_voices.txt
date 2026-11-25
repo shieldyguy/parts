@@ -1,0 +1,27 @@
+Requirement 4: eight voices from one microcontroller
+  voice timers: TIM1, TIM3, TIM4, TIM5, TIM8, TIM15, TIM16, TIM17
+  47 of 52 I/O pins used: 20 held by dsp-g474, 27 by the voices. Free: PA2 PB1 PB7 PC14 PC15
+  PASS: every function is on a pin that has it, no pin used twice, eight separate voice timers, nothing on a dsp-g474 pin
+PASS  pin map agrees with the datasheet: eight reset outputs on eight timers
+PASS  firmware compiles for the STM32G474 against ST's header, no warnings
+
+All eight voices in one simulation, notes [48, 53, 58, 63, 68, 73, 78, 83]:
+voice note   f Hz    codes f, q  | THD alone | THD among the eight | largest of the other seven in its output
+  1    48    130.81   1694 3586  |  0.187 %  |      0.180 %        |  -78 dB
+  2    53    174.62   1811 3586  |  0.147 %  |      0.144 %        |  -79 dB
+  3    58    233.08   1927 3586  |  0.154 %  |      0.150 %        |  -79 dB
+  4    63    311.13   2043 3586  |  0.192 %  |      0.194 %        |  -78 dB
+  5    68    415.30   2160 3586  |  0.150 %  |      0.149 %        |  -78 dB
+  6    73    554.36   2276 3586  |  0.209 %  |      0.221 %        |  -77 dB
+  7    78    739.99   2393 3586  |  0.185 %  |      0.202 %        |  -75 dB
+  8    83    987.76   2510 3586  |  0.188 %  |      0.216 %        |  -74 dB
+supply current with all eight sounding: 0.62 mA from +3V3 (op amps not counted: models draw none)
+mixer outputs: left 2.910 V, right 2.910 V peak to peak about VREF
+shared nodes while the eight play, rms about their means: VREF 0.104 mV, VRS 0.013 mV, LEVEL2 0.004 mV
+  (VREF also takes each reset's kick: 3.4 mV at most, for well under a microsecond)
+
+PASS  the servo locked each of the eight notes on a voice alone
+PASS  worst voice among the eight: 0.221 % THD
+PASS  other voices in a voice's output: -74 dB at worst
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(453 s)

@@ -1,0 +1,1979 @@
+title rdco: eight-voice resonant DCO on the dsp-g474
+plan RDCO: this board is the dsp-g474 below, pin for pin, with eight analog voices on the pins it leaves
+plan free (design/BRIEF.md). Each voice (block V1..V8) is two LM13700 integrators that its own timer
+plan resets once a period; four RES blocks hold the voices' resonance OTAs, two to a chip. Three
+plan multiplexers (HMF, HMQ, HML) lay three DAC pins onto the voices' hold capacitors, three more
+plan (MLP, MBP, MRST) bring one voice at a time back to two comparators and a capture timer. The
+plan voices mix into the codec's free line inputs (odd left, even right). A 16 MHz crystal holds the
+plan pitch; a cell, its charger and a 4.4 V boost stand under the dsp-g474's +5V rail. Rebuilt by compose.py.
+plan The Lakehouse DSP redone around an STM32G474RBT3, as the brains of Micro J are, standing
+plan alone: the bottom of a buoy stream. The G474 drives a NAU88C22 over SAI1 and I2C3; the
+plan codec's AUXOUT pair, each through 10 uF and a 100 R / 10 nF reconstruction RC, and its
+plan AUX inputs through 10 uF meet the dock on CN2 (the DSP's pinout). J3 LINK is the buoy
+plan port: +5V straight on the rail, UART5 (PC12 TX, PD2 RX; not a ROM bootloader interface,
+plan AN2606). Its own USB-C reaches the ROM DFU (hold BOOT, tap RESET) and USB-MIDI. One LDO
+plan makes +3V3 for MCU and codec. Composed from pastes of library blocks (10/6). The why:
+plan docs/how-we-got-here.md.
+
+power GND +5V VBUS +3V3 +3V3A VREF VRS VTOP BAT
+reference VREF down
+reference VRS down
+reference VTOP up
+# the cell, the boost and the 5 V rails carry up to half an amp: 20 mil. The analog rail 12.
+class PWR 20 +5V VBUS BAT VBOOST BOOST_SW CELL_*
+class AN 12 +3V3A
+# the shared references carry every voice's return current: 16 mil, a tree from the middle of the voice field
+class REF 16 VREF VRS VTOP LEVEL2
+
+class Default 8 clearance=5 via=23.622/11.811   # 0.127 the JLC floor the house 2-layer chain routes at (10/6); the brief asked 0.15 unless the board says otherwise
+
+# ---- MCU: stm32g474rbt3-core pasted from the library on 2026-10-06
+part U1 C529361                        # STM32G473RCT6, LQFP-64: the G474RET6 pinout pin for pin, 256 KB flash, 128 KB RAM, no HRTIM (unused); JLC held 2568 on 10/8 against the RET6 at 231 and $13.54 (Chris, 10/8: "easy sub")
+part C1 C14663 100nF                   # VDD 16
+part C2 C14663 100nF                   # VDD 32
+part C3 C14663 100nF                   # VDD 48
+part C4 C14663 100nF                   # VDD 64
+part C5 C19702 10uF                    # VBAT 1, and the rail's bulk at the chip
+part C6 C15849 1uF                     # VREF+ 28 and VDDA 29, adjacent: one cap
+part R1 C25804 10k                     # PB8-BOOT0 down: flash boot unless driven
+net +3V3 U1.1 U1.16 U1.32 U1.48 U1.64 C1.1 C2.1 C3.1 C4.1 C5.1
+net +3V3A U1.28 U1.29 C6.1     # VREF+ and VDDA, behind the ferrite (block AVDD)
+net GND U1.15 U1.31 U1.47 U1.63 U1.27 C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 R1.2
+net USB_DM U1.45
+net USB_DP U1.46
+net NRST U1.7
+net SWDIO U1.49
+net SWCLK U1.50
+net SWO U1.56
+net BOOT0 U1.61 R1.1
+bypass C1 U1.16
+bypass C2 U1.32
+bypass C3 U1.48
+bypass C4 U1.64
+bypass C6 U1.28 U1.29
+bypass C5 U1.1
+
+# ---- LDO: ldo-ldl1117-3v3 pasted from the library on 2026-10-06
+part U2 C435835                        # LDL1117S33R
+part C7 C19702 10uF                    # IN
+part C8 C19702 10uF                    # OUT
+net +5V U2.VIN C7.1
+net +3V3 U2.2 U2.4 C8.1
+net GND U2.GND C7.2 C8.2
+bypass C7 U2.3
+bypass C8 U2.4
+block LDO U2 C7 C8
+
+# ---- PROG: prog-stdc14 pasted from the library on 2026-10-06; STDC14 debug header with the reset button and its RC
+part C9 C14663 100nF
+part H1 C3975190 label=STDC14 kind=ic
+part R2 C25804 10kΩ
+part SW1 C843674 label=RST kind=passive
+net +3V3 H1.3 R2.2
+net GND C9.2 H1.5 H1.7 H1.11 SW1.3
+net NRST C9.1 H1.12 R2.1 SW1.1
+net SWCLK H1.6
+net SWDIO H1.4
+net VCP_RX H1.13
+net VCP_TX H1.14
+block PROG C9 H1 R2 SW1
+
+# ---- USB: usb-c-esd-5v pasted from the library on 2026-10-06; USB-C device port, clamped, into a 5 V rail
+part J1 C2765186 label=USB-C kind=connector
+part U3 C7519                          # USBLC6-2SC6: two lines clamped, VBUS clamped
+part D1 C8598                          # B5819W: 5.25 V host -> ~4.9 V, inside the 3.0-5.3 V USB-enabled window
+part R3 C23186 5.1k                    # CC1 pulldown: Rd, the device's half of the contract
+part R4 C23186 5.1k                    # CC2 pulldown
+net VBUS J1.A4B9 J1.B4A9 D1.+ U3.5
+net +5V D1.-
+net GND J1.A1B12 J1.B1A12 J1.13 J1.14 R3.2 R4.2 U3.2
+net USB_USB_DM_C J1.A7 J1.B7 U3.1
+net USB_USB_DP_C J1.A6 J1.B6 U3.3
+net USB_DM U3.6
+net USB_DP U3.4
+net USB_CC1 J1.A5 R3.1
+net USB_CC2 J1.B5 R4.1
+face D1.2 left
+block USB J1 U3 D1 R3 R4
+
+# ---- CODEC: codec-nau88c22 pasted from the library on 2026-10-06; the HP pair (C9, C10, R1, R2 there) dropped: AUXOUT is the output (Chris, 10/6)
+part U4 C914209                        # NAU88C22YG, QFN-32
+part C10 C19702 10uF                    # VDDA 31
+part C11 C19702 10uF                    # VDDC 13 and VDDB 14, adjacent: one cap
+part C12 C19702 10uF                    # VDDSPK 26
+part C13 C19702 10uF                    # VREF 27
+part C14 C19702 10uF                    # AUXOUT1 coupling (right)
+part C15 C19702 10uF                    # AUXOUT2 coupling (left)
+net +3V3 U4.31 U4.14 U4.13 U4.26 C10.1 C11.1 C12.1
+net GND U4.12 U4.28 U4.24 U4.33 U4.18 U4.15 C10.2 C11.2 C12.2 C13.2
+net CODEC_VREF U4.27 C13.1
+net CODEC_AUX1 U4.21 C14.1
+net CODEC_AUX2 U4.22 C15.1
+net DAC_R C14.2
+net DAC_L C15.2
+net SAI_MCLK U4.11
+net SAI_SCK U4.8
+net SAI_FS U4.7
+net SAI_SDA U4.10
+net SAI_SDB U4.9
+net I2C_SCL U4.16
+net I2C_SDA U4.17
+bypass C10 U4.31
+bypass C11 U4.13 U4.14
+bypass C12 U4.26
+# the AUX inputs, as the DSP's C12/C13 (1 uF there; 10 uF now): CN2.6 to LAUXIN, CN2.5 to RAUXIN
+part C16 C19702 10uF                    # LAUXIN 19 coupling
+part C17 C19702 10uF                    # RAUXIN 20 coupling
+net CODEC_LAUX U4.19 C16.1
+net CODEC_RAUX U4.20 C17.1
+net IN_L C16.2
+net IN_R C17.2
+block CODEC U4 C10 C11 C12 C13 C14 C15 C16 C17
+
+# ---- OUTFILT: the reconstruction RC at each output (audio-bringup.md, next spin): 100 R into 10 nF,
+# fc 160 kHz, -0.04 dB at 20 kHz; it keeps the delta-sigma's out-of-band noise off the dock cable
+part R5 C22775 100Ω                     # left
+part R6 C22775 100Ω                     # right
+part C18 C57112 10nF                    # left
+part C19 C57112 10nF                    # right
+net DAC_L R5.1
+net DAC_R R6.1
+net OUT_L R5.2 C18.1
+net OUT_R R6.2 C19.1
+net GND C18.2 C19.2
+block OUTFILT R5 R6 C18 C19
+
+# ---- AUDIO: CN2, the DSP's pinout exactly, so the dock's audio cable carries over
+part CN2 C265070 label=AUDIO kind=connector   # S6B-ZR; 0 the mounting tabs, no net
+net GND CN2.1 CN2.4                     # 0, the mounting tabs, solder anchors on no net: their silk names had no room at the mouth (10/6)
+net OUT_L CN2.2                         # AUXOUT2 path
+net OUT_R CN2.3                         # AUXOUT1 path
+net IN_R CN2.5
+net IN_L CN2.6
+block AUDIO CN2
+
+# ---- LINK: J3, the buoy port: +5V straight on the rail, no diode (10/6); pin 2 this board's TX, pin 3 its RX
+part J3 C485354 label=LINK kind=connector   # S4B-ZR; 5 and 6 the mounting tabs, no net
+part R12 C21190 1k
+net +5V J3.1
+net LINK_TX J3.2
+net LINK_RX_J3 J3.3 R12.1  # through R12 1k to PD2: the dock's 5 V TX against PD2's 4.0 V while dsp-g474 is unpowered (review 10/7)
+net GND J3.4                            # 5 and 6, the mounting tabs, on no net, as CN2.0
+block LINK J3 R12
+
+# ---- BOOT: hold BOOT, tap RESET: the ROM's DFU on USB. R1 in the core holds PB8-BOOT0 low otherwise
+part SW2 C843674 label=BOOT kind=passive   # GT-TC048D (Chris, 10/6: the only tactile): 1-2 one node, 3-4 the other
+net BOOT0 SW2.1
+net +3V3 SW2.4                          # 3-4 one node: the rail on the right, BOOT0 on the left
+block BOOT SW2
+
+# ---- MCU's own pins (U1, STM32G474RBT3; pins by number, ports in the comments), as Micro J chose
+# them against CubeMX's table and AN2606 (~/tools/parts/STM32G474RBT3/pins.md)
+part R7 C23162 4.7k                     # I2C3 SCL up
+part R8 C23162 4.7k                     # I2C3 SDA up
+part R9 C25804 10k                      # VBUS top: 10k/10k, D1's warm leakage reads ~0.25 V, not a host (review 10/7)
+part R10 C25804 10k                     # VBUS bottom: 2.5 V at 5 V, 250 uA
+part R11 C21190 1k                      # RUN LED
+part D2 C2286 label=RUN
+net SAI_MCLK  U1.17                     # PA3  SAI1_MCLK_A
+net SAI_SCK   U1.30                     # PB10 SAI1_SCK_A
+net SAI_FS    U1.62                     # PB9  SAI1_FS_A
+net SAI_SDA   U1.9                      # PC1  SAI1_SD_A: to the codec's DACIN
+net SAI_SDB   U1.58                     # PB5  SAI1_SD_B: from the codec's ADCOUT
+net I2C_SCL   U1.40 R7.2                # PC8  I2C3_SCL
+net I2C_SDA   U1.41 R8.2                # PC9  I2C3_SDA
+net +3V3      R7.1 R8.1
+net VBUS_SENSE U1.23 R9.2 R10.1         # PC5: VBUS, not +5V, so a dock's 5 V does not read as a host
+net VBUS      R9.1
+net LED_RUN   U1.39 R11.1               # PC7
+net RUN_LED_A R11.2 D2.1
+net GND       R10.2 D2.2
+net LINK_TX   U1.54                     # PC12 UART5_TX: not a ROM bootloader interface (AN2606)
+net LINK_RX   U1.55 R12.2  # PD2  UART5_RX
+net VCP_TX    U1.52                     # PC10 USART3_TX: the console, into the probe on STDC14 14 (as the DSP's CN1)
+net VCP_RX    U1.53                     # PC11 USART3_RX: from the probe on STDC14 13
+net SWO       H1.8                      # the STDC14's TDO/SWO
+block MCU U1 C1 C2 C3 C4 C5 C6 R1 R7 R8 R9 R10 R11 D2
+
+# board anchors for pcb tuck, in run order: U1 120 mil off its pads for escape, the codec tight (10/6)
+tuck U1 120
+tuck U4
+tuck U2
+tuck U3
+tuck H1
+
+# ---- V1: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U5A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U5B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U5C LM13700MX/NOPB                 # buffer, parked
+part U5D LM13700MX/NOPB                 # buffer, parked
+part U5E LM13700MX/NOPB                 # supply pins
+part U6A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U6B TLV9064IDR                     # integrator 2: LP
+part U7 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U8 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U9 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U10 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C20 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C21 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C22 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C23 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R13 0603WAF2202T5E 22kΩ             # R13 R14: LP onto OTA 1 at 1:57, the loop
+part R14 0603WAF3900T5E 390Ω
+part R15 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R16 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R17 0603WAF2202T5E 22kΩ             # R17 R18: BP onto OTA 2 at 1:57
+part R18 0603WAF3900T5E 390Ω
+part R19 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R20 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R21 0603WAF1004T5E 1MΩ
+part C24 CC0603KRX7R9BB104 100nF         # U1 rail
+part C25 CC0603KRX7R9BB104 100nF         # U3 rail
+part C26 CC0603KRX7R9BB104 100nF        # U7 U8 rail
+part C27 CC0603KRX7R9BB104 100nF        # U9 U10 rail
+net +3V3 U5E.11 C24.1 U6A.4 C25.1 U7.5 U8.5 C26.1 U9.5 U10.5 C27.1
+net GND U5E.6 C24.2 U6A.11 C25.2 U7.2 U8.2 C26.2 U9.2 U10.2 C27.2
+net VREF R15.2 R14.2 R19.2 R18.2 U6A.3 U6B.5 U5C.10 U5D.7 R20.2 R21.2
+net RES1 R13.2 R14.1 U5A.14
+net V1_N1M R15.1 R16.2 U5A.13
+net V1_S1 U5A.12 U6A.2 C20.1 U8.1
+net RBP1 U6A.1 C20.2 R16.1 R17.1 U7.1
+net V1_N2M R17.2 R18.1 U5B.4
+net V1_N2P R19.1 U5B.3
+net V1_S2 U5B.5 U6B.6 C21.1 U10.1
+net V1_LP U6B.7 C21.2 R13.1 U9.1
+net V1_ABC U5A.16 U5B.1
+net RESET1 U7.6 U8.6 U9.6 U10.6
+net V1_LEVEL U9.3
+net LEVEL2 U7.3
+net VRS U8.3 U10.3
+net V1_BPT U7.4 C22.1
+net V1_BPB U8.4 C22.2
+net V1_LPT U9.4 C23.1
+net V1_LPB U10.4 C23.2
+net V1_NC1 U5C.9 R20.1
+net V1_NC2 U5D.8 R21.1
+part U11A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U11B TLV9002IDDFR label=TLV9002
+part U11C TLV9002IDDFR                   # the package's supply pins
+part Q1A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q1B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R22 0603WAF6202T5E 62kΩ         # Iref = VREF / R22, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R23 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C28 0603CG300J500NT 30pF        # servo compensation
+part R24 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R25 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R26 0603WAF3002T5E 30kΩ        # summer feedback
+part R27 0603WAF3901T5E 3.9kΩ       # R27/R28: the summer's swing onto Q1B's base
+part R28 0603WAF4220T5E 422Ω
+part C29 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U11C.8 C29.1
+net GND U11C.4 C29.2 R22.1
+net VREF Q1A.2 U11B.5 U11A.3 R28.1
+net V1_EXPO_RCA Q1A.3 R22.2 C28.2 U11B.6
+net V1_EXPO_SERVO U11B.7 C28.1 R23.1
+net V1_EXPO_EM R23.2 Q1A.4 Q1B.5
+net V1_EXPO_SN R24.2 R25.2 R26.2 U11A.2
+net V1_EXPO_SUM U11A.1 R26.1 R27.2
+net V1_EXPO_VB2 R27.1 R28.2 Q1B.1
+net V1_ABC Q1B.6
+net V1_CVF R24.1
+net VREF R25.1
+part U12A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U12B TLV9002IDDFR                   # level hold: follows CVL
+part U12C TLV9002IDDFR                   # the package's supply pins
+part U6C TLV9064IDR                     # resonance hold, with Q2 and R31: Iq = (VTOP - CVQ) / 10k
+part U6D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q2 BC856B kind=ic                  # the resonance current source
+part C30 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C31 C2012C0G1H333JT000N 33nF
+part C32 C2012C0G1H333JT000N 33nF
+part R29 0603WAF470JT5E 47Ω             # R29 C33: a stiff LEVEL for the reservoir to charge from
+part C33 CL10A105KB8NNNC 1uF
+part R30 0603WAF1002T5E 10kΩ            # Q2's base
+part C34 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R31 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C35 CC0603KRX7R9BB104 100nF        # U9 rail
+part R32 0603WAF1001T5E 1kΩ             # R32 R33: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R33 0603WAF1001T5E 1kΩ
+net +3V3 U12C.8 C35.1
+net GND U12C.4 C35.2 C30.2 C31.2 C32.2 C33.2
+net VREF U6D.12
+net V1_PARK U6D.13 U6D.14
+net V1_LP R32.1
+net RBP1 R33.1
+net LP1 R32.2
+net BP1 R33.2
+net CVL1 U12B.5 C30.1
+net V1_HL U12B.7 U12B.6 R29.1
+net V1_LEVEL R29.2 C33.1
+net CVQ1 U6C.10 C31.1
+net V1_QE U6C.9 C34.2 R31.2 Q2.2
+net V1_QO U6C.8 C34.1 R30.1
+net V1_QB R30.2 Q2.1
+net IQ1 Q2.3
+net VTOP R31.1
+net CVF1 U12A.3 C32.1
+net V1_CVF U12A.1 U12A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V1), brought with the paste
+bypass C24 U5E.11
+bypass C25 U6A.4
+bypass C26 U7.5
+bypass C27 U9.5
+near Q1A.3 U11B.6 R22.2 C28.2
+near Q1A.4 Q1B.5 R23.2
+near Q1B.1 R28.2 R27.1
+near Q1A.2 R28.1
+near U11A.2 R26.2 R24.2 R25.2
+near U11C.8 C29.1
+near U11C.4 C29.2
+near U11A.1 R26.1 R27.2
+bypass C29 U11C.8
+bypass C35 U12C.8
+near U5A.12 U6A.2 C20.1
+near U6A.1 C20.2
+near U6B.6 C21.1
+near U6A.2 U8.1
+near U8.4 C22.2
+near C22.1 U7.4
+near U10.4 C23.2
+near C23.1 U9.4
+near U9.1 U6B.7
+near U5A.13 R15.1 R16.2
+near R15.2 R14.2
+near U5B.4 R18.1 R17.2
+near R18.2 R19.2
+near U5E.11 C24.1
+near U5E.6 C24.2
+near U6A.4 C25.1
+near U6A.11 C25.2
+near U7.5 C26.1
+near U9.5 C27.1
+near U12C.8 C35.1
+near U12C.4 C35.2
+near U12A.3 C32.1
+near U12B.5 C30.1
+near U6C.10 C31.1
+near U12B.7 R29.1
+near R29.2 C33.1
+near C34.2 R31.2 Q2.2
+near R30.2 Q2.1
+near U5D.8 R21.1
+label V1_ABC ABC
+label V1_BPT BPT
+label V1_CVF CVF
+label V1_LEVEL LEVEL
+label V1_LP LP
+label V1_LPT LPT
+label V1_QE QE
+label V1_S1 S1
+label V1_S2 S2
+block V1 U5A U5B U5C U5D U5E U6A U6B U7 U8 U9 U10 C20 C21 C22 C23 R13 R14 R15 R16 R17 R18 R19 R20 R21 C24 C25 C26 C27 U11A U11B U11C Q1A Q1B R22 R23 C28 R24 R25 R26 R27 R28 C29 U12A U12B U12C U6C U6D Q2 C30 C31 C32 R29 C33 R30 C34 R31 C35 R32 R33
+
+# ---- V2: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U13A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U13B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U13C LM13700MX/NOPB                 # buffer, parked
+part U13D LM13700MX/NOPB                 # buffer, parked
+part U13E LM13700MX/NOPB                 # supply pins
+part U14A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U14B TLV9064IDR                     # integrator 2: LP
+part U15 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U16 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U17 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U18 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C36 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C37 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C38 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C39 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R34 0603WAF2202T5E 22kΩ             # R34 R35: LP onto OTA 1 at 1:57, the loop
+part R35 0603WAF3900T5E 390Ω
+part R36 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R37 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R38 0603WAF2202T5E 22kΩ             # R38 R39: BP onto OTA 2 at 1:57
+part R39 0603WAF3900T5E 390Ω
+part R40 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R41 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R42 0603WAF1004T5E 1MΩ
+part C40 CC0603KRX7R9BB104 100nF         # U1 rail
+part C41 CC0603KRX7R9BB104 100nF         # U3 rail
+part C42 CC0603KRX7R9BB104 100nF        # U15 U16 rail
+part C43 CC0603KRX7R9BB104 100nF        # U17 U18 rail
+net +3V3 U13E.11 C40.1 U14A.4 C41.1 U15.5 U16.5 C42.1 U17.5 U18.5 C43.1
+net GND U13E.6 C40.2 U14A.11 C41.2 U15.2 U16.2 C42.2 U17.2 U18.2 C43.2
+net VREF R36.2 R35.2 R40.2 R39.2 U14A.3 U14B.5 U13C.10 U13D.7 R41.2 R42.2
+net RES2 R34.2 R35.1 U13A.14
+net V2_N1M R36.1 R37.2 U13A.13
+net V2_S1 U13A.12 U14A.2 C36.1 U16.1
+net RBP2 U14A.1 C36.2 R37.1 R38.1 U15.1
+net V2_N2M R38.2 R39.1 U13B.4
+net V2_N2P R40.1 U13B.3
+net V2_S2 U13B.5 U14B.6 C37.1 U18.1
+net V2_LP U14B.7 C37.2 R34.1 U17.1
+net V2_ABC U13A.16 U13B.1
+net RESET2 U15.6 U16.6 U17.6 U18.6
+net V2_LEVEL U17.3
+net LEVEL2 U15.3
+net VRS U16.3 U18.3
+net V2_BPT U15.4 C38.1
+net V2_BPB U16.4 C38.2
+net V2_LPT U17.4 C39.1
+net V2_LPB U18.4 C39.2
+net V2_NC1 U13C.9 R41.1
+net V2_NC2 U13D.8 R42.1
+part U19A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U19B TLV9002IDDFR label=TLV9002
+part U19C TLV9002IDDFR                   # the package's supply pins
+part Q3A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q3B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R43 0603WAF6202T5E 62kΩ         # Iref = VREF / R43, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R44 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C44 0603CG300J500NT 30pF        # servo compensation
+part R45 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R46 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R47 0603WAF3002T5E 30kΩ        # summer feedback
+part R48 0603WAF3901T5E 3.9kΩ       # R48/R49: the summer's swing onto Q3B's base
+part R49 0603WAF4220T5E 422Ω
+part C45 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U19C.8 C45.1
+net GND U19C.4 C45.2 R43.1
+net VREF Q3A.2 U19B.5 U19A.3 R49.1
+net V2_EXPO_RCA Q3A.3 R43.2 C44.2 U19B.6
+net V2_EXPO_SERVO U19B.7 C44.1 R44.1
+net V2_EXPO_EM R44.2 Q3A.4 Q3B.5
+net V2_EXPO_SN R45.2 R46.2 R47.2 U19A.2
+net V2_EXPO_SUM U19A.1 R47.1 R48.2
+net V2_EXPO_VB2 R48.1 R49.2 Q3B.1
+net V2_ABC Q3B.6
+net V2_CVF R45.1
+net VREF R46.1
+part U20A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U20B TLV9002IDDFR                   # level hold: follows CVL
+part U20C TLV9002IDDFR                   # the package's supply pins
+part U14C TLV9064IDR                     # resonance hold, with Q4 and R52: Iq = (VTOP - CVQ) / 10k
+part U14D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q4 BC856B kind=ic                  # the resonance current source
+part C46 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C47 C2012C0G1H333JT000N 33nF
+part C48 C2012C0G1H333JT000N 33nF
+part R50 0603WAF470JT5E 47Ω             # R50 C49: a stiff LEVEL for the reservoir to charge from
+part C49 CL10A105KB8NNNC 1uF
+part R51 0603WAF1002T5E 10kΩ            # Q4's base
+part C50 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R52 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C51 CC0603KRX7R9BB104 100nF        # U9 rail
+part R53 0603WAF1001T5E 1kΩ             # R53 R54: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R54 0603WAF1001T5E 1kΩ
+net +3V3 U20C.8 C51.1
+net GND U20C.4 C51.2 C46.2 C47.2 C48.2 C49.2
+net VREF U14D.12
+net V2_PARK U14D.13 U14D.14
+net V2_LP R53.1
+net RBP2 R54.1
+net LP2 R53.2
+net BP2 R54.2
+net CVL2 U20B.5 C46.1
+net V2_HL U20B.7 U20B.6 R50.1
+net V2_LEVEL R50.2 C49.1
+net CVQ2 U14C.10 C47.1
+net V2_QE U14C.9 C50.2 R52.2 Q4.2
+net V2_QO U14C.8 C50.1 R51.1
+net V2_QB R51.2 Q4.1
+net IQ2 Q4.3
+net VTOP R52.1
+net CVF2 U20A.3 C48.1
+net V2_CVF U20A.1 U20A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V2), brought with the paste
+bypass C40 U13E.11
+bypass C41 U14A.4
+bypass C42 U15.5
+bypass C43 U17.5
+near Q3A.3 U19B.6 R43.2 C44.2
+near Q3A.4 Q3B.5 R44.2
+near Q3B.1 R49.2 R48.1
+near Q3A.2 R49.1
+near U19A.2 R47.2 R45.2 R46.2
+near U19C.8 C45.1
+near U19C.4 C45.2
+near U19A.1 R47.1 R48.2
+bypass C45 U19C.8
+bypass C51 U20C.8
+near U13A.12 U14A.2 C36.1
+near U14A.1 C36.2
+near U14B.6 C37.1
+near U14A.2 U16.1
+near U16.4 C38.2
+near C38.1 U15.4
+near U18.4 C39.2
+near C39.1 U17.4
+near U17.1 U14B.7
+near U13A.13 R36.1 R37.2
+near R36.2 R35.2
+near U13B.4 R39.1 R38.2
+near R39.2 R40.2
+near U13E.11 C40.1
+near U13E.6 C40.2
+near U14A.4 C41.1
+near U14A.11 C41.2
+near U15.5 C42.1
+near U17.5 C43.1
+near U20C.8 C51.1
+near U20C.4 C51.2
+near U20A.3 C48.1
+near U20B.5 C46.1
+near U14C.10 C47.1
+near U20B.7 R50.1
+near R50.2 C49.1
+near C50.2 R52.2 Q4.2
+near R51.2 Q4.1
+near U13D.8 R42.1
+block V2 U13A U13B U13C U13D U13E U14A U14B U15 U16 U17 U18 C36 C37 C38 C39 R34 R35 R36 R37 R38 R39 R40 R41 R42 C40 C41 C42 C43 U19A U19B U19C Q3A Q3B R43 R44 C44 R45 R46 R47 R48 R49 C45 U20A U20B U20C U14C U14D Q4 C46 C47 C48 R50 C49 R51 C50 R52 C51 R53 R54
+
+# ---- V3: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U21A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U21B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U21C LM13700MX/NOPB                 # buffer, parked
+part U21D LM13700MX/NOPB                 # buffer, parked
+part U21E LM13700MX/NOPB                 # supply pins
+part U22A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U22B TLV9064IDR                     # integrator 2: LP
+part U23 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U24 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U25 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U26 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C52 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C53 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C54 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C55 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R55 0603WAF2202T5E 22kΩ             # R55 R56: LP onto OTA 1 at 1:57, the loop
+part R56 0603WAF3900T5E 390Ω
+part R57 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R58 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R59 0603WAF2202T5E 22kΩ             # R59 R60: BP onto OTA 2 at 1:57
+part R60 0603WAF3900T5E 390Ω
+part R61 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R62 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R63 0603WAF1004T5E 1MΩ
+part C56 CC0603KRX7R9BB104 100nF         # U1 rail
+part C57 CC0603KRX7R9BB104 100nF         # U3 rail
+part C58 CC0603KRX7R9BB104 100nF        # U23 U24 rail
+part C59 CC0603KRX7R9BB104 100nF        # U25 U26 rail
+net +3V3 U21E.11 C56.1 U22A.4 C57.1 U23.5 U24.5 C58.1 U25.5 U26.5 C59.1
+net GND U21E.6 C56.2 U22A.11 C57.2 U23.2 U24.2 C58.2 U25.2 U26.2 C59.2
+net VREF R57.2 R56.2 R61.2 R60.2 U22A.3 U22B.5 U21C.10 U21D.7 R62.2 R63.2
+net RES3 R55.2 R56.1 U21A.14
+net V3_N1M R57.1 R58.2 U21A.13
+net V3_S1 U21A.12 U22A.2 C52.1 U24.1
+net RBP3 U22A.1 C52.2 R58.1 R59.1 U23.1
+net V3_N2M R59.2 R60.1 U21B.4
+net V3_N2P R61.1 U21B.3
+net V3_S2 U21B.5 U22B.6 C53.1 U26.1
+net V3_LP U22B.7 C53.2 R55.1 U25.1
+net V3_ABC U21A.16 U21B.1
+net RESET3 U23.6 U24.6 U25.6 U26.6
+net V3_LEVEL U25.3
+net LEVEL2 U23.3
+net VRS U24.3 U26.3
+net V3_BPT U23.4 C54.1
+net V3_BPB U24.4 C54.2
+net V3_LPT U25.4 C55.1
+net V3_LPB U26.4 C55.2
+net V3_NC1 U21C.9 R62.1
+net V3_NC2 U21D.8 R63.1
+part U27A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U27B TLV9002IDDFR label=TLV9002
+part U27C TLV9002IDDFR                   # the package's supply pins
+part Q5A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q5B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R64 0603WAF6202T5E 62kΩ         # Iref = VREF / R64, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R65 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C60 0603CG300J500NT 30pF        # servo compensation
+part R66 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R67 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R68 0603WAF3002T5E 30kΩ        # summer feedback
+part R69 0603WAF3901T5E 3.9kΩ       # R69/R70: the summer's swing onto Q5B's base
+part R70 0603WAF4220T5E 422Ω
+part C61 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U27C.8 C61.1
+net GND U27C.4 C61.2 R64.1
+net VREF Q5A.2 U27B.5 U27A.3 R70.1
+net V3_EXPO_RCA Q5A.3 R64.2 C60.2 U27B.6
+net V3_EXPO_SERVO U27B.7 C60.1 R65.1
+net V3_EXPO_EM R65.2 Q5A.4 Q5B.5
+net V3_EXPO_SN R66.2 R67.2 R68.2 U27A.2
+net V3_EXPO_SUM U27A.1 R68.1 R69.2
+net V3_EXPO_VB2 R69.1 R70.2 Q5B.1
+net V3_ABC Q5B.6
+net V3_CVF R66.1
+net VREF R67.1
+part U28A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U28B TLV9002IDDFR                   # level hold: follows CVL
+part U28C TLV9002IDDFR                   # the package's supply pins
+part U22C TLV9064IDR                     # resonance hold, with Q6 and R73: Iq = (VTOP - CVQ) / 10k
+part U22D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q6 BC856B kind=ic                  # the resonance current source
+part C62 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C63 C2012C0G1H333JT000N 33nF
+part C64 C2012C0G1H333JT000N 33nF
+part R71 0603WAF470JT5E 47Ω             # R71 C65: a stiff LEVEL for the reservoir to charge from
+part C65 CL10A105KB8NNNC 1uF
+part R72 0603WAF1002T5E 10kΩ            # Q6's base
+part C66 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R73 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C67 CC0603KRX7R9BB104 100nF        # U9 rail
+part R74 0603WAF1001T5E 1kΩ             # R74 R75: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R75 0603WAF1001T5E 1kΩ
+net +3V3 U28C.8 C67.1
+net GND U28C.4 C67.2 C62.2 C63.2 C64.2 C65.2
+net VREF U22D.12
+net V3_PARK U22D.13 U22D.14
+net V3_LP R74.1
+net RBP3 R75.1
+net LP3 R74.2
+net BP3 R75.2
+net CVL3 U28B.5 C62.1
+net V3_HL U28B.7 U28B.6 R71.1
+net V3_LEVEL R71.2 C65.1
+net CVQ3 U22C.10 C63.1
+net V3_QE U22C.9 C66.2 R73.2 Q6.2
+net V3_QO U22C.8 C66.1 R72.1
+net V3_QB R72.2 Q6.1
+net IQ3 Q6.3
+net VTOP R73.1
+net CVF3 U28A.3 C64.1
+net V3_CVF U28A.1 U28A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V3), brought with the paste
+bypass C56 U21E.11
+bypass C57 U22A.4
+bypass C58 U23.5
+bypass C59 U25.5
+near Q5A.3 U27B.6 R64.2 C60.2
+near Q5A.4 Q5B.5 R65.2
+near Q5B.1 R70.2 R69.1
+near Q5A.2 R70.1
+near U27A.2 R68.2 R66.2 R67.2
+near U27C.8 C61.1
+near U27C.4 C61.2
+near U27A.1 R68.1 R69.2
+bypass C61 U27C.8
+bypass C67 U28C.8
+near U21A.12 U22A.2 C52.1
+near U22A.1 C52.2
+near U22B.6 C53.1
+near U22A.2 U24.1
+near U24.4 C54.2
+near C54.1 U23.4
+near U26.4 C55.2
+near C55.1 U25.4
+near U25.1 U22B.7
+near U21A.13 R57.1 R58.2
+near R57.2 R56.2
+near U21B.4 R60.1 R59.2
+near R60.2 R61.2
+near U21E.11 C56.1
+near U21E.6 C56.2
+near U22A.4 C57.1
+near U22A.11 C57.2
+near U23.5 C58.1
+near U25.5 C59.1
+near U28C.8 C67.1
+near U28C.4 C67.2
+near U28A.3 C64.1
+near U28B.5 C62.1
+near U22C.10 C63.1
+near U28B.7 R71.1
+near R71.2 C65.1
+near C66.2 R73.2 Q6.2
+near R72.2 Q6.1
+near U21D.8 R63.1
+block V3 U21A U21B U21C U21D U21E U22A U22B U23 U24 U25 U26 C52 C53 C54 C55 R55 R56 R57 R58 R59 R60 R61 R62 R63 C56 C57 C58 C59 U27A U27B U27C Q5A Q5B R64 R65 C60 R66 R67 R68 R69 R70 C61 U28A U28B U28C U22C U22D Q6 C62 C63 C64 R71 C65 R72 C66 R73 C67 R74 R75
+
+# ---- V4: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U29A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U29B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U29C LM13700MX/NOPB                 # buffer, parked
+part U29D LM13700MX/NOPB                 # buffer, parked
+part U29E LM13700MX/NOPB                 # supply pins
+part U30A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U30B TLV9064IDR                     # integrator 2: LP
+part U31 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U32 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U33 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U34 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C68 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C69 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C70 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C71 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R76 0603WAF2202T5E 22kΩ             # R76 R77: LP onto OTA 1 at 1:57, the loop
+part R77 0603WAF3900T5E 390Ω
+part R78 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R79 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R80 0603WAF2202T5E 22kΩ             # R80 R81: BP onto OTA 2 at 1:57
+part R81 0603WAF3900T5E 390Ω
+part R82 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R83 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R84 0603WAF1004T5E 1MΩ
+part C72 CC0603KRX7R9BB104 100nF         # U1 rail
+part C73 CC0603KRX7R9BB104 100nF         # U3 rail
+part C74 CC0603KRX7R9BB104 100nF        # U31 U32 rail
+part C75 CC0603KRX7R9BB104 100nF        # U33 U34 rail
+net +3V3 U29E.11 C72.1 U30A.4 C73.1 U31.5 U32.5 C74.1 U33.5 U34.5 C75.1
+net GND U29E.6 C72.2 U30A.11 C73.2 U31.2 U32.2 C74.2 U33.2 U34.2 C75.2
+net VREF R78.2 R77.2 R82.2 R81.2 U30A.3 U30B.5 U29C.10 U29D.7 R83.2 R84.2
+net RES4 R76.2 R77.1 U29A.14
+net V4_N1M R78.1 R79.2 U29A.13
+net V4_S1 U29A.12 U30A.2 C68.1 U32.1
+net RBP4 U30A.1 C68.2 R79.1 R80.1 U31.1
+net V4_N2M R80.2 R81.1 U29B.4
+net V4_N2P R82.1 U29B.3
+net V4_S2 U29B.5 U30B.6 C69.1 U34.1
+net V4_LP U30B.7 C69.2 R76.1 U33.1
+net V4_ABC U29A.16 U29B.1
+net RESET4 U31.6 U32.6 U33.6 U34.6
+net V4_LEVEL U33.3
+net LEVEL2 U31.3
+net VRS U32.3 U34.3
+net V4_BPT U31.4 C70.1
+net V4_BPB U32.4 C70.2
+net V4_LPT U33.4 C71.1
+net V4_LPB U34.4 C71.2
+net V4_NC1 U29C.9 R83.1
+net V4_NC2 U29D.8 R84.1
+part U35A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U35B TLV9002IDDFR label=TLV9002
+part U35C TLV9002IDDFR                   # the package's supply pins
+part Q7A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q7B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R85 0603WAF6202T5E 62kΩ         # Iref = VREF / R85, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R86 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C76 0603CG300J500NT 30pF        # servo compensation
+part R87 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R88 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R89 0603WAF3002T5E 30kΩ        # summer feedback
+part R90 0603WAF3901T5E 3.9kΩ       # R90/R91: the summer's swing onto Q7B's base
+part R91 0603WAF4220T5E 422Ω
+part C77 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U35C.8 C77.1
+net GND U35C.4 C77.2 R85.1
+net VREF Q7A.2 U35B.5 U35A.3 R91.1
+net V4_EXPO_RCA Q7A.3 R85.2 C76.2 U35B.6
+net V4_EXPO_SERVO U35B.7 C76.1 R86.1
+net V4_EXPO_EM R86.2 Q7A.4 Q7B.5
+net V4_EXPO_SN R87.2 R88.2 R89.2 U35A.2
+net V4_EXPO_SUM U35A.1 R89.1 R90.2
+net V4_EXPO_VB2 R90.1 R91.2 Q7B.1
+net V4_ABC Q7B.6
+net V4_CVF R87.1
+net VREF R88.1
+part U36A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U36B TLV9002IDDFR                   # level hold: follows CVL
+part U36C TLV9002IDDFR                   # the package's supply pins
+part U30C TLV9064IDR                     # resonance hold, with Q8 and R94: Iq = (VTOP - CVQ) / 10k
+part U30D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q8 BC856B kind=ic                  # the resonance current source
+part C78 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C79 C2012C0G1H333JT000N 33nF
+part C80 C2012C0G1H333JT000N 33nF
+part R92 0603WAF470JT5E 47Ω             # R92 C81: a stiff LEVEL for the reservoir to charge from
+part C81 CL10A105KB8NNNC 1uF
+part R93 0603WAF1002T5E 10kΩ            # Q8's base
+part C82 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R94 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C83 CC0603KRX7R9BB104 100nF        # U9 rail
+part R95 0603WAF1001T5E 1kΩ             # R95 R96: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R96 0603WAF1001T5E 1kΩ
+net +3V3 U36C.8 C83.1
+net GND U36C.4 C83.2 C78.2 C79.2 C80.2 C81.2
+net VREF U30D.12
+net V4_PARK U30D.13 U30D.14
+net V4_LP R95.1
+net RBP4 R96.1
+net LP4 R95.2
+net BP4 R96.2
+net CVL4 U36B.5 C78.1
+net V4_HL U36B.7 U36B.6 R92.1
+net V4_LEVEL R92.2 C81.1
+net CVQ4 U30C.10 C79.1
+net V4_QE U30C.9 C82.2 R94.2 Q8.2
+net V4_QO U30C.8 C82.1 R93.1
+net V4_QB R93.2 Q8.1
+net IQ4 Q8.3
+net VTOP R94.1
+net CVF4 U36A.3 C80.1
+net V4_CVF U36A.1 U36A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V4), brought with the paste
+bypass C72 U29E.11
+bypass C73 U30A.4
+bypass C74 U31.5
+bypass C75 U33.5
+near Q7A.3 U35B.6 R85.2 C76.2
+near Q7A.4 Q7B.5 R86.2
+near Q7B.1 R91.2 R90.1
+near Q7A.2 R91.1
+near U35A.2 R89.2 R87.2 R88.2
+near U35C.8 C77.1
+near U35C.4 C77.2
+near U35A.1 R89.1 R90.2
+bypass C77 U35C.8
+bypass C83 U36C.8
+near U29A.12 U30A.2 C68.1
+near U30A.1 C68.2
+near U30B.6 C69.1
+near U30A.2 U32.1
+near U32.4 C70.2
+near C70.1 U31.4
+near U34.4 C71.2
+near C71.1 U33.4
+near U33.1 U30B.7
+near U29A.13 R78.1 R79.2
+near R78.2 R77.2
+near U29B.4 R81.1 R80.2
+near R81.2 R82.2
+near U29E.11 C72.1
+near U29E.6 C72.2
+near U30A.4 C73.1
+near U30A.11 C73.2
+near U31.5 C74.1
+near U33.5 C75.1
+near U36C.8 C83.1
+near U36C.4 C83.2
+near U36A.3 C80.1
+near U36B.5 C78.1
+near U30C.10 C79.1
+near U36B.7 R92.1
+near R92.2 C81.1
+near C82.2 R94.2 Q8.2
+near R93.2 Q8.1
+near U29D.8 R84.1
+block V4 U29A U29B U29C U29D U29E U30A U30B U31 U32 U33 U34 C68 C69 C70 C71 R76 R77 R78 R79 R80 R81 R82 R83 R84 C72 C73 C74 C75 U35A U35B U35C Q7A Q7B R85 R86 C76 R87 R88 R89 R90 R91 C77 U36A U36B U36C U30C U30D Q8 C78 C79 C80 R92 C81 R93 C82 R94 C83 R95 R96
+
+# ---- V5: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U37A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U37B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U37C LM13700MX/NOPB                 # buffer, parked
+part U37D LM13700MX/NOPB                 # buffer, parked
+part U37E LM13700MX/NOPB                 # supply pins
+part U38A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U38B TLV9064IDR                     # integrator 2: LP
+part U39 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U40 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U41 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U42 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C84 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C85 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C86 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C87 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R97 0603WAF2202T5E 22kΩ             # R97 R98: LP onto OTA 1 at 1:57, the loop
+part R98 0603WAF3900T5E 390Ω
+part R99 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R100 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R101 0603WAF2202T5E 22kΩ             # R101 R102: BP onto OTA 2 at 1:57
+part R102 0603WAF3900T5E 390Ω
+part R103 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R104 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R105 0603WAF1004T5E 1MΩ
+part C88 CC0603KRX7R9BB104 100nF         # U1 rail
+part C89 CC0603KRX7R9BB104 100nF         # U3 rail
+part C90 CC0603KRX7R9BB104 100nF        # U39 U40 rail
+part C91 CC0603KRX7R9BB104 100nF        # U41 U42 rail
+net +3V3 U37E.11 C88.1 U38A.4 C89.1 U39.5 U40.5 C90.1 U41.5 U42.5 C91.1
+net GND U37E.6 C88.2 U38A.11 C89.2 U39.2 U40.2 C90.2 U41.2 U42.2 C91.2
+net VREF R99.2 R98.2 R103.2 R102.2 U38A.3 U38B.5 U37C.10 U37D.7 R104.2 R105.2
+net RES5 R97.2 R98.1 U37A.14
+net V5_N1M R99.1 R100.2 U37A.13
+net V5_S1 U37A.12 U38A.2 C84.1 U40.1
+net RBP5 U38A.1 C84.2 R100.1 R101.1 U39.1
+net V5_N2M R101.2 R102.1 U37B.4
+net V5_N2P R103.1 U37B.3
+net V5_S2 U37B.5 U38B.6 C85.1 U42.1
+net V5_LP U38B.7 C85.2 R97.1 U41.1
+net V5_ABC U37A.16 U37B.1
+net RESET5 U39.6 U40.6 U41.6 U42.6
+net V5_LEVEL U41.3
+net LEVEL2 U39.3
+net VRS U40.3 U42.3
+net V5_BPT U39.4 C86.1
+net V5_BPB U40.4 C86.2
+net V5_LPT U41.4 C87.1
+net V5_LPB U42.4 C87.2
+net V5_NC1 U37C.9 R104.1
+net V5_NC2 U37D.8 R105.1
+part U43A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U43B TLV9002IDDFR label=TLV9002
+part U43C TLV9002IDDFR                   # the package's supply pins
+part Q9A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q9B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R106 0603WAF6202T5E 62kΩ         # Iref = VREF / R106, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R107 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C92 0603CG300J500NT 30pF        # servo compensation
+part R108 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R109 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R110 0603WAF3002T5E 30kΩ        # summer feedback
+part R111 0603WAF3901T5E 3.9kΩ       # R111/R112: the summer's swing onto Q9B's base
+part R112 0603WAF4220T5E 422Ω
+part C93 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U43C.8 C93.1
+net GND U43C.4 C93.2 R106.1
+net VREF Q9A.2 U43B.5 U43A.3 R112.1
+net V5_EXPO_RCA Q9A.3 R106.2 C92.2 U43B.6
+net V5_EXPO_SERVO U43B.7 C92.1 R107.1
+net V5_EXPO_EM R107.2 Q9A.4 Q9B.5
+net V5_EXPO_SN R108.2 R109.2 R110.2 U43A.2
+net V5_EXPO_SUM U43A.1 R110.1 R111.2
+net V5_EXPO_VB2 R111.1 R112.2 Q9B.1
+net V5_ABC Q9B.6
+net V5_CVF R108.1
+net VREF R109.1
+part U44A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U44B TLV9002IDDFR                   # level hold: follows CVL
+part U44C TLV9002IDDFR                   # the package's supply pins
+part U38C TLV9064IDR                     # resonance hold, with Q10 and R115: Iq = (VTOP - CVQ) / 10k
+part U38D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q10 BC856B kind=ic                  # the resonance current source
+part C94 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C95 C2012C0G1H333JT000N 33nF
+part C96 C2012C0G1H333JT000N 33nF
+part R113 0603WAF470JT5E 47Ω             # R113 C97: a stiff LEVEL for the reservoir to charge from
+part C97 CL10A105KB8NNNC 1uF
+part R114 0603WAF1002T5E 10kΩ            # Q10's base
+part C98 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R115 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C99 CC0603KRX7R9BB104 100nF        # U9 rail
+part R116 0603WAF1001T5E 1kΩ             # R116 R117: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R117 0603WAF1001T5E 1kΩ
+net +3V3 U44C.8 C99.1
+net GND U44C.4 C99.2 C94.2 C95.2 C96.2 C97.2
+net VREF U38D.12
+net V5_PARK U38D.13 U38D.14
+net V5_LP R116.1
+net RBP5 R117.1
+net LP5 R116.2
+net BP5 R117.2
+net CVL5 U44B.5 C94.1
+net V5_HL U44B.7 U44B.6 R113.1
+net V5_LEVEL R113.2 C97.1
+net CVQ5 U38C.10 C95.1
+net V5_QE U38C.9 C98.2 R115.2 Q10.2
+net V5_QO U38C.8 C98.1 R114.1
+net V5_QB R114.2 Q10.1
+net IQ5 Q10.3
+net VTOP R115.1
+net CVF5 U44A.3 C96.1
+net V5_CVF U44A.1 U44A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V5), brought with the paste
+bypass C88 U37E.11
+bypass C89 U38A.4
+bypass C90 U39.5
+bypass C91 U41.5
+near Q9A.3 U43B.6 R106.2 C92.2
+near Q9A.4 Q9B.5 R107.2
+near Q9B.1 R112.2 R111.1
+near Q9A.2 R112.1
+near U43A.2 R110.2 R108.2 R109.2
+near U43C.8 C93.1
+near U43C.4 C93.2
+near U43A.1 R110.1 R111.2
+bypass C93 U43C.8
+bypass C99 U44C.8
+near U37A.12 U38A.2 C84.1
+near U38A.1 C84.2
+near U38B.6 C85.1
+near U38A.2 U40.1
+near U40.4 C86.2
+near C86.1 U39.4
+near U42.4 C87.2
+near C87.1 U41.4
+near U41.1 U38B.7
+near U37A.13 R99.1 R100.2
+near R99.2 R98.2
+near U37B.4 R102.1 R101.2
+near R102.2 R103.2
+near U37E.11 C88.1
+near U37E.6 C88.2
+near U38A.4 C89.1
+near U38A.11 C89.2
+near U39.5 C90.1
+near U41.5 C91.1
+near U44C.8 C99.1
+near U44C.4 C99.2
+near U44A.3 C96.1
+near U44B.5 C94.1
+near U38C.10 C95.1
+near U44B.7 R113.1
+near R113.2 C97.1
+near C98.2 R115.2 Q10.2
+near R114.2 Q10.1
+near U37D.8 R105.1
+block V5 U37A U37B U37C U37D U37E U38A U38B U39 U40 U41 U42 C84 C85 C86 C87 R97 R98 R99 R100 R101 R102 R103 R104 R105 C88 C89 C90 C91 U43A U43B U43C Q9A Q9B R106 R107 C92 R108 R109 R110 R111 R112 C93 U44A U44B U44C U38C U38D Q10 C94 C95 C96 R113 C97 R114 C98 R115 C99 R116 R117
+
+# ---- V6: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U45A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U45B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U45C LM13700MX/NOPB                 # buffer, parked
+part U45D LM13700MX/NOPB                 # buffer, parked
+part U45E LM13700MX/NOPB                 # supply pins
+part U46A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U46B TLV9064IDR                     # integrator 2: LP
+part U47 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U48 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U49 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U50 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C100 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C101 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C102 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C103 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R118 0603WAF2202T5E 22kΩ             # R118 R119: LP onto OTA 1 at 1:57, the loop
+part R119 0603WAF3900T5E 390Ω
+part R120 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R121 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R122 0603WAF2202T5E 22kΩ             # R122 R123: BP onto OTA 2 at 1:57
+part R123 0603WAF3900T5E 390Ω
+part R124 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R125 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R126 0603WAF1004T5E 1MΩ
+part C104 CC0603KRX7R9BB104 100nF         # U1 rail
+part C105 CC0603KRX7R9BB104 100nF         # U3 rail
+part C106 CC0603KRX7R9BB104 100nF        # U47 U48 rail
+part C107 CC0603KRX7R9BB104 100nF        # U49 U50 rail
+net +3V3 U45E.11 C104.1 U46A.4 C105.1 U47.5 U48.5 C106.1 U49.5 U50.5 C107.1
+net GND U45E.6 C104.2 U46A.11 C105.2 U47.2 U48.2 C106.2 U49.2 U50.2 C107.2
+net VREF R120.2 R119.2 R124.2 R123.2 U46A.3 U46B.5 U45C.10 U45D.7 R125.2 R126.2
+net RES6 R118.2 R119.1 U45A.14
+net V6_N1M R120.1 R121.2 U45A.13
+net V6_S1 U45A.12 U46A.2 C100.1 U48.1
+net RBP6 U46A.1 C100.2 R121.1 R122.1 U47.1
+net V6_N2M R122.2 R123.1 U45B.4
+net V6_N2P R124.1 U45B.3
+net V6_S2 U45B.5 U46B.6 C101.1 U50.1
+net V6_LP U46B.7 C101.2 R118.1 U49.1
+net V6_ABC U45A.16 U45B.1
+net RESET6 U47.6 U48.6 U49.6 U50.6
+net V6_LEVEL U49.3
+net LEVEL2 U47.3
+net VRS U48.3 U50.3
+net V6_BPT U47.4 C102.1
+net V6_BPB U48.4 C102.2
+net V6_LPT U49.4 C103.1
+net V6_LPB U50.4 C103.2
+net V6_NC1 U45C.9 R125.1
+net V6_NC2 U45D.8 R126.1
+part U51A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U51B TLV9002IDDFR label=TLV9002
+part U51C TLV9002IDDFR                   # the package's supply pins
+part Q11A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q11B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R127 0603WAF6202T5E 62kΩ         # Iref = VREF / R127, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R128 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C108 0603CG300J500NT 30pF        # servo compensation
+part R129 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R130 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R131 0603WAF3002T5E 30kΩ        # summer feedback
+part R132 0603WAF3901T5E 3.9kΩ       # R132/R133: the summer's swing onto Q11B's base
+part R133 0603WAF4220T5E 422Ω
+part C109 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U51C.8 C109.1
+net GND U51C.4 C109.2 R127.1
+net VREF Q11A.2 U51B.5 U51A.3 R133.1
+net V6_EXPO_RCA Q11A.3 R127.2 C108.2 U51B.6
+net V6_EXPO_SERVO U51B.7 C108.1 R128.1
+net V6_EXPO_EM R128.2 Q11A.4 Q11B.5
+net V6_EXPO_SN R129.2 R130.2 R131.2 U51A.2
+net V6_EXPO_SUM U51A.1 R131.1 R132.2
+net V6_EXPO_VB2 R132.1 R133.2 Q11B.1
+net V6_ABC Q11B.6
+net V6_CVF R129.1
+net VREF R130.1
+part U52A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U52B TLV9002IDDFR                   # level hold: follows CVL
+part U52C TLV9002IDDFR                   # the package's supply pins
+part U46C TLV9064IDR                     # resonance hold, with Q12 and R136: Iq = (VTOP - CVQ) / 10k
+part U46D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q12 BC856B kind=ic                  # the resonance current source
+part C110 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C111 C2012C0G1H333JT000N 33nF
+part C112 C2012C0G1H333JT000N 33nF
+part R134 0603WAF470JT5E 47Ω             # R134 C113: a stiff LEVEL for the reservoir to charge from
+part C113 CL10A105KB8NNNC 1uF
+part R135 0603WAF1002T5E 10kΩ            # Q12's base
+part C114 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R136 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C115 CC0603KRX7R9BB104 100nF        # U9 rail
+part R137 0603WAF1001T5E 1kΩ             # R137 R138: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R138 0603WAF1001T5E 1kΩ
+net +3V3 U52C.8 C115.1
+net GND U52C.4 C115.2 C110.2 C111.2 C112.2 C113.2
+net VREF U46D.12
+net V6_PARK U46D.13 U46D.14
+net V6_LP R137.1
+net RBP6 R138.1
+net LP6 R137.2
+net BP6 R138.2
+net CVL6 U52B.5 C110.1
+net V6_HL U52B.7 U52B.6 R134.1
+net V6_LEVEL R134.2 C113.1
+net CVQ6 U46C.10 C111.1
+net V6_QE U46C.9 C114.2 R136.2 Q12.2
+net V6_QO U46C.8 C114.1 R135.1
+net V6_QB R135.2 Q12.1
+net IQ6 Q12.3
+net VTOP R136.1
+net CVF6 U52A.3 C112.1
+net V6_CVF U52A.1 U52A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V6), brought with the paste
+bypass C104 U45E.11
+bypass C105 U46A.4
+bypass C106 U47.5
+bypass C107 U49.5
+near Q11A.3 U51B.6 R127.2 C108.2
+near Q11A.4 Q11B.5 R128.2
+near Q11B.1 R133.2 R132.1
+near Q11A.2 R133.1
+near U51A.2 R131.2 R129.2 R130.2
+near U51C.8 C109.1
+near U51C.4 C109.2
+near U51A.1 R131.1 R132.2
+bypass C109 U51C.8
+bypass C115 U52C.8
+near U45A.12 U46A.2 C100.1
+near U46A.1 C100.2
+near U46B.6 C101.1
+near U46A.2 U48.1
+near U48.4 C102.2
+near C102.1 U47.4
+near U50.4 C103.2
+near C103.1 U49.4
+near U49.1 U46B.7
+near U45A.13 R120.1 R121.2
+near R120.2 R119.2
+near U45B.4 R123.1 R122.2
+near R123.2 R124.2
+near U45E.11 C104.1
+near U45E.6 C104.2
+near U46A.4 C105.1
+near U46A.11 C105.2
+near U47.5 C106.1
+near U49.5 C107.1
+near U52C.8 C115.1
+near U52C.4 C115.2
+near U52A.3 C112.1
+near U52B.5 C110.1
+near U46C.10 C111.1
+near U52B.7 R134.1
+near R134.2 C113.1
+near C114.2 R136.2 Q12.2
+near R135.2 Q12.1
+near U45D.8 R126.1
+block V6 U45A U45B U45C U45D U45E U46A U46B U47 U48 U49 U50 C100 C101 C102 C103 R118 R119 R120 R121 R122 R123 R124 R125 R126 C104 C105 C106 C107 U51A U51B U51C Q11A Q11B R127 R128 C108 R129 R130 R131 R132 R133 C109 U52A U52B U52C U46C U46D Q12 C110 C111 C112 R134 C113 R135 C114 R136 C115 R137 R138
+
+# ---- V7: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U53A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U53B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U53C LM13700MX/NOPB                 # buffer, parked
+part U53D LM13700MX/NOPB                 # buffer, parked
+part U53E LM13700MX/NOPB                 # supply pins
+part U54A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U54B TLV9064IDR                     # integrator 2: LP
+part U55 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U56 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U57 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U58 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C116 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C117 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C118 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C119 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R139 0603WAF2202T5E 22kΩ             # R139 R140: LP onto OTA 1 at 1:57, the loop
+part R140 0603WAF3900T5E 390Ω
+part R141 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R142 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R143 0603WAF2202T5E 22kΩ             # R143 R144: BP onto OTA 2 at 1:57
+part R144 0603WAF3900T5E 390Ω
+part R145 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R146 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R147 0603WAF1004T5E 1MΩ
+part C120 CC0603KRX7R9BB104 100nF         # U1 rail
+part C121 CC0603KRX7R9BB104 100nF         # U3 rail
+part C122 CC0603KRX7R9BB104 100nF        # U55 U56 rail
+part C123 CC0603KRX7R9BB104 100nF        # U57 U58 rail
+net +3V3 U53E.11 C120.1 U54A.4 C121.1 U55.5 U56.5 C122.1 U57.5 U58.5 C123.1
+net GND U53E.6 C120.2 U54A.11 C121.2 U55.2 U56.2 C122.2 U57.2 U58.2 C123.2
+net VREF R141.2 R140.2 R145.2 R144.2 U54A.3 U54B.5 U53C.10 U53D.7 R146.2 R147.2
+net RES7 R139.2 R140.1 U53A.14
+net V7_N1M R141.1 R142.2 U53A.13
+net V7_S1 U53A.12 U54A.2 C116.1 U56.1
+net RBP7 U54A.1 C116.2 R142.1 R143.1 U55.1
+net V7_N2M R143.2 R144.1 U53B.4
+net V7_N2P R145.1 U53B.3
+net V7_S2 U53B.5 U54B.6 C117.1 U58.1
+net V7_LP U54B.7 C117.2 R139.1 U57.1
+net V7_ABC U53A.16 U53B.1
+net RESET7 U55.6 U56.6 U57.6 U58.6
+net V7_LEVEL U57.3
+net LEVEL2 U55.3
+net VRS U56.3 U58.3
+net V7_BPT U55.4 C118.1
+net V7_BPB U56.4 C118.2
+net V7_LPT U57.4 C119.1
+net V7_LPB U58.4 C119.2
+net V7_NC1 U53C.9 R146.1
+net V7_NC2 U53D.8 R147.1
+part U59A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U59B TLV9002IDDFR label=TLV9002
+part U59C TLV9002IDDFR                   # the package's supply pins
+part Q13A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q13B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R148 0603WAF6202T5E 62kΩ         # Iref = VREF / R148, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R149 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C124 0603CG300J500NT 30pF        # servo compensation
+part R150 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R151 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R152 0603WAF3002T5E 30kΩ        # summer feedback
+part R153 0603WAF3901T5E 3.9kΩ       # R153/R154: the summer's swing onto Q13B's base
+part R154 0603WAF4220T5E 422Ω
+part C125 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U59C.8 C125.1
+net GND U59C.4 C125.2 R148.1
+net VREF Q13A.2 U59B.5 U59A.3 R154.1
+net V7_EXPO_RCA Q13A.3 R148.2 C124.2 U59B.6
+net V7_EXPO_SERVO U59B.7 C124.1 R149.1
+net V7_EXPO_EM R149.2 Q13A.4 Q13B.5
+net V7_EXPO_SN R150.2 R151.2 R152.2 U59A.2
+net V7_EXPO_SUM U59A.1 R152.1 R153.2
+net V7_EXPO_VB2 R153.1 R154.2 Q13B.1
+net V7_ABC Q13B.6
+net V7_CVF R150.1
+net VREF R151.1
+part U60A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U60B TLV9002IDDFR                   # level hold: follows CVL
+part U60C TLV9002IDDFR                   # the package's supply pins
+part U54C TLV9064IDR                     # resonance hold, with Q14 and R157: Iq = (VTOP - CVQ) / 10k
+part U54D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q14 BC856B kind=ic                  # the resonance current source
+part C126 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C127 C2012C0G1H333JT000N 33nF
+part C128 C2012C0G1H333JT000N 33nF
+part R155 0603WAF470JT5E 47Ω             # R155 C129: a stiff LEVEL for the reservoir to charge from
+part C129 CL10A105KB8NNNC 1uF
+part R156 0603WAF1002T5E 10kΩ            # Q14's base
+part C130 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R157 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C131 CC0603KRX7R9BB104 100nF        # U9 rail
+part R158 0603WAF1001T5E 1kΩ             # R158 R159: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R159 0603WAF1001T5E 1kΩ
+net +3V3 U60C.8 C131.1
+net GND U60C.4 C131.2 C126.2 C127.2 C128.2 C129.2
+net VREF U54D.12
+net V7_PARK U54D.13 U54D.14
+net V7_LP R158.1
+net RBP7 R159.1
+net LP7 R158.2
+net BP7 R159.2
+net CVL7 U60B.5 C126.1
+net V7_HL U60B.7 U60B.6 R155.1
+net V7_LEVEL R155.2 C129.1
+net CVQ7 U54C.10 C127.1
+net V7_QE U54C.9 C130.2 R157.2 Q14.2
+net V7_QO U54C.8 C130.1 R156.1
+net V7_QB R156.2 Q14.1
+net IQ7 Q14.3
+net VTOP R157.1
+net CVF7 U60A.3 C128.1
+net V7_CVF U60A.1 U60A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V7), brought with the paste
+bypass C120 U53E.11
+bypass C121 U54A.4
+bypass C122 U55.5
+bypass C123 U57.5
+near Q13A.3 U59B.6 R148.2 C124.2
+near Q13A.4 Q13B.5 R149.2
+near Q13B.1 R154.2 R153.1
+near Q13A.2 R154.1
+near U59A.2 R152.2 R150.2 R151.2
+near U59C.8 C125.1
+near U59C.4 C125.2
+near U59A.1 R152.1 R153.2
+bypass C125 U59C.8
+bypass C131 U60C.8
+near U53A.12 U54A.2 C116.1
+near U54A.1 C116.2
+near U54B.6 C117.1
+near U54A.2 U56.1
+near U56.4 C118.2
+near C118.1 U55.4
+near U58.4 C119.2
+near C119.1 U57.4
+near U57.1 U54B.7
+near U53A.13 R141.1 R142.2
+near R141.2 R140.2
+near U53B.4 R144.1 R143.2
+near R144.2 R145.2
+near U53E.11 C120.1
+near U53E.6 C120.2
+near U54A.4 C121.1
+near U54A.11 C121.2
+near U55.5 C122.1
+near U57.5 C123.1
+near U60C.8 C131.1
+near U60C.4 C131.2
+near U60A.3 C128.1
+near U60B.5 C126.1
+near U54C.10 C127.1
+near U60B.7 R155.1
+near R155.2 C129.1
+near C130.2 R157.2 Q14.2
+near R156.2 Q14.1
+near U53D.8 R147.1
+block V7 U53A U53B U53C U53D U53E U54A U54B U55 U56 U57 U58 C116 C117 C118 C119 R139 R140 R141 R142 R143 R144 R145 R146 R147 C120 C121 C122 C123 U59A U59B U59C Q13A Q13B R148 R149 C124 R150 R151 R152 R153 R154 C125 U60A U60B U60C U54C U54D Q14 C126 C127 C128 R155 C129 R156 C130 R157 C131 R158 R159
+
+# ---- V8: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice pasted from the library on 2026-11-16
+part U61A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U61B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U61C LM13700MX/NOPB                 # buffer, parked
+part U61D LM13700MX/NOPB                 # buffer, parked
+part U61E LM13700MX/NOPB                 # supply pins
+part U62A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U62B TLV9064IDR                     # integrator 2: LP
+part U63 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U64 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U65 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U66 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C132 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C133 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C134 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C135 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R160 0603WAF2202T5E 22kΩ             # R160 R161: LP onto OTA 1 at 1:57, the loop
+part R161 0603WAF3900T5E 390Ω
+part R162 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R163 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R164 0603WAF2202T5E 22kΩ             # R164 R165: BP onto OTA 2 at 1:57
+part R165 0603WAF3900T5E 390Ω
+part R166 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R167 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R168 0603WAF1004T5E 1MΩ
+part C136 CC0603KRX7R9BB104 100nF         # U1 rail
+part C137 CC0603KRX7R9BB104 100nF         # U3 rail
+part C138 CC0603KRX7R9BB104 100nF        # U63 U64 rail
+part C139 CC0603KRX7R9BB104 100nF        # U65 U66 rail
+net +3V3 U61E.11 C136.1 U62A.4 C137.1 U63.5 U64.5 C138.1 U65.5 U66.5 C139.1
+net GND U61E.6 C136.2 U62A.11 C137.2 U63.2 U64.2 C138.2 U65.2 U66.2 C139.2
+net VREF R162.2 R161.2 R166.2 R165.2 U62A.3 U62B.5 U61C.10 U61D.7 R167.2 R168.2
+net RES8 R160.2 R161.1 U61A.14
+net V8_N1M R162.1 R163.2 U61A.13
+net V8_S1 U61A.12 U62A.2 C132.1 U64.1
+net RBP8 U62A.1 C132.2 R163.1 R164.1 U63.1
+net V8_N2M R164.2 R165.1 U61B.4
+net V8_N2P R166.1 U61B.3
+net V8_S2 U61B.5 U62B.6 C133.1 U66.1
+net V8_LP U62B.7 C133.2 R160.1 U65.1
+net V8_ABC U61A.16 U61B.1
+net RESET8 U63.6 U64.6 U65.6 U66.6
+net V8_LEVEL U65.3
+net LEVEL2 U63.3
+net VRS U64.3 U66.3
+net V8_BPT U63.4 C134.1
+net V8_BPB U64.4 C134.2
+net V8_LPT U65.4 C135.1
+net V8_LPB U66.4 C135.2
+net V8_NC1 U61C.9 R167.1
+net V8_NC2 U61D.8 R168.1
+part U67A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U67B TLV9002IDDFR label=TLV9002
+part U67C TLV9002IDDFR                   # the package's supply pins
+part Q15A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q15B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R169 0603WAF6202T5E 62kΩ         # Iref = VREF / R169, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R170 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C140 0603CG300J500NT 30pF        # servo compensation
+part R171 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R172 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R173 0603WAF3002T5E 30kΩ        # summer feedback
+part R174 0603WAF3901T5E 3.9kΩ       # R174/R175: the summer's swing onto Q15B's base
+part R175 0603WAF4220T5E 422Ω
+part C141 CC0603KRX7R9BB104 100nF     # U1 rail
+net +3V3 U67C.8 C141.1
+net GND U67C.4 C141.2 R169.1
+net VREF Q15A.2 U67B.5 U67A.3 R175.1
+net V8_EXPO_RCA Q15A.3 R169.2 C140.2 U67B.6
+net V8_EXPO_SERVO U67B.7 C140.1 R170.1
+net V8_EXPO_EM R170.2 Q15A.4 Q15B.5
+net V8_EXPO_SN R171.2 R172.2 R173.2 U67A.2
+net V8_EXPO_SUM U67A.1 R173.1 R174.2
+net V8_EXPO_VB2 R174.1 R175.2 Q15B.1
+net V8_ABC Q15B.6
+net V8_CVF R171.1
+net VREF R172.1
+part U68A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U68B TLV9002IDDFR                   # level hold: follows CVL
+part U68C TLV9002IDDFR                   # the package's supply pins
+part U62C TLV9064IDR                     # resonance hold, with Q16 and R178: Iq = (VTOP - CVQ) / 10k
+part U62D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q16 BC856B kind=ic                  # the resonance current source
+part C142 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C143 C2012C0G1H333JT000N 33nF
+part C144 C2012C0G1H333JT000N 33nF
+part R176 0603WAF470JT5E 47Ω             # R176 C145: a stiff LEVEL for the reservoir to charge from
+part C145 CL10A105KB8NNNC 1uF
+part R177 0603WAF1002T5E 10kΩ            # Q16's base
+part C146 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R178 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C147 CC0603KRX7R9BB104 100nF        # U9 rail
+part R179 0603WAF1001T5E 1kΩ             # R179 R180: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R180 0603WAF1001T5E 1kΩ
+net +3V3 U68C.8 C147.1
+net GND U68C.4 C147.2 C142.2 C143.2 C144.2 C145.2
+net VREF U62D.12
+net V8_PARK U62D.13 U62D.14
+net V8_LP R179.1
+net RBP8 R180.1
+net LP8 R179.2
+net BP8 R180.2
+net CVL8 U68B.5 C142.1
+net V8_HL U68B.7 U68B.6 R176.1
+net V8_LEVEL R176.2 C145.1
+net CVQ8 U62C.10 C143.1
+net V8_QE U62C.9 C146.2 R178.2 Q16.2
+net V8_QO U62C.8 C146.1 R177.1
+net V8_QB R177.2 Q16.1
+net IQ8 Q16.3
+net VTOP R178.1
+net CVF8 U68A.3 C144.1
+net V8_CVF U68A.1 U68A.2
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-voice (V8), brought with the paste
+bypass C136 U61E.11
+bypass C137 U62A.4
+bypass C138 U63.5
+bypass C139 U65.5
+near Q15A.3 U67B.6 R169.2 C140.2
+near Q15A.4 Q15B.5 R170.2
+near Q15B.1 R175.2 R174.1
+near Q15A.2 R175.1
+near U67A.2 R173.2 R171.2 R172.2
+near U67C.8 C141.1
+near U67C.4 C141.2
+near U67A.1 R173.1 R174.2
+bypass C141 U67C.8
+bypass C147 U68C.8
+near U61A.12 U62A.2 C132.1
+near U62A.1 C132.2
+near U62B.6 C133.1
+near U62A.2 U64.1
+near U64.4 C134.2
+near C134.1 U63.4
+near U66.4 C135.2
+near C135.1 U65.4
+near U65.1 U62B.7
+near U61A.13 R162.1 R163.2
+near R162.2 R161.2
+near U61B.4 R165.1 R164.2
+near R165.2 R166.2
+near U61E.11 C136.1
+near U61E.6 C136.2
+near U62A.4 C137.1
+near U62A.11 C137.2
+near U63.5 C138.1
+near U65.5 C139.1
+near U68C.8 C147.1
+near U68C.4 C147.2
+near U68A.3 C144.1
+near U68B.5 C142.1
+near U62C.10 C143.1
+near U68B.7 R176.1
+near R176.2 C145.1
+near C146.2 R178.2 Q16.2
+near R177.2 Q16.1
+near U61D.8 R168.1
+block V8 U61A U61B U61C U61D U61E U62A U62B U63 U64 U65 U66 C132 C133 C134 C135 R160 R161 R162 R163 R164 R165 R166 R167 R168 C136 C137 C138 C139 U67A U67B U67C Q15A Q15B R169 R170 C140 R171 R172 R173 R174 R175 C141 U68A U68B U68C U62C U62D Q16 C142 C143 C144 R176 C145 R177 C146 R178 C147 R179 R180
+
+# ---- RESA: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-16
+part U69A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
+part U69B LM13700MX/NOPB                 # voice B's, pins 1-5
+part U69C LM13700MX/NOPB                 # buffer, parked
+part U69D LM13700MX/NOPB                 # buffer, parked
+part U69E LM13700MX/NOPB                 # supply pins
+part R181 0603WAF2202T5E 22kΩ             # R181 R182: voice A's BP onto the + input at 1:57
+part R182 0603WAF3900T5E 390Ω
+part R183 0603WAF3900T5E 390Ω             # - input to VREF
+part R184 0603WAF2202T5E 22kΩ             # R184 R185: voice B's BP
+part R185 0603WAF3900T5E 390Ω
+part R186 0603WAF3900T5E 390Ω
+part R187 0603WAF1004T5E 1MΩ              # buffer pulldowns
+part R188 0603WAF1004T5E 1MΩ
+part C148 CC0603KRX7R9BB104 100nF         # U1 rail
+net +3V3 U69E.11 C148.1
+net GND U69E.6 C148.2
+net VREF R182.2 R183.2 R185.2 R186.2 U69C.10 U69D.7 R187.2 R188.2
+net RBP1 R181.1
+net RESA_PA R181.2 R182.1 U69A.14
+net RESA_MA R183.1 U69A.13
+net RES1 U69A.12
+net IQ1 U69A.16
+net RBP2 R184.1
+net RESA_PB R184.2 R185.1 U69B.3
+net RESA_MB R186.1 U69B.4
+net RES2 U69B.5
+net IQ2 U69B.1
+net RESA_NC1 U69C.9 R187.1
+net RESA_NC2 U69D.8 R188.1
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESA), brought with the paste
+bypass C148 U69E.11
+near U69A.14 R182.1 R181.2
+near U69A.13 R183.1
+near U69B.3 R185.1 R184.2
+near U69B.4 R186.1
+near U69E.11 C148.1
+near U69E.6 C148.2
+block RESA U69A U69B U69C U69D U69E R181 R182 R183 R184 R185 R186 R187 R188 C148
+
+# ---- RESB: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-16
+part U70A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
+part U70B LM13700MX/NOPB                 # voice B's, pins 1-5
+part U70C LM13700MX/NOPB                 # buffer, parked
+part U70D LM13700MX/NOPB                 # buffer, parked
+part U70E LM13700MX/NOPB                 # supply pins
+part R189 0603WAF2202T5E 22kΩ             # R189 R190: voice A's BP onto the + input at 1:57
+part R190 0603WAF3900T5E 390Ω
+part R191 0603WAF3900T5E 390Ω             # - input to VREF
+part R192 0603WAF2202T5E 22kΩ             # R192 R193: voice B's BP
+part R193 0603WAF3900T5E 390Ω
+part R194 0603WAF3900T5E 390Ω
+part R195 0603WAF1004T5E 1MΩ              # buffer pulldowns
+part R196 0603WAF1004T5E 1MΩ
+part C149 CC0603KRX7R9BB104 100nF         # U1 rail
+net +3V3 U70E.11 C149.1
+net GND U70E.6 C149.2
+net VREF R190.2 R191.2 R193.2 R194.2 U70C.10 U70D.7 R195.2 R196.2
+net RBP3 R189.1
+net RESB_PA R189.2 R190.1 U70A.14
+net RESB_MA R191.1 U70A.13
+net RES3 U70A.12
+net IQ3 U70A.16
+net RBP4 R192.1
+net RESB_PB R192.2 R193.1 U70B.3
+net RESB_MB R194.1 U70B.4
+net RES4 U70B.5
+net IQ4 U70B.1
+net RESB_NC1 U70C.9 R195.1
+net RESB_NC2 U70D.8 R196.1
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESB), brought with the paste
+bypass C149 U70E.11
+near U70A.14 R190.1 R189.2
+near U70A.13 R191.1
+near U70B.3 R193.1 R192.2
+near U70B.4 R194.1
+near U70E.11 C149.1
+near U70E.6 C149.2
+block RESB U70A U70B U70C U70D U70E R189 R190 R191 R192 R193 R194 R195 R196 C149
+
+# ---- RESC: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-16
+part U71A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
+part U71B LM13700MX/NOPB                 # voice B's, pins 1-5
+part U71C LM13700MX/NOPB                 # buffer, parked
+part U71D LM13700MX/NOPB                 # buffer, parked
+part U71E LM13700MX/NOPB                 # supply pins
+part R197 0603WAF2202T5E 22kΩ             # R197 R198: voice A's BP onto the + input at 1:57
+part R198 0603WAF3900T5E 390Ω
+part R199 0603WAF3900T5E 390Ω             # - input to VREF
+part R200 0603WAF2202T5E 22kΩ             # R200 R201: voice B's BP
+part R201 0603WAF3900T5E 390Ω
+part R202 0603WAF3900T5E 390Ω
+part R203 0603WAF1004T5E 1MΩ              # buffer pulldowns
+part R204 0603WAF1004T5E 1MΩ
+part C150 CC0603KRX7R9BB104 100nF         # U1 rail
+net +3V3 U71E.11 C150.1
+net GND U71E.6 C150.2
+net VREF R198.2 R199.2 R201.2 R202.2 U71C.10 U71D.7 R203.2 R204.2
+net RBP5 R197.1
+net RESC_PA R197.2 R198.1 U71A.14
+net RESC_MA R199.1 U71A.13
+net RES5 U71A.12
+net IQ5 U71A.16
+net RBP6 R200.1
+net RESC_PB R200.2 R201.1 U71B.3
+net RESC_MB R202.1 U71B.4
+net RES6 U71B.5
+net IQ6 U71B.1
+net RESC_NC1 U71C.9 R203.1
+net RESC_NC2 U71D.8 R204.1
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESC), brought with the paste
+bypass C150 U71E.11
+near U71A.14 R198.1 R197.2
+near U71A.13 R199.1
+near U71B.3 R201.1 R200.2
+near U71B.4 R202.1
+near U71E.11 C150.1
+near U71E.6 C150.2
+block RESC U71A U71B U71C U71D U71E R197 R198 R199 R200 R201 R202 R203 R204 C150
+
+# ---- RESD: /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res pasted from the library on 2026-11-16
+part U72A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
+part U72B LM13700MX/NOPB                 # voice B's, pins 1-5
+part U72C LM13700MX/NOPB                 # buffer, parked
+part U72D LM13700MX/NOPB                 # buffer, parked
+part U72E LM13700MX/NOPB                 # supply pins
+part R205 0603WAF2202T5E 22kΩ             # R205 R206: voice A's BP onto the + input at 1:57
+part R206 0603WAF3900T5E 390Ω
+part R207 0603WAF3900T5E 390Ω             # - input to VREF
+part R208 0603WAF2202T5E 22kΩ             # R208 R209: voice B's BP
+part R209 0603WAF3900T5E 390Ω
+part R210 0603WAF3900T5E 390Ω
+part R211 0603WAF1004T5E 1MΩ              # buffer pulldowns
+part R212 0603WAF1004T5E 1MΩ
+part C151 CC0603KRX7R9BB104 100nF         # U1 rail
+net +3V3 U72E.11 C151.1
+net GND U72E.6 C151.2
+net VREF R206.2 R207.2 R209.2 R210.2 U72C.10 U72D.7 R211.2 R212.2
+net RBP7 R205.1
+net RESD_PA R205.2 R206.1 U72A.14
+net RESD_MA R207.1 U72A.13
+net RES7 U72A.12
+net IQ7 U72A.16
+net RBP8 R208.1
+net RESD_PB R208.2 R209.1 U72B.3
+net RESD_MB R210.1 U72B.4
+net RES8 U72B.5
+net IQ8 U72B.1
+net RESD_NC1 U72C.9 R211.1
+net RESD_NC2 U72D.8 R212.1
+# lines of library block /home/user/parts/design/zz-rdco-rebuild/../2026-11-15-rdco-res (RESD), brought with the paste
+bypass C151 U72E.11
+near U72A.14 R206.1 R205.2
+near U72A.13 R207.1
+near U72B.3 R209.1 R208.2
+near U72B.4 R210.1
+near U72E.11 C151.1
+near U72E.6 C151.2
+block RESD U72A U72B U72C U72D U72E R205 R206 R207 R208 R209 R210 R211 R212 C151
+
+# ---- REF: vref-tlv9002-3v3 pasted from the library on 2026-11-16; Mid-rail reference, TLV9002 follower
+part U73A TLV9002IDDFR label=TLV9002   # follower
+part U73C TLV9002IDDFR                   # the package's supply pins
+part R213 0603WAF1003T5E 100kΩ          # R213/R214: VCC/2
+part R214 0603WAF1003T5E 100kΩ
+part C152 CL10A105KB8NNNC 1uF           # across R214: 3.2 Hz on the divider
+part C153 CC0603KRX7R9BB104 100nF       # op amp rail
+net +3V3A R213.1 U73C.8 C153.1
+net GND R214.2 C152.2 U73C.4 C153.2
+net REF_MID R213.2 R214.1 C152.1 U73A.3
+net VREF U73A.1 U73A.2
+# lines of library block vref-tlv9002-3v3 (REF), brought with the paste
+near U73A.3 C152.1 R214.1 R213.2
+near R214.2 C152.2
+near U73C.8 C153.1
+near U73C.4 C153.2
+bypass C153 U73C.8
+block REF U73A U73C R213 R214 C152 C153
+
+# ---- MLP: mux-tmux1308 pasted from the library on 2026-11-16
+part U74 C970231                        # TMUX1308PWR
+part C154 C14663 100nF
+net +3V3 U74.16 C154.1
+net GND U74.8 U74.6 C154.2
+net MEAS_LP U74.3
+net MEAS_A0 U74.11
+net MEAS_A1 U74.10
+net MEAS_A2 U74.9
+net LP1 U74.13
+net LP2 U74.14
+net LP3 U74.15
+net LP4 U74.12
+net LP5 U74.1
+net LP6 U74.5
+net LP7 U74.2
+net LP8 U74.4
+# lines of library block mux-tmux1308 (MLP), brought with the paste
+near U74.16 C154.1
+bypass C154 U74.16
+block MLP U74 C154
+
+# ---- MBP: mux-tmux1308 pasted from the library on 2026-11-16
+part U75 C970231                        # TMUX1308PWR
+part C155 C14663 100nF
+net +3V3 U75.16 C155.1
+net GND U75.8 U75.6 C155.2
+net MEAS_BP U75.3
+net MEAS_A0 U75.11
+net MEAS_A1 U75.10
+net MEAS_A2 U75.9
+net BP1 U75.13
+net BP2 U75.14
+net BP3 U75.15
+net BP4 U75.12
+net BP5 U75.1
+net BP6 U75.5
+net BP7 U75.2
+net BP8 U75.4
+# lines of library block mux-tmux1308 (MBP), brought with the paste
+near U75.16 C155.1
+bypass C155 U75.16
+block MBP U75 C155
+
+# ---- MRST: mux-tmux1308 pasted from the library on 2026-11-16
+part U76 C970231                        # TMUX1308PWR
+part C156 C14663 100nF
+net +3V3 U76.16 C156.1
+net GND U76.8 U76.6 C156.2
+net MEAS_RST U76.3
+net MEAS_A0 U76.11
+net MEAS_A1 U76.10
+net MEAS_A2 U76.9
+net RESET1 U76.13
+net RESET2 U76.14
+net RESET3 U76.15
+net RESET4 U76.12
+net RESET5 U76.1
+net RESET6 U76.5
+net RESET7 U76.2
+net RESET8 U76.4
+# lines of library block mux-tmux1308 (MRST), brought with the paste
+near U76.16 C156.1
+bypass C156 U76.16
+block MRST U76 C156
+
+# ---- CELL: powerin-lipo-pfet pasted from the library on 2026-11-16
+part J4 B2B-PH-K-S(LF)(SN) label=BAT kind=connector   # the cell: pin 1 +, pin 2 -
+part Q17 AO3401A label=AO3401A kind=ic     # reverse-polarity switch
+part C157 CL21A106KAYNNNE 10uF             # the rail's bulk
+net CELL_BAT J4.1 Q17.3
+net BAT Q17.2 C157.1
+net GND J4.2 Q17.1 C157.2
+# lines of library block powerin-lipo-pfet (CELL), brought with the paste
+near J4.1 Q17.3
+near Q17.2 C157.1
+bypass C157 bulk
+block CELL J4 Q17 C157
+
+# ---- BOOST: boost-ap3012-oled pasted from the library on 2026-11-16; 12.5 V OLED panel supply around the AP3012, off a 5 V rail
+part U77 C102618                        # AP3012KTR-G1, SOT-23-5
+part L1 C167757                        # FNR3015S100MT, 10 uH shielded, 920 mA sat
+part D3 C8598                          # B5819W, the rectifier
+part C158 CL10A106KP8NNNC 10uF          # input (the block has 4.7 uF; this one is on the board already)
+part R215 0603WAF5102T5E 51kΩ          # FB top: 1.25 V x (1 + 51k/20k) = 4.44 V (the block has 180k for 12.5 V)
+part C159 0603CG300J500NT 30pF          # across the FB top (the block has 22 pF; 30 pF is on the board already)
+part R216 C4184 20k                      # FB bottom
+part C160 CL10A106KP8NNNC 10uF          # output at 4.4 V (the block has a 50 V part for 12.5 V)
+part R217 0603WAF1003T5E 100kΩ          # the cell-sense divider's top (in the block it held nSHDN low)
+net BAT U77.VIN C158.1 L1.1
+net BOOST_SW L1.2 U77.SW D3.+
+net VBOOST D3.- C160.1 R215.1 C159.1
+net BOOST_FB U77.FB R215.2 C159.2 R216.1
+net BAT U77.nSHDN R217.1
+net GND U77.GND C158.2 C160.2 R216.2
+# lines of library block boost-ap3012-oled (BOOST), brought with the paste
+near U77.SW L1.2 D3.+
+near D3.- C160.1
+near U77.GND C160.2 C158.2
+near U77.VIN C158.1
+block BOOST U77 L1 D3 C158 R215 C159 R216 C160 R217
+
+# nSHDN straight to BAT (above): the boost runs whenever there is a cell. R217 then divides the cell for the ADC
+net VBAT_SENSE R217.2
+
+# ---- VTOP: 2.9 V, a fraction of the rail, buffered by the reference op amp's other section
+part U73B TLV9002IDDFR                   # VTOP follower
+part R218 0603WAF3901T5E 3.9kΩ            # R218 R219: +3V3A x 30k / 33.9k = 2.92 V, both values on the board already
+part R219 0603WAF3002T5E 30kΩ
+part C161 CC0603KRX7R9BB104 100nF        # across R219
+net +3V3A R218.1
+net VTOP_MID R218.2 R219.1 C161.1 U73B.5
+net GND R219.2 C161.2
+net VTOP U73B.7 U73B.6
+block VTOP U73B R218 R219 C161
+near U73B.5 C161.1
+
+# ---- LEVEL2: what every voice's BP is reset to. DAC4 through the chip's op amp 4 (PB12), then 4.7k into 10 uF:
+# the op amp is rated for 4k and 50 pF, not a capacitor (the review, finding 4)
+part R220 0603WAF4701T5E 4.7kΩ
+part C162 C19702 10uF
+net LEVEL2_DAC R220.1
+net LEVEL2 R220.2 C162.1
+net GND C162.2
+block LVL2 R220 C162
+
+# ---- HMF: CV_FREQ onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
+part U78 C970231                        # TMUX1308PWR
+part C163 C14663 100nF
+net +3V3 U78.16 C163.1
+net GND U78.8 C163.2
+net CV_STROBE U78.6
+part R221 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_FREQ R221.1
+net HMF_D R221.2 U78.3
+net CV_A0 U78.11
+net CV_A1 U78.10
+net CV_A2 U78.9
+net CVF1 U78.13
+net CVF2 U78.14
+net CVF3 U78.15
+net CVF4 U78.12
+net CVF5 U78.1
+net CVF6 U78.5
+net CVF7 U78.2
+net CVF8 U78.4
+block HMF U78 C163 R221
+bypass C163 U78.16
+
+# ---- HMQ: CV_RES onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
+part U79 C970231                        # TMUX1308PWR
+part C164 C14663 100nF
+net +3V3 U79.16 C164.1
+net GND U79.8 C164.2
+net CV_STROBE U79.6
+part R222 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_RES R222.1
+net HMQ_D R222.2 U79.3
+net CV_A0 U79.11
+net CV_A1 U79.10
+net CV_A2 U79.9
+net CVQ1 U79.13
+net CVQ2 U79.14
+net CVQ3 U79.15
+net CVQ4 U79.12
+net CVQ5 U79.1
+net CVQ6 U79.5
+net CVQ7 U79.2
+net CVQ8 U79.4
+block HMQ U79 C164 R222
+bypass C164 U79.16
+
+# ---- HML: CV_LEVEL onto the eight voices' hold capacitors, one at a time, while CV_STROBE is low
+part U80 C970231                        # TMUX1308PWR
+part C165 C14663 100nF
+net +3V3 U80.16 C165.1
+net GND U80.8 C165.2
+net CV_STROBE U80.6
+part R223 0603WAF2200T5E 220Ω             # the DAC pin kept off the multiplexer and the hold capacitors: a strobe moves a capacitor 13 % of the way
+net CV_LEVEL R223.1
+net HML_D R223.2 U80.3
+net CV_A0 U80.11
+net CV_A1 U80.10
+net CV_A2 U80.9
+net CVL1 U80.13
+net CVL2 U80.14
+net CVL3 U80.15
+net CVL4 U80.12
+net CVL5 U80.1
+net CVL6 U80.5
+net CVL7 U80.2
+net CVL8 U80.4
+block HML U80 C165 R223
+bypass C165 U80.16
+
+# ---- VRS: an RC copy of VREF for the sixteen reservoirs' low plates, so the VREF follower never sees them
+part R224 0603WAF1000T5E 100Ω
+part C166 C19702 10uF
+net VREF R224.1
+net VRS R224.2 C166.1
+net GND C166.2
+block VRS R224 C166
+
+# ---- +3V3A: VDDA, VREF+ and the two reference dividers behind a ferrite, off the digital rail
+part FB1 BLM18PG121SN1D kind=passive
+part C167 C19702 10uF
+net +3V3 FB1.1
+net +3V3A FB1.2 C167.1
+net GND C167.2
+block AVDD FB1 C167
+near U1.29 C6.1 C167.1 FB1.2
+
+# ---- the crystal: one cent is 0.058 %; the HSI16 the dsp-g474 runs from is good to 1 %
+part Y1 X322516MLB4SI kind=passive    # 16 MHz, +-10 ppm
+part C168 0402CG120J500NT 12pF
+part C169 0402CG120J500NT 12pF
+net OSC_IN Y1.1 C168.1
+net OSC_OUT Y1.3 C169.1
+net GND Y1.2 Y1.4 C168.2 C169.2
+block XTAL Y1 C168 C169
+near U1.5 Y1.1 C168.1
+near Y1.3 C169.1
+
+# ---- the mix: odd voices left, even right, each summer 22k over 47k about VREF, into the codec's free line inputs
+part U81A TLV9002IDDFR label=TLV9002     # left
+part U81B TLV9002IDDFR                   # right
+part U81C TLV9002IDDFR                   # the package's supply pins
+part C170 CC0603KRX7R9BB104 100nF
+net +3V3 U81C.8 C170.1
+net GND U81C.4 C170.2
+bypass C170 U81C.8
+part R225 0603WAF2202T5E 22kΩ             # MIX_L feedback: 0.47 a voice
+part C171 CL10C101JB8NNNC 100pF           # with R225: 72 kHz, takes the reset kick off
+part C172 C19702 10uF                   # into the codec
+part R226 0603WAF4702T5E 47kΩ
+net LP1 R226.1
+part R227 0603WAF4702T5E 47kΩ
+net LP3 R227.1
+part R228 0603WAF4702T5E 47kΩ
+net LP5 R228.1
+part R229 0603WAF4702T5E 47kΩ
+net LP7 R229.1
+net MIX_L_SN U81A.2 R225.1 C171.1 R226.2 R227.2 R228.2 R229.2
+net VREF U81A.3
+net MIX_L U81A.1 R225.2 C171.2 C172.1
+net CODEC_LLIN C172.2 U4.3
+part R230 0603WAF2202T5E 22kΩ             # MIX_R feedback: 0.47 a voice
+part C173 CL10C101JB8NNNC 100pF           # with R230: 72 kHz, takes the reset kick off
+part C174 C19702 10uF                   # into the codec
+part R231 0603WAF4702T5E 47kΩ
+net LP2 R231.1
+part R232 0603WAF4702T5E 47kΩ
+net LP4 R232.1
+part R233 0603WAF4702T5E 47kΩ
+net LP6 R233.1
+part R234 0603WAF4702T5E 47kΩ
+net LP8 R234.1
+net MIX_R_SN U81B.6 R230.1 C173.1 R231.2 R232.2 R233.2 R234.2
+net VREF U81B.5
+net MIX_R U81B.7 R230.2 C173.2 C174.1
+net CODEC_RLIN C174.2 U4.6
+block MIX U81A U81B U81C C170 R225 C171 C172 R226 R227 R228 R229 R230 C173 C174 R231 R232 R233 R234
+
+# ---- the boost onto the dsp-g474's +5V rail behind a Schottky: USB (4.7 V) or a dock (5 V) wins when present
+part D4 C8598                          # B5819W
+net VBOOST D4.+
+net +5V D4.-
+part R235 0603WAF1003T5E 100kΩ           # the cell-sense divider's foot: half the cell onto an ADC pin
+net VBAT_SENSE R235.1
+net GND R235.2
+block PWR D4 R235
+
+# ---- the charger
+part U82 C16581                         # TP4056-42-ESOP8
+part R236 0603WAF3901T5E 3.9kΩ          # PROG: about 280 mA
+part C175 CL10A105KB8NNNC 1uF            # VCC in
+part C176 C19702 10uF                    # BAT
+part R237 C21190 1k                      # LED
+part D5 C2286 label=CHG
+net VBUS U82.VCC U82.CE C175.1 R237.1
+net GND U82.GND U82.EP U82.TEMP R236.2 C175.2 C176.2
+net BAT U82.BAT C176.1
+net CHG_PROG U82.PROG R236.1
+net CHG_LED_A R237.2 D5.A
+net CHG_CHRG U82.CHRG# D5.K
+block CHG U82 R236 C175 C176 R237 D5
+bypass C175 U82.VCC
+
+# ---- the MCU pins the voices take: mcu/pins_dsp.py, checked against the datasheet; the dsp-g474's own are above
+net RESET1       U1.8                     # PC0 TIM1_CH1: voice 1 reset pulse
+net RESET2       U1.38                    # PC6 TIM3_CH1: voice 2 reset pulse
+net RESET3       U1.59                    # PB6 TIM4_CH1: voice 3 reset pulse
+net RESET4       U1.26                    # PB2 TIM5_CH1: voice 4 reset pulse
+net RESET5       U1.51                    # PA15 TIM8_CH1: voice 5 reset pulse
+net RESET6       U1.36                    # PB14 TIM15_CH1: voice 6 reset pulse
+net RESET7       U1.57                    # PB4 TIM16_CH1: voice 7 reset pulse
+net RESET8       U1.21                    # PA7 TIM17_CH1: voice 8 reset pulse (moved off PB9)
+net CV_FREQ      U1.18                    # PA4 DAC1_OUT1: frequency control voltages, to a hold multiplexer
+net CV_RES       U1.19                    # PA5 DAC1_OUT2: resonance control voltages, to a hold multiplexer
+net CV_LEVEL     U1.20                    # PA6 DAC2_OUT1: lp reset levels, to a hold multiplexer
+net LEVEL2_DAC   U1.34                    # PB12 OPAMP4_VOUT: bp reset level: DAC4 channel 1 through op amp 4 as a follower
+net CV_STROBE    U1.10                    # PC2 TIM20_CH2: closes the three hold multiplexers for 1.5 us of each 5 us slot
+net CV_A0        U1.42                    # PA8 GPIO: which voice the hold multiplexers are on (DMA writes the port; moved off PC10-12)
+net CV_A1        U1.43                    # PA9 GPIO
+net CV_A2        U1.44                    # PA10 GPIO
+net MEAS_LP      U1.13                    # PA1 COMP1_INP: the measured voice's lp, from a multiplexer
+net MEAS_BP      U1.24                    # PB0 COMP4_INP: the measured voice's bp, from a multiplexer (moved off PA7: COMP4, not COMP2)
+net MEAS_RST     U1.12                    # PA0 TIM2_ETR: the measured voice's reset pulse, from a multiplexer: restarts TIM2
+net MEAS_A0      U1.33                    # PB11 GPIO: which voice is being measured (moved off PB10)
+net MEAS_A1      U1.35                    # PB13 GPIO
+net MEAS_A2      U1.37                    # PB15 GPIO
+net VBAT_SENSE   U1.11                    # PC3 ADC12_IN9: the cell's voltage through a divider (moved off PC5)
+net OSC_IN       U1.5                     # PF0 OSC_IN: 16 MHz crystal: one cent is 0.058 %, the HSI16 is good to 1 %
+net OSC_OUT      U1.6                     # PF1 OSC_OUT
+needs GPIO MEAS_A0 MEAS_A1 MEAS_A2

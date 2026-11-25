@@ -1,0 +1,19 @@
+LM13700 input offset on the 3.3 V core, A4, level 0.8 V, servo from nominal codes (the op amps reach 0.02 to 3.28 V)
+offset                  | locked steps  THD %   lp swing V      bp swing V
+nominal                 | yes     3     0.173   0.825..2.486   0.847..2.474
+integrator 1 -4 mV      | yes     4     0.243   0.366..2.486   0.617..2.705
+integrator 1 -2 mV      | yes     4     0.236   0.596..2.486   0.732..2.590
+integrator 1 +2 mV      | yes     4     0.144   1.055..2.486   0.962..2.359
+integrator 1 +4 mV      | yes     4     0.090   1.285..2.486   1.077..2.244
+integrator 2 -4 mV      | yes     4     0.156   0.795..2.486   0.587..2.275
+integrator 2 -2 mV      | yes     3     0.188   0.818..2.486   0.725..2.367
+integrator 2 +2 mV      | yes     4     0.200   0.816..2.486   0.953..2.599
+integrator 2 +4 mV      | yes     4     0.161   0.791..2.488   1.042..2.739
+both: -4, -4 mV         | yes     4     0.295   0.341..2.486   0.363..2.500
+both: -4, +4 mV         | yes     4     0.324   0.338..2.486   0.819..2.962
+both: +4, -4 mV         | no     24    99.999   1.245..2.492   0.808..2.055
+both: +4, +4 mV         | no     24    99.999   1.237..2.500   1.259..2.522
+
+FAIL  the sine holds under 1 % at the full level in 11 of 13 cases, the datasheet limit on both integrators at once included (worst THD 786.283 %)
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(293 s)

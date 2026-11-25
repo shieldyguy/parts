@@ -1,0 +1,58 @@
+title Resonant DCO: the resonance OTAs of two voices
+
+plan One LM13700 for two voices. Each half turns its voice's BP, brought down 1:57 by 22k into
+plan 390, into a current into that voice's N1P node (390 to VREF, in the voice): loss, in
+plan proportion to the bias current the voice's own source feeds its ABC pin, 0.74 % of 1/Q
+plan per uA. The voice's 3M gives back 0.75 %, so zero loss sits near 1 uA.
+plan The buffers are parked as svf-lm13700-3v3 has them.
+
+part U1A LM13700MX/NOPB label=LM13700   # voice A's resonance OTA, pins 12-16
+part U1B LM13700MX/NOPB                 # voice B's, pins 1-5
+part U1C LM13700MX/NOPB                 # buffer, parked
+part U1D LM13700MX/NOPB                 # buffer, parked
+part U1E LM13700MX/NOPB                 # supply pins
+part R1 0603WAF2202T5E 22kΩ             # R1 R2: voice A's BP onto the + input at 1:57
+part R2 0603WAF3900T5E 390Ω
+part R3 0603WAF3900T5E 390Ω             # - input to VREF
+part R4 0603WAF2202T5E 22kΩ             # R4 R5: voice B's BP
+part R5 0603WAF3900T5E 390Ω
+part R6 0603WAF3900T5E 390Ω
+part R7 0603WAF1004T5E 1MΩ              # buffer pulldowns
+part R8 0603WAF1004T5E 1MΩ
+part C1 CC0603KRX7R9BB104 100nF         # U1 rail
+
+net VCC U1E.11 C1.1
+net GND U1E.6 C1.2
+net VREF R2.2 R3.2 R5.2 R6.2 U1C.10 U1D.7 R7.2 R8.2
+net BPA R1.1
+net PA R1.2 R2.1 U1A.14
+net MA R3.1 U1A.13
+net N1PA U1A.12
+net ABC3A U1A.16
+net BPB R4.1
+net PB R4.2 R5.1 U1B.3
+net MB R6.1 U1B.4
+net N1PB U1B.5
+net ABC3B U1B.1
+net NC1 U1C.9 R7.1
+net NC2 U1D.8 R8.1
+
+power VCC GND VREF
+reference VREF down
+
+block RES U1A U1B U1C U1D U1E R1 R2 R3 R4 R5 R6 R7 R8 C1
+bypass C1 U1E.11
+
+near U1A.14 R2.1 R1.2
+near U1A.13 R3.1
+near U1B.3 R5.1 R4.2
+near U1B.4 R6.1
+near U1E.11 C1.1
+near U1E.6 C1.2
+
+flag BPA in "voice A's BP"
+flag N1PA out "into voice A's N1P: the loss current"
+flag ABC3A in "voice A's resonance bias current, sourced in"
+flag BPB in "voice B's BP"
+flag N1PB out "into voice B's N1P"
+flag ABC3B in "voice B's resonance bias current"

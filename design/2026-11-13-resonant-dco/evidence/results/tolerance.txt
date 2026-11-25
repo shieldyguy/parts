@@ -1,0 +1,84 @@
+1. 12 units, every part drawn from its tolerance, three notes each, servo from nominal codes, level -0.8 V
+unit     T C   VOS mV (int1, int2, res)   | THD % at lock, notes (24, 69, 120) | lp centre mV, swing V
+unit 1   14.0   -0.44 -0.10 -0.29          | 0.158  0.232  0.153 |  +29.1  0.220..1.886
+unit 2   41.0   +0.07 -0.74 -0.41          | 0.135  0.127  0.128 |   -0.3  0.221..1.826
+unit 3   46.0   +0.46 -0.99 +0.15          | 0.142  0.186  0.139 |  -22.5  0.221..1.782
+unit 4   17.1   -1.35 -0.08 +0.02          | 0.181  0.196  0.223 |  +82.0  0.220..1.992
+unit 5   38.7   +0.37 +1.53 -0.60          | 0.121  0.165  0.144 |  -17.7  0.216..1.797
+unit 6   34.7   -0.35 -0.63 -0.54          | 0.184  0.185  0.134 |  +23.2  0.220..1.874
+unit 7   31.5   +0.79 +0.30 +0.10          | 0.138  0.114  0.161 |  -42.2  0.221..1.743
+unit 8   28.5   -0.76 +1.12 -0.58          | 0.141  0.169  0.187 |  +47.1  0.220..1.922
+unit 9    4.9   +0.25 +0.16 -0.85          | 0.212  0.229  0.175 |  -10.7  0.220..1.806
+unit 10   4.1   -1.06 -0.62 +0.02          | 0.187  0.204  0.216 |  +64.8  0.220..1.958
+unit 11  24.9   -0.14 -0.53 +0.60          | 0.181  0.167  0.210 |  +11.6  0.220..1.851
+unit 12  28.8   -0.84 -0.02 -1.00          | 0.156  0.225  0.204 |  +50.8  0.222..1.927
+   (* = the servo had not reported lock when the run stopped)
+PASS  the servo locked in 36 of 36 cases
+PASS  worst THD 0.232 % (unit 1, note 69)
+
+2. LM13700 input offset walked to its maximum, one amplifier at a time (A4, all else nominal).
+   An offset moves the centre a wave swings about by 57 mV per mV. The waves have 0.2 V of room
+   under them and 1.4 V over. lp is pinned to its reset level at one end of its swing, so the
+   other end moves by twice the shift; bp swings about its shifted centre.
+   level +0.80 V  (lp put on the TOP of its swing)
+   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)
+   integrator 1 -4        | yes    0.106   0.694..1.824   0.457..1.584
+   integrator 1 -2        | yes    0.111   0.464..1.824   0.342..1.698
+   integrator 1 -1        | yes    0.128   0.349..1.824   0.285..1.756
+   integrator 1 +1        | yes    0.166   0.120..1.824   0.170..1.870
+   integrator 1 +2        | yes    0.542   0.024..1.824   0.112..1.927
+   integrator 1 +4        | yes   12.468   0.024..1.824   0.029..2.041
+   integrator 2 -4        | yes    1.018   0.205..1.854   0.029..1.612
+   integrator 2 -2        | yes    0.152   0.226..1.829   0.104..1.707
+   integrator 2 -1        | yes    0.148   0.232..1.824   0.168..1.758
+   integrator 2 +1        | yes    0.146   0.233..1.824   0.282..1.872
+   integrator 2 +2        | yes    0.146   0.226..1.829   0.334..1.936
+   integrator 2 +4        | yes    0.185   0.202..1.854   0.424..2.076
+   level -0.80 V  (lp put on the BOTTOM of its swing)
+   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)
+   integrator 1 -4        | yes    0.565   0.219..2.294   0.029..2.057
+   integrator 1 -2        | yes    0.216   0.221..2.063   0.100..1.942
+   integrator 1 -1        | yes    0.182   0.221..1.949   0.157..1.884
+   integrator 1 +1        | yes    0.136   0.221..1.719   0.272..1.769
+   integrator 1 +2        | yes    0.124   0.221..1.604   0.329..1.712
+   integrator 1 +4        | yes    0.140   0.221..1.375   0.443..1.597
+   integrator 2 -4        | yes    1.550   0.177..1.870   0.029..1.632
+   integrator 2 -2        | yes    0.165   0.213..1.842   0.091..1.720
+   integrator 2 -1        | yes    0.156   0.220..1.836   0.155..1.771
+   integrator 2 +1        | yes    0.162   0.219..1.836   0.270..1.886
+   integrator 2 +2        | yes    0.179   0.213..1.842   0.321..1.950
+   integrator 2 +4        | yes    0.152   0.189..1.867   0.411..2.089
+   level -0.65 V  (lp put on the BOTTOM of its swing)
+   amplifier        VOS mV | locked  THD %   lp swing V       bp swing V     (the followers reach 0.02 to 3.28)
+   integrator 1 -4        | yes    0.240   0.371..2.143   0.135..1.907
+   integrator 1 -2        | yes    0.186   0.371..1.913   0.250..1.792
+   integrator 1 -1        | yes    0.175   0.371..1.799   0.307..1.734
+   integrator 1 +1        | yes    0.082   0.371..1.569   0.421..1.619
+   integrator 1 +2        | yes    0.078   0.371..1.454   0.479..1.562
+   integrator 1 +4        | yes    0.057   0.371..1.225   0.593..1.447
+   integrator 2 -4        | yes    0.122   0.331..1.723   0.095..1.487
+   integrator 2 -2        | yes    0.098   0.361..1.694   0.239..1.572
+   integrator 2 -1        | yes    0.101   0.369..1.686   0.304..1.622
+   integrator 2 +1        | yes    0.099   0.368..1.686   0.419..1.737
+   integrator 2 +2        | yes    0.099   0.361..1.694   0.469..1.802
+   integrator 2 +4        | yes    0.153   0.332..1.723   0.555..1.946
+
+3. Both integrators at the 4 mV limit together, level -0.65 V (A4, all else nominal)
+   integrator 1, 2  VOS mV | locked  THD %   lp swing V       bp swing V
+   -4, -4                 | no     3.397   0.329..2.178   0.029..1.710
+   -4, +4                 | yes    0.219   0.341..2.173   0.335..2.166
+   +4, -4                 | no    99.999   0.312..1.284   0.304..1.276
+   +4, +4                 | no    99.999   0.315..1.282   0.766..1.732
+
+PASS  level -0.8 V: holds to +-2 mV on either integrator (worst THD 0.216 %); typical is 0.4 mV
+PASS  level -0.65 V: holds across the whole +-4 mV on either integrator (worst THD 0.240 %)
+NOT MET at level -0.8 V and the 4 mV limit: worst THD 1.55 % (integrator 2 at -4 mV: bp runs into the lower rail)
+   Lower than about 0.6 V the opposite corner goes: +4 mV on integrator 1 brings the centre to within 0.3 V of the
+   reset level, the wave is then smaller than the thresholds the servo sets from the level asked for, and it cannot measure.
+NOT MET with both integrators at the 4 mV limit together, at -0.65 V: 3 of the 4 corners fail
+   -4, -4 mV: THD 3.40 %
+   +4, -4 mV: the servo loses the wave altogether
+   +4, +4 mV: the servo loses the wave altogether
+NOT MET at level +0.8 V beyond +-1 mV: worst THD 12.47 % (lp runs into the lower rail). Do not use the level above the centre.
+ngspice: 235 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 2 code pairs would not simulate at all and were stepped past
+(858 s)
