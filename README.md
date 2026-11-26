@@ -17,5 +17,10 @@ KiCad finds it through the GS_LIB path variable, set to <this repo>/kicad.
 The tools (github.com/shieldyguy/tools: `parts`, `sch`, `pcb`) read and write
 it; `parts get <LCSC>` files a new part. See parts/README.md for the formats.
 
+This is the house library, the one real designs use. A second set, the cloud
+libraries, exists for evaluation tasks and shares no files with this one:
+`~/tools/docs/parts-libraries.md` is the guide to both. Nothing from there is
+filed here, and nothing from here goes there.
+
 Model file names are load-bearing: boards name models by file
 (${GS_LIB}/GS.3dshapes/<MPN>.step). Never rename or merge them.
