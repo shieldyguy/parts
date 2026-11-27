@@ -644,12 +644,13 @@
   "temp": [
    -65,
    150
-  ]
+  ],
+  "vbe_match": 0.002
  },
  "params_filed": {
   "by": "fable-5.2",
-  "from": "datasheet DS37299 Rev. 2 - 2 (June 2023) p.2: hfe min at VCE = -5 V, IC = -2 mA; vce_sat max at IC = -100 mA, IB = -5 mA; ft min; power total device; matched pair: VBE1 - VBE2 2 mV max and hFE1/hFE2 0.9 min, both at VCE = -5 V, IC = -2 mA",
-  "date": "2026-11-26"
+  "from": "datasheet DS37299 Rev. 2 - 2 (June 2023) p.2: hfe min at VCE = -5 V, IC = -2 mA; vce_sat max at IC = -100 mA, IB = -5 mA; ft min; power total device; matched pair: VBE1 - VBE2 2 mV max and hFE1/hFE2 0.9 min, both at VCE = -5 V, IC = -2 mA; vbe_match: datasheet DS37299 Rev. 2 - 2 p.2, VBE1(on) - VBE2(on) 2 mV max (no typ) at VCE = -5 V, IC = -2 mA",
+  "date": "2026-11-27"
  },
  "units": {
   "source": "donor",

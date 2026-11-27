@@ -614,12 +614,13 @@
    150
   ],
   "darlington": false,
-  "resistors": false
+  "resistors": false,
+  "vbe_match": 0.002
  },
  "params_filed": {
-  "by": "opus-5-vco-fill",
-  "from": "Diodes DS30311 p.1 (matched dual NPN, SOT-363), p.2 (abs max: VCEO 40 V, IC 200 mA, PD 200 mW total device, -65 to 150 C), p.3 (hFE 40 min at IC=100uA VCE=1.0V -- the guaranteed minimum over the characterised range; VCE(sat) 0.3 V max at IC=50mA IB=5.0mA, the highest IC row; fT 300 MHz min at VCE=20V IC=10mA)",
-  "date": "2026-11-24"
+  "by": "fable-5.2",
+  "from": "Diodes DS30311 p.1 (matched dual NPN, SOT-363), p.2 (abs max: VCEO 40 V, IC 200 mA, PD 200 mW total device, -65 to 150 C), p.3 (hFE 40 min at IC=100uA VCE=1.0V -- the guaranteed minimum over the characterised range; VCE(sat) 0.3 V max at IC=50mA IB=5.0mA, the highest IC row; fT 300 MHz min at VCE=20V IC=10mA) (opus-5-vco-fill, 2026-11-24); vbe_match: datasheet DS30311 Rev. 15 - 2 p.3 matching characteristics, VBE1 - VBE2 2 mV max (1 mV typ) at IC = 2 mA, VCE = 5 V (fable-5.2, 2026-11-27)",
+  "date": "2026-11-27"
  },
  "units": {
   "source": "donor",
