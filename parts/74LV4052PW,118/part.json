@@ -1380,12 +1380,33 @@
    1.0,
    6.0
   ],
-  "ron": 80,
+  "ron": [
+   {
+    "value": 55,
+    "supply": 6
+   },
+   {
+    "value": 60,
+    "supply": 4.5
+   },
+   {
+    "value": 80,
+    "supply": 3.3
+   },
+   {
+    "value": 90,
+    "supply": 2.7
+   },
+   {
+    "value": 145,
+    "supply": 2
+   }
+  ],
   "bandwidth": 180000000
  },
  "params_filed": {
   "by": "fable-5.2",
-  "from": "datasheet Rev. 7 (29 March 2024): supply and temp p.4 Table 5; ron typ RON(peak) at VCC = 3.0 to 3.6 V, ISW = 1 mA, p.6 Table 7 (max 180 ohm to 85 C, 210 ohm to 125 C); bandwidth typ f(-3dB) at VCC = 3.0 V, p.9",
-  "date": "2026-11-26"
+  "from": "datasheet Rev. 7 (29 March 2024): supply and temp p.4 Table 5; ron typ at 25 C, RON(peak), ISW = 1 mA, one entry per VCC row of p.6 Table 7 (3.3 is the 3.0 to 3.6 V row: max 180 ohm to 85 C, 210 ohm to 125 C); bandwidth typ f(-3dB) at VCC = 3.0 V, p.9",
+  "date": "2026-11-27"
  }
 }

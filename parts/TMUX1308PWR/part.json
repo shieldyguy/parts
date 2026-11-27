@@ -1343,7 +1343,24 @@
    1.62,
    5.5
   ],
-  "ron": 370,
+  "ron": [
+   {
+    "value": 75,
+    "supply": 5
+   },
+   {
+    "value": 120,
+    "supply": 3.3
+   },
+   {
+    "value": 230,
+    "supply": 2.5
+   },
+   {
+    "value": 650,
+    "supply": 1.8
+   }
+  ],
   "bandwidth": 500000000.0,
   "temp": [
    -40,
@@ -1352,9 +1369,9 @@
   "mount": "smd"
  },
  "params_filed": {
-  "by": "opus-batch-E",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "fable-5.2",
+  "from": "specs; ron from the datasheet p.9: typ at 25 C and nominal VDD, VS = 0 V to VDD, one entry per VDD row (max over -40 to 125 C: 270, 370, 670, 1700) (2026-11-27)",
+  "date": "2026-11-27"
  },
  "jlc_package": "TSSOP-16-175mil"
 }

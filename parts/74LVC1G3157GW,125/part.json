@@ -589,7 +589,28 @@
    1.65,
    5.5
   ],
-  "ron": 6,
+  "ron": [
+   {
+    "value": 6.2,
+    "supply": 5
+   },
+   {
+    "value": 7.8,
+    "supply": 3.3
+   },
+   {
+    "value": 10.4,
+    "supply": 2.7
+   },
+   {
+    "value": 12,
+    "supply": 2.5
+   },
+   {
+    "value": 34,
+    "supply": 1.8
+   }
+  ],
   "bandwidth": 300000000.0,
   "temp": [
    -40,
@@ -598,9 +619,9 @@
   "mount": "smd"
  },
  "params_filed": {
-  "by": "opus-batch-E",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "fable-5.2",
+  "from": "specs; ron from the datasheet p.6 Table 8: typ at 25 C and nominal VCC, RON(peak), one entry per VCC row (2026-11-27)",
+  "date": "2026-11-27"
  },
  "jlc_package": "SOT-363"
 }
