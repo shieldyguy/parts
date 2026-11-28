@@ -1,0 +1,14 @@
+# built or fetched on demand, and scratch
+__pycache__/
+mcu/libservo.so
+mcu/*.o
+mcu/vendor/
+sim/*.raw
+sim/bench_*.cir
+sim/core_*.cir
+sim/play_*.cir
+sim/tmp*.cir
+ideal/*.raw
+ideal/tmp*.cir
+evidence/results/*.npz
+evidence/results/tmp*

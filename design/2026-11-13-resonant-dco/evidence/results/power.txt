@@ -1,0 +1,31 @@
+One LiPo cell, 3.0 V to 4.2 V
+
+1. Arithmetic on datasheet numbers (the boost converter is not simulated)
+   loads: LM13700s 21 mA from V+ to V-; 3.3 V analog rail 27 mA; microcontroller 45 mA
+   feedback min (1.17 V): boost 6.20 V -> V+ 6.10 V, V- -5.55 V, across the LM13700 11.65 V; 3.3 V regulator has 2.55 V to spare
+   feedback typ (1.25 V): boost 6.62 V -> V+ 6.53 V, V- -5.98 V, across the LM13700 12.50 V; 3.3 V regulator has 2.98 V to spare
+   feedback max (1.33 V): boost 7.05 V -> V+ 6.95 V, V- -6.40 V, across the LM13700 13.35 V; 3.3 V regulator has 3.40 V to spare
+PASS  LM13700 always has its 9.5 V minimum; the 3.3 V analog regulator always has headroom
+   boost converter output power 0.44 W
+   cell 3.0 V: boost duty 58 %, inductor 197 mA average, 295 mA peak (limit 500 mA typ); MCU supply 2.75 V; cell current 242 mA
+   cell 3.6 V: boost duty 49 %, inductor 164 mA average, 264 mA peak (limit 500 mA typ); MCU supply 3.30 V; cell current 209 mA
+   cell 4.2 V: boost duty 41 %, inductor 140 mA average, 237 mA peak (limit 500 mA typ); MCU supply 3.30 V; cell current 185 mA
+PASS  peak switch current 295 mA is 59 % of the AP3012's typical limit, on a 920 mA-saturation inductor
+PASS  at 3.0 V the MCU still has 2.75 V: above the 2.4 V its 2.048 V reference needs, and its 2.0 V logic-high threshold into the 3.3 V switches is met
+
+2. The voice at the corners of the rails (servo relocks; notes 36, 69, 120)
+   rails                      V+     V-    3.3 V | THD % at lock, notes 36, 69, 120
+   nominal                   6.05  -5.50  3.30  | 0.148  0.155  0.141
+   all low                   5.55  -5.00  3.20  | 0.179  0.186  0.161
+   all high                  6.60  -6.10  3.40  | 0.136  0.138  0.193
+   V+ low, V- high           5.55  -6.10  3.30  | 0.153  0.157  0.142
+   V+ high, V- low           6.60  -5.00  3.30  | 0.142  0.147  0.139
+PASS  worst THD across the rail corners 0.193 %
+
+3. Converter ripple: 50 mV peak at 1.5 MHz on both LM13700 supplies ahead of their filters, note 108
+   no ripple     largest line between harmonics below 20 kHz: -132 dB; anywhere: -132 dB at 5 kHz; THD 0.172 %
+   50 mV ripple  largest line between harmonics below 20 kHz: -107 dB; anywhere: -103 dB at 1504 kHz; THD 0.172 %
+PASS  with ripple, nothing between the harmonics below 20 kHz above -107 dB
+   (the ripple itself shows as a line near 1.5 MHz; it is not folded anywhere because nothing samples it)
+ngspice: 84 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 1 code pairs would not simulate at all and were stepped past
+(202 s)

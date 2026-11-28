@@ -1,0 +1,230 @@
+title Resonant DCO voice: the core, on one 3.3 V rail
+
+plan One voice of the eight-voice resonant DCO: svf-lm13700-3v3's core (LM13700 into op amp
+plan integrators about VREF) with no input and no resonance pot, and a reset on each integrator.
+plan RESET, from the voice's timer, lays two reservoirs (C5, C6) across the integrator capacitors
+plan for 1 us: C5 sits charged between LEVEL2 and VREF, C6 between LEVEL and VREF, and for the
+plan pulse U4/U5 and U6/U7 move each one plate for plate onto C1 and C2. In the synced sine the
+plan capacitors are already at those levels and nothing moves.
+plan ABC sets how fast the pair turns: one sourced current into both OTAs, 23.2 Hz per uA each
+plan (2.2 nF, 22k into 390). The loss comes from outside: a resonance OTA (one LM13700 serves two
+plan voices, the board's RES blocks) turns BP into a current into N1P, 0.74 % of 1/Q per uA of
+plan ABC3, which Q2 sources here. R4 (3M) gives back 0.75 %, so zero loss sits near 1 uA.
+plan Nothing hangs on the summing nodes: 2.2 nF there cut the switches' 280 mV, 50 ns kick to 24 mV but
+plan loaded the op amp, and a reset of a ringing pair then rang and stopped 30 to 54 mV short.
+plan C5 and C6 are 1 uF so that reset lands within 0.22 % of its jump. Between pulses their low
+plan plates rest on VRS, the board's RC copy of VREF: on VREF itself the sixteen of them were 16 uF
+plan on a follower rated for 1 nF (the review, 11/15).
+plan TLV9064, not the block's TLV9002: the integrators must settle inside the reset pulse.
+plan The reasoning and the simulation: ../2026-11-13-resonant-dco (sim/voice33.inc, evidence/results33).
+
+part U1A LM13700MX/NOPB label=LM13700   # OTA 1 into integrator 1 (BP), pins 12-16
+part U1B LM13700MX/NOPB                 # OTA 2 into integrator 2 (LP), pins 1-5
+part U1C LM13700MX/NOPB                 # buffer, parked
+part U1D LM13700MX/NOPB                 # buffer, parked
+part U1E LM13700MX/NOPB                 # supply pins
+part U3A TLV9064IDR label=TLV9064       # integrator 1: BP; this unit carries the supply pins
+part U3B TLV9064IDR                     # integrator 2: LP
+part U4 74LVC1G3157GW,125 label=RESET   # BP reservoir, top plate: LEVEL2 or BP
+part U5 74LVC1G3157GW,125 label=RESET   # BP reservoir, bottom plate: VREF or the summing node
+part U6 74LVC1G3157GW,125 label=RESET   # LP reservoir, top plate: LEVEL or LP
+part U7 74LVC1G3157GW,125 label=RESET   # LP reservoir, bottom plate: VREF or the summing node
+part C1 GRM1885C1H222JA01D 2.2nF        # integrator 1: C0G
+part C2 GRM1885C1H222JA01D 2.2nF        # integrator 2: C0G
+part C5 CL10A105KB8NNNC 1uF             # the BP reservoir
+part C6 CL10A105KB8NNNC 1uF             # the LP reservoir
+part R1 0603WAF2202T5E 22kΩ             # R1 R3: LP onto OTA 1 at 1:57, the loop
+part R3 0603WAF3900T5E 390Ω
+part R2 0603WAF3900T5E 390Ω             # OTA 1 - input to VREF
+part R4 0603WAF3004T5E 3MΩ              # BP back onto OTA 1's - input: gives back 0.75 % of 1/Q
+part R5 0603WAF2202T5E 22kΩ             # R5 R7: BP onto OTA 2 at 1:57
+part R7 0603WAF3900T5E 390Ω
+part R6 0603WAF3900T5E 390Ω             # OTA 2 + input to VREF
+part R11 0603WAF1004T5E 1MΩ             # buffer pulldowns
+part R12 0603WAF1004T5E 1MΩ
+part C7 CC0603KRX7R9BB104 100nF         # U1 rail
+part C9 CC0603KRX7R9BB104 100nF         # U3 rail
+part C10 CC0603KRX7R9BB104 100nF        # U4 U5 rail
+part C11 CC0603KRX7R9BB104 100nF        # U6 U7 rail
+
+net VCC U1E.11 C7.1 U3A.4 C9.1 U4.5 U5.5 C10.1 U6.5 U7.5 C11.1
+net GND U1E.6 C7.2 U3A.11 C9.2 U4.2 U5.2 C10.2 U6.2 U7.2 C11.2
+net VREF R2.2 R3.2 R6.2 R7.2 U3A.3 U3B.5 U1C.10 U1D.7 R11.2 R12.2
+net N1P R1.2 R3.1 U1A.14
+net N1M R2.1 R4.2 U1A.13
+net S1 U1A.12 U3A.2 C1.1 U5.1
+net BP U3A.1 C1.2 R4.1 R5.1 U4.1
+net N2M R5.2 R7.1 U1B.4
+net N2P R6.1 U1B.3
+net S2 U1B.5 U3B.6 C2.1 U7.1
+net LP U3B.7 C2.2 R1.1 U6.1
+net ABC U1A.16 U1B.1
+net RESET U4.6 U5.6 U6.6 U7.6
+net LEVEL U6.3
+net LEVEL2 U4.3
+net VRS U5.3 U7.3
+net BPT U4.4 C5.1
+net BPB U5.4 C5.2
+net LPT U6.4 C6.1
+net LPB U7.4 C6.2
+net NC1 U1C.9 R11.1
+net NC2 U1D.8 R12.1
+
+power VCC GND VREF VTOP VRS
+reference VREF down
+reference VRS down
+
+block CORE U1A U1B U1C U1D U1E U3A U3B C1 C2 R1 R2 R3 R4 R5 R6 R7 R11 R12 C7 C9
+block RBT U4 C10
+block RBB U5 C5
+block RLT U6 C11
+block RLB U7 C6
+
+bypass C7 U1E.11
+bypass C9 U3A.4
+bypass C10 U4.5
+bypass C11 U6.5
+
+flag RESET in "the voice timer's pulse, 3.3 V logic, high for 1 us"
+flag LEVEL2 in "what BP is reset to: a stiff voltage, normally VREF"
+flag LP_OUT out "the sine, 0.8 V peak about VREF, behind 1k"
+flag BP_OUT out "a quarter turn ahead of LP, behind 1k"
+
+# ---- EXPO: expo-ss-3v3 pasted from the library on 2026-11-15; Single-supply expo current source on one 3.3 V rail
+part U8A TLV9002IDDFR label=TLV9002   # A sums, B servos
+part U8B TLV9002IDDFR label=TLV9002
+part U8C TLV9002IDDFR                   # the package's supply pins
+part Q1A DMMT3906W-7-F label=PAIR kind=ic   # matched dual PNP: A is the servoed reference
+part Q1B DMMT3906W-7-F label=PAIR           # B sources IOUT
+part R15 0603WAF6202T5E 62kΩ         # Iref = VREF / R15, 26.6 uA: the middle of what both bias pins need (the block has 576k)
+part R16 0603WAF4700T5E 470Ω        # servo into the emitters: the ceiling, so 1.1 mA fits under the rail (the block has 1k)
+part C12 0603CG300J500NT 30pF        # servo compensation
+part R17 0603WAF3652T5E 36.5kΩ       # CV in: 0 to 3.3 V spans the range
+part R18 0603WAF3652T5E 36.5kΩ       # pot in: 0 to 3.3 V spans the range
+part R19 0603WAF3002T5E 30kΩ        # summer feedback
+part R20 0603WAF3901T5E 3.9kΩ       # R20/R21: the summer's swing onto Q1B's base
+part R21 0603WAF4220T5E 422Ω
+part C13 CC0603KRX7R9BB104 100nF     # U1 rail
+net VCC U8C.8 C13.1
+net GND U8C.4 C13.2 R15.1
+net VREF Q1A.2 U8B.5 U8A.3 R21.1
+net EXPO_RCA Q1A.3 R15.2 C12.2 U8B.6
+net EXPO_SERVO U8B.7 C12.1 R16.1
+net EXPO_EM R16.2 Q1A.4 Q1B.5
+net EXPO_SN R17.2 R18.2 R19.2 U8A.2
+net EXPO_SUM U8A.1 R19.1 R20.2
+net EXPO_VB2 R20.1 R21.2 Q1B.1
+net ABC Q1B.6
+net CVF R17.1
+net VREF R18.1
+# lines of library block expo-ss-3v3 (EXPO), brought with the paste
+near Q1A.3 U8B.6 R15.2 C12.2
+# near U8B.7 C12.1 R16.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near Q1A.4 Q1B.5 R16.2
+near Q1B.1 R21.2 R20.1
+near Q1A.2 R21.1
+near U8A.2 R19.2 R17.2 R18.2
+near U8C.8 C13.1
+near U8C.4 C13.2
+near U8A.1 R19.1 R20.2
+bypass C13 U8C.8
+block EXPO U8A U8B U8C Q1A Q1B R15 R16 C12 R17 R18 R19 R20 R21 C13
+
+# ---- what sets the voice: three held control voltages from the board's multiplexers
+part U9A TLV9002IDDFR label=TLV9002     # frequency hold: follows CVF_IN into the converter's 36.5k
+part U9B TLV9002IDDFR                   # level hold: follows CVL
+part U9C TLV9002IDDFR                   # the package's supply pins
+part U3C TLV9064IDR                     # resonance hold, with Q2 and R24: Iq = (VTOP - CVQ) / 10k
+part U3D TLV9064IDR                     # spare section, parked: a follower of VREF
+part Q2 BC856B kind=ic                  # the resonance current source
+part C14 C2012C0G1H333JT000N 33nF       # hold capacitors, C0G: one a control voltage
+part C16 C2012C0G1H333JT000N 33nF
+part C18 C2012C0G1H333JT000N 33nF
+part R22 0603WAF470JT5E 47Ω             # R22 C15: a stiff LEVEL for the reservoir to charge from
+part C15 CL10A105KB8NNNC 1uF
+part R23 0603WAF1002T5E 10kΩ            # Q2's base
+part C17 GCM1885C2A221JA16D 220pF       # resonance source compensation
+part R24 0603WAF1002T5E 10kΩ            # sets the resonance current: 0.06 % of 1/Q a DAC code, 1/Q to about 0.7
+part C19 CC0603KRX7R9BB104 100nF        # U9 rail
+part R25 0603WAF1001T5E 1kΩ             # R25 R26: the integrators' outputs kept off the board's multiplexer and mixer capacitance
+part R26 0603WAF1001T5E 1kΩ
+
+net VCC U9C.8 C19.1
+net GND U9C.4 C19.2 C14.2 C16.2 C18.2 C15.2
+net VREF U3D.12
+net PARK U3D.13 U3D.14
+net LP R25.1
+net BP R26.1
+net LP_OUT R25.2
+net BP_OUT R26.2
+net CVL U9B.5 C14.1
+net HL U9B.7 U9B.6 R22.1
+net LEVEL R22.2 C15.1
+net CVQ U3C.10 C16.1
+net QE U3C.9 C17.2 R24.2 Q2.2
+net QO U3C.8 C17.1 R23.1
+net QB R23.2 Q2.1
+net ABC3 Q2.3
+net VTOP R24.1
+net CVF_IN U9A.3 C18.1
+net CVF U9A.1 U9A.2
+
+block LVL U9B C14 R22 C15
+block PARK U3D
+block OUT R25 R26
+block QSRC U3C Q2 C16 R23 C17 R24
+block FHOLD U9A U9C C18 C19
+bypass C19 U9C.8
+reference VTOP up
+
+flag CVF_IN in "frequency: held control voltage, 0.43 to 2.91 V across the keyboard, 291 DAC codes an octave"
+flag CVQ in "resonance: held control voltage; zero loss near 2.88 V, lower is more loss"
+flag CVL in "level: held control voltage, what LP is reset to"
+flag N1P in "the resonance OTA's output current lands here, on R3 (390 to VREF)"
+flag ABC3 out "the resonance bias current, sourced: 0 to about 75 uA (the collector sits on an ABC pin, 1.2 V)"
+flag BP out "BP itself, for this voice's resonance OTA: a short run, nothing else on it"
+
+# ---- the board: which pads sit together, the hottest first
+# the integrators: each OTA's output into its op amp's inverting pin, the C0G across that pin and the output
+near U1A.12 U3A.2 C1.1
+near U3A.1 C1.2
+near U3B.6 C2.1    # U1B.5, the second OTA output, is on the far side of the LM13700: routed, not laid as a near run
+# near U3B.7 C2.2    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+# the reset: each summing-node switch on its summing node, the reservoir between the pair, the other switch on the output
+near U3A.2 U5.1
+near U5.4 C5.2
+near C5.1 U4.4
+# near U4.1 U3A.1    # cut 11/15: 11 mm in the drafted voice, no easy run; the reset loop is overdamped at any length here
+# near U3B.6 U7.1    # cut 11/15: the straight run is behind the op amp's own pin 7; routed round it
+near U7.4 C6.2
+near C6.1 U6.4
+near U6.1 U3B.7
+# the OTA inputs, millivolts: each pin's network at it, the pair's VREF ends together
+near U1A.13 R2.1 R4.2
+# near U1A.14 R3.1 R1.2    # cut 11/15: a 390 ohm node, 3 to 5 mm from its pin in the drafted voice
+near R2.2 R3.2
+near U1B.4 R7.1 R5.2
+# near U1B.3 R6.1    # 11/15: not an easy run in the drafted voice (the chain's near gate); a few mm, left to the router
+near R7.2 R6.2
+# the bypass at each chip's supply pins
+near U1E.11 C7.1
+near U1E.6 C7.2
+near U3A.4 C9.1
+near U3A.11 C9.2
+near U4.5 C10.1
+near U6.5 C11.1
+near U9C.8 C19.1
+near U9C.4 C19.2
+# the hold capacitors at their amplifiers' + inputs; the level's stiff node at the reservoir's switch
+near U9A.3 C18.1
+near U9B.5 C14.1
+near U3C.10 C16.1
+near U9B.7 R22.1
+near R22.2 C15.1    # U6.3 too, cut 11/15: not an easy run in the drafted voice; left to the router
+# the resonance source round its amplifier
+near C17.2 R24.2 Q2.2    # U3C.9 too, cut 11/15: not an easy run in the drafted voice; left to the router
+# near U3C.8 C17.1 R23.1    # cut 11/15: the resonance source's slow loop; its emitter-side line stands
+near R23.2 Q2.1
+# parked buffers' pulldowns
+# near U1C.9 R11.1    # cut 11/15: a parked buffer's 1 M
+near U1D.8 R12.1

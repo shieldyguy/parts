@@ -590,7 +590,24 @@
    1.65,
    5.5
   ],
-  "ron": 6,
+  "ron": [
+   {
+    "value": 6,
+    "supply": 4.5
+   },
+   {
+    "value": 7,
+    "supply": 3
+   },
+   {
+    "value": 8,
+    "supply": 2.3
+   },
+   {
+    "value": 11,
+    "supply": 1.65
+   }
+  ],
   "bandwidth": 300000000.0,
   "temp": [
    -40,
@@ -599,9 +616,9 @@
   "mount": "smd"
  },
  "params_filed": {
-  "by": "opus-batch-E",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "fable-5.2",
+  "from": "specs; ron from the datasheet p.4: typ at 25 C, the VI = 0 V rows, one entry per VCC (the VI = VCC rows: 7, 9, 11, 15) (2026-11-27)",
+  "date": "2026-11-27"
  },
  "jlc_package": "SC-70-6(SOT-363)"
 }

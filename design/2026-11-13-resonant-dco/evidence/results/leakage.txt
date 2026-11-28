@@ -1,0 +1,19 @@
+Reset switch leakage out of each integrator capacitor, low notes, servo from nominal codes
+(wave asked for: 0.224 V to 1.824 V, lp put on its level at the bottom; the followers reach 0.02 V to 3.28 V)
+leakage     | note 0      8.18 Hz      | note 12    16.35 Hz      | note 24    32.70 Hz      | note 36    65.41 Hz      | note 48   130.81 Hz      
+    0.0 nA  | ok  0.14 % 0.22..1.83 V | ok  0.17 % 0.22..1.83 V | ok  0.14 % 0.22..1.83 V | ok  0.15 % 0.22..1.83 V | ok  0.18 % 0.22..1.83 V 
+    0.1 nA  | ok  0.14 % 0.22..1.82 V | ok  0.17 % 0.22..1.83 V | ok  0.14 % 0.22..1.83 V | ok  0.15 % 0.22..1.83 V | ok  0.18 % 0.22..1.83 V 
+    1.0 nA  | ok  0.14 % 0.22..1.81 V | ok  0.16 % 0.22..1.82 V | ok  0.14 % 0.22..1.83 V | ok  0.15 % 0.22..1.83 V | ok  0.18 % 0.22..1.83 V 
+   10.0 nA  | ok  0.25 % 0.22..1.65 V | ok  0.19 % 0.22..1.74 V | ok  0.16 % 0.22..1.79 V | ok  0.14 % 0.22..1.81 V | ok  0.17 % 0.22..1.82 V 
+  100.0 nA  | NO  52301.55 % 0.16..1.46 V | NO  1456.58 % 0.17..1.45 V | NO  26.53 % 0.20..1.49 V | ok  0.29 % 0.21..1.62 V | ok  0.21 % 0.22..1.72 V 
+  200.0 nA  | NO  81435.41 % 0.09..1.70 V | NO  53583.44 % 0.16..1.46 V | NO  1504.46 % 0.17..1.46 V | NO  26.31 % 0.20..1.49 V | ok  0.28 % 0.21..1.62 V 
+
+note   0: sine under 1 % up to 10.0 nA of leakage
+note  12: sine under 1 % up to 10.0 nA of leakage
+note  24: sine under 1 % up to 10.0 nA of leakage
+note  36: sine under 1 % up to 100.0 nA of leakage
+note  48: sine under 1 % up to 200.0 nA of leakage
+PASS  every note down to note 0 holds with 1 nA of switch leakage
+At the sheet's 0.2 uA limit: note 0 fails, note 12 fails, note 24 fails, note 36 fails, note 48 holds
+ngspice: 0 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(427 s)

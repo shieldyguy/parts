@@ -1,0 +1,28 @@
+Requirement 2: the MCU resets the integrators and sets the level they reset to
+a. lp reset level (A4, pair tuned): asked for -> capacitor at the end of the pulse -> after the switch opens
+   0.9240 V -> -0.01 mV -> -3.09 mV      (wave then swings 0.214 V peak to peak)
+   0.8240 V -> -0.01 mV -> -3.09 mV      (wave then swings 0.414 V peak to peak)
+   0.6240 V -> -0.00 mV -> -3.09 mV      (wave then swings 0.813 V peak to peak)
+   0.4240 V -> -0.00 mV -> -3.08 mV      (wave then swings 1.213 V peak to peak)
+   0.2240 V -> -0.00 mV -> -3.08 mV      (wave then swings 1.613 V peak to peak)
+b. bp reset level:
+   0.7240 V -> +0.01 mV -> -2.76 mV
+   0.9240 V -> +0.03 mV -> -2.74 mV
+   1.1240 V -> +0.03 mV -> -2.74 mV
+   1.3240 V -> +0.01 mV -> -2.76 mV
+c. the hard case, pair ringing at 3.3 times the pitch:
+   note 127 lp: found +0.487 V from its level, left +1.39 mV from it; within 1 mV after 117 ns of a 1000 ns pulse
+   note 127 bp: found +0.463 V from its level, left +4.89 mV from it; within 1 mV after 94 ns of a 1000 ns pulse
+   note  96 lp: found +0.903 V from its level, left +1.97 mV from it; within 1 mV after 122 ns of a 1000 ns pulse
+   note  96 bp: found +0.484 V from its level, left +1.68 mV from it; within 1 mV after 104 ns of a 1000 ns pulse
+
+What the switch leaves when it opens (charge injection, 5 pC typ on the sheet's test): -3.20 to -2.77 mV.
+It is the same every period, so it shifts the level by that much and adds no distortion.
+In the hard case the capacitor is held a few mV short: the integrator is still pushing up to
+half a milliamp through the switch's 7.8 ohm. In the sine the integrator current at the reset
+point is near zero, so it does not arise there.
+PASS  sine: capacitors within 0.03 mV of the level asked for at the end of the pulse
+PASS  hard case: within 4.9 mV (0.6 % of a 0.8 V level)
+PASS  the slowest reset was within 1 mV of where it ended after 12 % of the pulse
+ngspice: 2 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(58 s)

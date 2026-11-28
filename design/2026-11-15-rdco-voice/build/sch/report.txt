@@ -1,0 +1,22 @@
+FAIL erc:   pin_not_driven: Input pin not driven by any Output pins [Symbol Q2 Pin 3 [Input, Line]]
+kicad:   3D model at the offset filed, never seated (filed before 8/30): 0603WAF1001T5E, 0603WAF1002T5E, CC0603KRX7R9BB104, CL10A105KB8NNNC
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR08 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR01 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR02 Pin 1 [Power input, Line]]
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR11 Pin 1 [Power input, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LP_OUT']
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'BP_OUT']
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'ABC3']
+erc:     power_pin_not_driven: Input Power pin not driven by any Output Power pins [Symbol #PWR26 Pin 1 [Power input, Line]]
+erc:     isolated_pin_label: Label connected to only one pin [Global Label 'LEVEL2']
+kicad:   ERC 10 findings, netlist agrees with the circuit on 41 nets
+vocab:   face: R18.1 at (50, -92) is on VREF and points left; a part's rail pin points at its rail, down
+vocab:   face: R24.1 at (164, -20) is on VTOP and points left; a part's rail pin points at its rail, up
+vocab:   room: C9 stands in the three grids in front of U3A.1 at (154, -101)
+vocab:   room: R22 stands in the three grids in front of U9B.7 at (137, -53)
+vocab:   room: R23 stands in the three grids in front of Q2.1 at (193, -20)
+vocab:   clear: R22.2 at (143, -53) carries a junction on its tip; 1 grid of LEVEL between a pin and any join
+vocab:   clear: U3B.7 at (196, -99) carries a junction on its tip; 1 grid of LP between a pin and any join
+circuit: U1A pins not on any net: 15
+circuit: U1B pins not on any net: 2
+score:   flags 35  joins 0  snakes 0  crossings 4  wire 764 grids  sheet 245.2 x 126.5 grids

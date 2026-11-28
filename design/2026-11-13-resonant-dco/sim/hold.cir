@@ -1,0 +1,41 @@
+* hold.cir -- one held control voltage, refreshed the way the firmware does it.
+*
+* One DAC feeds a TMUX1308's common pin and steps through the eight voices'
+* values, 5 us each. Each voice's hold capacitor is connected for the last
+* part of its own slot and floats for the other seven. A frame is 40 us, so
+* whatever the refresh leaves on the capacitor repeats at 25 kHz.
+.param vme=1.2        ; this channel's value, V
+.param vother=0.4     ; the value the DAC shows in the other seven slots, V
+.param tslot=5u       ; one channel's slot
+.param ton=1.5u       ; how long its switch is closed, at the end of the slot
+.param ilk=1n         ; multiplexer off-state leakage out of the hold cap, A (1 n typ, 25 n max 25 C)
+.param ch=33n         ; hold capacitor (C0G)
+.param tau=0.33u      ; DAC settling time constant (3 us to half an LSB)
+.param avdd=3.3
+.param tstop=2m
+.param tstep=0.1u
+.include models.lib
+VA avdd 0 {avdd}
+* the DAC: this channel's code during slot 0, another voice's the rest of the
+* frame; it settles with time constant tau and drives through 10 ohm
+VD dq 0 PULSE({vother} {vme} 0 1n 1n {tslot} {8*tslot})
+RD dq dr 1k
+CD dr 0 {tau/1k}
+ED db 0 dr 0 1
+RO db dac 10
+* the strobe: closed for the last ton of slot 0
+VE en 0 PULSE(0 {avdd} {tslot-ton} 5n 5n {ton-10n} {8*tslot})
+XM dac hold en avdd 0 MUXCH ilk={ilk}
+CH hold 0 {ch}
+XB hold out out avdd 0 TLV9064
+RL out 0 100k
+.ic v(hold)={vme} v(dr)={vother}
+.options reltol=1e-6 abstol=1e-13 vntol=1e-9 method=gear maxord=2 itl4=100 gmin=1e-11
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write hold.raw v(hold) v(out) v(dac) v(en)
+quit
+.endc
+.end

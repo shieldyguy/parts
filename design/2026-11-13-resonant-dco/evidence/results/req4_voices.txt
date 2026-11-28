@@ -1,0 +1,26 @@
+Requirement 4: eight voices from one microcontroller
+  voice timers: TIM1, TIM3, TIM4, TIM5, TIM8, TIM15, TIM16, TIM17
+  also used: TIM2 (32-bit, capture), TIM20 (control-voltage refresh); free: TIM6, TIM7, HRTIM, LPTIM1
+  32 of 52 I/O pins used
+  PASS: every function is on a pin that has it, no pin used twice, eight separate voice timers
+PASS  pin map agrees with the datasheet: eight reset outputs on eight timers
+PASS  firmware compiles for the STM32G474 against ST's header, no warnings
+
+All eight voices in one simulation, notes [48, 53, 58, 63, 68, 73, 78, 83]:
+voice note   f Hz    codes f, q  | THD alone | THD among the eight | largest of the other seven in its output
+  1    48    130.81   1622 3585  |  0.184 %  |      0.202 %        |  -101 dB
+  2    53    174.61   1739 3585  |  0.164 %  |      0.179 %        |  -104 dB
+  3    58    233.08   1856 3585  |  0.149 %  |      0.161 %        |  -108 dB
+  4    63    311.13   1973 3584  |  0.143 %  |      0.162 %        |  -110 dB
+  5    68    415.30   2090 3584  |  0.140 %  |      0.155 %        |  -114 dB
+  6    73    554.37   2206 3584  |  0.208 %  |      0.220 %        |  -113 dB
+  7    78    739.99   2323 3584  |  0.190 %  |      0.204 %        |  -116 dB
+  8    83    987.77   2440 3584  |  0.176 %  |      0.193 %        |  -111 dB
+supply currents with all eight sounding: +0.9 mA from V+, 0.9 mA into V-, 0.0 mA from the 3.3 V analog rail (op amps not counted: models draw none)
+mixer output: 1.049 V peak to peak about the centre
+
+PASS  the servo locked each of the eight notes on a voice alone
+PASS  worst voice among the eight: 0.220 % THD
+PASS  other voices in a voice's output: -101 dB at worst
+ngspice: 1 runs stalled and were retried; 0 were repeated because it stepped over a reset pulse; 0 code pairs would not simulate at all and were stepped past
+(2170 s)

@@ -1,0 +1,217 @@
+* system33.cir -- all eight voices on the 3.3 V core and what they share on the
+* board (design/2026-11-15-rdco/docs/rdco.txt): the rail, VREF from one follower,
+* VRS (its RC copy, the reset reservoirs' reference), VTOP, LEVEL2 and the two
+* mixers (odd voices left, even voices right). The control voltages are held
+* steady; the resets are eight separate timers.
+.param avdd=3.3
+.param vtop=2.9
+.param level2=1.65    ; bp reset level, V (DAC4 through the MCU's op amp 4)
+.param tc=27
+.param tstop=90m
+.param tstep=5u
+.param f1=440
+.param w1=1u
+.param cvf1=1.65
+.param cvq1=2.89
+.param cvl1=2.45
+.param f2=440
+.param w2=1u
+.param cvf2=1.65
+.param cvq2=2.89
+.param cvl2=2.45
+.param f3=440
+.param w3=1u
+.param cvf3=1.65
+.param cvq3=2.89
+.param cvl3=2.45
+.param f4=440
+.param w4=1u
+.param cvf4=1.65
+.param cvq4=2.89
+.param cvl4=2.45
+.param f5=440
+.param w5=1u
+.param cvf5=1.65
+.param cvq5=2.89
+.param cvl5=2.45
+.param f6=440
+.param w6=1u
+.param cvf6=1.65
+.param cvq6=2.89
+.param cvl6=2.45
+.param f7=440
+.param w7=1u
+.param cvf7=1.65
+.param cvq7=2.89
+.param cvl7=2.45
+.param f8=440
+.param w8=1u
+.param cvf8=1.65
+.param cvq8=2.89
+.param cvl8=2.45
+.include channel33.inc
+* ---- TLV9002 as the board uses it for VREF and the mixers. TI SBOS833: GBW
+* 1 MHz, slew 2 V/us, open-loop output impedance 1.2 kohm. Same shape as
+* models.lib's TLV9064 (currents into resistors, no voltage sources).
+.subckt FOLL9002 inp inn out vp vn
+.param cc9={1/(2*3.14159265*1e6)}
+.param imax9={2e6*cc9}
+B1 vn n1 I = {imax9}*tanh((v(inp)-v(inn))/{imax9})
+R1 n1 vn 1e5
+C1 n1 vn {cc9}
+D1 n1 vp DCL9 temp=27
+D2 vn n1 DCL9 temp=27
+.model DCL9 D(Is=1e-12 N=0.2 Rs=10)
+B3 vn out I = (v(n1,vn) - v(out,vn))/1200
+.ends
+* ---- the rail, and the analog rail behind its ferrite (10 uF on the board; 100 nF here)
+VP vps 0 {avdd}
+RVP vps vcc 1
+CVP vcc 0 100n
+RFB vcc vcca 0.3
+CFA vcca 0 100n
+* ---- VREF: the divider's midpoint (100k/100k and 1 uF, a 3.2 Hz corner: steady here), one follower for all eight
+VMID mid 0 {avdd/2}
+XREF mid vref vref vcca 0 FOLL9002
+* ---- VRS: 100 ohm and 10 uF from VREF. Every reset reservoir's low plate rests here
+R224 vref vrs 100
+C166 vrs 0 10u
+* ---- VTOP: its divider steady, its follower
+VTP vtp 0 {vtop}
+XTOP vtp vtop vtop vcca 0 FOLL9002
+* ---- LEVEL2: 10 uF for all eight. The board charges it through 4.7k; 22 ohm here, as sim/bench33.cir explains
+VL2 dl2 0 {level2}
+RL2 dl2 level2 22
+CL2 level2 0 10u
+* ---- eight voices, each through its 1k output resistor into its mixer
+VCF1 dcf1 0 {cvf1}
+VCQ1 dcq1 0 {cvq1}
+VCL1 dcl1 0 {cvl1}
+RMF1 dcf1 cvf1 120
+RMQ1 dcq1 cvq1 120
+RML1 dcl1 cvl1 120
+CHF1 cvf1 0 33n
+CHQ1 cvq1 0 33n
+CHL1 cvl1 0 33n
+VRST1 reset1 0 PULSE(0 {avdd} 0 5n 5n {w1} {1/f1})
+X1 reset1 cvf1 cvq1 cvl1 level2 lp1 bp1 vref vrs vtop vcc CHANNEL33
+RO1 lp1 lpo1 1k
+RM1 lpo1 mixl 47k
+VCF2 dcf2 0 {cvf2}
+VCQ2 dcq2 0 {cvq2}
+VCL2 dcl2 0 {cvl2}
+RMF2 dcf2 cvf2 120
+RMQ2 dcq2 cvq2 120
+RML2 dcl2 cvl2 120
+CHF2 cvf2 0 33n
+CHQ2 cvq2 0 33n
+CHL2 cvl2 0 33n
+VRST2 reset2 0 PULSE(0 {avdd} 0 5n 5n {w2} {1/f2})
+X2 reset2 cvf2 cvq2 cvl2 level2 lp2 bp2 vref vrs vtop vcc CHANNEL33
+RO2 lp2 lpo2 1k
+RM2 lpo2 mixr 47k
+VCF3 dcf3 0 {cvf3}
+VCQ3 dcq3 0 {cvq3}
+VCL3 dcl3 0 {cvl3}
+RMF3 dcf3 cvf3 120
+RMQ3 dcq3 cvq3 120
+RML3 dcl3 cvl3 120
+CHF3 cvf3 0 33n
+CHQ3 cvq3 0 33n
+CHL3 cvl3 0 33n
+VRST3 reset3 0 PULSE(0 {avdd} 0 5n 5n {w3} {1/f3})
+X3 reset3 cvf3 cvq3 cvl3 level2 lp3 bp3 vref vrs vtop vcc CHANNEL33
+RO3 lp3 lpo3 1k
+RM3 lpo3 mixl 47k
+VCF4 dcf4 0 {cvf4}
+VCQ4 dcq4 0 {cvq4}
+VCL4 dcl4 0 {cvl4}
+RMF4 dcf4 cvf4 120
+RMQ4 dcq4 cvq4 120
+RML4 dcl4 cvl4 120
+CHF4 cvf4 0 33n
+CHQ4 cvq4 0 33n
+CHL4 cvl4 0 33n
+VRST4 reset4 0 PULSE(0 {avdd} 0 5n 5n {w4} {1/f4})
+X4 reset4 cvf4 cvq4 cvl4 level2 lp4 bp4 vref vrs vtop vcc CHANNEL33
+RO4 lp4 lpo4 1k
+RM4 lpo4 mixr 47k
+VCF5 dcf5 0 {cvf5}
+VCQ5 dcq5 0 {cvq5}
+VCL5 dcl5 0 {cvl5}
+RMF5 dcf5 cvf5 120
+RMQ5 dcq5 cvq5 120
+RML5 dcl5 cvl5 120
+CHF5 cvf5 0 33n
+CHQ5 cvq5 0 33n
+CHL5 cvl5 0 33n
+VRST5 reset5 0 PULSE(0 {avdd} 0 5n 5n {w5} {1/f5})
+X5 reset5 cvf5 cvq5 cvl5 level2 lp5 bp5 vref vrs vtop vcc CHANNEL33
+RO5 lp5 lpo5 1k
+RM5 lpo5 mixl 47k
+VCF6 dcf6 0 {cvf6}
+VCQ6 dcq6 0 {cvq6}
+VCL6 dcl6 0 {cvl6}
+RMF6 dcf6 cvf6 120
+RMQ6 dcq6 cvq6 120
+RML6 dcl6 cvl6 120
+CHF6 cvf6 0 33n
+CHQ6 cvq6 0 33n
+CHL6 cvl6 0 33n
+VRST6 reset6 0 PULSE(0 {avdd} 0 5n 5n {w6} {1/f6})
+X6 reset6 cvf6 cvq6 cvl6 level2 lp6 bp6 vref vrs vtop vcc CHANNEL33
+RO6 lp6 lpo6 1k
+RM6 lpo6 mixr 47k
+VCF7 dcf7 0 {cvf7}
+VCQ7 dcq7 0 {cvq7}
+VCL7 dcl7 0 {cvl7}
+RMF7 dcf7 cvf7 120
+RMQ7 dcq7 cvq7 120
+RML7 dcl7 cvl7 120
+CHF7 cvf7 0 33n
+CHQ7 cvq7 0 33n
+CHL7 cvl7 0 33n
+VRST7 reset7 0 PULSE(0 {avdd} 0 5n 5n {w7} {1/f7})
+X7 reset7 cvf7 cvq7 cvl7 level2 lp7 bp7 vref vrs vtop vcc CHANNEL33
+RO7 lp7 lpo7 1k
+RM7 lpo7 mixl 47k
+VCF8 dcf8 0 {cvf8}
+VCQ8 dcq8 0 {cvq8}
+VCL8 dcl8 0 {cvl8}
+RMF8 dcf8 cvf8 120
+RMQ8 dcq8 cvq8 120
+RML8 dcl8 cvl8 120
+CHF8 cvf8 0 33n
+CHQ8 cvq8 0 33n
+CHL8 cvl8 0 33n
+VRST8 reset8 0 PULSE(0 {avdd} 0 5n 5n {w8} {1/f8})
+X8 reset8 cvf8 cvq8 cvl8 level2 lp8 bp8 vref vrs vtop vcc CHANNEL33
+RO8 lp8 lpo8 1k
+RM8 lpo8 mixr 47k
+* ---- the mixers: 47k in, 22k and 100 pF round each half of a TLV9002, about VREF
+XML vref mixl mol vcc 0 FOLL9002
+RFL mol mixl 22k
+CFL mol mixl 100p
+XMR vref mixr mor vcc 0 FOLL9002
+RFR mor mixr 22k
+CFR mor mixr 100p
+* every voice starts on its reset levels
+.ic v(level2)={level2} v(vcc)={avdd} v(vcca)={avdd} v(vref)={avdd/2} v(vrs)={avdd/2} v(vtop)={vtop} v(mol)={avdd/2} v(mor)={avdd/2}
+.ic v(bp1)={level2} v(lp1)={cvl1} v(x1.xv.s1)={avdd/2} v(x1.xv.s2)={avdd/2} v(x1.level)={cvl1} v(x1.xv.p1)={level2} v(x1.xv.q1)={avdd/2} v(x1.xv.p2)={cvl1} v(x1.xv.q2)={avdd/2} v(cvf1)={cvf1} v(cvq1)={cvq1} v(cvl1)={cvl1}
+.ic v(bp2)={level2} v(lp2)={cvl2} v(x2.xv.s1)={avdd/2} v(x2.xv.s2)={avdd/2} v(x2.level)={cvl2} v(x2.xv.p1)={level2} v(x2.xv.q1)={avdd/2} v(x2.xv.p2)={cvl2} v(x2.xv.q2)={avdd/2} v(cvf2)={cvf2} v(cvq2)={cvq2} v(cvl2)={cvl2}
+.ic v(bp3)={level2} v(lp3)={cvl3} v(x3.xv.s1)={avdd/2} v(x3.xv.s2)={avdd/2} v(x3.level)={cvl3} v(x3.xv.p1)={level2} v(x3.xv.q1)={avdd/2} v(x3.xv.p2)={cvl3} v(x3.xv.q2)={avdd/2} v(cvf3)={cvf3} v(cvq3)={cvq3} v(cvl3)={cvl3}
+.ic v(bp4)={level2} v(lp4)={cvl4} v(x4.xv.s1)={avdd/2} v(x4.xv.s2)={avdd/2} v(x4.level)={cvl4} v(x4.xv.p1)={level2} v(x4.xv.q1)={avdd/2} v(x4.xv.p2)={cvl4} v(x4.xv.q2)={avdd/2} v(cvf4)={cvf4} v(cvq4)={cvq4} v(cvl4)={cvl4}
+.ic v(bp5)={level2} v(lp5)={cvl5} v(x5.xv.s1)={avdd/2} v(x5.xv.s2)={avdd/2} v(x5.level)={cvl5} v(x5.xv.p1)={level2} v(x5.xv.q1)={avdd/2} v(x5.xv.p2)={cvl5} v(x5.xv.q2)={avdd/2} v(cvf5)={cvf5} v(cvq5)={cvq5} v(cvl5)={cvl5}
+.ic v(bp6)={level2} v(lp6)={cvl6} v(x6.xv.s1)={avdd/2} v(x6.xv.s2)={avdd/2} v(x6.level)={cvl6} v(x6.xv.p1)={level2} v(x6.xv.q1)={avdd/2} v(x6.xv.p2)={cvl6} v(x6.xv.q2)={avdd/2} v(cvf6)={cvf6} v(cvq6)={cvq6} v(cvl6)={cvl6}
+.ic v(bp7)={level2} v(lp7)={cvl7} v(x7.xv.s1)={avdd/2} v(x7.xv.s2)={avdd/2} v(x7.level)={cvl7} v(x7.xv.p1)={level2} v(x7.xv.q1)={avdd/2} v(x7.xv.p2)={cvl7} v(x7.xv.q2)={avdd/2} v(cvf7)={cvf7} v(cvq7)={cvq7} v(cvl7)={cvl7}
+.ic v(bp8)={level2} v(lp8)={cvl8} v(x8.xv.s1)={avdd/2} v(x8.xv.s2)={avdd/2} v(x8.level)={cvl8} v(x8.xv.p1)={level2} v(x8.xv.q1)={avdd/2} v(x8.xv.p2)={cvl8} v(x8.xv.q2)={avdd/2} v(cvf8)={cvf8} v(cvq8)={cvq8} v(cvl8)={cvl8}
+.options reltol=3e-5 abstol=1e-11 vntol=1e-7 method=gear maxord=2 itl4=200 gmin=1e-10 trtol=10
+.temp {tc}
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write system33.raw v(mol) v(mor) v(vref) v(vrs) v(level2) v(vtop) v(lp1) v(bp1) v(reset1) v(lp2) v(bp2) v(reset2) v(lp3) v(bp3) v(reset3) v(lp4) v(bp4) v(reset4) v(lp5) v(bp5) v(reset5) v(lp6) v(bp6) v(reset6) v(lp7) v(bp7) v(reset7) v(lp8) v(bp8) v(reset8) i(vp)
+quit
+.endc
+.end

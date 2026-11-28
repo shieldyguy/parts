@@ -1358,7 +1358,20 @@
    3,
    20
   ],
-  "ron": 125,
+  "ron": [
+   {
+    "value": 125,
+    "supply": 15
+   },
+   {
+    "value": 180,
+    "supply": 10
+   },
+   {
+    "value": 470,
+    "supply": 5
+   }
+  ],
   "bandwidth": 25000000.0,
   "temp": [
    -55,
@@ -1367,9 +1380,9 @@
   "mount": "smd"
  },
  "params_filed": {
-  "by": "opus-batch-E",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "fable-5.2",
+  "from": "specs; ron from the datasheet p.5: typ at 25 C, VEE = VSS = 0, one entry per VDD row (2026-11-27)",
+  "date": "2026-11-27"
  },
  "jlc_package": "SOIC-16"
 }

@@ -1,0 +1,10 @@
+# Two entries: the placement (board NAME HASH) and the copper (copper NAME HASH silk HASH). Look at
+# the picture, then answer both lines. A board hash is parts and outline; a copper hash is tracks,
+# vias and pours, its silk hash the front silk's texts. A closing answer says yes and `nothing` and
+# names a part or net; a question is not a move. Only the drafter files one.
+board rdco e39e909b
+  tight: yes: C25 sits 9.88 mm from U6.11, and the seven repeats of that block do the same, but no spot near U6 is free: U5's courtyard is about 1 mm below U6 (x 80–92, y -79 to -81), R31/C34/C31/R29 fill the strip above it (y -68 to -70), and U10 blocks the right end at (92, -76).
+  move first: nothing: C25 stands at about (94, -79.5) because it bridges U6.4 and U6.11, which are on opposite sides of the body, and the only nearby spot for it (92, -75) is under U10, as put already showed; it only gets closer if the U5/U6/U10 block is re-spaced, and that is not a single put.
+  looked by: layout agent, by pcb_review
+  round: 1
+  note: re-asked once; put refused the first move: lands C25 on U10

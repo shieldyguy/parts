@@ -1,0 +1,55 @@
+* play.cir -- one voice played: its three DAC voltages and its timer's reset
+* pulses given against time. audio/render.py writes those in and turns lp
+* into a sound file.
+.param cvf=1.05       ; where the three DAC voltages start; the lines below are replaced by lists against time
+.param cvq=1.7925
+.param cvl=0.224
+.param level2=1.024
+.param vref=1.024
+.param vtop=1.8
+.param vpos=6.05
+.param vneg=-5.5
+.param avdd=3.3
+.param tc=27
+.param tstop=30m
+.param tstep=1u
+.include expo.inc
+.include channel.inc
+VP vps 0 {vpos}
+RVP vps vp 4.7
+CVP vp 0 100n
+VN vns 0 {vneg}
+RVN vns vn 4.7
+CVN vn 0 100n
+VA avs 0 {avdd}
+RVA avs avdd 1
+CVA avdd 0 100n
+VR vref 0 {vref}
+VT vtop 0 {vtop}
+VCF dcf 0 {cvf}
+VCQ dcq 0 {cvq}
+VCL dcl 0 {cvl}
+RMF dcf cvf 120
+RMQ dcq cvq 120
+RML dcl cvl 120
+CHF cvf 0 33n
+CHQ cvq 0 33n
+CHL cvl 0 33n
+VL2 dl2 0 {level2}
+RL2 dl2 level2 22
+CL2 level2 0 1u
+VRST reset 0 PULSE(0 {avdd} 0 5n 5n 1u 2.2727m)
+X1 reset cvf cvq cvl level2 lp bp vref vtop vp vn avdd CHANNEL
+.ic v(x1.xv.c1)={level2} v(x1.xv.c2)={cvl} v(x1.level)={cvl} v(cvf)={cvf} v(cvq)={cvq} v(cvl)={cvl} v(level2)={level2} v(vp)={vpos} v(vn)={vneg} v(avdd)={avdd}
+* (looser than the measuring decks: this is for listening. gmin 1e-10 S is 100 pA per volt.)
+.options reltol=1e-4 abstol=1e-11 vntol=1e-6 method=gear maxord=2 itl4=200 gmin=1e-10 trtol=10
+.temp {tc}
+.save v(lp) v(reset)
+.tran {tstep} {tstop} 0 {tstep}
+.control
+set noaskquit
+run
+write play.raw v(lp) v(reset)
+quit
+.endc
+.end
