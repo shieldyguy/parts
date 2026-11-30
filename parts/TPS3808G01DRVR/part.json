@@ -1,0 +1,544 @@
+{
+ "lcsc_id": "C477447",
+ "manufacturer": "Texas Instruments",
+ "mpn": "TPS3808G01DRVR",
+ "description": "Monitors & Reset Circuits. TPS3808G01DRVR",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C477447",
+ "jlcpcb_basic_part": false,
+ "package": "WSON-6_L2.0-W2.0-P0.65-BL-EP",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Monitors & Reset Circuits",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "VDD",
+    "x": -55.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "SENSE",
+    "x": -55.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "CT",
+    "x": -55.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "#MR",
+    "x": 55.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "GND",
+    "x": 55.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "#RESET",
+    "x": 55.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "7",
+    "name": "PAD",
+    "x": 0.0,
+    "y": -30.0,
+    "length": 10.0,
+    "orientation": "up",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -45.0,
+    "y": -20.0,
+    "width": 90.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "WSON-6_L2.0-W2.0-P0.65-BL-EP",
+  "pads": [
+   {
+    "number": "7",
+    "x": -0.0002000000000066393,
+    "y": 0.0002000000000066393,
+    "width": 3.937,
+    "height": 6.2992,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": -2.5593000000000075,
+    "y": -3.838799999999992,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": -0.0002000000000066393,
+    "y": -3.838799999999992,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 2.558899999999994,
+    "y": -3.838799999999992,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 2.558899999999994,
+    "y": 3.8392000000000053,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -0.0002000000000066393,
+    "y": 3.8392000000000053,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -2.5593000000000075,
+    "y": 3.8392000000000053,
+    "width": 1.5748,
+    "height": 1.7717,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -4.134200000000021,
+    "y1": 4.130200000000002,
+    "x2": -4.134200000000021,
+    "y2": -4.133800000000008,
+    "layer": "top_silk",
+    "width": 0.79
+   },
+   {
+    "x1": 4.133800000000008,
+    "y1": 4.130200000000002,
+    "x2": 4.133800000000008,
+    "y2": -4.133800000000008,
+    "layer": "top_silk",
+    "width": 0.79
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -3.9372000000000185,
+    "cy": 3.9372000000000185,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -2.5591999999999757,
+    "cy": 5.118200000000002,
+    "radius": 0.295,
+    "layer": "assembly",
+    "line_width": 0.5906
+   },
+   {
+    "cx": -4.1001999999999725,
+    "cy": 5.1001999999999725,
+    "radius": 0.25,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -3.9372000000000185,
+      -3.936800000000005
+     ],
+     [
+      3.936800000000005,
+      -3.936800000000005
+     ],
+     [
+      3.936800000000005,
+      3.9372000000000185
+     ],
+     [
+      -3.9372000000000185,
+      3.9372000000000185
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.1498000000000275,
+      1.5749999999999886
+     ],
+     [
+      -3.1498000000000275,
+      -1.9682999999999993
+     ],
+     [
+      3.149400000000014,
+      -1.9682999999999993
+     ],
+     [
+      3.149400000000014,
+      1.9687000000000126
+     ],
+     [
+      -2.7561000000000035,
+      1.9687000000000126
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.1514000000000237,
+      -3.936800000000005
+     ],
+     [
+      -3.1514000000000237,
+      -2.952600000000018
+     ],
+     [
+      -1.9703000000000088,
+      -2.952600000000018
+     ],
+     [
+      -1.9703000000000088,
+      -3.936800000000005
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.5908000000000015,
+      -3.936800000000005
+     ],
+     [
+      -0.5908000000000015,
+      -2.952600000000018
+     ],
+     [
+      0.5903999999999883,
+      -2.952600000000018
+     ],
+     [
+      0.5903999999999883,
+      -3.936800000000005
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.9698999999999955,
+      -3.936800000000005
+     ],
+     [
+      1.9698999999999955,
+      -2.952600000000018
+     ],
+     [
+      3.1510000000000105,
+      -2.952600000000018
+     ],
+     [
+      3.1510000000000105,
+      -3.936800000000005
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      1.9698999999999955,
+      3.9372000000000185
+     ],
+     [
+      1.9698999999999955,
+      2.9529999999999745
+     ],
+     [
+      3.1510000000000105,
+      2.9529999999999745
+     ],
+     [
+      3.1510000000000105,
+      3.9372000000000185
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.5908000000000015,
+      3.9372000000000185
+     ],
+     [
+      -0.5908000000000015,
+      2.9529999999999745
+     ],
+     [
+      0.5903999999999883,
+      2.9529999999999745
+     ],
+     [
+      0.5903999999999883,
+      3.9372000000000185
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.1514000000000237,
+      3.9372000000000185
+     ],
+     [
+      -3.1514000000000237,
+      2.9529999999999745
+     ],
+     [
+      -1.9703000000000088,
+      2.9529999999999745
+     ],
+     [
+      -1.9703000000000088,
+      3.9372000000000185
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/c909123e4a7a4da5a0270979fee6c02c",
+  "step_file_path": "model/TPS3808G01DRVR.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": -5.080000000123874e-05,
+   "y": -3.809999999770941e-05,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": -5.080000000168283e-05,
+   "y": -3.809999999770941e-05
+  },
+  "width": 2.0199858,
+  "height": 1.9999959999999999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C477447",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Function": "Manual reset input",
+  "Number of Voltages Monitored": "1",
+  "Operating Temperature": "-40\u2103~+125\u2103",
+  "ChipType": "Voltage monitor",
+  "Reset Timeout": "20ms",
+  "Threshold Voltage": "405mV",
+  "Voltage - Supply": "1.7V~6.5V",
+  "Output Type": "Open-drain",
+  "Quiescent Current": "2.4uA",
+  "Reset Active Level": "Active Low"
+ },
+ "ratings": {},
+ "jlc_package": "WSON-6-EP(2x2)",
+ "params": {
+  "kind": "supervisor",
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ],
+  "threshold": 0.405,
+  "supply": [
+   1.7,
+   6.5
+  ],
+  "output": "open_drain",
+  "active": "low",
+  "watchdog": false,
+  "iq": 2.4e-06
+ },
+ "params_filed": {
+  "by": "Claude, Many Filters output mute",
+  "from": "TI SBVS050K: thresholds p.3 (G01 adjustable, VIT 0.405 V), 7.3 p.5 (VDD 1.7 to 6.5 V), 7.5 p.6 (IDD 2.4 uA typical at 3.3 V; -40 to 125 C), pin functions p.4 (RESET open drain, active low)",
+  "date": "2026-11-30"
+ }
+}
