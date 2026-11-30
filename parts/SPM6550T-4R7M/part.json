@@ -352,12 +352,20 @@
   "current": 7,
   "isat": 7.6,
   "dcr": 0.0237,
-  "mount": "smd"
+  "shielded": true,
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ]
  },
  "params_filed": {
-  "by": "opus-batch-B",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "Claude (inductor audit)",
+  "from": "TDK SPM6550 datasheet (Chinese edition, September 2016, 9 pages) p.6, row SPM6550T-4R7M: 4.7 uH +/-20 % at 100 kHz; DC resistance 23.7 max / 21.5 typ mOhm; Isat 7.6 A typ; Itemp 7.0 A typ. Notes p.6: Isat = L down 20 % from its initial value; Itemp = 40 C rise by self-heating; rated current = the smaller of the two. isat and current are typical, the only figures given; dcr is the maximum. temp p.3: -40 to +125 C including self-heating. shielded true = fully shielded: p.3 a wire-wound, magnetically shielded power inductor of metal magnetic material in a one-piece moulded structure",
+  "date": "2026-11-30"
  },
- "jlc_package": "SMD,7.1x6.5mm"
+ "jlc_package": "SMD,7.1x6.5mm",
+ "notes": [
+  "2026-11-30: params.shielded filed true (it was not filed): TDK's datasheet p.3 calls SPM a magnetically shielded wire-wound inductor of metal magnetic material, moulded in one piece. JLC's figures agree with the datasheet; Isat 7.6 A is typical and defined at a 20 % drop, not 30 %."
+ ]
 }
