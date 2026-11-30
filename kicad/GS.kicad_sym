@@ -234846,7 +234846,7 @@
 		)
 		(symbol "TPS7A4501KTTR_0_1"
 			(rectangle
-				(start -12.7 8.89)
+				(start -12.7 3.81)
 				(end 12.7 -3.81)
 				(stroke
 					(width 0.254)
@@ -234856,19 +234856,11 @@
 					(type none)
 				)
 			)
-			(text "GND"
-				(at -2.54 -3.302 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
 		)
 		(symbol "TPS7A4501KTTR_1_1"
 			(pin passive line
-				(at -17.78 1.27 0)
-				(length 5.08)
+				(at -15.24 -1.27 0)
+				(length 2.54)
 				(name "SHDN#"
 					(effects
 						(font
@@ -234885,8 +234877,8 @@
 				)
 			)
 			(pin passive line
-				(at -17.78 6.35 0)
-				(length 5.08)
+				(at -15.24 1.27 0)
+				(length 2.54)
 				(name "IN"
 					(effects
 						(font
@@ -234903,8 +234895,8 @@
 				)
 			)
 			(pin passive line
-				(at -2.54 -8.89 90)
-				(length 5.08)
+				(at -1.27 -6.35 90)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -234921,8 +234913,8 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 6.35 180)
-				(length 5.08)
+				(at 15.24 1.27 180)
+				(length 2.54)
 				(name "OUT"
 					(effects
 						(font
@@ -234939,8 +234931,8 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 1.27 180)
-				(length 5.08)
+				(at 15.24 -1.27 180)
+				(length 2.54)
 				(name "SENSE/ADJ"
 					(effects
 						(font
@@ -234957,8 +234949,8 @@
 				)
 			)
 			(pin passive line
-				(at 2.54 -8.89 90)
-				(length 5.08)
+				(at 1.27 -6.35 90)
+				(length 2.54)
 				(name ""
 					(effects
 						(font
@@ -235055,8 +235047,8 @@
 		)
 		(symbol "LMR51430YFDDCR_0_1"
 			(rectangle
-				(start -6.35 5.08)
-				(end 6.35 -5.08)
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -235068,7 +235060,7 @@
 		)
 		(symbol "LMR51430YFDDCR_1_1"
 			(pin passive line
-				(at -8.89 -2.54 0)
+				(at 0 -7.62 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -235086,7 +235078,7 @@
 				)
 			)
 			(pin passive line
-				(at 8.89 2.54 180)
+				(at 10.16 0 180)
 				(length 2.54)
 				(name "SW"
 					(effects
@@ -235104,7 +235096,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 2.54 0)
+				(at -10.16 2.54 0)
 				(length 2.54)
 				(name "VIN"
 					(effects
@@ -235122,7 +235114,7 @@
 				)
 			)
 			(pin passive line
-				(at 8.89 -2.54 180)
+				(at 10.16 -2.54 180)
 				(length 2.54)
 				(name "FB"
 					(effects
@@ -235140,7 +235132,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 0 0)
+				(at -10.16 0 0)
 				(length 2.54)
 				(name "EN"
 					(effects
@@ -235158,7 +235150,7 @@
 				)
 			)
 			(pin passive line
-				(at 8.89 0 180)
+				(at 10.16 2.54 180)
 				(length 2.54)
 				(name "CB"
 					(effects

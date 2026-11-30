@@ -1,0 +1,629 @@
+{
+ "lcsc_id": "C106968",
+ "manufacturer": "Texas Instruments",
+ "mpn": "TPS7A4501KTTR",
+ "description": "Linear Voltage Regulators (LDO). TPS7A4501KTTR",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C106968",
+ "jlcpcb_basic_part": false,
+ "package": "TO-263-5_L10.2-W8.6-P1.70-LS14.4-TL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Linear Voltage Regulators (LDO)",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "SHDN#",
+    "x": -70.0,
+    "y": -5.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "IN",
+    "x": -70.0,
+    "y": -25.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "GND",
+    "x": -10.0,
+    "y": 35.0,
+    "length": 20.0,
+    "orientation": "down",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "OUT",
+    "x": 70.0,
+    "y": -25.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "SENSE/ADJ",
+    "x": 70.0,
+    "y": -5.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "GND",
+    "x": 10.0,
+    "y": 35.0,
+    "length": 20.0,
+    "orientation": "down",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -50.0,
+    "y": -35.0,
+    "width": 100.0,
+    "height": 50.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": [
+   {
+    "text": "GND",
+    "x": -10.0,
+    "y": 13.0,
+    "size": 100.0,
+    "rotation": 0.0,
+    "owner_part_id": 1
+   }
+  ]
+ },
+ "footprint": {
+  "name": "TO-263-5_L10.2-W8.6-P1.70-LS14.4-TL",
+  "pads": [
+   {
+    "number": "1",
+    "x": -19.5,
+    "y": -13.385999999999967,
+    "width": 13.3858,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -19.5,
+    "y": -6.693000000000211,
+    "width": 13.3858,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": -19.5,
+    "y": 0.0,
+    "width": 13.3858,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -19.5,
+    "y": 6.693000000000211,
+    "width": 13.3858,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": -19.5,
+    "y": 13.385999999999967,
+    "width": 13.3858,
+    "height": 4.3307,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 19.5,
+    "y": 0.0,
+    "width": 34.2717,
+    "height": 41.6819,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 1.7637999999997191,
+    "y1": -20.33939999999984,
+    "x2": -5.96770000000015,
+    "y2": -20.33939999999984,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 1.7637999999997191,
+    "y1": 20.33939999999984,
+    "x2": -5.96770000000015,
+    "y2": 20.33939999999984,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -5.96770000000015,
+    "y1": -20.33939999999984,
+    "x2": -5.96770000000015,
+    "y2": 20.33939999999984,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -24.0,
+    "cy": -20.039000000000215,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -24.0,
+    "cy": -13.5,
+    "radius": 0.827,
+    "layer": "assembly",
+    "line_width": 1.6535
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -24.000100000000202,
+      -11.791299999999865
+     ],
+     [
+      -24.000100000000202,
+      -14.98030000000017
+     ],
+     [
+      -15.968700000000354,
+      -14.98030000000017
+     ],
+     [
+      -15.968700000000354,
+      -11.791299999999865
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.000100000000202,
+      -5.098399999999856
+     ],
+     [
+      -24.000100000000202,
+      -8.287400000000162
+     ],
+     [
+      -15.968700000000354,
+      -8.287400000000162
+     ],
+     [
+      -15.968700000000354,
+      -5.098399999999856
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.000100000000202,
+      1.5945000000001528
+     ],
+     [
+      -24.000100000000202,
+      -1.5945000000001528
+     ],
+     [
+      -15.968700000000354,
+      -1.5945000000001528
+     ],
+     [
+      -15.968700000000354,
+      1.5945000000001528
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.000100000000202,
+      8.287400000000162
+     ],
+     [
+      -24.000100000000202,
+      5.098399999999856
+     ],
+     [
+      -15.968700000000354,
+      5.098399999999856
+     ],
+     [
+      -15.968700000000354,
+      8.287400000000162
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -24.0,
+      15.0
+     ],
+     [
+      -24.0,
+      11.81100000000015
+     ],
+     [
+      -15.968600000000151,
+      11.81100000000015
+     ],
+     [
+      -15.968600000000151,
+      15.0
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.363799999999628,
+      20.039400000000114
+     ],
+     [
+      2.363799999999628,
+      -20.039400000000114
+     ],
+     [
+      29.73389999999972,
+      -20.039400000000114
+     ],
+     [
+      33.74169999999958,
+      -16.03150000000005
+     ],
+     [
+      33.74169999999958,
+      16.03150000000005
+     ],
+     [
+      29.73389999999972,
+      20.039400000000114
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -16.125300000000152,
+      15.000100000000202
+     ],
+     [
+      -16.125300000000152,
+      11.850500000000011
+     ],
+     [
+      -5.495400000000245,
+      11.850500000000011
+     ],
+     [
+      -5.495400000000245,
+      15.000100000000202
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -16.125300000000152,
+      8.307099999999991
+     ],
+     [
+      -16.125300000000152,
+      5.1574999999998
+     ],
+     [
+      -5.495400000000245,
+      5.1574999999998
+     ],
+     [
+      -5.495400000000245,
+      8.307099999999991
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -16.125300000000152,
+      1.6140999999997803
+     ],
+     [
+      -16.125300000000152,
+      -1.5354999999999563
+     ],
+     [
+      -5.495400000000245,
+      -1.5354999999999563
+     ],
+     [
+      -5.495400000000245,
+      1.6140999999997803
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -16.125300000000152,
+      -5.078899999999976
+     ],
+     [
+      -16.125300000000152,
+      -8.228500000000167
+     ],
+     [
+      -5.495400000000245,
+      -8.228500000000167
+     ],
+     [
+      -5.495400000000245,
+      -5.078899999999976
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -16.125300000000152,
+      -11.771900000000187
+     ],
+     [
+      -16.125300000000152,
+      -14.921499999999924
+     ],
+     [
+      -5.495400000000245,
+      -14.921499999999924
+     ],
+     [
+      -5.495400000000245,
+      -11.771900000000187
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.667699999999968,
+      20.039400000000114
+     ],
+     [
+      -5.667699999999968,
+      -20.039400000000114
+     ],
+     [
+      28.741699999999582,
+      -20.039400000000114
+     ],
+     [
+      28.741699999999582,
+      20.039400000000114
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/d7bbe008f7644750b0331176fa9be5bf",
+  "step_file_path": "model/TPS7A4501KTTR.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 270.0
+  },
+  "offset": {
+   "x": -6.103011642147386,
+   "y": 1.3048040363374293e-15,
+   "z": 0.014705349972216845
+  },
+  "bbox_center": {
+   "x": 1.0000106999999425,
+   "y": 0.0
+  },
+  "width": 10.1999796,
+  "height": 14.228520542901999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C106968",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Power Supply Rejection Ratio (PSRR)": "68dB",
+  "Operating Temperature": "-40\u2103~+125\u2103@(Tj)",
+  "standby current": "1mA",
+  "Noise": "35uVrms",
+  "Voltage - Supply": "20V",
+  "Output Type": "Adjustable",
+  "Output Current": "1.5A",
+  "Output Configuration": "Positive",
+  "Features": "Over Current Protection\u3001Short Circuit Protection\u3001Thermal shutdown\u3001Enable control\u3001Reverse polarity voltage protection\u3001Reverse-polarity current protection",
+  "Voltage Dropout": "350mV@(1.5A)",
+  "Output Voltage": "1.21V~20V",
+  "Number of Outputs": "1"
+ },
+ "ratings": {},
+ "jlc_package": "TO-263-5",
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "adjustable": true,
+  "vout_range": [
+   1.21,
+   20
+  ],
+  "vin": [
+   2.5,
+   20
+  ],
+  "iout": 1.5,
+  "dropout": [
+   {
+    "value": 0.45,
+    "iout": 1.5
+   }
+  ],
+  "iq": 0.001,
+  "psrr": 68,
+  "accuracy": 3,
+  "enable": true,
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "claude-pwrB",
+  "from": "TI SLVS720F p.4-6: vin min is the 2.5 V max minimum input at 1.5 A; dropout 450 mV max at 1.5 A over temperature (300 typ); iq is the GND pin current typ at no load; psrr typ at 120 Hz 0.75 A; accuracy is ADJ 1.174 to 1.246 V over line, load and temperature",
+  "date": "2026-11-30"
+ }
+}
