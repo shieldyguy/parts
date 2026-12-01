@@ -11,3 +11,10 @@ Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
 |-----|------|------|-----|---------------|-------|--------|
 | 2 | K | passive | - | 5 V abs max reverse | VR 5 V; IF 25 mA max continuous, 60 mA pulsed (0.1 ms, 1/10); Pd 40 mW; Vf 1.8-2.4 V (2.0 typ) at 20 mA, so a 1 k from 5 V gives about 3 mA | abs max table §4, electro-optical §5 |
 | 1 | A | passive | - | - | anode | §4 |
+
+## Brightness (Chris, 2026-12-01)
+
+Seen on the OnBoard hub's RUN LED: 1 k from 3.3 V (about 1.3 mA) is "way too bright". About
+100 uA is plenty for an indicator that is only looked at. This is this LED's number, not a rule
+for others. Resistor for 100 uA: about 15 k from 3.3 V, 33 k from 5 V (Claude's estimate: Vf near
+1.7 V at that current; the datasheet gives Vf only at 20 mA).
