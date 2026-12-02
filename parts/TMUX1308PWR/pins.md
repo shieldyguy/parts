@@ -5,7 +5,7 @@
 - supply pin: 16 (VDD), 8 (GND)
 - extracted: 2026-11-02
 
-Drafted by Claude from the datasheet, 2026-11-02; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-02.
 
 Pin numbering agrees between symbol and datasheet: part.json gives 1 S4, 2 S6, 3 D, 4 S7,
 5 S5, 6 EN#, 7 N.C., 8 GND, 9 A2, 10 A1, 11 A0, 12 S3, 13 S0, 14 S1, 15 S2, 16 VDD, the

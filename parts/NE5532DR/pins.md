@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC+)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Rev. K no longer specifies output swing (removed per its revision history); the output row is inferred from the AVD test condition.
+Drafted by Claude from the datasheet, 2026-11-04. Rev. K no longer specifies output swing (removed per its revision history); the output row is inferred from the AVD test condition.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

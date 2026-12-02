@@ -6,7 +6,7 @@
   pin 2 = A, and the footprint puts pad 1 at the band end; pin 1 = cathode rests on that.
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Sources: "MR p.1" = Maximum Ratings table p.1; "EC p.2" = Electrical Characteristics table p.2;
 "FD p.1" = Function Diagram p.1; "Fig.2 p.2" = Typical Reverse Characteristics.

@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. W voltage range, device grade 6 (-40 to 85 C).
+Drafted by Claude from the datasheet, 2026-11-04. W voltage range, device grade 6 (-40 to 85 C).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

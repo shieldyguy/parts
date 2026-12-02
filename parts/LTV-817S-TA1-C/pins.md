@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pages cited as printed in the footer (PDF page is one more).
+Drafted by Claude from the datasheet, 2026-11-04. Pages cited as printed in the footer (PDF page is one more).
 Symbol: the filed symbol names its pins only 1-4; functions here are from the datasheet's connection diagram.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

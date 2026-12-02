@@ -5,7 +5,7 @@
 - supply pin: 24 (VDD), 9 (VDDA)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-04.
 I/O class per pin is Table 5's LQFP48 column (FT = 5 V tolerant). Datasheet quirk: Table 9 allows BOOT0 0 to 5.5 V operating while Table 6 gives any non-FT pin a 4.0 V abs max; the abs max is used below.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

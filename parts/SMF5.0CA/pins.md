@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking HE. JLC's spec table agrees. The filed symbol names pin 1 A and pin 2 K; a CA part has no polarity and no cathode band (Note 1 p.2), so the names carry no meaning.
+Drafted by Claude from the datasheet, 2026-11-04. Marking HE. JLC's spec table agrees. The filed symbol names pin 1 A and pin 2 K; a CA part has no polarity and no cathode band (Note 1 p.2), so the names carry no meaning.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

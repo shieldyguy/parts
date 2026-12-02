@@ -9,7 +9,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Every number below is the SMAJ24CA row, bidirectional marking XZ (Electrical Characteristics p.2).
 

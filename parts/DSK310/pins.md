@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking K310. JLC agrees; the datasheet's Tj row reads -55 to 125 / -55 to 150 C without saying which columns; JLC's split taken. Filed symbol names its pins 1 and 2, not K and A; by the symbol's bar and the footprint's band, pin 1 is the cathode and pin 2 the anode, as written here.
+Drafted by Claude from the datasheet, 2026-11-04. Marking K310. JLC agrees; the datasheet's Tj row reads -55 to 125 / -55 to 150 C without saying which columns; JLC's split taken. Filed symbol names its pins 1 and 2, not K and A; by the symbol's bar and the footprint's band, pin 1 is the cathode and pin 2 the anode, as written here.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

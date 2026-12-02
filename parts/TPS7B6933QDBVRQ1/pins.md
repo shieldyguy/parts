@@ -5,7 +5,7 @@
 - supply pin: IN
 - extracted: 2026-10-06
 
-Drafted by Claude from the datasheet, 2026-10-06; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-10-06.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

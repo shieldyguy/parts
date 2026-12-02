@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. JLC lists hFE 320; the sheet gives hFE(1) 160-320.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. JLC lists hFE 320; the sheet gives hFE(1) 160-320.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

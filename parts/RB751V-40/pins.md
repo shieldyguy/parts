@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking 5. JLC lists Vr 40 V; that is the datasheet's VRRM, its DC blocking VDC is 30 V, and the limit here is the 30 V.
+Drafted by Claude from the datasheet, 2026-11-04. Marking 5. JLC lists Vr 40 V; that is the datasheet's VRRM, its DC blocking VDC is 30 V, and the limit here is the 30 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

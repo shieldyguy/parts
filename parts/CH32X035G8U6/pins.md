@@ -8,7 +8,7 @@
 - supply pin: 2 (VDD)
 - extracted: 2026-08-30
 
-Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-08-30.
 
 Sources: "DS Table 3-1 p.23" = absolute maximum ratings; "DS Table 3-2 p.24" = operating
 conditions; "DS Table 3-13 p.27" = GPIO static characteristics; "DS Table 3-20 p.33" = USB

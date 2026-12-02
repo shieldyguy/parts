@@ -5,7 +5,7 @@
 - supply pin: 1 (VIN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VIN 4.5 to 40 V operating (7 V min for the 5 V version's regulation spec). Symbol pin 6 is the metal tab, GND per Figure 2.
+Drafted by Claude from the datasheet, 2026-11-04. VIN 4.5 to 40 V operating (7 V min for the 5 V version's regulation spec). Symbol pin 6 is the metal tab, GND per Figure 2.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

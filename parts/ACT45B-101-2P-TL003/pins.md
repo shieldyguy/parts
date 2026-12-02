@@ -6,7 +6,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

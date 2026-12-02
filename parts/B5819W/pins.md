@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking SL. JLC lists 1.5 A rectified; the datasheet's average current IO is 1 A (1.5 A is IFRM).
+Drafted by Claude from the datasheet, 2026-11-04. Marking SL. JLC lists 1.5 A rectified; the datasheet's average current IO is 1 A (1.5 A is IFRM).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -6,7 +6,7 @@
 - extracted: 2026-09-09
 - repaired: 2026-09-15 — the zener voltage band now leads both limit cells
 
-Drafted by Claude from the datasheet, 2026-09-09; repaired 2026-09-15; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09; repaired 2026-09-15.
 
 The series datasheet covers BZT52C2V0 through BZT52C75. Every number below is the
 BZT52C15 row, marking WJ.

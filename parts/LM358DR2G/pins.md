@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Datasheet names pin 4 VEE/Gnd; the filed symbol names it GND (same pin).
+Drafted by Claude from the datasheet, 2026-11-04. Datasheet names pin 4 VEE/Gnd; the filed symbol names it GND (same pin).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

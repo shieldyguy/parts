@@ -5,7 +5,7 @@
 - supply pin: 2 (VIN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VIN 3.5 to 28 V operating; reference 0.8 V.
+Drafted by Claude from the datasheet, 2026-11-04. VIN 3.5 to 28 V operating; reference 0.8 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

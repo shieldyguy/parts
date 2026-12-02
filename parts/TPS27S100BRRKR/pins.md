@@ -5,7 +5,7 @@
 - supply pin: 9, 10, 11, 12 (IN); ground 2 (GND)
 - extracted: 2026-09-19
 
-Drafted by Claude from the datasheet, 2026-09-19; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-19.
 
 Version B has the analog current-monitor output IMON on pin 16 where version A has the
 open-drain FLT (Pin Functions p.3). The filed symbol (part.json, LCSC C1849486) numbers

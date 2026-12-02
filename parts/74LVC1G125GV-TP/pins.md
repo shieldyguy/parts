@@ -9,7 +9,7 @@
 - supply pin: 5 (VCC)
 - extracted: 2026-09-14
 
-Drafted by Claude from the datasheet, 2026-09-14; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-14.
 
 Pin numbering agrees between part.json and the datasheet's GV package (Table 3,
 p.4): 1 OE, 2 A, 3 GND, 4 Y, 5 VCC. part.json names OE "G#" and A/Y "INA"/"OUTY".

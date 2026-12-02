@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking 5S. JLC gives CJ 0.3 pF, the typical; the datasheet max is 0.5 pF.
+Drafted by Claude from the datasheet, 2026-11-04. Marking 5S. JLC gives CJ 0.3 pF, the typical; the datasheet max is 0.5 pF.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

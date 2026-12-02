@@ -5,7 +5,7 @@
 - supply pin: 13 (VDD), 8 (VLOGIC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. MPU-6050 pinout (§7.1) matches the filed symbol, pins 1-24. Symbol pin 25 (EP) is the exposed die pad: §11.4.2 says it has no electrical connection and should NOT be soldered to the PCB; the filed footprint does carry a pad 25 for it, so its paste and copper want a look before a board uses it. Logic levels of the I2C and digital pins follow VLOGIC, but their abs max is stated against VDD. ESD 2 kV HBM; latch-up ±100 mA.
+Drafted by Claude from the datasheet, 2026-11-04. MPU-6050 pinout (§7.1) matches the filed symbol, pins 1-24. Symbol pin 25 (EP) is the exposed die pad: §11.4.2 says it has no electrical connection and should NOT be soldered to the PCB; the filed footprint does carry a pad 25 for it, so its paste and copper want a look before a board uses it. Logic levels of the I2C and digital pins follow VLOGIC, but their abs max is stated against VDD. ESD 2 kV HBM; latch-up ±100 mA.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 24, 36, 48 (VDD); 9 (VDDA)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VDD 1.65 to 3.6 V (1.8 V min at power-on with BOR enabled); VDDA must be the same voltage as VDD (1.8 V min when the ADC or DAC is used). The `*` row covers every FT (5 V tolerant) GPIO not listed: PA0-PA2, PA6-PA15, PB1-PB15, PC13. Non-FT pins (PA3, PA4, PA5, PB0, PC14, PC15, PH0, PH1, NRST, BOOT0) have their own rows. Pin 1 is VLCD in the symbol: on an STM32L151 (no LCD controller) the datasheet says connect it to VDD (Table 9 note 4, p.40).
+Drafted by Claude from the datasheet, 2026-11-04. VDD 1.65 to 3.6 V (1.8 V min at power-on with BOR enabled); VDDA must be the same voltage as VDD (1.8 V min when the ADC or DAC is used). The `*` row covers every FT (5 V tolerant) GPIO not listed: PA0-PA2, PA6-PA15, PB1-PB15, PC13. Non-FT pins (PA3, PA4, PA5, PB0, PC14, PC15, PH0, PH1, NRST, BOOT0) have their own rows. Pin 1 is VLCD in the symbol: on an STM32L151 (no LCD controller) the datasheet says connect it to VDD (Table 9 note 4, p.40).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

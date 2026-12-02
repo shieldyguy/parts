@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. Gate protection diode per the function diagram.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. Gate protection diode per the function diagram.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

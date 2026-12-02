@@ -9,7 +9,7 @@
 - supply pin: none
 - extracted: 2026-09-19
 
-Drafted by Claude from the datasheet, 2026-09-19; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-19.
 
 A line swings freely inside +/-36 V; past the 37 V minimum breakdown it conducts. Nexperia
 gives no maximum clamping voltage, only typicals: 43 V at 1 A (8/20 us), 55 V at 16 A

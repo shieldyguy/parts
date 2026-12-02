@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 This series is specified at IZT = 50 uA, not 5 mA, which is why it is picked where a Zener sits
 on a few tens of microamps.

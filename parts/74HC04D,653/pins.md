@@ -5,7 +5,7 @@
 - supply pin: 14 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-04.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

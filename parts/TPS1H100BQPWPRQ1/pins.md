@@ -5,7 +5,7 @@
 - supply pin: 8, 9, 10 (VS); ground 2 (GND)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Version B has the analog current-sense output CS on pin 14 where version A has the open-drain
 ST; the Pin Functions table (p.3) lists both columns. The filed symbol (part.json, LCSC C475505)

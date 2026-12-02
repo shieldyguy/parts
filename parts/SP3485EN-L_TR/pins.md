@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VCC 3.3 V +/-5 % operating; logic inputs tolerate 6.0 V, so 5 V logic can drive DI/DE/RE#.
+Drafted by Claude from the datasheet, 2026-11-04. VCC 3.3 V +/-5 % operating; logic inputs tolerate 6.0 V, so 5 V logic can drive DI/DE/RE#.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. PNP: the datasheet rates every voltage and current negative; limits here are magnitudes. Sheet covers BC856-BC858; BC856 values used.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. PNP: the datasheet rates every voltage and current negative; limits here are magnitudes. Sheet covers BC856-BC858; BC856 values used.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

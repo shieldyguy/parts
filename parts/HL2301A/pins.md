@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. P-channel: the datasheet rates VDS and ID negative; limits here are magnitudes. The sheet prints ID -3.5 A at 70 C above -2.3 A at 25 C, which cannot be right; -2.3 A taken.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. P-channel: the datasheet rates VDS and ID negative; limits here are magnitudes. The sheet prints ID -3.5 A at 70 C above -2.3 A at 25 C, which cannot be right; -2.3 A taken.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 16 (VDD), 7 (VEE)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-04.
 Note: the p.2 pinout heading for the CD4052B lists PDIP, CDIP, SOP, TSSOP and omits SOIC (the CD4051B heading includes it); the M (SOIC) part is taken to share that pinout, which the filed symbol matches.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

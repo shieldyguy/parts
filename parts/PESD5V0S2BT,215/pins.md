@@ -7,7 +7,7 @@
 - supply pin: none
 - extracted: 2026-09-19
 
-Drafted by Claude from the datasheet, 2026-09-19; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-19.
 
 A shunt to ground, not a pass-through: the line connects to pin 1 or 2 and goes on to the
 circuit on the same net. The filed symbol (part.json, LCSC C49338) numbers the pins 1, 2, 3

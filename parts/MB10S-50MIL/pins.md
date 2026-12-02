@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Package drawing numbers (1) +, (2) -, (3)(4) ~, matching the filed symbol. The PDF's per-part voltage columns do not render (font without glyphs); 1000 V comes from the header range "100 to 1000 V" with MB10S its top part, and JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Package drawing numbers (1) +, (2) -, (3)(4) ~, matching the filed symbol. The PDF's per-part voltage columns do not render (font without glyphs); 1000 V comes from the header range "100 to 1000 V" with MB10S its top part, and JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

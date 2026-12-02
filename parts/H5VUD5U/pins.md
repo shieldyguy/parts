@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking 5U. The function diagram is a steering diode (anode pin 2, cathode pin 1) beside the clamp, matching the filed symbol. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Marking 5U. The function diagram is a steering diode (anode pin 2, cathode pin 1) beside the clamp, matching the filed symbol. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

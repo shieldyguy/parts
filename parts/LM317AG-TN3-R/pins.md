@@ -5,7 +5,7 @@
 - supply pin: 3 (VIN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-04.
 Symbol: the datasheet numbers VOUT as pin 2 (the clipped center lead, tied to the tab); the filed symbol has no pin 2 and puts OUT on pin 4, the tab. Electrically the same node; rows follow the symbol's numbers.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

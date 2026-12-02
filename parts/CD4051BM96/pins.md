@@ -5,7 +5,7 @@
 - supply pin: 16 (VDD)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Three supplies: VDD (positive), VSS (logic ground, pin 8), VEE (analog negative, pin 7, at or below VSS). Analog signals run VEE to VDD; the select and inhibit logic swings VSS to VDD. VDD-VEE 20 V abs max, all voltages referenced to VSS. The symbol's pin names fold the channel labels oddly (pin 1 "CHANNELS 4", pin 2 "IN/OUT 6"); the pin numbers match the datasheet.
+Drafted by Claude from the datasheet, 2026-11-04. Three supplies: VDD (positive), VSS (logic ground, pin 8), VEE (analog negative, pin 7, at or below VSS). Analog signals run VEE to VDD; the select and inhibit logic swings VSS to VDD. VDD-VEE 20 V abs max, all voltages referenced to VSS. The symbol's pin names fold the channel labels oddly (pin 1 "CHANNELS 4", pin 2 "IN/OUT 6"); the pin numbers match the datasheet.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

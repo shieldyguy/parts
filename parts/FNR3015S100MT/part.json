@@ -2,7 +2,7 @@
  "lcsc_id": "C167757",
  "manufacturer": "cjiang (Changjiang Microelectronics Tech)",
  "mpn": "FNR3015S100MT",
- "description": "Power Inductors. 10uH 325mohm 900mA 920mA Magnetic Shielded Inductor +/-20% SMD,3x3mm Power Inductors ROHS",
+ "description": "Power Inductors. 10uH +/-20% 0.72A Isat (30% drop, max column) 0.77A Irms (40C rise) 325mohm max, semi-shielded (magnetic resin over a drum core), SMD,3x3mm Power Inductors ROHS",
  "datasheet_url": "",
  "jlcpcb_part_number": "C167757",
  "jlcpcb_basic_part": false,
@@ -302,16 +302,24 @@
   "kind": "inductor",
   "inductance": 1e-05,
   "tolerance": 20,
-  "current": 0.9,
-  "isat": 0.92,
+  "current": 0.77,
+  "isat": 0.72,
   "dcr": 0.325,
-  "shielded": true,
-  "mount": "smd"
+  "srf": 41000000.0,
+  "shielded": false,
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ]
  },
  "params_filed": {
-  "by": "opus-batch-B",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "Claude (inductor audit)",
+  "from": "CJIANG FNR series datasheet (19 pages) p.5, FNR3015S table, row FNR3015S100MT: 10 uH +/-20 % at 100 kHz 1 V; DCR 0.325 max / 0.250 typ ohm; SRF 41 MHz min; Isat 0.72 'Max.' / 0.92 'Typ.' A; Irms 0.77 'Max.' / 0.90 'Typ.' A. Notes p.19: 20 C ambient; Isat = DC current at which L drops approximately 30 %; Irms = DC current for a 40 C rise; rated current = the smaller of the two. Filed: the 'Max.' column (the lower, guaranteed figure) for isat and current, dcr maximum, srf minimum. temp p.1: -40 to +125 C including self-heating. shielded false = semi-shielded: p.1 'Magnetic-resin shielded construction', a wire-wound drum core with magnetic resin over the winding, not a moulded or ferrite-cased part. JLC lists the typical 920 mA and 900 mA",
+  "date": "2026-11-30"
  },
- "jlc_package": "SMD,3x3mm"
+ "jlc_package": "SMD,3x3mm",
+ "notes": [
+  "2026-11-30: JLC's listing (specs, ratings) gives Isat 920 mA and current rating 900 mA: those are the datasheet's 'Typ.' columns (p.5). The 'Max.' columns, the guaranteed figures, are 0.72 A and 0.77 A, and params file those. DCR 325 mOhm agrees (the maximum). \"Shielded\" in JLC's Type line means semi-shielded here (magnetic resin over a drum core's winding, flux partly closed); params.shielded is filed false because the schema's shielded is a yes/no and yes is kept for fully shielded parts (moulded or ferrite-cased)."
+ ]
 }

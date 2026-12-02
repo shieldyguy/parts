@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 The datasheet numbers the leads 1-3 source, 4 gate, 5-8 drain (p.1). The filed symbol has one
 drain pin, 5, and the filed footprint's pad 5 is the whole drain: leads 5-8 and the tab.

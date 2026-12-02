@@ -4,7 +4,7 @@
 - package: SMA (DO-214AC), 2-terminal
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 The datasheet's pinning table numbers pin 1 cathode, pin 2 anode (p.1), as the filed symbol does.
 

@@ -4,7 +4,7 @@
 - package: DO-214AA (SMB), 2-terminal
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Pin 1 is the cathode: the filed symbol (C49066956) names pin 1 C and pin 2 A, and the package
 outline marks the cathode band (p.2). The datasheet itself numbers neither terminal.

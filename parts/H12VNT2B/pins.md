@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking AB2. JLC lists IPP 35 A; the datasheet says 19 A, and gives VC only as typical.
+Drafted by Claude from the datasheet, 2026-11-04. Marking AB2. JLC lists IPP 35 A; the datasheet says 19 A, and gives VC only as typical.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 1 (IN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The datasheet's DPAK has INPUT on pin 1, OUTPUT on pin 3 and GND on the tab (the cut middle lead); the filed symbol and footprint number the tab 4, which is the same connection.
+Drafted by Claude from the datasheet, 2026-11-04. The datasheet's DPAK has INPUT on pin 1, OUTPUT on pin 3 and GND on the tab (the cut middle lead); the filed symbol and footprint number the tab 4, which is the same connection.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

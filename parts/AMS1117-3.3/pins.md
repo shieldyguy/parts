@@ -8,7 +8,7 @@
 - supply pin: 3 (VIN)
 - extracted: 2026-09-09
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09.
 
 Pin numbering agrees between symbol and datasheet for pins 1-3: part.json's filed symbol
 gives 1=GND, 2=VOUT, 3=VIN; the datasheet's PIN CONNECTIONS section for the "3 PIN

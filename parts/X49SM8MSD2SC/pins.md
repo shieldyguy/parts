@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Frequency, CL and tolerance are this part number's (JLC's spec table); the sheet covers the series. No electrical abs max: the limit that matters is drive level, in Notes. JLC lists ESR 70 Ohm and stability 30 ppm; the sheet's 7-10 MHz ESR row says 60 Ohm max.
+Drafted by Claude from the datasheet, 2026-11-04. Frequency, CL and tolerance are this part number's (JLC's spec table); the sheet covers the series. No electrical abs max: the limit that matters is drive level, in Notes. JLC lists ESR 70 Ohm and stability 30 ppm; the sheet's 7-10 MHz ESR row says 60 Ohm max.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

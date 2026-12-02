@@ -8,7 +8,7 @@
 - supply pin: 3 (VCC, 5 V); 5 (VIO, the logic side)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Two supplies. VCC runs the bus side and must be 4.5 to 5.5 V; VIO sets the logic levels and
 takes 1.7 to 5.5 V, so on a 3.3 V MCU the logic pins are 3.3 V pins. TXD and STB carry

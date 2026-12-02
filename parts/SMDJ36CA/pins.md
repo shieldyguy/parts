@@ -4,7 +4,7 @@
 - package: DO-214AB (SMC), 2-terminal, no polarity
 - extracted: 2026-10-08
 
-Drafted by Claude from the datasheet, 2026-10-08; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-10-08.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 10 (VS)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 DGATE drives the ideal-diode FET (source on A, drain on C); HGATE drives the load-disconnect
 FET (source on OUT). Several limits are pin to pin rather than pin to ground; those stand in

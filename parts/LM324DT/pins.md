@@ -5,7 +5,7 @@
 - supply pin: 4 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Datasheet names the supplies VCC+ and VCC-; the filed symbol names them VCC (pin 4) and GND (pin 11), same pins. LM324DT is the plain LM324 (not A/W), so the LM324 rows apply.
+Drafted by Claude from the datasheet, 2026-11-04. Datasheet names the supplies VCC+ and VCC-; the filed symbol names them VCC (pin 4) and GND (pin 11), same pins. LM324DT is the plain LM324 (not A/W), so the LM324 rows apply.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

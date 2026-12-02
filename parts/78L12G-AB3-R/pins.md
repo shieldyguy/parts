@@ -5,7 +5,7 @@
 - supply pin: 3 (VIN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Revision is the letter after the dot in the footer document number (QW-R101-001.R).
+Drafted by Claude from the datasheet, 2026-11-04. Revision is the letter after the dot in the footer document number (QW-R101-001.R).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

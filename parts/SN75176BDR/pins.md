@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. SN75176B is the 0 to 70 C grade. VCC 4.75 to 5.25 V operating. Bus voltages are with respect to GND.
+Drafted by Claude from the datasheet, 2026-11-04. SN75176B is the 0 to 70 C grade. VCC 4.75 to 5.25 V operating. Bus voltages are with respect to GND.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

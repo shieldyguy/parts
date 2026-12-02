@@ -5,7 +5,7 @@
 - supply pin: 4 (V+)
 - extracted: 2026-11-26
 
-Drafted by Claude from the datasheet, 2026-11-26; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-26.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

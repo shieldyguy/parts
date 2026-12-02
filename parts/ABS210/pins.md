@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Function diagram marks +, - and ~ but no pin numbers; numbers are the filed symbol's. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Function diagram marks +, - and ~ but no pin numbers; numbers are the filed symbol's. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

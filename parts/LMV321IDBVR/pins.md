@@ -5,7 +5,7 @@
 - supply pin: 5 (V+)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Datasheet names the supply VCC+; the filed symbol names it V+ (same pin).
+Drafted by Claude from the datasheet, 2026-11-04. Datasheet names the supply VCC+; the filed symbol names it V+ (same pin).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

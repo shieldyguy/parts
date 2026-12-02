@@ -5,7 +5,7 @@
 - extracted: 2026-09-09
 - repaired: 2026-09-15 — the clamping voltage now leads both limit cells
 
-Drafted by Claude from the datasheet, 2026-09-09; repaired 2026-09-15; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09; repaired 2026-09-15.
 
 Pin 1 is the cathode. The datasheet numbers neither terminal: the package outline (p.2,
 Package Outline Dimensions) marks a physical "Cathode Band (For uni-directional products

@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Frequency, CL and tolerance are this part number's (JLC's spec table); the sheet covers the series. No electrical abs max: the limit that matters is drive level, in Notes.
+Drafted by Claude from the datasheet, 2026-11-04. Frequency, CL and tolerance are this part number's (JLC's spec table); the sheet covers the series. No electrical abs max: the limit that matters is drive level, in Notes.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

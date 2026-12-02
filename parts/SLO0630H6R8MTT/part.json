@@ -304,14 +304,21 @@
   "tolerance": 20,
   "current": 4.5,
   "isat": 8,
-  "dcr": 0.045,
+  "dcr": 0.054,
   "shielded": true,
-  "mount": "smd"
+  "mount": "smd",
+  "temp": [
+   -55,
+   150
+  ]
  },
  "params_filed": {
-  "by": "opus-batch-B",
-  "from": "specs",
-  "date": "2026-11-07"
+  "by": "Claude (inductor audit)",
+  "from": "Sunltech SLO0630H series datasheet (Rev.03, 4 pages) p.2, row SLO0630H6R8MTT: 6.8 uH at 100 kHz 1 V; Rdc 45 typ / 54 max mOhm; heat rating current Idc 4.5 A typ; saturation current Isat 8.0 A typ. Notes p.2: Idc = approximately 40 C rise; Isat = L down approximately 20 %; 25 C ambient; -55 to +150 C, part temperature not over 150 C. Tolerance M = +/-20 % (p.1). dcr filed is the maximum (45 mOhm, JLC's figure, is the typical); isat and current are typical, the only figures given. shielded true = fully shielded: p.1 'SMD Molding Power Inductor', 'Magnetically shielded construction', iron powder moulded over the winding",
+  "date": "2026-11-30"
  },
- "jlc_package": "SMD,7.3x6.6mm"
+ "jlc_package": "SMD,7.3x6.6mm",
+ "notes": [
+  "2026-11-30: JLC's listing gives DCR 45 mOhm: that is the datasheet's typical (p.2); the maximum is 54 mOhm and params file it. Isat 8 A and Idc 4.5 A are typical figures (L down 20 %, 40 C rise), the only ones the datasheet gives. Fully shielded: a moulded iron-powder part."
+ ]
 }

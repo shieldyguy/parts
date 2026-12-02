@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking T4. JLC agrees. Filed symbol puts the anode on pin 1 and the cathode on pin 2 (the footprint's band is at pad 2); the datasheet numbers no pins.
+Drafted by Claude from the datasheet, 2026-11-04. Marking T4. JLC agrees. Filed symbol puts the anode on pin 1 and the cathode on pin 2 (the footprint's band is at pad 2); the datasheet numbers no pins.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

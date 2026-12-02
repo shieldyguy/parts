@@ -7,7 +7,7 @@
 - supply pin: none
 - extracted: 2026-09-09
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09.
 
 Polarity: outline-dimension page's polarity diagram (p.7) shows pin ② as anode (+) and pin ① as
 cathode (−); both top-view package drawings on the same page mark pin 1 next to the green

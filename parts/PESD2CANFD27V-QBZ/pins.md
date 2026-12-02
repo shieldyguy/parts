@@ -8,7 +8,7 @@
 - supply pin: none
 - extracted: 2026-09-19
 
-Drafted by Claude from the datasheet, 2026-09-19; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-19.
 
 A line swings freely inside +/-27 V; past the 28 V minimum breakdown it conducts. 28 V is
 under a 24 V industrial supply's 28.8 V top, which is why can-port fits the 36 V sibling

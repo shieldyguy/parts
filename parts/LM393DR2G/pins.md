@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Symbol names IN/A/2 (pin 2) and IN/B/2 (pin 6) are the inverting inputs, IN/A (pin 3) and IN/B (pin 5) the noninverting ones, per the datasheet pinout; numbers agree.
+Drafted by Claude from the datasheet, 2026-11-04. Symbol names IN/A/2 (pin 2) and IN/B/2 (pin 6) are the inverting inputs, IN/A (pin 3) and IN/B (pin 5) the noninverting ones, per the datasheet pinout; numbers agree.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

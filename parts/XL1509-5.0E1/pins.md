@@ -5,7 +5,7 @@
 - supply pin: 1 (VIN)
 - extracted: 2026-09-09
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|----------------|-------|--------|

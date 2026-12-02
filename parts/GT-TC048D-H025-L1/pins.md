@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-09-25
 
-Drafted by Claude from the JLC symbol and part listing, 2026-09-25; Chris to ratify.
+Drafted by Claude from the JLC symbol and part listing, 2026-09-25.
 
 The filed symbol draws a bar joining pins 1 and 2 and another joining 3 and 4,
 with the contact between the bars: 1-2 is one node, 3-4 the other, and pressing
