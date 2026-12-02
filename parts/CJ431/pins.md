@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Revision is the "M,Oct,2017" in the page footer. The text layer is garbled (non-embedded fonts); pinout and ratings read from the rendered pages.
+Drafted by Claude from the datasheet, 2026-11-04. Revision is the "M,Oct,2017" in the page footer. The text layer is garbled (non-embedded fonts); pinout and ratings read from the rendered pages.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

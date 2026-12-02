@@ -5,7 +5,7 @@
 - supply pin: 6 (VDD); 7 (VDDIO); 9 (VDDA)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VDD/VDDIO 2.95 to 5.5 V; no pin on the LQFP32 is tolerant above VDD+0.3 (the true open-drain PE1/PE2 are not bonded out on this package). The `*` row covers every GPIO not listed: PA1/PA2 (osc), PB0-PB5 (AIN0-AIN5, standard ports), PE5, PF4 (AIN12), PD5-PD7. High-sink (HS) ports PC1-PC7 and PD0-PD4 have their own row.
+Drafted by Claude from the datasheet, 2026-11-04. VDD/VDDIO 2.95 to 5.5 V; no pin on the LQFP32 is tolerant above VDD+0.3 (the true open-drain PE1/PE2 are not bonded out on this package). The `*` row covers every GPIO not listed: PA1/PA2 (osc), PB0-PB5 (AIN0-AIN5, standard ports), PE5, PF4 (AIN12), PD5-PD7. High-sink (HS) ports PC1-PC7 and PD0-PD4 have their own row.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

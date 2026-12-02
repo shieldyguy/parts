@@ -5,7 +5,7 @@
 - supply pin: 1 (VDD1), 8 (VDD2)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. ADuM1201 pinout (Figure 5, Table 13) matches the filed symbol. Each side is referenced to its own ground (GND1 for pins 1-3, GND2 for pins 6-8); channel A runs side 2 to side 1, channel B side 1 to side 2. Average output current 35 mA per pin abs max. Isolation 2500 V rms for 1 min (UL 1577).
+Drafted by Claude from the datasheet, 2026-11-04. ADuM1201 pinout (Figure 5, Table 13) matches the filed symbol. Each side is referenced to its own ground (GND1 for pins 1-3, GND2 for pins 6-8); channel A runs side 2 to side 1, channel B side 1 to side 2. Average output current 35 mA per pin abs max. Isolation 2500 V rms for 1 min (UL 1577).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

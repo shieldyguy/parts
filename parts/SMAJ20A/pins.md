@@ -6,7 +6,7 @@
 - supply pin: none
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-30.
 
 Every number is the SMAJ20(C)A row, unidirectional marking BV (table p.3). The 400 W and the
 12.3 A are on the 1 ms pulse of Fig. 3 (p.1 note 1), not 8/20 µs.

@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. P-channel: the datasheet rates VDS and ID negative; limits here are magnitudes.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. P-channel: the datasheet rates VDS and ID negative; limits here are magnitudes.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

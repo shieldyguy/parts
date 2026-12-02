@@ -6,7 +6,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 One supply, 3 to 5.5 V, which sets the logic side: on 3.3 V the logic pins are 3.3 V pins.
 A and B survive +/-70 V DC in every mode, driver on or off (p.1 Description), and work

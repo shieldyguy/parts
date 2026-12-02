@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-10-21
 
-Drafted by Claude from the catalog filed with RK09L1140A2U, 2026-10-21; Chris to ratify.
+Drafted by Claude from the catalog filed with RK09L1140A2U, 2026-10-21.
 
 This MPN is a named row in the standard product table (p.306): single-gang,
 Vertical type, flat shaft (平轴), L1 = 12.5 mm, no center detent, 10 kΩ,

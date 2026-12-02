@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. JLC's spec table agrees.
+Drafted by Claude from the datasheet, 2026-11-04. JLC's spec table agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

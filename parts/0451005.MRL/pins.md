@@ -9,7 +9,7 @@
 - supply pin: none
 - extracted: 2026-09-19
 
-Drafted by Claude from distributor data, 2026-09-19; Chris to ratify against the datasheet.
+Drafted by Claude from distributor data, 2026-09-19; not yet checked against the datasheet.
 
 A fuse has no polarity; the two pins are the same terminal seen from each end. What it
 promises is the current it carries and the current it can interrupt; what it costs is a

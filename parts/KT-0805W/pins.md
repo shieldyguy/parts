@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. JLC agrees. The outline labels cathode and anode but numbers no pads; pin 1 anode follows the filed symbol and the footprint's + mark at pad 1.
+Drafted by Claude from the datasheet, 2026-11-04. JLC agrees. The outline labels cathode and anode but numbers no pads; pin 1 anode follows the filed symbol and the footprint's + mark at pad 1.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

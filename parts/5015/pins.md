@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-30
 
-Drafted by Claude from the catalog page, 2026-11-30; Chris to ratify. A loop of 0.25 mm flat
+Drafted by Claude from the catalog page, 2026-11-30. A loop of 0.25 mm flat
 wire for a probe, clip or hook. The catalog page gives no current or voltage rating.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

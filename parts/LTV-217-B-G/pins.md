@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pages cited are the sheet's printed "Page n of 11" (PDF page n+1; the cover is unnumbered); the footer prints "Rev.-, July 16, 2012", the cover "Revision: A". CTR rank B is 130 to 260 % at IF 5 mA, VCE 5 V. The sheet contradicts itself on isolation: Features says 3.75 kVrms, the Absolute Maximum Rating table says Viso 3000 Vrms; design to 3000. The LED side and the transistor side are isolated; their limits are relative to their own pins.
+Drafted by Claude from the datasheet, 2026-11-04. Pages cited are the sheet's printed "Page n of 11" (PDF page n+1; the cover is unnumbered); the footer prints "Rev.-, July 16, 2012", the cover "Revision: A". CTR rank B is 130 to 260 % at IF 5 mA, VCE 5 V. The sheet contradicts itself on isolation: Features says 3.75 kVrms, the Absolute Maximum Rating table says Viso 3000 Vrms; design to 3000. The LED side and the transistor side are isolated; their limits are relative to their own pins.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VCC 1.7 to 5.5 V operating.
+Drafted by Claude from the datasheet, 2026-11-04. VCC 1.7 to 5.5 V operating.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

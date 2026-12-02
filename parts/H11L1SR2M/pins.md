@@ -11,8 +11,8 @@
 - supply pin: 6 (VCC)
 - extracted: 2026-09-14
 
-Drafted by Claude from the LCSC listing, 2026-09-14; Chris to ratify once the
-datasheet is on file.
+Drafted by Claude from the LCSC listing, 2026-09-14; not yet checked against the
+datasheet, which is not on file.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

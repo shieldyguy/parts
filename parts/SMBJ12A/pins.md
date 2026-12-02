@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking LE. JLC's spec table agrees. The filed symbol names its pins 1 and 2; its drawing puts the cathode bar on pin 1.
+Drafted by Claude from the datasheet, 2026-11-04. Marking LE. JLC's spec table agrees. The filed symbol names its pins 1 and 2; its drawing puts the cathode bar on pin 1.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -8,7 +8,7 @@
 - supply pin: 5 (VCC)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Sources: "T5 p.4" = Table 5 Limiting values; "T6 p.4" = Table 6 Recommended operating conditions;
 "T7 p.5" = Table 7 Static characteristics (-40 to +85 C; the -40 to +125 C rows are p.6);

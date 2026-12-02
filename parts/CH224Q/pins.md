@@ -5,7 +5,7 @@
 - supply pin: 1 (VHV)
 - extracted: 2026-11-30
 
-Drafted by Claude from the manual, 2026-11-30; Chris to ratify. The manual is thin: it gives no
+Drafted by Claude from the manual, 2026-11-30. The manual is thin: it gives no
 CC threshold or PG sink-current figures, and does not say what PG does when a source lacks the
 requested voltage (it then takes the next lower one, by the PD rules; not stated in the manual).
 Request by one resistor from CFG1 to GND (Table 5-1 p.5): 6.8k 9 V, 24k 12 V, 56k 15 V,

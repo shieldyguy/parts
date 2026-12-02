@@ -5,7 +5,7 @@
 - supply pin: 6 (IN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-30.
 
 A 60 mohm N-channel switch from IN to OUT with four ranges of input (7.4 p.12): under 2.35 V off (UVLO);
 2.35 to 5.4 V a plain current-limited switch; 5.4 V to 7.6 V the output is held at the clamp, 5.25 / 5.4 /

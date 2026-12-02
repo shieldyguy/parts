@@ -50,7 +50,7 @@ sets that bit.
 
 ## Pins
 
-Drafted by Claude from DS12288 Rev 5, 2026-10-06; Chris to ratify. Rows name the pins the
+Drafted by Claude from DS12288 Rev 5, 2026-10-06. Rows name the pins the
 library's designs use; every I/O falls in one of three structures. TT_xx (TT_a): abs max 4.0 V,
 operating VDD+0.3 V, no 5 V. FT_xxx (FT, FT_f, FT_u, FT_a): abs max min(VDD, VDDA)+4.0 V, operating
 min(min(VDD, VDDA)+3.6, 5.5) V: 5 V tolerant only while the chip is powered, pull-ups and pull-downs

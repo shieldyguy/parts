@@ -7,7 +7,7 @@
 - supply pin: 28 (VDD), 1 (VSS)
 - extracted: 2026-11-02
 
-Drafted by Claude from the datasheet, 2026-11-02; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-02.
 
 Pin numbering agrees between symbol and datasheet: part.json's symbol gives
 1 VSS, 2 COM0/AD, 3-5 COM1/KS0..COM3/KS2, 6-9 COM4..COM7, 10 ROW15/K13/INT,

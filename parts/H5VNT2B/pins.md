@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking L5A. Symbol disagreement: the filed symbol names pins 1, 2 K and pin 3 A, but the part is bidirectional (back-to-back clamps, Function Diagram p.1); the names imply a polarity it does not have. Rows follow the datasheet. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Marking L5A. Symbol disagreement: the filed symbol names pins 1, 2 K and pin 3 A, but the part is bidirectional (back-to-back clamps, Function Diagram p.1); the names imply a polarity it does not have. Rows follow the datasheet. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

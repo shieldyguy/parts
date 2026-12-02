@@ -4,7 +4,7 @@
 - package: SOD-123, 2-terminal
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Pin 1 is the anode and pin 2 the cathode in the filed symbol (C7420332); the datasheet marks
 only the cathode line on the body (p.1).

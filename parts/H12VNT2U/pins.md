@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking AM2. JLC gives CJ 60 pF, the typical; the datasheet max is 90 pF.
+Drafted by Claude from the datasheet, 2026-11-04. Marking AM2. JLC gives CJ 60 pF, the typical; the datasheet max is 90 pF.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -6,7 +6,7 @@
 - supply pin: 2 (IN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-30.
 
 The 4501 is the adjustable one: pin 5 is ADJ (Device Comparison Table p.3). The fixed versions
 (4515, 4518, 4525, 4533) have SENSE there, with a 600 µA bias: never copy that row across.

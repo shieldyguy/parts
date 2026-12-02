@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. A tactile switch, not an LED display. The sheet is a drawing with a ratings table, no abs max table; the 12 V DC 50 mA rating is the only limit. Height code 020 = 2.0 mm.
+Drafted by Claude from the datasheet, 2026-11-04. A tactile switch, not an LED display. The sheet is a drawing with a ratings table, no abs max table; the 12 V DC 50 mA rating is the only limit. Height code 020 = 2.0 mm.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

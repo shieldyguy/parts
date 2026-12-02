@@ -8,7 +8,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Nothing conducts below the 33.3 V minimum breakdown, so a line tied to a 24 V rail, even at
 its +20% top of 28.8 V, stays off this part. The clamp at the rated 8.3 A (10/1000 us) is

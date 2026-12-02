@@ -5,7 +5,7 @@
 - supply pin: 8 (VS); ground 6 (GND)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 This part has no analog current-sense output: its diagnostics are the open-drain FAULT pin
 (§6.1 p.10, "full diagnostics with the digital status output"). CL carries IOUT/2500 into its

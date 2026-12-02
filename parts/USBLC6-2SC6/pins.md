@@ -7,7 +7,7 @@
 - supply pin: 5 (VBUS)
 - extracted: 2026-08-30
 
-Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-08-30.
 
 Not a load and not a source: the I/O lines are steering diodes to VBUS and GND, VBUS to
 GND is the Transil. A line is clamped at VBUS + VF (about 1.1 V) on a positive surge and

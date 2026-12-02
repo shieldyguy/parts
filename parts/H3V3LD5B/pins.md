@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking 3C. JLC gives CJ 12.5 pF, the typical; the datasheet max is 25 pF.
+Drafted by Claude from the datasheet, 2026-11-04. Marking 3C. JLC gives CJ 12.5 pF, the typical; the datasheet max is 25 pF.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

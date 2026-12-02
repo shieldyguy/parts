@@ -5,7 +5,7 @@
 - supply pin: 4 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pages cited as printed.
+Drafted by Claude from the datasheet, 2026-11-04. Pages cited as printed.
 The abs max list prints the CHRG line with its overbarred name dropped ("·   ：-0.3V～10V"); by elimination it is CHRG.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

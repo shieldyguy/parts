@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The outline is a drawing only; pin 1 cathode follows the filed symbol and the footprint's + mark at pad 2, as on the NCD0603Y2 sheet. JLC lists VF 1.6 to 2.6 V; the datasheet's minimum is 1.5 V.
+Drafted by Claude from the datasheet, 2026-11-04. The outline is a drawing only; pin 1 cathode follows the filed symbol and the footprint's + mark at pad 2, as on the NCD0603Y2 sheet. JLC lists VF 1.6 to 2.6 V; the datasheet's minimum is 1.5 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

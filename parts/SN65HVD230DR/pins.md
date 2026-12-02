@@ -5,7 +5,7 @@
 - supply pin: 3 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VCC 3 to 3.6 V operating; D and R are 5 V-tolerant only to VCC+0.5, not to 5 V.
+Drafted by Claude from the datasheet, 2026-11-04. VCC 3 to 3.6 V operating; D and R are 5 V-tolerant only to VCC+0.5, not to 5 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

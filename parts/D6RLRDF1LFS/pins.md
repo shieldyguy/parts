@@ -7,7 +7,7 @@
 - supply pin: none (passive switch plus an indicator LED)
 - extracted: 2026-11-02
 
-Drafted by Claude from the datasheet, 2026-11-02; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-02.
 
 Part number read against How To Order (p.D-14): D6R round, L LED, RD red, F1 1.3 N, LFS RoHS.
 

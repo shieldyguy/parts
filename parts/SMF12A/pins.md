@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking BE. JLC's spec table agrees. In this filing pin 1 is the anode and pin 2 the cathode (symbol and footprint agree).
+Drafted by Claude from the datasheet, 2026-11-04. Marking BE. JLC's spec table agrees. In this filing pin 1 is the anode and pin 2 the cathode (symbol and footprint agree).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

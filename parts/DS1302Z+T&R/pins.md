@@ -5,7 +5,7 @@
 - supply pin: 1 (VCC2)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Commercial grade (0 to 70 C). part.json's description reads DS1302ZN+ (the industrial grade) though the folder and MPN are DS1302Z+T&R; the pinout and ratings are the same.
+Drafted by Claude from the datasheet, 2026-11-04. Commercial grade (0 to 70 C). part.json's description reads DS1302ZN+ (the industrial grade) though the folder and MPN are DS1302Z+T&R; the pinout and ratings are the same.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

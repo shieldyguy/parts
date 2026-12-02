@@ -9,7 +9,7 @@
 - supply pin: none
 - extracted: 2026-09-09
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09.
 
 Pin numbering: the filed symbol (part.json) gives pin 1 = K (cathode), pin 2 = A (anode) —
 confirmed by the symbol's own polyline geometry (triangle apex points left toward the pin-1

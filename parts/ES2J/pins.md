@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Filed with pin 1 = A, pin 2 = K (the reverse of its siblings); the footprint puts its silk cathode bar on pad 2, so symbol and footprint agree. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Filed with pin 1 = A, pin 2 = K (the reverse of its siblings); the footprint puts its silk cathode bar on pad 2, so symbol and footprint agree. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

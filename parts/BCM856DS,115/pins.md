@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-12-02
 
-Drafted by Claude from the datasheet, 2026-12-02; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-12-02.
 
 Gain and matching, as the sheet states them (Table 8, Tamb = 25 °C, p.4-5; unit prefixes read off the page image):
 - hFE 250 typical (no min, no max) at VCE = -5 V, IC = -10 µA (p.4)

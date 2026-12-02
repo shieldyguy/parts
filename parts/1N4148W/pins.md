@@ -7,7 +7,7 @@
 - supply pin: none (passive, no supply pin)
 - extracted: 2026-09-09
 
-Drafted by Claude from the datasheet, 2026-09-09; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-09.
 
 Pin numbering agrees between symbol and datasheet: part.json's filed symbol
 gives pin 1 = K (cathode), pin 2 = A (anode); the datasheet's own PINNING

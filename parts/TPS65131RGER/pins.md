@@ -5,7 +5,7 @@
 - supply pin: 4 (VIN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-30.
 
 Two converters in one package, each with its own enable and its own power-save pin. The boost's
 switch is to ground at INP: the inductor runs from the supply to INP and an external Schottky from

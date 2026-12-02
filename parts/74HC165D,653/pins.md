@@ -5,7 +5,7 @@
 - supply pin: 16 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. HC part: VCC 2.0 to 6.0 V operating. Input and output voltage limits are clamp-current limits: they may be exceeded if IIK/IOK (20 mA) are observed.
+Drafted by Claude from the datasheet, 2026-11-04. HC part: VCC 2.0 to 6.0 V operating. Input and output voltage limits are clamp-current limits: they may be exceeded if IIK/IOK (20 mA) are observed.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

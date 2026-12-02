@@ -5,7 +5,7 @@
 - supply pin: 15 (IN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify. VOUT = 1.4 V plus the sum of
+Drafted by Claude from the datasheet, 2026-11-30. VOUT = 1.4 V plus the sum of
 the set pins tied to GND (6.4, 6.4, 3.2, 1.6, 0.8, 0.4, 0.2, 0.1 V), 1.4 to 20.5 V; a set pin
 not used floats and takes no voltage but GND. Noise grows with the output: 4.17 uVrms at 1.4 V,
 7.25 at 10 V, 12.28 at 15 V (10 Hz to 100 kHz, CNR 1 uF; p.6 and the first typical curve p.7).

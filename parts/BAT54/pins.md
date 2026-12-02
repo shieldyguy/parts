@@ -5,7 +5,7 @@
   not connected. Marking KL1. The filed symbol (C22466368) names pin 1 A and pin 3 K.
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Sources: "MR p.1" = Maximum Ratings table p.1; "EC p.2" = Electrical Characteristics table p.2;
 "FD p.1" = Function Diagram p.1; "Fig.2 p.2" = Typical Reverse Characteristics.

@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Function diagram numbers 1 +, 2 ~, 3 ~, 4 -, matching the filed symbol. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Function diagram numbers 1 +, 2 ~, 3 ~, 4 -, matching the filed symbol. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

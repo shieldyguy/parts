@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-08-30
 
-Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-08-30.
 
 RETIRED (Chris, 8/30): the JLC footprint's polarity reads backwards
 against the part, and the keys-mini seed put its nets on swapped pads.

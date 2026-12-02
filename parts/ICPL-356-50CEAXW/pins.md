@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The "C" in the MPN reads as CTR rank C, 200 to 400 % at IF 5 mA, VCE 5 V (order code ICPL-356-5 0 X E: lead form 5, performance 0, rank X, E halogen-free). The LED side and the transistor side are isolated (3750 Vrms, 1 min); their limits are relative to their own pins.
+Drafted by Claude from the datasheet, 2026-11-04. The "C" in the MPN reads as CTR rank C, 200 to 400 % at IF 5 mA, VCE 5 V (order code ICPL-356-5 0 X E: lead form 5, performance 0, rank X, E halogen-free). The LED side and the transistor side are isolated (3750 Vrms, 1 min); their limits are relative to their own pins.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

@@ -5,7 +5,7 @@
 - supply pin: 4 (VCC), 6 (VCC), 18 (AVCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. 32 TQFP pinout (Figure 1-1) matches the filed symbol pin for pin. Read from the full data sheet, not datasheet-summary.pdf. Abs max (§29.1): any pin except RESET -0.5 V to VCC+0.5 V w.r.t. GND; RESET -0.5 V to 13.0 V; 40 mA DC per I/O pin; 200 mA through the VCC and GND pins. DC levels quoted from Table 30-1 (the -40 to 105 C common DC table; the 85 C chapter prints no common table in this file).
+Drafted by Claude from the datasheet, 2026-11-04. 32 TQFP pinout (Figure 1-1) matches the filed symbol pin for pin. Read from the full data sheet, not datasheet-summary.pdf. Abs max (§29.1): any pin except RESET -0.5 V to VCC+0.5 V w.r.t. GND; RESET -0.5 V to 13.0 V; 40 mA DC per I/O pin; 200 mA through the VCC and GND pins. DC levels quoted from Table 30-1 (the -40 to 105 C common DC table; the 85 C chapter prints no common table in this file).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

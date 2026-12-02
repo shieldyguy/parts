@@ -7,7 +7,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 A line swings freely inside +/-24 V; past the 26.2 V minimum breakdown it conducts. The
 clamp at the rated 8 A (8/20 us) is 44 V, so whatever sits on the line behind it must

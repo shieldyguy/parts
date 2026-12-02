@@ -6,7 +6,7 @@
 - supply pin: 3 (VIN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-30.
 
 Variant decode (Device Comparison Table p.3): Y = 1.1 MHz (X is 500 kHz), F = forced PWM (no F is
 PFM at light load). Every voltage in the table is against the chip's own GND pin. Wired as an

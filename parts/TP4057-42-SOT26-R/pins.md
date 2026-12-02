@@ -5,7 +5,7 @@
 - supply pin: 4 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The sheet prints no revision or date anywhere; the date above is the PDF's creation metadata. VCC 4.0 to 9.0 V operating. Charge current IBAT = 1000 V / RPROG (100 mA at 10 kOhm, 500 mA at 1.6 kOhm); 2.9 V trickle threshold.
+Drafted by Claude from the datasheet, 2026-11-04. The sheet prints no revision or date anywhere; the date above is the PDF's creation metadata. VCC 4.0 to 9.0 V operating. Charge current IBAT = 1000 V / RPROG (100 mA at 10 kOhm, 500 mA at 1.6 kOhm); 2.9 V trickle threshold.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

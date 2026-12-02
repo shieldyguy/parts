@@ -5,7 +5,7 @@
 - supply pin: 9 (VDD)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VDD 2.4 to 5.2 V operating. In the 48 LQFP, SEG27 is pin 20 and SEG28 is pin 21 (out of order, the datasheet's own note); the filed symbol has it right. Pin functions are from the Pad Description (die pads 1-16 carry the same functions as LQFP pins 1-16).
+Drafted by Claude from the datasheet, 2026-11-04. VDD 2.4 to 5.2 V operating. In the 48 LQFP, SEG27 is pin 20 and SEG28 is pin 21 (out of order, the datasheet's own note); the filed symbol has it right. Pin functions are from the Pad Description (die pads 1-16 carry the same functions as LQFP pins 1-16).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

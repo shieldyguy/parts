@@ -5,7 +5,7 @@
 - supply pin: 1, 24, 48 (VDD); 9 (VDDA)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. This is the first revision of the sheet; ST's later revisions restate the FT input limit, so check the current sheet before relying on 5 V tolerance near its edge. VDD and VDDA 2.4 to 3.6 V; VDDA must be at or above VDD. The `*` row covers every FT/FTf GPIO not listed (PA8-PA15, PB2-PB15, PF6, PF7; PB6-PB9 are FTf, Fm+ capable); TTa pins (PA0-PA7, PB0, PB1) are NOT 5 V tolerant.
+Drafted by Claude from the datasheet, 2026-11-04. This is the first revision of the sheet; ST's later revisions restate the FT input limit, so check the current sheet before relying on 5 V tolerance near its edge. VDD and VDDA 2.4 to 3.6 V; VDDA must be at or above VDD. The `*` row covers every FT/FTf GPIO not listed (PA8-PA15, PB2-PB15, PF6, PF7; PB6-PB9 are FTf, Fm+ capable); TTa pins (PA0-PA7, PB0, PB1) are NOT 5 V tolerant.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

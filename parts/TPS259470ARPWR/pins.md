@@ -6,7 +6,7 @@
 - supply pin: 5 (IN)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Variant decode (Device Comparison Table p.4): 470 = adjustable OVLO on pin 2, AUXOFF on pin 3, FLT on
 pin 4, active current limit; A = auto-retry after a thermal shutdown (tRST 110 ms, §6.6 p.11). The 472

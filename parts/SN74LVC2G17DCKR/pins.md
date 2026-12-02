@@ -8,7 +8,7 @@
 - supply pin: 5 (VCC)
 - extracted: 2026-10-21
 
-Drafted by Claude from the datasheet, 2026-10-21; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-10-21.
 
 Sources: "7.1 p.4" = Absolute Maximum Ratings; "7.3 p.4" = Recommended Operating Conditions;
 "7.5 p.5" = Electrical Characteristics; "7.6 p.6" = Switching Characteristics -40 to 85 C;

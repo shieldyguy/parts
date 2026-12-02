@@ -5,7 +5,7 @@
 - supply pin: 8 (VDD)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Symbol names pin 4 -VSS; datasheet VSS (same pin).
+Drafted by Claude from the datasheet, 2026-11-04. Symbol names pin 4 -VSS; datasheet VSS (same pin).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

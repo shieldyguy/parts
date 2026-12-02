@@ -5,7 +5,7 @@
 - supply pin: 1 (VIN)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. VIN 4.5 to 40 V operating. The sheet rates the switch pin -0.3 V to Vin, tighter than the catch diode's forward drop at turn-off; use a low-VF Schottky.
+Drafted by Claude from the datasheet, 2026-11-04. VIN 4.5 to 40 V operating. The sheet rates the switch pin -0.3 V to Vin, tighter than the catch diode's forward drop at turn-off; use a low-VF Schottky.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

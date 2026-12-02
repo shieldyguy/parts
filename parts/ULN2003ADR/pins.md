@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. D-package pinout (p.1) matches the filed symbol. No supply pin: E is the reference and COM only returns the clamp diodes. Abs max temperature range for ULN200xA is -20 to 70 C free-air.
+Drafted by Claude from the datasheet, 2026-11-04. D-package pinout (p.1) matches the filed symbol. No supply pin: E is the reference and COM only returns the clamp diodes. Abs max temperature range for ULN200xA is -20 to 70 C free-air.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

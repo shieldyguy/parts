@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pinout matches the filed symbol. hFE rank Y = 160-320 per the suffix.
+Drafted by Claude from the datasheet, 2026-11-04. Pinout matches the filed symbol. hFE rank Y = 160-320 per the suffix.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

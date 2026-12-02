@@ -6,7 +6,7 @@
 - extracted: 2026-08-30
 - footprint origin: the button's centre (10/3, `parts origin`, no shift), from the top view and P.C.B LAYOUT: the 2.0 mm keystake on the 5.1 mm body's centrelines, the four pads symmetric about them.
 
-Drafted by Claude from the datasheet, 2026-08-30; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-08-30.
 
 The circuit diagram bonds A to B and C to D inside the switch; pressing joins
 the AB pair to the CD pair. Same-row terminals are one node, same-column

@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking WE. JLC lists VZ 8.85 to 9.56 V; the datasheet's minimum is 8.65 V, used here.
+Drafted by Claude from the datasheet, 2026-11-04. Marking WE. JLC lists VZ 8.85 to 9.56 V; the datasheet's minimum is 8.65 V, used here.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

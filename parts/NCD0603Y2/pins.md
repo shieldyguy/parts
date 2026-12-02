@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The datasheet numbers pad 1 cathode, pad 2 anode, as the filed symbol does. JLC lists VF 1.6 to 2.6 V; the datasheet's minimum is 1.5 V.
+Drafted by Claude from the datasheet, 2026-11-04. The datasheet numbers pad 1 cathode, pad 2 anode, as the filed symbol does. JLC lists VF 1.6 to 2.6 V; the datasheet's minimum is 1.5 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

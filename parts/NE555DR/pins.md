@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. NE555 is 0 to 70 C. Pin 1 table is for the D package; the FK pinout on p.1 is different.
+Drafted by Claude from the datasheet, 2026-11-04. NE555 is 0 to 70 C. Pin 1 table is for the D package; the FK pinout on p.1 is different.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

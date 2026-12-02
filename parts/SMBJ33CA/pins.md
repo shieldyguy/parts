@@ -4,7 +4,7 @@
 - package: DO-214AA (SMB), 2-terminal, no polarity band
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Bidirectional: either terminal may be the positive one, and the part breaks down the same way
 both ways. It never conducts forward the way a unidirectional TVS does.

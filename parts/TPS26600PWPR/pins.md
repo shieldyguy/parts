@@ -5,7 +5,7 @@
 - supply pin: 1,2 (IN)
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 Variant (Device Comparison Table p.4): TPS26600 has the adjustable overvoltage cut-off on OVP and, with
 MODE open, an electronic circuit breaker with auto-retry. TPS26601 latches instead; TPS26602 replaces

@@ -5,7 +5,7 @@
 - supply pin: 16 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. The MAX232 (not the 232A) falls under the MAX223/MAX230-MAX241 ratings and characteristics tables; it needs 1.0 uF for C1 to C4 (and the VCC bypass C5). VCC 5 V +/-10 %. The charge pump makes V+ about +10 V and V- about -10 V.
+Drafted by Claude from the datasheet, 2026-11-04. The MAX232 (not the 232A) falls under the MAX223/MAX230-MAX241 ratings and characteristics tables; it needs 1.0 uF for C1 to C4 (and the VCC bypass C5). VCC 5 V +/-10 %. The charge pump makes V+ about +10 V and V- about -10 V.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

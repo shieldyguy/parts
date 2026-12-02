@@ -6,7 +6,7 @@
 - supply pin: none
 - extracted: 2026-09-18
 
-Drafted by Claude from the datasheet, 2026-09-18; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-09-18.
 
 The series datasheet covers BZT52C2V0 through BZT52C75. Every number below is the BZT52C3V9 row,
 marking W5 (p.2).

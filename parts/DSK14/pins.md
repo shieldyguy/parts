@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Marking K14. JLC agrees; the datasheet's Tj row reads -55 to 125 / -55 to 150 C without saying which columns; JLC's split taken.
+Drafted by Claude from the datasheet, 2026-11-04. Marking K14. JLC agrees; the datasheet's Tj row reads -55 to 125 / -55 to 150 C without saying which columns; JLC's split taken.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

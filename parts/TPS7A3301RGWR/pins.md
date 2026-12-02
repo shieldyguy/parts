@@ -5,7 +5,7 @@
 - supply pin: 15 (IN)
 - extracted: 2026-11-30
 
-Drafted by Claude from the datasheet, 2026-11-30; Chris to ratify. A negative regulator: IN and
+Drafted by Claude from the datasheet, 2026-11-30. A negative regulator: IN and
 OUT are below GND. VOUT = VREF x (1 + R1/R2), VREF -1.175 V (-1.192 to -1.157 at 25 C), R1 from
 OUT to FB, R2 from FB to GND, R2 240k at most. Enable is two-sided: on at +2 V or more (to +10 V)
 or at -2 V or below (to VIN); off between -0.4 and +0.4 V. Dropout 290 mV typ at 0.5 A, 325 typ

@@ -5,7 +5,7 @@
 - supply pin: 8 (VCC)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Pages are the sheet's printed page numbers (PDF page minus one). VCC 2.7 to 3.6 V; not 5 V tolerant on any pin. The IQ ordering option ships with QE=1 fixed: pins 3 and 7 are IO2/IO3 and the /WP and /HOLD functions are disabled, so they must not float in single/dual SPI use (pull them up).
+Drafted by Claude from the datasheet, 2026-11-04. Pages are the sheet's printed page numbers (PDF page minus one). VCC 2.7 to 3.6 V; not 5 V tolerant on any pin. The IQ ordering option ships with QE=1 fixed: pins 3 and 7 are IO2/IO3 and the /WP and /HOLD functions are disabled, so they must not float in single/dual SPI use (pull them up).
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

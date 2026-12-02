@@ -5,7 +5,7 @@
 - supply pin: 9 (VDD)
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify.
+Drafted by Claude from the datasheet, 2026-11-04.
 Pin numbers are Table 6's TSSOP20 column. The `*` row covers the general push-pull I/O (pins 1, 10, 13, 15-18) not listed explicitly.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |

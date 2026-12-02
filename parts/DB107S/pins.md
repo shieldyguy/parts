@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Package drawing numbers (1) +, (2) -, (3)(4) ~, matching the filed symbol. VF 1.1 V max per leg at 1 A. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Package drawing numbers (1) +, (2) -, (3)(4) ~, matching the filed symbol. VF 1.1 V max per leg at 1 A. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

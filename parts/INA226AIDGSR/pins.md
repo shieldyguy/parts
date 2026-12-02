@@ -5,7 +5,7 @@
 - supply pin: 6 (VS), 2.7 to 5.5 V; GND pin 7
 - extracted: 2026-10-03
 
-Drafted by Claude from the datasheet, 2026-10-03; Chris to ratify against it.
+Drafted by Claude from the datasheet, 2026-10-03.
 
 The sense pins float with the shunt: IN+ and IN- take 0 to 36 V common mode, independent
 of VS, and the chip measures the difference to +-81.92 mV full scale at 2.5 uV per LSB.

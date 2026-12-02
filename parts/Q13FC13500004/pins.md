@@ -5,7 +5,7 @@
 - supply pin: none
 - extracted: 2026-11-04
 
-Drafted by Claude from the datasheet, 2026-11-04; Chris to ratify. Operating -40 to 85 C, storage -55 to 125 C. JLC agrees.
+Drafted by Claude from the datasheet, 2026-11-04. Operating -40 to 85 C, storage -55 to 125 C. JLC agrees.
 
 | Pin | Name | Type | Dir | Swing / Limit | Notes | Source |
 |-----|------|------|-----|---------------|-------|--------|

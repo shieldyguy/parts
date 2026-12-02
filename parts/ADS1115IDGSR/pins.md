@@ -5,7 +5,7 @@
 - supply pin: 8 (VDD), 2.0 to 5.5 V; GND pin 3
 - extracted: 2026-10-03
 
-Drafted by Claude from the datasheet, 2026-10-03; Chris to ratify against it.
+Drafted by Claude from the datasheet, 2026-10-03.
 
 A single supply holds the whole envelope: every analog input lives between GND - 0.3 V
 and VDD + 0.3 V whatever the PGA range says, so the +-6.144 V full scale on a 3.3 V part
