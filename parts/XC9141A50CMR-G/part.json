@@ -1,0 +1,569 @@
+{
+ "lcsc_id": "C2469138",
+ "manufacturer": "Torex Semicon",
+ "mpn": "XC9141A50CMR-G",
+ "description": "DC-DC Converters. XC9141A50CMR-G",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C2469138",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-25-5_L3.0-W1.6-P0.95-LS2.8-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "DC-DC Converters",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "5",
+    "name": "LX",
+    "x": 40.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "VOUT",
+    "x": 40.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "VBAT",
+    "x": -50.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "GND",
+    "x": -50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "CE",
+    "x": -50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -40.0,
+    "y": -20.0,
+    "width": 70.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-25-5_L3.0-W1.6-P0.95-LS2.8-BL",
+  "pads": [
+   {
+    "number": "4",
+    "x": 3.7390000000000327,
+    "y": -5.117999999999938,
+    "width": 2.45,
+    "height": 4.35,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": -3.7390000000000327,
+    "y": -5.117999999999938,
+    "width": 2.45,
+    "height": 4.35,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -3.7390000000000327,
+    "y": 5.117999999999938,
+    "width": 2.45,
+    "height": 4.35,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": 5.117999999999938,
+    "width": 2.45,
+    "height": 4.35,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 3.7390000000000327,
+    "y": 5.117999999999938,
+    "width": 2.45,
+    "height": 4.35,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 5.558899999999994,
+    "y1": 1.9699999999998,
+    "x2": -5.461099999999988,
+    "y2": 1.9699999999998,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -5.461099999999988,
+    "y1": 1.9699999999998,
+    "x2": -5.461099999999988,
+    "y2": -1.9699000000000524,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -5.461099999999988,
+    "y1": -1.9699000000000524,
+    "x2": 5.558899999999994,
+    "y2": -1.9699000000000524,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 5.558899999999994,
+    "y1": -1.9699000000000524,
+    "x2": 5.558899999999994,
+    "y2": 1.9699999999998,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -5.905299999999897,
+    "cy": 5.511599999999817,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -4.001800000000003,
+    "cy": 5.4996000000001,
+    "radius": 0.5,
+    "layer": "assembly",
+    "line_width": 1.0
+   },
+   {
+    "cx": -7.001149999999825,
+    "cy": 5.5001260236502185,
+    "radius": 0.49,
+    "layer": "top_silk",
+    "line_width": 0.98
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.905299999999897,
+      3.149699999999939
+     ],
+     [
+      -5.905299999999897,
+      -3.1496000000001914
+     ],
+     [
+      5.9056000000000495,
+      -3.1496000000001914
+     ],
+     [
+      5.9056000000000495,
+      3.149699999999939
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      4.488100000000031,
+      4.054900000000089
+     ],
+     [
+      2.992000000000189,
+      4.054900000000089
+     ],
+     [
+      2.992000000000189,
+      2.834600000000137
+     ],
+     [
+      4.488100000000031,
+      2.834600000000137
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      0.7478000000000975,
+      4.054900000000089
+     ],
+     [
+      -0.7483999999999469,
+      4.054900000000089
+     ],
+     [
+      -0.7483999999999469,
+      2.834600000000137
+     ],
+     [
+      0.7478000000000975,
+      2.834600000000137
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -2.989799999999832,
+      4.054900000000089
+     ],
+     [
+      -4.4857999999999265,
+      4.054900000000089
+     ],
+     [
+      -4.4857999999999265,
+      2.834600000000137
+     ],
+     [
+      -2.989799999999832,
+      2.834600000000137
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      2.989900000000034,
+      -4.054999999999836
+     ],
+     [
+      4.486100000000079,
+      -4.054999999999836
+     ],
+     [
+      4.486100000000079,
+      -2.8344999999999345
+     ],
+     [
+      2.989900000000034,
+      -2.8344999999999345
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -4.488100000000031,
+      -4.054999999999836
+     ],
+     [
+      -2.9920999999999367,
+      -4.054999999999836
+     ],
+     [
+      -2.9920999999999367,
+      -2.8344999999999345
+     ],
+     [
+      -4.488100000000031,
+      -2.8344999999999345
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      2.9909999999999854,
+      3.9367999999999483
+     ],
+     [
+      4.48700000000008,
+      3.9367999999999483
+     ],
+     [
+      4.48700000000008,
+      5.511599999999817
+     ],
+     [
+      2.9909999999999854,
+      5.511599999999817
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.7481999999999971,
+      3.9367999999999483
+     ],
+     [
+      0.7478000000000975,
+      3.9367999999999483
+     ],
+     [
+      0.7478000000000975,
+      5.511599999999817
+     ],
+     [
+      -0.7481999999999971,
+      5.511599999999817
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.487099999999828,
+      3.9367999999999483
+     ],
+     [
+      -2.9909999999999854,
+      3.9367999999999483
+     ],
+     [
+      -2.9909999999999854,
+      5.511599999999817
+     ],
+     [
+      -4.487099999999828,
+      5.511599999999817
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.9909999999999854,
+      -5.511700000000019
+     ],
+     [
+      4.48700000000008,
+      -5.511700000000019
+     ],
+     [
+      4.48700000000008,
+      -3.936999999999898
+     ],
+     [
+      2.9909999999999854,
+      -3.936999999999898
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.487099999999828,
+      -5.511500000000069
+     ],
+     [
+      -2.9909999999999854,
+      -5.511500000000069
+     ],
+     [
+      -2.9909999999999854,
+      -3.9369000000001506
+     ],
+     [
+      -4.487099999999828,
+      -3.9369000000001506
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/8f0744a2cb23496a8b8c95acb1fd50a0",
+  "step_file_path": "model/XC9141A50CMR-G.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.0005079999999879625,
+   "y": 0.00012699999996812483,
+   "z": 0.65
+  },
+  "bbox_center": {
+   "x": -0.0005079999999879625,
+   "y": 0.00012699999996812483
+  },
+  "width": 2.999994,
+  "height": 2.7999944,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C2469138",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-40\u2103~+85\u2103@(TA)",
+  "Function": "Boost",
+  "Synchronous Rectifier": "Yes",
+  "Frequency - Switching": "1.2MHz",
+  "Voltage - Supply": "650mV~6V",
+  "Output Type": "Fixed",
+  "Output Current": "500mA",
+  "Features": "Overcurrent Protection\u3001Output discharge\u3001Load disconnect",
+  "Switch tube (built-in/external)": "Built-in",
+  "Topology": "Boost",
+  "Output Voltage": "5V",
+  "Number of Outputs": "1"
+ },
+ "ratings": {},
+ "jlc_package": "SOT-25-5",
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "boost",
+  "vin": [
+   0.65,
+   6.0
+  ],
+  "temp": [
+   -40,
+   85
+  ],
+  "vout": 5.0,
+  "adjustable": false,
+  "iout": 0.5,
+  "switch_current": 1.07,
+  "fsw": [
+   1020000.0,
+   1380000.0
+  ],
+  "integrated_switch": true,
+  "synchronous": true,
+  "iq": 0.000781
+ },
+ "params_filed": {
+  "by": "claude boost-xc9141-5v",
+  "from": "datasheet ETR04018-002 p.1 (VBAT 0.65-6.0 V, IOUT 0.5 A typ at 3.3 V in), p.7-9 (fOSC 1.02-1.38 MHz; switch_current is the 5.0 V current limit min 1.07 A; iq is IDD typ 0.781 mA, switching, no load), p.6 (Topr -40 to 85 C)",
+  "date": "2026-12-02"
+ }
+}
