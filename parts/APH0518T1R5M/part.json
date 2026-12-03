@@ -1,0 +1,326 @@
+{
+ "lcsc_id": "C5349670",
+ "manufacturer": "APV",
+ "mpn": "APH0518T1R5M",
+ "description": "Power Inductors. APH0518T1R5M",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C5349670",
+ "jlcpcb_basic_part": false,
+ "package": "IND-SMD_L5.4-W5.2",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Power Inductors",
+ "value": "1.5uH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": 16.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": false,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 0.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": false,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": -16.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": false,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.0,
+    "start_y": -0.01999999999998181,
+    "end_x": -8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": false,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "IND-SMD_L5.4-W5.2",
+  "pads": [
+   {
+    "number": "1",
+    "x": 8.070999999999913,
+    "y": 0.0,
+    "width": 7.4803,
+    "height": 9.8425,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -8.070999999999913,
+    "y": 0.0,
+    "width": 7.4803,
+    "height": 9.8425,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -10.925200000000132,
+    "y1": -5.590499999999793,
+    "x2": -10.929900000000089,
+    "y2": -10.536200000000008,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.929900000000089,
+    "y1": -10.536200000000008,
+    "x2": 10.929900000000089,
+    "y2": -10.536200000000008,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.929900000000089,
+    "y1": -10.536200000000008,
+    "x2": 10.925200000000132,
+    "y2": -5.629899999999907,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.925200000000132,
+    "y1": 5.590499999999793,
+    "x2": -10.929900000000089,
+    "y2": 10.536200000000008,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -10.929900000000089,
+    "y1": 10.536200000000008,
+    "x2": 10.929900000000089,
+    "y2": 10.536200000000008,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 10.929900000000089,
+    "y1": 10.536200000000008,
+    "x2": 10.925200000000132,
+    "y2": 5.551199999999881,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 10.63000000000011,
+    "cy": -10.235999999999876,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      5.905499999999847,
+      -4.133800000000065
+     ],
+     [
+      10.629899999999907,
+      -4.133800000000065
+     ],
+     [
+      10.629899999999907,
+      4.133899999999812
+     ],
+     [
+      5.905499999999847,
+      4.133899999999812
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.62980000000016,
+      -4.133800000000065
+     ],
+     [
+      -5.9054000000001,
+      -4.133800000000065
+     ],
+     [
+      -5.9054000000001,
+      4.133899999999812
+     ],
+     [
+      -10.62980000000016,
+      4.133899999999812
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -10.629899999999907,
+      10.236199999999826
+     ],
+     [
+      -10.629899999999907,
+      -10.236199999999826
+     ],
+     [
+      10.629899999999907,
+      -10.236199999999826
+     ],
+     [
+      10.629899999999907,
+      10.236199999999826
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/044794931d4846a59982af7ef7a425e4",
+  "step_file_path": "model/APH0518T1R5M.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": -5.000000000032756e-05,
+   "z": 1.1357017756785659e-14
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "width": 5.399989199999999,
+  "height": 5.2000912,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C5349670",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Current - Saturation(Isat)": "8A",
+  "Inductance": "1.5uH",
+  "Type": "Molded inductor",
+  "Current Rating": "7.5A",
+  "Tolerance": "\u00b120%",
+  "Application Grade": "Consumer grade",
+  "DC Resistance(DCR)": "26m\u03a9"
+ },
+ "ratings": {
+  "tolerance": "\u00b120%",
+  "current": "7.5A"
+ },
+ "jlc_package": "SMD,5.4x5.2mm",
+ "params": {
+  "kind": "inductor",
+  "mount": "smd",
+  "inductance": 1.5e-06,
+  "tolerance": 20,
+  "current": 6.74,
+  "isat": 6.64,
+  "dcr": 0.026,
+  "shielded": true,
+  "temp": [
+   -55,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "claude dock parts",
+  "from": "datasheet APV APH series rev 2026-09-17 p.1 (molded, metal material, closed magnetic circuit, -55 to 125 C incl. self-heating), p.4 APH0518 table: DCR 26 mOhm max, Isat 6.64 A guaranteed column (8.00 typ, 30% drop), Irms 6.74 A guaranteed column (7.50 typ, 40 C rise)",
+  "date": "2026-12-03"
+ }
+}
