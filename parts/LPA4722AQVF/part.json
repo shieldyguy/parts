@@ -11,238 +11,43 @@
  "component_type": "Integrated Circuits",
  "category": "Audio Power OpAmps",
  "value": "",
- "part_count": 1,
+ "part_count": 3,
  "symbol": {
   "pins": [
    {
     "number": "1",
     "name": "PVDD",
-    "x": -40.0,
-    "y": -60.0,
+    "x": -50.0,
+    "y": -40.0,
     "length": 10.0,
-    "orientation": "up",
+    "orientation": "left",
     "electrical_type": "unspecified",
     "kicad_type": null,
     "is_hidden": false,
     "show_name": true,
     "show_number": true,
-    "owner_part_id": 1,
+    "owner_part_id": 3,
     "number_size": null
    },
    {
     "number": "2",
     "name": "C1P",
-    "x": -70.0,
-    "y": 60.0,
+    "x": 50.0,
+    "y": -40.0,
     "length": 10.0,
-    "orientation": "down",
+    "orientation": "right",
     "electrical_type": "unspecified",
     "kicad_type": null,
     "is_hidden": false,
     "show_name": true,
     "show_number": true,
-    "owner_part_id": 1,
+    "owner_part_id": 3,
     "number_size": null
    },
    {
     "number": "3",
     "name": "PGND",
-    "x": 10.0,
-    "y": 60.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "4",
-    "name": "C1N",
-    "x": -20.0,
-    "y": 60.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "5",
-    "name": "PVSS",
-    "x": -10.0,
-    "y": 60.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "6",
-    "name": "SGND",
-    "x": 20.0,
-    "y": 60.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "7",
-    "name": "INR+",
-    "x": -90.0,
-    "y": 0.0,
-    "length": 10.0,
-    "orientation": "left",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "8",
-    "name": "INR-",
-    "x": -90.0,
-    "y": -10.0,
-    "length": 10.0,
-    "orientation": "left",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "9",
-    "name": "SVDD",
-    "x": 0.0,
-    "y": -60.0,
-    "length": 10.0,
-    "orientation": "up",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "10",
-    "name": "OUTR",
-    "x": 90.0,
-    "y": -10.0,
-    "length": 10.0,
-    "orientation": "right",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "11",
-    "name": "BIAS",
-    "x": 0.0,
-    "y": 60.0,
-    "length": 10.0,
-    "orientation": "down",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "12",
-    "name": "OUTL",
-    "x": 90.0,
-    "y": -40.0,
-    "length": 10.0,
-    "orientation": "right",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "13",
-    "name": "SVDD",
-    "x": 10.0,
-    "y": -60.0,
-    "length": 10.0,
-    "orientation": "up",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "14",
-    "name": "INL-",
-    "x": -90.0,
-    "y": -40.0,
-    "length": 10.0,
-    "orientation": "left",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "15",
-    "name": "INL+",
-    "x": -90.0,
-    "y": -30.0,
-    "length": 10.0,
-    "orientation": "left",
-    "electrical_type": "unspecified",
-    "kicad_type": null,
-    "is_hidden": false,
-    "show_name": true,
-    "show_number": true,
-    "owner_part_id": 1,
-    "number_size": null
-   },
-   {
-    "number": "16",
-    "name": "SHDN#",
-    "x": -90.0,
+    "x": -50.0,
     "y": 20.0,
     "length": 10.0,
     "orientation": "left",
@@ -251,39 +56,363 @@
     "is_hidden": false,
     "show_name": true,
     "show_number": true,
-    "owner_part_id": 1,
+    "owner_part_id": 3,
     "number_size": null
    },
    {
-    "number": "17",
-    "name": "EP",
-    "x": 30.0,
-    "y": 60.0,
+    "number": "4",
+    "name": "C1N",
+    "x": 50.0,
+    "y": -30.0,
     "length": 10.0,
-    "orientation": "down",
+    "orientation": "right",
     "electrical_type": "unspecified",
     "kicad_type": null,
     "is_hidden": false,
     "show_name": true,
     "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "PVSS",
+    "x": 50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "SGND",
+    "x": -50.0,
+    "y": 30.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "7",
+    "name": "INR+",
+    "x": -40.0,
+    "y": 10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 2,
+    "number_size": null
+   },
+   {
+    "number": "8",
+    "name": "INR-",
+    "x": -40.0,
+    "y": -10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 2,
+    "number_size": null
+   },
+   {
+    "number": "9",
+    "name": "SVDD",
+    "x": -50.0,
+    "y": -30.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "10",
+    "name": "OUTR",
+    "x": 40.0,
+    "y": 0.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 2,
+    "number_size": null
+   },
+   {
+    "number": "11",
+    "name": "BIAS",
+    "x": 50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "12",
+    "name": "OUTL",
+    "x": 40.0,
+    "y": 0.0,
+    "length": 20.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
     "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "13",
+    "name": "SVDD",
+    "x": -50.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "14",
+    "name": "INL-",
+    "x": -40.0,
+    "y": -10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "15",
+    "name": "INL+",
+    "x": -40.0,
+    "y": 10.0,
+    "length": 20.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "16",
+    "name": "SHDN#",
+    "x": -50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
+    "number_size": null
+   },
+   {
+    "number": "17",
+    "name": "EP",
+    "x": -50.0,
+    "y": 40.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 3,
     "number_size": null
    }
   ],
   "rectangles": [
    {
-    "x": -80.0,
+    "x": -40.0,
     "y": -50.0,
-    "width": 160.0,
+    "width": 80.0,
     "height": 100.0,
     "line_width": 10.0,
-    "owner_part_id": 1
+    "owner_part_id": 3
    }
   ],
   "lines": [],
   "arcs": [],
   "circles": [],
-  "polylines": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -20.0,
+      20.0
+     ],
+     [
+      20.0,
+      0.0
+     ],
+     [
+      -20.0,
+      -20.0
+     ],
+     [
+      -20.0,
+      20.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -16.0,
+      -10.0
+     ],
+     [
+      -10.0,
+      -10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -16.0,
+      10.0
+     ],
+     [
+      -10.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -13.0,
+      7.0
+     ],
+     [
+      -13.0,
+      13.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -20.0,
+      20.0
+     ],
+     [
+      20.0,
+      0.0
+     ],
+     [
+      -20.0,
+      -20.0
+     ],
+     [
+      -20.0,
+      20.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 2
+   },
+   {
+    "points": [
+     [
+      -16.0,
+      -10.0
+     ],
+     [
+      -10.0,
+      -10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 2
+   },
+   {
+    "points": [
+     [
+      -16.0,
+      10.0
+     ],
+     [
+      -10.0,
+      10.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 2
+   },
+   {
+    "points": [
+     [
+      -13.0,
+      7.0
+     ],
+     [
+      -13.0,
+      13.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 2
+   }
+  ],
   "text": []
  },
  "footprint": {
@@ -1492,5 +1621,30 @@
   "by": "claude dock parts",
   "from": "datasheet LPA4722A jul-2018 p.1 (194 mW typ into 32 ohm at 5 V, THD+N 0.1%), p.4 supply 2.5-5.5 V, -40 to 85 C",
   "date": "2026-12-03"
+ },
+ "symbol_amps": {
+  "amps": "15,14/12 7,8/10",
+  "donor": "TLV9002IDDFR",
+  "left": "1,9,13,-,16,-,3,6,17",
+  "right": "2,4,-,5,11",
+  "top": "",
+  "bottom": ""
+ },
+ "units": {
+  "source": "easyeda",
+  "list": [
+   {
+    "suffix": "A",
+    "owner": 1
+   },
+   {
+    "suffix": "B",
+    "owner": 2
+   },
+   {
+    "suffix": "C",
+    "owner": 3
+   }
+  ]
  }
 }
