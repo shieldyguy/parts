@@ -365,8 +365,8 @@
 		(uuid "7feb5019-32b0-486d-ac95-a9b2441e27bb")
 	)
 	(fp_line
-		(start -1.75 -2.117)
-		(end 1.75 -2.117)
+		(start -2.05 -2.117)
+		(end 2.05 -2.117)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -375,8 +375,8 @@
 		(uuid "eb2dac4e-90a6-4e4a-95e2-6f43abfbd166")
 	)
 	(fp_line
-		(start 1.75 -2.117)
-		(end 1.75 2.142)
+		(start 2.05 -2.117)
+		(end 2.05 2.142)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -385,8 +385,8 @@
 		(uuid "ce771bbf-9c23-4235-b20d-66416accb38a")
 	)
 	(fp_line
-		(start 1.75 2.142)
-		(end -1.75 2.142)
+		(start 2.05 2.142)
+		(end -2.05 2.142)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -395,8 +395,8 @@
 		(uuid "49943ec9-21a8-464c-8a33-fb9618156f9b")
 	)
 	(fp_line
-		(start -1.75 2.142)
-		(end -1.75 -2.117)
+		(start -2.05 2.142)
+		(end -2.05 -2.117)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -476,9 +476,42 @@
 	)
 	(pad "11" smd custom
 		(at 0 0)
-		(size 3 1.6499)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -1.2 0.7734)
+					(xy -1.2 0.375)
+					(xy -1.8 0.375)
+					(xy -1.8 0.125)
+					(xy -1.2 0.125)
+					(xy -1.2 -0.125)
+					(xy -1.8 -0.125)
+					(xy -1.8 -0.375)
+					(xy -1.2 -0.375)
+					(xy -1.2 -0.825)
+					(xy 1.1999 -0.825)
+					(xy 1.1999 -0.375)
+					(xy 1.8 -0.375)
+					(xy 1.8 -0.125)
+					(xy 1.1999 -0.125)
+					(xy 1.1999 0.1249)
+					(xy 1.8 0.1249)
+					(xy 1.8 0.375)
+					(xy 1.1999 0.375)
+					(xy 1.1999 0.825)
+					(xy -1.2 0.825)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "cafdf929-6765-4448-a75f-fe61dd84cf4d")
 	)
 	(model "${GS_LIB}/GS.3dshapes/OPA1622IDRCR.step"
