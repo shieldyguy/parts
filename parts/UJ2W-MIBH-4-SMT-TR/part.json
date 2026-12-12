@@ -1,0 +1,645 @@
+{
+ "lcsc_id": "",
+ "manufacturer": "Same Sky",
+ "mpn": "UJ2W-MIBH-4-SMT-TR",
+ "description": "USB 2.0 micro B receptacle, waterproof IP67, flanged (17.0 mm, 2x \u00f81.60 on 14.0), right angle, SMT, 1.8 A. Drawn from the datasheet; quarantined: not from JLC",
+ "datasheet_url": "https://www.sameskydevices.com/product/resource/uj2w-mibh-4-smt.pdf",
+ "jlcpcb_part_number": "",
+ "jlcpcb_basic_part": false,
+ "package": "UJ2W-MIBH-4-SMT-TR",
+ "ref_des": "J",
+ "component_type": "connector",
+ "category": "USB Connectors",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "VBUS",
+    "x": 30.0,
+    "y": -20.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "D-",
+    "x": 30.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "D+",
+    "x": 30.0,
+    "y": -0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "ID",
+    "x": 30.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "GND",
+    "x": 30.0,
+    "y": 20.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "SHELL",
+    "x": 0.0,
+    "y": 40.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "passive",
+    "kicad_type": "passive",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -20.0,
+    "y": -30.0,
+    "width": 40.0,
+    "height": 60.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "UJ2W-MIBH-4-SMT-TR",
+  "pads": [
+   {
+    "number": "1",
+    "x": -5.118110236220472,
+    "y": -16.73228346456693,
+    "width": 1.5748031496062993,
+    "height": 5.118110236220472,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": -2.559055118110236,
+    "y": -16.73228346456693,
+    "width": 1.5748031496062993,
+    "height": 5.118110236220472,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 0.0,
+    "y": -16.73228346456693,
+    "width": 1.5748031496062993,
+    "height": 5.118110236220472,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 2.559055118110236,
+    "y": -16.73228346456693,
+    "width": 1.5748031496062993,
+    "height": 5.118110236220472,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": 5.118110236220472,
+    "y": -16.73228346456693,
+    "width": 1.5748031496062993,
+    "height": 5.118110236220472,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": -10.039370078740157,
+    "y": -16.53543307086614,
+    "width": 6.299212598425197,
+    "height": 4.330708661417323,
+    "shape": "oval",
+    "hole_diameter": 2.3622047244094486,
+    "hole_length": 4.330708661417323,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 10.039370078740157,
+    "y": -16.53543307086614,
+    "width": 6.299212598425197,
+    "height": 4.330708661417323,
+    "shape": "oval",
+    "hole_diameter": 2.3622047244094486,
+    "hole_length": 4.330708661417323,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "",
+    "x": -9.84251968503937,
+    "y": -7.874015748031496,
+    "width": 4.330708661417323,
+    "height": 4.330708661417323,
+    "shape": "circle",
+    "hole_diameter": 4.330708661417323,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "npth",
+    "plated": false,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "",
+    "x": 9.84251968503937,
+    "y": -7.874015748031496,
+    "width": 4.330708661417323,
+    "height": 4.330708661417323,
+    "shape": "circle",
+    "hole_diameter": 4.330708661417323,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "npth",
+    "plated": false,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -37.40157480314961,
+    "y1": 0.0,
+    "x2": 37.40157480314961,
+    "y2": 0.0,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -26.5748031496063,
+    "y1": -13.779527559055119,
+    "x2": 26.5748031496063,
+    "y2": -13.779527559055119,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 26.5748031496063,
+    "y1": -13.779527559055119,
+    "x2": 28.35787401574803,
+    "y2": -13.54488188976378,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 28.35787401574803,
+    "y1": -13.54488188976378,
+    "x2": 30.019685039370078,
+    "y2": -12.856299212598426,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 30.019685039370078,
+    "y1": -12.856299212598426,
+    "x2": 31.446456692913387,
+    "y2": -11.761417322834646,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 31.446456692913387,
+    "y1": -11.761417322834646,
+    "x2": 32.54133858267716,
+    "y2": -10.334645669291339,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 32.54133858267716,
+    "y1": -10.334645669291339,
+    "x2": 33.22992125984252,
+    "y2": -8.672834645669292,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 33.22992125984252,
+    "y1": -8.672834645669292,
+    "x2": 33.46456692913386,
+    "y2": -6.889763779527559,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 33.46456692913386,
+    "y1": -6.889763779527559,
+    "x2": 33.22992125984252,
+    "y2": -5.106692913385827,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 33.22992125984252,
+    "y1": -5.106692913385827,
+    "x2": 32.54133858267716,
+    "y2": -3.4448818897637796,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 32.54133858267716,
+    "y1": -3.4448818897637796,
+    "x2": 31.446456692913387,
+    "y2": -2.0181102362204726,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 31.446456692913387,
+    "y1": -2.0181102362204726,
+    "x2": 30.019685039370078,
+    "y2": -0.9232283464566926,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 30.019685039370078,
+    "y1": -0.9232283464566926,
+    "x2": 28.35787401574803,
+    "y2": -0.23464566929133923,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 28.35787401574803,
+    "y1": -0.23464566929133923,
+    "x2": 26.5748031496063,
+    "y2": 0.0,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 26.5748031496063,
+    "y1": 0.0,
+    "x2": -26.5748031496063,
+    "y2": 0.0,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -26.5748031496063,
+    "y1": 0.0,
+    "x2": -28.35787401574803,
+    "y2": -0.23464566929133923,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -28.35787401574803,
+    "y1": -0.23464566929133923,
+    "x2": -30.019685039370078,
+    "y2": -0.9232283464566926,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -30.019685039370078,
+    "y1": -0.9232283464566926,
+    "x2": -31.446456692913387,
+    "y2": -2.0181102362204726,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -31.446456692913387,
+    "y1": -2.0181102362204726,
+    "x2": -32.54133858267716,
+    "y2": -3.4448818897637796,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -32.54133858267716,
+    "y1": -3.4448818897637796,
+    "x2": -33.22992125984252,
+    "y2": -5.106692913385827,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -33.22992125984252,
+    "y1": -5.106692913385827,
+    "x2": -33.46456692913386,
+    "y2": -6.889763779527559,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -33.46456692913386,
+    "y1": -6.889763779527559,
+    "x2": -33.22992125984252,
+    "y2": -8.672834645669292,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -33.22992125984252,
+    "y1": -8.672834645669292,
+    "x2": -32.54133858267716,
+    "y2": -10.334645669291339,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -32.54133858267716,
+    "y1": -10.334645669291339,
+    "x2": -31.446456692913387,
+    "y2": -11.761417322834646,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -31.446456692913387,
+    "y1": -11.761417322834646,
+    "x2": -30.019685039370078,
+    "y2": -12.856299212598426,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -30.019685039370078,
+    "y1": -12.856299212598426,
+    "x2": -28.35787401574803,
+    "y2": -13.54488188976378,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -28.35787401574803,
+    "y1": -13.54488188976378,
+    "x2": -26.5748031496063,
+    "y2": -13.779527559055119,
+    "layer": "document",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -19.68503937007874,
+    "y1": -13.779527559055119,
+    "x2": 19.68503937007874,
+    "y2": -13.779527559055119,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 19.68503937007874,
+    "y1": -13.779527559055119,
+    "x2": 19.68503937007874,
+    "y2": 3.7795275590551167,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 19.68503937007874,
+    "y1": 3.7795275590551167,
+    "x2": -19.68503937007874,
+    "y2": 3.7795275590551167,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -19.68503937007874,
+    "y1": 3.7795275590551167,
+    "x2": -19.68503937007874,
+    "y2": -13.779527559055119,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -16.73228346456693,
+    "y1": 3.7795275590551167,
+    "x2": 16.73228346456693,
+    "y2": 3.7795275590551167,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 16.73228346456693,
+    "y1": 3.7795275590551167,
+    "x2": 16.73228346456693,
+    "y2": 11.811023622047244,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 16.73228346456693,
+    "y1": 11.811023622047244,
+    "x2": -16.73228346456693,
+    "y2": 11.811023622047244,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -16.73228346456693,
+    "y1": 11.811023622047244,
+    "x2": -16.73228346456693,
+    "y2": 3.7795275590551167,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -19.68503937007874,
+    "y1": -13.976377952755906,
+    "x2": -19.68503937007874,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 0.47244094488188976
+   },
+   {
+    "x1": 19.68503937007874,
+    "y1": -13.976377952755906,
+    "x2": 19.68503937007874,
+    "y2": 0.0,
+    "layer": "top_silk",
+    "width": 0.47244094488188976
+   },
+   {
+    "x1": -5.118110236220472,
+    "y1": -20.669291338582678,
+    "x2": -5.118110236220472,
+    "y2": -21.8503937007874,
+    "layer": "top_silk",
+    "width": 0.47244094488188976
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -27.559055118110237,
+    "cy": -6.889763779527559,
+    "radius": 3.1496062992125977,
+    "layer": "document",
+    "line_width": 0.3937007874015748
+   },
+   {
+    "cx": 27.559055118110237,
+    "cy": -6.889763779527559,
+    "radius": 3.1496062992125977,
+    "layer": "document",
+    "line_width": 0.3937007874015748
+   }
+  ],
+  "polygons": [],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "",
+  "step_file_path": "model/UJ2W-MIBH-4-SMT-TR.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.0,
+   "y": 2.0,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": 0.0,
+   "y": 2.0
+  },
+  "width": 0.0,
+  "height": 0.0,
+  "seated": true,
+  "seat_note": "placed by hand from a footprint's model line (parts model)"
+ },
+ "_filed": {
+  "from": "/private/tmp/claude-501/-Users-chrismcdowell-tools/c85c2c03-5f08-46b1-bca5-cea863eefd22/scratchpad/parts-agent/uj2w/uj2w.kicad_sch:J1",
+  "by": "parts adopt",
+  "converter": "sheet",
+  "quarantine": "2026-12-11: geometry from the sheet's own library (UJ2W-MIBH-4-SMT-TR.kicad_mod); no datasheet, no envelope. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
+ },
+ "specs": {},
+ "ratings": {},
+ "panel": {
+  "feature": "plug",
+  "at": [
+   0,
+   0
+  ],
+  "from": "Same Sky p.2 Recommended PCB Layout: mouth axis on the centreline, at the PCB edge = the flange's front face, where the enclosure wall sits",
+  "moved_by": [
+   0.0,
+   2.0
+  ],
+  "pad": [
+   "1",
+   -1.3,
+   -4.25
+  ]
+ }
+}
