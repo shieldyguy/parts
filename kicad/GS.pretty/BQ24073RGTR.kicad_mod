@@ -2640,9 +2640,26 @@
 	)
 	(pad "17" smd custom
 		(at 0.0001 -0.0001 270)
-		(size 1.7 1.7)
+		(size 1 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(remove_unused_layers no)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.85 -0.85)
+					(xy 0.85 -0.85)
+					(xy 0.85 0.85)
+					(xy -0.425 0.85)
+					(xy -0.85 0.425)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "71eea85b-a07c-4edd-a7f2-9851e02eb40c")
 	)
 	(model "${GS_LIB}/GS.3dshapes/BQ24073RGTR.step"
