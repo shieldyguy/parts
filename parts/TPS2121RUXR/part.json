@@ -1,0 +1,856 @@
+{
+ "lcsc_id": "C485916",
+ "manufacturer": "Texas Instruments",
+ "mpn": "TPS2121RUXR",
+ "description": "Battery Management ICs. TPS2121RUXR",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C485916",
+ "jlcpcb_basic_part": false,
+ "package": "VQFN-HR-12_L2.5-W2.0-P0.50-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Battery Management ICs",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "OUT",
+    "x": -35.0,
+    "y": -25.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "IN2",
+    "x": -35.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "CP2",
+    "x": -35.0,
+    "y": -5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "OV2",
+    "x": -35.0,
+    "y": 5.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "OV1",
+    "x": -35.0,
+    "y": 15.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "PR1",
+    "x": -35.0,
+    "y": 25.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "7",
+    "name": "IN1",
+    "x": 35.0,
+    "y": 25.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "8",
+    "name": "OUT",
+    "x": 35.0,
+    "y": 15.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "9",
+    "name": "ST",
+    "x": 35.0,
+    "y": 5.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "10",
+    "name": "ILM",
+    "x": 35.0,
+    "y": -5.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "11",
+    "name": "SS",
+    "x": 35.0,
+    "y": -15.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "12",
+    "name": "GND",
+    "x": 35.0,
+    "y": -25.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -25.0,
+    "y": -35.0,
+    "width": 50.0,
+    "height": 70.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "VQFN-HR-12_L2.5-W2.0-P0.50-BL",
+  "pads": [
+   {
+    "number": "1",
+    "x": -1.3784999999998035,
+    "y": 2.656999999999698,
+    "width": 4.1339,
+    "height": 1.5748,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 270.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 1.3775000000000546,
+    "y": 2.656999999999698,
+    "width": 4.1339,
+    "height": 1.5748,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 270.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "7",
+    "x": 1.3775000000000546,
+    "y": -2.6579999999999018,
+    "width": 4.1339,
+    "height": 1.5748,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 270.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "8",
+    "x": -1.3784999999998035,
+    "y": -2.6579999999999018,
+    "width": 4.1339,
+    "height": 1.5748,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 270.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 4.5275000000001455,
+    "y": 2.9529999999999745,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 4.5275000000001455,
+    "y": 0.9839999999999236,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": 4.5275000000001455,
+    "y": -0.9839999999999236,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": 4.5275000000001455,
+    "y": -2.9529999999999745,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "9",
+    "x": -4.5275000000001455,
+    "y": -2.9529999999999745,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "10",
+    "x": -4.5275000000001455,
+    "y": -0.9839999999999236,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "11",
+    "x": -4.5275000000001455,
+    "y": 0.9839999999999236,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "12",
+    "x": -4.5275000000001455,
+    "y": 2.9529999999999745,
+    "width": 2.3622,
+    "height": 0.7874,
+    "shape": "oval",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -4.921499999999924,
+    "y1": 4.330599999999777,
+    "x2": -4.921499999999924,
+    "y2": 4.149899999999889,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": -4.921499999999924,
+    "y1": -4.1503999999999905,
+    "x2": -4.921499999999924,
+    "y2": -4.331000000000131,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": -4.921499999999924,
+    "y1": -4.331000000000131,
+    "x2": -2.919600000000173,
+    "y2": -4.331000000000131,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": 2.9187999999999192,
+    "y1": -4.331000000000131,
+    "x2": 4.920999999999822,
+    "y2": -4.331000000000131,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": -4.921499999999924,
+    "y1": 4.330599999999777,
+    "x2": -2.9693999999999505,
+    "y2": 4.330599999999777,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": 2.9187999999999192,
+    "y1": 4.330599999999777,
+    "x2": 4.920999999999822,
+    "y2": 4.330599999999777,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": 4.920999999999822,
+    "y1": 4.330599999999777,
+    "x2": 4.920999999999822,
+    "y2": 4.149899999999889,
+    "layer": "top_silk",
+    "width": 0.7874
+   },
+   {
+    "x1": 4.920999999999822,
+    "y1": -4.1503999999999905,
+    "x2": 4.920999999999822,
+    "y2": -4.331000000000131,
+    "layer": "top_silk",
+    "width": 0.7874
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -4.921200000000226,
+    "cy": 3.936999999999898,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -1.968499999999949,
+    "cy": 5.904999999999745,
+    "radius": 0.394,
+    "layer": "top_silk",
+    "line_width": 0.7874
+   },
+   {
+    "cx": -1.968499999999949,
+    "cy": 5.904999999999745,
+    "radius": 0.394,
+    "layer": "assembly",
+    "line_width": 0.7874
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      0.6885000000002037,
+      -0.7872999999999593
+     ],
+     [
+      0.6885000000002037,
+      -3.9369000000001506
+     ],
+     [
+      2.0664999999999054,
+      -3.9369000000001506
+     ],
+     [
+      2.0664999999999054,
+      -0.7872999999999593
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.067500000000109,
+      -0.7872999999999593
+     ],
+     [
+      -2.067500000000109,
+      -3.9369000000001506
+     ],
+     [
+      -0.6894999999999527,
+      -3.9369000000001506
+     ],
+     [
+      -0.6894999999999527,
+      -0.7872999999999593
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -2.067500000000109,
+      3.9369000000001506
+     ],
+     [
+      -2.067500000000109,
+      0.7872999999999593
+     ],
+     [
+      -0.6894999999999527,
+      0.7872999999999593
+     ],
+     [
+      -0.6894999999999527,
+      3.9369000000001506
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      0.6885000000002037,
+      3.9369000000001506
+     ],
+     [
+      0.6885000000002037,
+      0.7872999999999593
+     ],
+     [
+      2.0664999999999054,
+      0.7872999999999593
+     ],
+     [
+      2.0664999999999054,
+      3.9369000000001506
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.3465000000001055,
+      -3.3467000000000553
+     ],
+     [
+      4.921299999999974,
+      -3.3467000000000553
+     ],
+     [
+      4.921299999999974,
+      -2.5592999999998938
+     ],
+     [
+      3.3465000000001055,
+      -2.5592999999998938
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.3465000000001055,
+      -1.3777000000000044
+     ],
+     [
+      4.921299999999974,
+      -1.3777000000000044
+     ],
+     [
+      4.921299999999974,
+      -0.5903000000002976
+     ],
+     [
+      3.3465000000001055,
+      -0.5903000000002976
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.3465000000001055,
+      0.5902999999998428
+     ],
+     [
+      4.921299999999974,
+      0.5902999999998428
+     ],
+     [
+      4.921299999999974,
+      1.3777000000000044
+     ],
+     [
+      3.3465000000001055,
+      1.3777000000000044
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.3465000000001055,
+      2.5592999999998938
+     ],
+     [
+      4.921299999999974,
+      2.5592999999998938
+     ],
+     [
+      4.921299999999974,
+      3.3467000000000553
+     ],
+     [
+      3.3465000000001055,
+      3.3467000000000553
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.921100000000024,
+      2.5592999999998938
+     ],
+     [
+      -3.3463000000001557,
+      2.5592999999998938
+     ],
+     [
+      -3.3463000000001557,
+      3.3467000000000553
+     ],
+     [
+      -4.921100000000024,
+      3.3467000000000553
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.921100000000024,
+      0.5902999999998428
+     ],
+     [
+      -3.3463000000001557,
+      0.5902999999998428
+     ],
+     [
+      -3.3463000000001557,
+      1.3777000000000044
+     ],
+     [
+      -4.921100000000024,
+      1.3777000000000044
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.921100000000024,
+      -1.3777000000000044
+     ],
+     [
+      -3.3463000000001557,
+      -1.3777000000000044
+     ],
+     [
+      -3.3463000000001557,
+      -0.5903000000002976
+     ],
+     [
+      -4.921100000000024,
+      -0.5903000000002976
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.921100000000024,
+      -3.3467000000000553
+     ],
+     [
+      -3.3463000000001557,
+      -3.3467000000000553
+     ],
+     [
+      -3.3463000000001557,
+      -2.5592999999998938
+     ],
+     [
+      -4.921100000000024,
+      -2.5592999999998938
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      4.921299999999974,
+      -3.936999999999898
+     ],
+     [
+      -4.921200000000226,
+      -3.936999999999898
+     ],
+     [
+      -4.921200000000226,
+      3.936999999999898
+     ],
+     [
+      4.921299999999974,
+      3.936999999999898
+     ],
+     [
+      4.921299999999974,
+      3.700800000000072
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/b3b163ff5ac04d1fb107c30a7d954e0d",
+  "step_file_path": "model/TPS2121RUXR.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": -8.890000000638665e-05,
+   "y": 5.0800000044648463e-05,
+   "z": 0.0
+  },
+  "bbox_center": {
+   "x": -8.890000000660869e-05,
+   "y": 5.080000004498153e-05
+  },
+  "width": 1.9999959999999999,
+  "height": 2.4999949999999997,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C485916",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-40℃~+125℃",
+  "Number of Channels": "2",
+  "FET Type": "Integrated FET",
+  "Input Voltage (Vin)": "2.8V~22V",
+  "Quiescent Current": "200uA",
+  "Features": "Reverse current blocking、Overvoltage lockout、Under-voltage lockout、Over temperature protection、Short-Circuit  Protection",
+  "RDS(on)": "56mΩ"
+ },
+ "ratings": {},
+ "jlc_package": "VQFN-HR-12(2x2.5)",
+ "params": {
+  "kind": "power_switch",
+  "mount": "smd",
+  "function": "ideal_diode",
+  "vin": [
+   2.8,
+   22
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "channels": 2,
+  "current": 4.5,
+  "rds_on": 0.1,
+  "current_limit": true,
+  "reverse_blocking": true,
+  "external_fet": false
+ },
+ "params_filed": {
+  "by": "claude",
+  "from": "SLVSEA3D p.6-8; rds_on is the max at -40 to 125 C junction, VIN >= 5 V; temp is junction",
+  "date": "2026-12-08"
+ }
+}
