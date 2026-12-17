@@ -17,6 +17,11 @@ KiCad finds it through the GS_LIB path variable, set to <this repo>/kicad.
 The tools (github.com/shieldyguy/tools: `parts`, `sch`, `pcb`) read and write
 it; `parts get <LCSC>` files a new part. See parts/README.md for the formats.
 
+kicad/GS.kicad_sym is one file that every filing adds to at its end. A merge
+that conflicts in it is settled by `parts library merge --write`, by whole
+symbol, and `parts library check --symbols` reads it whole: every symbol, none
+twice, each filed part with its symbol.
+
 This is the house library, the one real designs use. A second set, the cloud
 libraries, exists for evaluation tasks and shares no files with this one:
 `~/tools/docs/parts-libraries.md` is the guide to both. Nothing from there is
