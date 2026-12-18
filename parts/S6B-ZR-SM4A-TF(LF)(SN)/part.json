@@ -126,7 +126,7 @@
   "name": "CONN-SMD_S6B-ZR-SM4A-TF",
   "pads": [
    {
-    "number": "6",
+    "number": "1",
     "x": 14.764000000000124,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -142,7 +142,7 @@
     "mask_expansion": null
    },
    {
-    "number": "5",
+    "number": "2",
     "x": 8.858000000000175,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -158,7 +158,7 @@
     "mask_expansion": null
    },
    {
-    "number": "4",
+    "number": "3",
     "x": 2.9529999999999745,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -174,7 +174,7 @@
     "mask_expansion": null
    },
    {
-    "number": "3",
+    "number": "4",
     "x": -2.9529999999999745,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -190,7 +190,7 @@
     "mask_expansion": null
    },
    {
-    "number": "2",
+    "number": "5",
     "x": -8.858000000000175,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -206,7 +206,7 @@
     "mask_expansion": null
    },
    {
-    "number": "1",
+    "number": "6",
     "x": -14.764000000000124,
     "y": -7.43100000000004,
     "width": 3.1496,
@@ -403,8 +403,8 @@
   "arcs": [],
   "circles": [
    {
-    "cx": -23.622047,
-    "cy": -10.393701,
+    "cx": 23.621999999999844,
+    "cy": -10.393799999999828,
     "radius": 0.1181,
     "layer": "component_polarity",
     "line_width": 0.2362
@@ -729,30 +729,5 @@
   "from": "specs",
   "date": "2026-11-07"
  },
- "jlc_package": "SMD,P=1.5mm,Surface Mount\uff0cRight Angle",
- "pad_edits": [
-  {
-   "pads": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "renumber": [
-    "6",
-    "5",
-    "4",
-    "3",
-    "2",
-    "1"
-   ],
-   "from": "JST ZH connector sheet (datasheet.pdf) p.3, SM4 side entry type, front view: Circuit No.1 at the left; KiCad Connector_JST:JST_ZH_S6B-ZR-SM4A-TF_1x06-1MP_P1.50mm_Horizontal has pad 1 at x -3.75",
-   "mark": [
-    -6.0,
-    -2.64
-   ]
-  }
- ]
+ "jlc_package": "SMD,P=1.5mm,Surface Mount\uff0cRight Angle"
 }
