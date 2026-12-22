@@ -1,0 +1,188 @@
+(footprint "2929SQ-501GEC"
+	(version 20241229)
+	(generator "lcsc2kicad")
+	(generator_version "0.1")
+	(layer "F.Cu")
+	(descr "IND-SMD_2929SQ-501GEC")
+	(tags "")
+	(property "Reference" "REF**"
+		(at 0 -5.33 0)
+		(layer "F.SilkS")
+		(uuid "6ad8e21e-9b56-472f-baad-d5a10710be5f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "2929SQ-501GEC"
+		(at 0 5.33 0)
+		(layer "F.Fab")
+		(uuid "a00927db-661d-4569-97f6-be1492f5f169")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8b97a07c-9e00-48b3-9338-41613365c337")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "IND-SMD_2929SQ-501GEC"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ac6e98d-476d-48b5-87b2-bc69b7bbebd3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start 5.2288 -3.75)
+		(end -5.2288 -3.75)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "453c7a15-50ca-43df-b4b5-f8dea624551b")
+	)
+	(fp_line
+		(start -5.2288 3.75)
+		(end 5.2288 3.75)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4892e6d2-de7f-4c50-9012-498ebc1e0418")
+	)
+	(fp_circle
+		(center -7 3.745)
+		(end -6.97 3.745)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "de54ad22-cd33-452f-9bab-896238f7e2e2")
+	)
+	(fp_poly
+		(pts
+			(xy -7 3.745)
+			(xy -7 -3.745)
+			(xy 7 -3.745)
+			(xy 7 3.745)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "9dd379f6-0122-40a9-8ae1-7126d7c89862")
+	)
+	(fp_poly
+		(pts
+			(xy 6 -3.745)
+			(xy 7 -3.745)
+			(xy 7 3.745)
+			(xy 6 3.745)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "43be3091-f9c5-4640-af0d-4d57974367c0")
+	)
+	(fp_poly
+		(pts
+			(xy -7 -3.745)
+			(xy -6 -3.745)
+			(xy -6 3.745)
+			(xy -7 3.745)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "aeb044fb-ea8b-4142-ab8e-ca512e13eef0")
+	)
+	(fp_line
+		(start -8 -4.38)
+		(end 8 -4.38)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "86a65365-375d-46aa-b7a2-ed2cf51b8ad7")
+	)
+	(fp_line
+		(start 8 -4.38)
+		(end 8 4.38)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "547e4026-4d65-4eec-8bc6-217ba0022435")
+	)
+	(fp_line
+		(start 8 4.38)
+		(end -8 4.38)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e99e19ed-828d-442b-afd9-abd7f908322d")
+	)
+	(fp_line
+		(start -8 4.38)
+		(end -8 -4.38)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e943c43d-10e1-44dd-8e5b-4665b537d1bb")
+	)
+	(pad "1" smd rect
+		(at -6.605 0)
+		(size 2.29 8.26)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "ca270536-7264-4b6d-94ec-fce8b3ecb3e5")
+	)
+	(pad "2" smd rect
+		(at 6.605 0)
+		(size 2.29 8.26)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "037da607-d312-4b85-a4af-7e35e21858c8")
+	)
+	(embedded_fonts no)
+)

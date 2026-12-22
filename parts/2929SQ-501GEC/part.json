@@ -1,0 +1,268 @@
+{
+ "lcsc_id": "C19191644",
+ "manufacturer": "Coilcraft",
+ "mpn": "2929SQ-501GEC",
+ "description": "Inductors (SMD). SMD,14x7.4mm Inductors (SMD) ROHS",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C19191644",
+ "jlcpcb_basic_part": false,
+ "package": "IND-SMD_2929SQ-501GEC",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Inductors (SMD)",
+ "value": "500nH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.0,
+    "start_y": -0.01999999999998181,
+    "end_x": -8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 0.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 16.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "IND-SMD_2929SQ-501GEC",
+  "pads": [
+   {
+    "number": "1",
+    "x": -26.003900000000158,
+    "y": 0.0,
+    "width": 9.0157,
+    "height": 32.5196,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 26.004099999999653,
+    "y": 0.0,
+    "width": 9.0157,
+    "height": 32.5196,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 20.585999999999785,
+    "y1": -14.763699999999972,
+    "x2": -20.58600000000024,
+    "y2": -14.763699999999972,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -20.58600000000024,
+    "y1": 14.763699999999972,
+    "x2": 20.585999999999785,
+    "y2": 14.763699999999972,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -27.559099999999944,
+    "cy": 14.74409999999989,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -27.559000000000196,
+      14.74409999999989
+     ],
+     [
+      -27.559000000000196,
+      -14.744000000000142
+     ],
+     [
+      27.55899999999974,
+      -14.744000000000142
+     ],
+     [
+      27.55899999999974,
+      14.74409999999989
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      23.622100000000046,
+      -14.74409999999989
+     ],
+     [
+      27.559099999999944,
+      -14.74409999999989
+     ],
+     [
+      27.559099999999944,
+      14.74409999999989
+     ],
+     [
+      23.622100000000046,
+      14.74409999999989
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -27.559099999999944,
+      -14.74409999999989
+     ],
+     [
+      -23.622100000000046,
+      -14.74409999999989
+     ],
+     [
+      -23.622100000000046,
+      14.74409999999989
+     ],
+     [
+      -27.559099999999944,
+      14.74409999999989
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": null,
+ "_filed": {
+  "from": "C19191644",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {},
+ "ratings": {},
+ "jlc_package": "SMD,14x7.4mm",
+ "params": {
+  "kind": "inductor",
+  "inductance": 5e-07,
+  "tolerance": 2,
+  "current": 4.3,
+  "dcr": 0.0165,
+  "srf": 500000000.0,
+  "shielded": false,
+  "q": [
+   {
+    "value": 180,
+    "freq": 50000000.0
+   }
+  ],
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "parts get",
+  "from": "Coilcraft Document 720-1, revised 12/01/21, p.1 row 2929SQ-501_E_: 500 nH, G = 2 %, Q 180 typ at 50 MHz, SRF 0.500 GHz min, DCR 16.5 mohm max, Irms 4.3 A for a 20 C rise from 25 C ambient (reference only); ambient -40 to 125 C with Irms; air core, unshielded",
+  "date": "2026-12-21"
+ }
+}

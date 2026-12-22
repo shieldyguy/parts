@@ -1,0 +1,289 @@
+{
+ "lcsc_id": "C7420017",
+ "manufacturer": "FOJAN",
+ "mpn": "FPM253WFR002TML",
+ "description": "Current Sense Resistors / Shunt Resistors. FPM253WFR002TML",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C7420017",
+ "jlcpcb_basic_part": false,
+ "package": "RES-SMD_L6.4-W3.2_SD2512",
+ "ref_des": "R",
+ "component_type": "Resistors",
+ "category": "Current Sense Resistors / Shunt Resistors",
+ "value": "2m\u03a9",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -5.0,
+    "width": 20.0,
+    "height": 10.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "RES-SMD_L6.4-W3.2_SD2512",
+  "pads": [
+   {
+    "number": "1",
+    "x": -8.66110000000026,
+    "y": 0.0,
+    "width": 12.2047,
+    "height": 15.748,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 8.660899999999856,
+    "y": 0.0,
+    "width": 12.2047,
+    "height": 15.748,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 3.0000999999997475,
+    "y1": 9.0,
+    "x2": 16.000099999999748,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 16.000099999999748,
+    "y1": 9.0,
+    "x2": 16.000099999999748,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 16.000099999999748,
+    "y1": -9.0,
+    "x2": 3.0000999999997475,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -2.9999000000002525,
+    "y1": -9.0,
+    "x2": -15.999900000000252,
+    "y2": -9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -15.999900000000252,
+    "y1": -9.0,
+    "x2": -15.999900000000252,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -15.999900000000252,
+    "y1": 9.0,
+    "x2": -2.9999000000002525,
+    "y2": 9.0,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -12.59840000000031,
+    "cy": 6.299199999999928,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -12.59840000000031,
+      6.299199999999928
+     ],
+     [
+      -12.59840000000031,
+      -6.299199999999928
+     ],
+     [
+      12.598399999999856,
+      -6.299199999999928
+     ],
+     [
+      12.598399999999856,
+      6.299199999999928
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      4.723899999999958,
+      -6.299199999999928
+     ],
+     [
+      12.597899999999754,
+      -6.299199999999928
+     ],
+     [
+      12.597899999999754,
+      6.299199999999928
+     ],
+     [
+      4.723899999999958,
+      6.299199999999928
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -12.598100000000159,
+      -6.299199999999928
+     ],
+     [
+      -4.724099999999908,
+      -6.299199999999928
+     ],
+     [
+      -4.724099999999908,
+      6.299199999999928
+     ],
+     [
+      -12.598100000000159,
+      6.299199999999928
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/ac76d173718948429dcb6db02d1a1440",
+  "step_file_path": "model/FPM253WFR002TML.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -5.773159728050814e-14,
+   "y": 0.0,
+   "z": 0.10000000000000005
+  },
+  "bbox_center": {
+   "x": -5.773159728050814e-14,
+   "y": 0.0
+  },
+  "width": 6.3999872,
+  "height": 3.2020001999999996,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C7420017",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Resistance": "2m\u03a9",
+  "Power(Watts)": "3W",
+  "Type": "Current Sense Resistor",
+  "Tolerance": "\u00b11%",
+  "Temperature Coefficient": "\u00b150ppm/\u2103",
+  "Mounting Type": "Surface Mount"
+ },
+ "ratings": {
+  "tolerance": "\u00b11%",
+  "tempco": "\u00b150ppm/\u2103",
+  "power": "3W"
+ },
+ "jlc_package": "2512",
+ "params": {
+  "kind": "resistor",
+  "resistance": 0.002,
+  "tolerance": 1,
+  "power": 3,
+  "tempco": 50,
+  "technology": "metal_alloy",
+  "mount": "smd",
+  "temp": [
+   -55,
+   170
+  ]
+ },
+ "params_filed": {
+  "by": "parts get",
+  "from": "FOJAN FPM series sheet FJ-JS-3001-V1.0/2025.09.24 p.4 row 2512-L (suffix L, large electrode): 3 W at 70 C, +-50 ppm/C, 0.5 to 4 mohm, -55 to 170 C; F = 1 %, R002 = 2 mohm (p.2). No working voltage given",
+  "date": "2026-12-21"
+ }
+}
