@@ -1,0 +1,242 @@
+{
+ "lcsc_id": "C1853595",
+ "manufacturer": "YAGEO",
+ "mpn": "CC0603KPX5R7BB225",
+ "description": "2.2 uF 10% X5R 16 V 0603 ceramic capacitor. JLC lists it (C1853595) with no EasyEDA footprint; filed from the Altium board the part came from: that board's footprint FP-CC0603-DA-MFG (C6), the house capacitor symbol. Quarantined: no datasheet, no STEP",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C1853595",
+ "jlcpcb_basic_part": false,
+ "package": "FP-CC0603-DA-MFG",
+ "ref_des": "C",
+ "component_type": "",
+ "category": "",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -8.0
+     ],
+     [
+      -2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      -8.0
+     ],
+     [
+      2.0,
+      8.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -5.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      5.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "FP-CC0603-DA-MFG",
+  "pads": [
+   {
+    "number": "1",
+    "x": -2.952755905511811,
+    "y": 0.0,
+    "width": 3.1496062992125986,
+    "height": 3.543307086614173,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 2.952755905511811,
+    "y": 0.0,
+    "width": 3.1496062992125986,
+    "height": 3.543307086614173,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -3.3464566929133857,
+    "y1": -3.3464566929133857,
+    "x2": 3.3464566929133857,
+    "y2": -3.3464566929133857,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": -3.3464566929133857,
+    "y1": 3.3464566929133857,
+    "x2": 3.3464566929133857,
+    "y2": 3.3464566929133857,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 5.31496062992126,
+    "y1": -2.952755905511811,
+    "x2": 5.31496062992126,
+    "y2": 2.952755905511811,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": -5.31496062992126,
+    "y1": -2.952755905511811,
+    "x2": 5.31496062992126,
+    "y2": -2.952755905511811,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": -5.31496062992126,
+    "y1": -2.952755905511811,
+    "x2": -5.31496062992126,
+    "y2": 2.952755905511811,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 0.0,
+    "y1": -1.968503937007874,
+    "x2": 0.0,
+    "y2": 1.968503937007874,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -1.968503937007874,
+    "y1": 0.0,
+    "x2": 1.968503937007874,
+    "y2": 0.0,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -5.31496062992126,
+    "y1": 2.952755905511811,
+    "x2": 5.31496062992126,
+    "y2": 2.952755905511811,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   }
+  ],
+  "arcs": [],
+  "circles": [],
+  "polygons": [],
+  "text": []
+ },
+ "model_3d": null,
+ "_filed": {
+  "from": "Desktop/shieldy/Contract/JTT/french/design/2026-12-21-waavtek-main/build/adopt/mcu.kicad_sch:C6",
+  "by": "parts adopt",
+  "converter": "sheet",
+  "quarantine": "2026-12-21: geometry from the sheet's own library (FP-CC0603-DA-MFG.kicad_mod); no datasheet, no envelope, no STEP. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
+ },
+ "specs": {},
+ "ratings": {},
+ "symbol_from": "CC0603KRX7R9BB103",
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 2.2e-06,
+  "voltage": 16,
+  "tolerance": 10,
+  "dielectric": "X5R",
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "Claude (waavtek-main conversion)",
+  "from": "the Altium component's parameters (YAGEO, 2.2 uF X5R 10% 16 V); no datasheet read",
+  "date": "2026-12-21"
+ }
+}

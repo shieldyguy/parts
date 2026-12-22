@@ -1,0 +1,112 @@
+(footprint "VJ0603Y223KXXAP"
+	(version 20241229)
+	(generator "lcsc2kicad")
+	(generator_version "0.1")
+	(layer "F.Cu")
+	(descr "CAPC1608X92X38LL15T08")
+	(tags "")
+	(property "Reference" "REF**"
+		(at 0 -1.575 0)
+		(layer "F.SilkS")
+		(uuid "8807d2e8-7e47-4c66-a037-cb5a434730a4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "VJ0603Y223KXXAP"
+		(at 0 1.575 0)
+		(layer "F.Fab")
+		(uuid "7506c489-5923-41ae-9f6f-51a25d6c2fa1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a05f29f-594c-4d0b-bca0-7acd038bebc0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "CAPC1608X92X38LL15T08"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1dff2a34-130f-4db0-a42a-bd9e35b5c1a0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.325 -0.625)
+		(end 1.325 -0.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "10d04f5d-3fe5-44f2-aaec-00acc1e54851")
+	)
+	(fp_line
+		(start 1.325 -0.625)
+		(end 1.325 0.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bb1330cd-f0ce-4621-ba6f-31c8fe8c63d6")
+	)
+	(fp_line
+		(start 1.325 0.625)
+		(end -1.325 0.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a0199a41-3129-40a8-9bb5-c890f82a9670")
+	)
+	(fp_line
+		(start -1.325 0.625)
+		(end -1.325 -0.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "09f51c34-435d-46ba-8e11-a8cd08bf6672")
+	)
+	(pad "1" smd rect
+		(at -0.625 0)
+		(size 0.9 0.75)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "8ca6b1c5-b6f5-4a59-853a-aa5bbf7f43b8")
+	)
+	(pad "2" smd rect
+		(at 0.625 0)
+		(size 0.9 0.75)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(remove_unused_layers no)
+		(uuid "f00631ea-d460-43b5-a3b6-522e3f243d75")
+	)
+	(embedded_fonts no)
+)

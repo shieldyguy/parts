@@ -1,0 +1,215 @@
+{
+ "lcsc_id": "C1441500",
+ "manufacturer": "Bourns",
+ "mpn": "PWR220T-35-2R00F",
+ "description": "2 ohm 1% 35 W thick film resistor, TO-220-2. JLC lists it (C1441500) with no EasyEDA footprint; filed from the Altium board the part came from: that board's footprint FP-PWR220T-20-MFG (R12), the house resistor symbol. Quarantined: no datasheet, no STEP",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C1441500",
+ "jlcpcb_basic_part": false,
+ "package": "FP-PWR220T-20-MFG",
+ "ref_des": "R",
+ "component_type": "",
+ "category": "",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -4.0,
+    "width": 20.0,
+    "height": 8.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "FP-PWR220T-20-MFG",
+  "pads": [
+   {
+    "number": "1",
+    "x": -10.0,
+    "y": 0.984251968503937,
+    "width": 7.283464566929134,
+    "height": 7.283464566929134,
+    "shape": "rect",
+    "hole_diameter": 4.724409448818897,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 10.0,
+    "y": 0.984251968503937,
+    "width": 7.283464566929134,
+    "height": 7.283464566929134,
+    "shape": "circle",
+    "hole_diameter": 4.724409448818897,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 20.62992125984252,
+    "y1": 8.622047244094487,
+    "x2": -20.62992125984252,
+    "y2": 8.622047244094487,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 20.62992125984252,
+    "y1": -8.622047244094487,
+    "x2": 20.62992125984252,
+    "y2": 8.622047244094487,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 20.62992125984252,
+    "y1": -8.622047244094487,
+    "x2": -20.62992125984252,
+    "y2": -8.622047244094487,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": -20.62992125984252,
+    "y1": -8.622047244094487,
+    "x2": -20.62992125984252,
+    "y2": 8.622047244094487,
+    "layer": "top_silk",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 21.023622047244093,
+    "y1": 9.015748031496063,
+    "x2": -21.023622047244093,
+    "y2": 9.015748031496063,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 21.023622047244093,
+    "y1": -9.015748031496063,
+    "x2": 21.023622047244093,
+    "y2": 9.015748031496063,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 21.023622047244093,
+    "y1": -9.015748031496063,
+    "x2": -21.023622047244093,
+    "y2": -9.015748031496063,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   },
+   {
+    "x1": 1.968503937007874,
+    "y1": 0.0,
+    "x2": -1.968503937007874,
+    "y2": 0.0,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": 0.0,
+    "y1": -1.968503937007874,
+    "x2": 0.0,
+    "y2": 1.968503937007874,
+    "layer": "assembly",
+    "width": 0.3937007874015748
+   },
+   {
+    "x1": -21.023622047244093,
+    "y1": -9.015748031496063,
+    "x2": -21.023622047244093,
+    "y2": 9.015748031496063,
+    "layer": "assembly",
+    "width": 0.7874015748031497
+   }
+  ],
+  "arcs": [],
+  "circles": [],
+  "polygons": [],
+  "text": []
+ },
+ "model_3d": null,
+ "_filed": {
+  "from": "Desktop/shieldy/Contract/JTT/french/design/2026-12-21-waavtek-main/build/adopt/dac.kicad_sch:R12",
+  "by": "parts adopt",
+  "converter": "sheet",
+  "quarantine": "2026-12-21: geometry from the sheet's own library (FP-PWR220T-20-MFG.kicad_mod); no datasheet, no envelope, no STEP. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
+ },
+ "specs": {},
+ "ratings": {},
+ "symbol_from": "RC0603FR-0710KL",
+ "params": {
+  "kind": "resistor",
+  "resistance": 2,
+  "tolerance": 1,
+  "power": 35,
+  "tempco": 100,
+  "technology": "thick_film",
+  "temp": [
+   -55,
+   155
+  ],
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "Claude (waavtek-main conversion)",
+  "from": "the Altium component's parameters (2 ohm 1% 35 W 100 ppm thick film TO-220, -55 to 155 C); no datasheet read; 35 W is with a heat sink",
+  "date": "2026-12-21"
+ }
+}
