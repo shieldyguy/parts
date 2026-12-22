@@ -1,0 +1,528 @@
+{
+ "lcsc_id": "C501341",
+ "manufacturer": "PANASONIC",
+ "mpn": "35SVPF120M",
+ "description": "Solid Polymer Electrolytic Capacitor. 35SVPF120M",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C501341",
+ "jlcpcb_basic_part": false,
+ "package": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD",
+ "ref_des": "C",
+ "component_type": "Capacitors",
+ "category": "Solid Polymer Electrolytic Capacitor",
+ "value": "120uF",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": 4.440000000000001,
+    "start_y": 6.9,
+    "end_x": 4.530000000000001,
+    "end_y": -7.03,
+    "radius": 10.0,
+    "large_arc": false,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -2.0,
+      -7.0
+     ],
+     [
+      -2.0,
+      7.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -10.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -9.0,
+      -5.0
+     ],
+     [
+      -5.0,
+      -5.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   },
+   {
+    "points": [
+     [
+      -7.0,
+      -7.0
+     ],
+     [
+      -7.0,
+      -3.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD",
+  "pads": [
+   {
+    "number": "2",
+    "x": 17.716499999999996,
+    "y": 0.0,
+    "width": 17.7165,
+    "height": 6.4961,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": -17.716499999999996,
+    "y": 0.0,
+    "width": 17.7165,
+    "height": 6.4961,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 20.57529999999997,
+    "y1": -3.3559000000000196,
+    "x2": 20.57529999999997,
+    "y2": -20.575600000000122,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 20.57529999999997,
+    "y1": -20.575600000000122,
+    "x2": -12.165700000000015,
+    "y2": -20.575600000000122,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -12.165700000000015,
+    "y1": -20.575600000000122,
+    "x2": -20.576100000000224,
+    "y2": -12.165199999999913,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -20.576100000000224,
+    "y1": -12.165199999999913,
+    "x2": -20.576100000000224,
+    "y2": -3.3559000000000196,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 20.57529999999997,
+    "y1": 3.3560999999999694,
+    "x2": 20.57529999999997,
+    "y2": 20.575800000000072,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": 20.57529999999997,
+    "y1": 20.575800000000072,
+    "x2": -12.165700000000015,
+    "y2": 20.575800000000072,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -12.165700000000015,
+    "y1": 20.575800000000072,
+    "x2": -20.576100000000224,
+    "y2": 12.165399999999863,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -20.576100000000224,
+    "y1": 12.165399999999863,
+    "x2": -20.576100000000224,
+    "y2": 3.3560999999999694,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -21.6545000000001,
+    "cy": 20.27599999999984,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -17.234699999999975,
+      -4.054999999999836
+     ],
+     [
+      -17.234699999999975,
+      4.055199999999786
+     ],
+     [
+      -16.01810000000023,
+      4.055199999999786
+     ],
+     [
+      -16.01810000000023,
+      -4.054999999999836
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -19.0595000000003,
+      -0.6082000000001244
+     ],
+     [
+      -19.0595000000003,
+      0.6084000000000742
+     ],
+     [
+      -14.193300000000363,
+      0.6084000000000742
+     ],
+     [
+      -14.193300000000363,
+      -0.6082000000001244
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      19.058700000000044,
+      -0.6082000000001244
+     ],
+     [
+      19.058700000000044,
+      0.6084000000000742
+     ],
+     [
+      14.192499999999654,
+      0.6084000000000742
+     ],
+     [
+      14.192499999999654,
+      -0.6082000000001244
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      20.27520000000004,
+      -20.275500000000193
+     ],
+     [
+      20.27520000000004,
+      20.275700000000143
+     ],
+     [
+      -12.165800000000218,
+      20.275700000000143
+     ],
+     [
+      -20.276000000000295,
+      12.165500000000065
+     ],
+     [
+      -20.276000000000295,
+      -12.165300000000116
+     ],
+     [
+      -12.165800000000218,
+      -20.275500000000193
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -17.234699999999975,
+      5.271799999999985
+     ],
+     [
+      -17.234699999999975,
+      13.382000000000062
+     ],
+     [
+      -16.01810000000023,
+      13.382000000000062
+     ],
+     [
+      -16.01810000000023,
+      5.271799999999985
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -19.0595000000003,
+      8.718600000000151
+     ],
+     [
+      -19.0595000000003,
+      9.935100000000148
+     ],
+     [
+      -14.193300000000363,
+      9.935100000000148
+     ],
+     [
+      -14.193300000000363,
+      8.718600000000151
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      19.058700000000044,
+      8.718600000000151
+     ],
+     [
+      19.058700000000044,
+      9.935100000000148
+     ],
+     [
+      14.192499999999654,
+      9.935100000000148
+     ],
+     [
+      14.192499999999654,
+      8.718600000000151
+     ]
+    ],
+    "layer": "top_silk",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -21.6541000000002,
+      -1.771600000000035
+     ],
+     [
+      -8.858900000000176,
+      -1.771600000000035
+     ],
+     [
+      -8.858900000000176,
+      1.7717999999999847
+     ],
+     [
+      -21.6541000000002,
+      1.7717999999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      8.858099999999922,
+      -1.771600000000035
+     ],
+     [
+      21.653299999999945,
+      -1.771600000000035
+     ],
+     [
+      21.653299999999945,
+      1.7717999999999847
+     ],
+     [
+      8.858099999999922,
+      1.7717999999999847
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/1fa4382425c748b8a3230d143d7cd83e",
+  "step_file_path": "model/35SVPF120M.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": -0.00010160000003311967,
+   "y": -0.0005126999999682802,
+   "z": 0.01
+  },
+  "bbox_center": {
+   "x": -0.00010160000003267555,
+   "y": -1.2699999968113218e-05
+  },
+  "width": 10.2999794,
+  "height": 11.599976799999999,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C501341",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-55\u2103~+105\u2103",
+  "Type": "Polymer",
+  "Lifetime": "5000hrs@105\u2103",
+  "Equivalent Series Resistance(ESR)": "-",
+  "Voltage Rating": "35V",
+  "Pin Spacing": "-",
+  "Height - Seated (Max)": "12.7mm",
+  "Tolerance": "\u00b120%",
+  "Polarity type": "Polarized",
+  "Capacitance": "120uF",
+  "Mounting Type": "SMD",
+  "Ripple Current": "4.4A@100kHz",
+  "Diameter": "10mm"
+ },
+ "ratings": {
+  "voltage": "35V",
+  "tolerance": "\u00b120%"
+ },
+ "jlc_package": "SMD,D10xL12.7mm",
+ "params": {
+  "kind": "capacitor",
+  "capacitance": 0.00012,
+  "voltage": 35,
+  "tolerance": 20,
+  "dielectric": "polymer",
+  "esr": 0.018,
+  "ripple_current": 4.4,
+  "ripple_frequency": 100000,
+  "lifetime": 5000,
+  "temp": [
+   -55,
+   105
+  ],
+  "mount": "smd"
+ },
+ "params_filed": {
+  "by": "parts get",
+  "from": "Panasonic SVPF series sheet (2019/6/28) p.1 (-55 to +105 C, +-20%, 105 C 5000 h), p.2 table row 35SVPF120M (F12, ripple 4400 mA rms at 100 kHz/105 C, ESR 18 mohm max at 100-300 kHz: only the max is given, filed)",
+  "date": "2026-12-21"
+ }
+}
