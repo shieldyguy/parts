@@ -1,0 +1,302 @@
+{
+ "lcsc_id": "C717030",
+ "manufacturer": "XFCN",
+ "mpn": "PTF-77",
+ "description": "Fuse Holders. PTF-77",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C717030",
+ "jlcpcb_basic_part": false,
+ "package": "FUSE-TH_L24.4-W9.4-P22.60",
+ "ref_des": "FH",
+ "component_type": "Fuses",
+ "category": "Fuse Holders",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -13.0,
+    "y": -3.0,
+    "width": 26.0,
+    "height": 6.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [
+   {
+    "points": [
+     [
+      -10.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ],
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "text": []
+ },
+ "footprint": {
+  "name": "FUSE-TH_L24.4-W9.4-P22.60",
+  "pads": [
+   {
+    "number": "1",
+    "x": -44.58660000000009,
+    "y": 0.0,
+    "width": 11.811,
+    "height": 11.811,
+    "shape": "oval",
+    "hole_diameter": 7.0866,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 44.586399999999685,
+    "y": 0.0,
+    "width": 11.811,
+    "height": 11.811,
+    "shape": "oval",
+    "hole_diameter": 7.0866,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 48.03150000000005,
+    "y1": -5.879199999999855,
+    "x2": 48.03150000000005,
+    "y2": -18.503900000000158,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 48.03150000000005,
+    "y1": 18.503900000000158,
+    "x2": 48.03150000000005,
+    "y2": 5.879199999999855,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -48.03150000000005,
+    "y1": -5.879199999999855,
+    "x2": -48.03150000000005,
+    "y2": -18.503900000000158,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -48.03150000000005,
+    "y1": 18.503900000000158,
+    "x2": -48.03150000000005,
+    "y2": 5.879199999999855,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 48.03150000000005,
+    "y1": 18.503900000000158,
+    "x2": -48.03150000000005,
+    "y2": 18.503900000000158,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 48.03150000000005,
+    "y1": -18.503900000000158,
+    "x2": -48.03150000000005,
+    "y2": -18.503900000000158,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -48.03150000000005,
+    "cy": 18.503900000000158,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      43.602100000000064,
+      2.36220000000003
+     ],
+     [
+      43.602100000000064,
+      -2.36220000000003
+     ],
+     [
+      45.57069999999976,
+      -2.36220000000003
+     ],
+     [
+      45.57069999999976,
+      2.36220000000003
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -45.570900000000165,
+      2.36220000000003
+     ],
+     [
+      -45.570900000000165,
+      -2.36220000000003
+     ],
+     [
+      -43.602300000000014,
+      -2.36220000000003
+     ],
+     [
+      -43.602300000000014,
+      2.36220000000003
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -48.03150000000005,
+      -18.503900000000158
+     ],
+     [
+      48.03150000000005,
+      -18.503900000000158
+     ],
+     [
+      48.03150000000005,
+      18.503900000000158
+     ],
+     [
+      -48.03150000000005,
+      18.503900000000158
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/b55f835f9c07462faca1447fc0b72ba2",
+  "step_file_path": "model/PTF-77.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -5.595524044110789e-14,
+   "y": 0.0004999999999983906,
+   "z": 10.500006999999998
+  },
+  "bbox_center": {
+   "x": -5.773159728050814e-14,
+   "y": 0.0
+  },
+  "width": 24.3999512,
+  "height": 9.399981200000001,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C717030",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Fuse Diameter (\u03c6D)": "5mm",
+  "Fuseholder Type": "Bracket type",
+  "Fuse Height": "-",
+  "Voltage Rating": "250V",
+  "Current Rating": "20A",
+  "Fuse Type": "Cylindrical",
+  "Fuse Width": "-",
+  "Number of Circuits": "1",
+  "Fuse Length": "20mm"
+ },
+ "ratings": {
+  "voltage": "250V",
+  "current": "20A"
+ },
+ "jlc_package": "Plugin,P=22.5mm",
+ "params": {
+  "kind": "other",
+  "function": "fuse holder with cover for a 5 x 20 mm fuse-link, PCB mount, 22.5 mm pin pitch; 20 A 250 VAC (UL), 6.3 A 250 VAC 1.6 W (VDE)",
+  "temp": [
+   -30,
+   120
+  ],
+  "mount": "tht"
+ },
+ "params_filed": {
+  "by": "parts get",
+  "from": "XFCN PTF-77 drawing rev A2 (2024), technical characteristics block: UL 20 A 250 VAC, VDE 6.3 A 250 VAC 1.6 W, -30 to +120 C, fuse-link 5x20 mm; PCB layout 22.50 mm",
+  "date": "2026-12-21"
+ }
+}
