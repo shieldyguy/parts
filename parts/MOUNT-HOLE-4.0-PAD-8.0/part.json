@@ -1,0 +1,91 @@
+{
+ "lcsc_id": "",
+ "manufacturer": "",
+ "mpn": "MOUNT-HOLE-4.0-PAD-8.0",
+ "description": "adopted from casebond.kicad_sch H1 (Mechanical:MountingHole_Pad); quarantined: no datasheet, no envelope, no STEP",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "",
+ "jlcpcb_basic_part": false,
+ "package": "MountingHole_4.0mm_Pad_8.0mm",
+ "ref_des": "H",
+ "component_type": "",
+ "category": "",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": 0.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "down",
+    "electrical_type": "input",
+    "kicad_type": "input",
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 0.0,
+    "cy": -5.0,
+    "radius": 5.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "MountingHole_4.0mm_Pad_8.0mm",
+  "pads": [
+   {
+    "number": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 31.496062992125985,
+    "height": 31.496062992125985,
+    "shape": "circle",
+    "hole_diameter": 15.748031496062993,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "tht",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 0.0,
+    "cy": 0.0,
+    "radius": 15.748031496062993,
+    "layer": "assembly",
+    "line_width": 0.3937007874015748
+   }
+  ],
+  "polygons": [],
+  "text": []
+ },
+ "model_3d": null,
+ "_filed": {
+  "from": "/private/tmp/claude-501/s/028130059089/scratchpad/adopt2/casebond.kicad_sch:H1",
+  "by": "parts adopt",
+  "converter": "sheet",
+  "quarantine": "2026-12-25: geometry from the sheet's own library (MountingHole_4.0mm_Pad_8.0mm.kicad_mod); no datasheet, no envelope, no STEP. Cleared by `parts get` when JLC carries it, or by a person filing pins.md and a STEP."
+ },
+ "specs": {},
+ "ratings": {}
+}
