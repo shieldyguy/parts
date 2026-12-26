@@ -1,0 +1,74 @@
+* TPS54202 behavioural model: peak current mode synchronous buck, external divider.
+* Numbers from TI SLVSD26C (Feb 2026), by section; structure after the house
+* AP63203 model. Given by the datasheet: 0.596 V reference and 240 uA/V error
+* amplifier (6.3.3), 30k + 2.2nF with 2pF across the amplifier's output (6.2 block
+* diagram), 500 kHz (5.5), 5 ms soft start (5.6), UVLO 4.2/3.7 V and EN 1.21/1.19 V
+* with a 0.7 uA pull-up (5.5, 6.3.5), 3.2 A high-side limit (5.5), 148/78 mOhm
+* switches (5.5), pulse skip under 300 mA peak (6.4.2), 110 ns minimum on time (5.6).
+* Derived: 0.173 V/A current sense (5.78 A/V), the value that makes the loop cross
+* where Eq. 14 says it does, fo = 3.95 / (VOUT x COUT).
+* Assumed, not in the datasheet: 0.2 V per period of slope ramp; the open EN pin
+* rises to 4 V; body diodes.
+* Not modelled: spread spectrum, hiccup, the low-side limit, OVP, thermal,
+* BOOT (pin loaded only), 100 % duty.
+.subckt TPS54202 GND SW VIN FB EN BOOT params: FSW=500k
+* EN: the pull-up that enables an open pin, then UVLO with hysteresis and the EN threshold
+Bpu GND EN I=0.7u*min(1,max(0,(min(V(VIN,GND),4)-V(EN,GND))/0.1))
+Ren EN GND 1G
+Cen EN GND 10p
+Bena ena GND V=u(V(EN,GND)-1.21)*(u(V(VIN,GND)-4.2)+(1-u(V(VIN,GND)-4.2))*u(V(VIN,GND)-3.7)*u(V(enad,GND)-0.5))
+Rena ena enad 1k
+Cena enad GND 10p
+* soft start: 0.596 V in 5 ms, discharged while disabled
+Bss GND ssn I=V(ena,GND)*119.2n*min(1,max(0,(0.7-V(ssn,GND))/0.01))-(1-V(ena,GND))*V(ssn,GND)*1m
+Css ssn GND 1n
+Rss ssn GND 1G
+Bref ref GND V=min(V(ssn,GND),0.596)
+* feedback: the divider is outside
+Rfb FB GND 1G
+* error amplifier and compensation (6.2, 6.3.3)
+Bea GND comp I=240u*(V(ref,GND)-V(FB,GND))*V(ena,GND)
+Rea comp GND 20Meg
+Rc comp cc 30k
+Cc cc GND 2.2n
+Cp comp GND 2p
+Dclh comp clh Dcl
+Vclh clh GND 1.0
+Dcll cll comp Dcl
+Vcll cll GND -0.2
+* clock and slope ramp, one period
+Vclk clk GND PULSE(0 1 0 1n 1n 20n {1/FSW})
+Vramp ramp GND PULSE(0 0.2 0 {1/FSW-2n} 1n 0 {1/FSW})
+* PWM latch: set by the clock unless COMP asks for less than the pulse-skip floor;
+* a pulse runs to at least 300 mA, so light load skips like the chip
+Bset set GND V=u(V(clk,GND)-0.5)*u(V(comp,GND)-0.05)*V(ena,GND)
+Bton ton GND V=u(V(qon,GND)-0.5)
+Rton q qon 1k
+Cton qon GND 160p
+Brst rst GND V=min(1,u(V(ton,GND)-0.5)*(u(0.173*I(Vhs)+V(ramp,GND)-V(comp,GND))*u(I(Vhs)-0.3)+u(I(Vhs)-3.2))+(1-V(ena,GND)))
+Bq q GND V=(1-V(rst,GND))*(V(set,GND)+(1-V(set,GND))*u(V(qd,GND)-0.5))
+Rq q qd 1
+Cq qd GND 5p
+* low side: on after the high side, off at zero current (pulse skip runs discontinuous)
+Bzc zc GND V=u(V(lsg,GND)-0.5)*u(-I(Vls)-10m)
+Blsok lsok GND V=(1-V(zc,GND))*(V(set,GND)+(1-V(set,GND))*u(V(lsokd,GND)-0.5))
+Rlsok lsok lsokd 1
+Clsok lsokd GND 5p
+Rdt q qdt 1k
+Cdt qdt GND 10f
+Bhsg hsg GND V=u(V(q,GND)-0.5)*u(V(qdt,GND)-0.5)*V(ena,GND)
+Blsg lsg GND V=(1-u(V(q,GND)-0.5))*(1-u(V(qdt,GND)-0.5))*u(V(lsokd,GND)-0.5)*V(ena,GND)
+* power stage
+Vhs VIN nhs 0
+Shs nhs SW hsg GND SWhs
+Vls nls SW 0
+Sls nls GND lsg GND SWls
+Dhs SW VIN Dbody
+Dls GND SW Dbody
+Rbst BOOT SW 10Meg
+Rq0 VIN GND 270k
+.model SWhs SW(Ron=148m Roff=10Meg Vt=0.5 Vh=0)
+.model SWls SW(Ron=78m Roff=10Meg Vt=0.5 Vh=0)
+.model Dbody D(Is=1e-9 N=1.5 Rs=20m Cjo=50p)
+.model Dcl D(Is=1e-14 N=0.1)
+.ends TPS54202

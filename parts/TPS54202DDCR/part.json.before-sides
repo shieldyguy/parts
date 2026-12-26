@@ -1,0 +1,627 @@
+{
+ "lcsc_id": "C191884",
+ "manufacturer": "Texas Instruments",
+ "mpn": "TPS54202DDCR",
+ "description": "DC-DC Converters. TPS54202DDCR",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C191884",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "DC-DC Converters",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "GND",
+    "x": -50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "SW",
+    "x": -50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "VIN",
+    "x": -50.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "FB",
+    "x": 50.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "EN",
+    "x": 50.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "6",
+    "name": "BOOT",
+    "x": 50.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -40.0,
+    "y": -20.0,
+    "width": 80.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "pads": [
+   {
+    "number": "1",
+    "x": -3.7399999999997817,
+    "y": 4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 0.0,
+    "y": 4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 3.7399999999997817,
+    "y": 4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": 3.7399999999997817,
+    "y": -4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "5",
+    "x": 0.0,
+    "y": -4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "6",
+    "x": -3.7399999999997817,
+    "y": -4.523999999999887,
+    "width": 2.0945,
+    "height": 4.2205,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 6.059799999999996,
+    "y1": 3.500799999999799,
+    "x2": 6.059799999999996,
+    "y2": -3.500799999999799,
+    "layer": "top_silk",
+    "width": 0.6
+   },
+   {
+    "x1": -6.059799999999996,
+    "y1": 3.500799999999799,
+    "x2": -6.059799999999996,
+    "y2": -3.500799999999799,
+    "layer": "top_silk",
+    "width": 0.6
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -5.759900000000016,
+    "cy": 5.511800000000221,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": -3.6219999999998436,
+    "cy": 6.614000000000033,
+    "radius": 0.394,
+    "layer": "assembly",
+    "line_width": 0.7874
+   },
+   {
+    "cx": -6.568000000000211,
+    "cy": 5.123999999999796,
+    "radius": 0.591,
+    "layer": "top_silk",
+    "line_width": 1.1811
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -5.759900000000016,
+      -3.2008999999998196
+     ],
+     [
+      5.759700000000066,
+      -3.2008999999998196
+     ],
+     [
+      5.759700000000066,
+      3.2006999999998698
+     ],
+     [
+      -5.759900000000016,
+      3.2006999999998698
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.5866000000000895,
+      3.641700000000128
+     ],
+     [
+      -2.8937000000000808,
+      3.641700000000128
+     ],
+     [
+      -2.8937000000000808,
+      5.511800000000221
+     ],
+     [
+      -4.5866000000000895,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.5866000000000895,
+      3.161399999999958
+     ],
+     [
+      -2.8937000000000808,
+      3.161399999999958
+     ],
+     [
+      -2.8937000000000808,
+      3.6810999999997875
+     ],
+     [
+      -4.5866000000000895,
+      3.6810999999997875
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -0.8465000000001055,
+      3.641700000000128
+     ],
+     [
+      0.8465000000001055,
+      3.641700000000128
+     ],
+     [
+      0.8465000000001055,
+      5.511800000000221
+     ],
+     [
+      -0.8465000000001055,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.8465000000001055,
+      3.161399999999958
+     ],
+     [
+      0.8465000000001055,
+      3.161399999999958
+     ],
+     [
+      0.8465000000001055,
+      3.6810999999997875
+     ],
+     [
+      -0.8465000000001055,
+      3.6810999999997875
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      2.8937000000000808,
+      3.641700000000128
+     ],
+     [
+      4.5866000000000895,
+      3.641700000000128
+     ],
+     [
+      4.5866000000000895,
+      5.511800000000221
+     ],
+     [
+      2.8937000000000808,
+      5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.8937000000000808,
+      3.161399999999958
+     ],
+     [
+      4.5866000000000895,
+      3.161399999999958
+     ],
+     [
+      4.5866000000000895,
+      3.6810999999997875
+     ],
+     [
+      2.8937000000000808,
+      3.6810999999997875
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      2.8937000000000808,
+      -3.641700000000128
+     ],
+     [
+      4.5866000000000895,
+      -3.641700000000128
+     ],
+     [
+      4.5866000000000895,
+      -5.511800000000221
+     ],
+     [
+      2.8937000000000808,
+      -5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      2.8937000000000808,
+      -3.6810999999997875
+     ],
+     [
+      4.5866000000000895,
+      -3.6810999999997875
+     ],
+     [
+      4.5866000000000895,
+      -3.161399999999958
+     ],
+     [
+      2.8937000000000808,
+      -3.161399999999958
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -0.8465000000001055,
+      -3.641700000000128
+     ],
+     [
+      0.8465000000001055,
+      -3.641700000000128
+     ],
+     [
+      0.8465000000001055,
+      -5.511800000000221
+     ],
+     [
+      -0.8465000000001055,
+      -5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -0.8465000000001055,
+      -3.6810999999997875
+     ],
+     [
+      0.8465000000001055,
+      -3.6810999999997875
+     ],
+     [
+      0.8465000000001055,
+      -3.161399999999958
+     ],
+     [
+      -0.8465000000001055,
+      -3.161399999999958
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -4.5866000000000895,
+      -3.641700000000128
+     ],
+     [
+      -2.8937000000000808,
+      -3.641700000000128
+     ],
+     [
+      -2.8937000000000808,
+      -5.511800000000221
+     ],
+     [
+      -4.5866000000000895,
+      -5.511800000000221
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.5866000000000895,
+      -3.6810999999997875
+     ],
+     [
+      -2.8937000000000808,
+      -3.6810999999997875
+     ],
+     [
+      -2.8937000000000808,
+      -3.161399999999958
+     ],
+     [
+      -4.5866000000000895,
+      -3.161399999999958
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/229b69761e2c45dba6a83d8866dec72d",
+  "step_file_path": "model/TPS54202DDCR.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 90.0
+  },
+  "offset": {
+   "x": 1.2700000024734592e-05,
+   "y": 1.2699999967891173e-05,
+   "z": 0.04893859833294718
+  },
+  "bbox_center": {
+   "x": 1.270000002562277e-05,
+   "y": 1.2699999967891173e-05
+  },
+  "width": 2.7999944,
+  "height": 2.8794456,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C191884",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Operating Temperature": "-40\u2103~+125\u2103@(TJ)",
+  "Function": "Step-down type",
+  "Synchronous Rectifier": "Yes",
+  "Frequency - Switching": "500kHz",
+  "Output Type": "Adjustable",
+  "Voltage - Supply": "4.5V~28V",
+  "Output Current": "2A",
+  "Quiescent Current": "45uA",
+  "Features": "Overcurrent Protection\u3001Light load efficient mode\u3001Cycle-by-cycle current limiting\u3001Hiccup current limiting\u3001EMI optimization (spread spectrum)",
+  "Switch tube (built-in/external)": "Built-in",
+  "Topology": "Buck",
+  "Output Voltage": "-",
+  "Number of Outputs": "1"
+ },
+ "ratings": {},
+ "jlc_package": "SOT-23-6",
+ "params": {
+  "kind": "switching_regulator",
+  "mount": "smd",
+  "topology": "buck",
+  "vin": [
+   4.5,
+   28
+  ],
+  "temp": [
+   -40,
+   125
+  ],
+  "integrated_switch": true,
+  "adjustable": true,
+  "iout": 2,
+  "fsw": [
+   500000,
+   500000
+  ],
+  "synchronous": true,
+  "iq": 4.5e-05
+ },
+ "params_filed": {
+  "by": "claude-tps54202-block",
+  "from": "TI SLVSD26C (April 2016, revised February 2026), read on ti.com's document viewer by section: 5.3 Recommended Operating Conditions (VIN 4.5 to 28 V, TJ -40 to 125 C); 1 Features and 5.5 Electrical Characteristics (2 A continuous, synchronous 148/78 mOhm FETs, centre switching frequency 500 kHz typ, 390 min, 630 max, non-switching IQ 45 uA typ). No output range is stated, so none is filed",
+  "date": "2026-12-25"
+ }
+}
