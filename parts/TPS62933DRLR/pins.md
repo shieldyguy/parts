@@ -1,6 +1,6 @@
 # TPS62933DRLR — 3.8 V–30 V input, 3 A synchronous buck, adjustable, 200 kHz–2.2 MHz, internally compensated, PFM at light load
 
-- datasheet: Texas Instruments SLUSEA4D, June 2021, revised August 2022 (read on ti.com by section; no PDF filed yet)
+- datasheet: datasheet.pdf — Texas Instruments SLUSEA4D, June 2021, revised August 2022 (read on ti.com by section; the PDF filed 2026-12-27)
 - package: SOT-583, TI's DRL (8 pins, 0.5 mm pitch, 1.6 mm × 2.1 mm, no thermal pad). The filed footprint SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR is JLC's for C3200405; TI's outline drawing (MPCS002F) was not read against it. Pin 1 is RT (Figure 7-1, Table 7-1)
 - supply pin: 3 (VIN)
 - extracted: 2026-12-25
