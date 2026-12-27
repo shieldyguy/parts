@@ -1,0 +1,205 @@
+{
+ "lcsc_id": "C5199798",
+ "manufacturer": "ronghe",
+ "mpn": "RH-5015",
+ "description": "Test Points / Test Rings. RH-5015",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C5199798",
+ "jlcpcb_basic_part": false,
+ "package": "SMD_RH-5015",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Test Points / Test Rings",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -10.0,
+    "y": -10.0,
+    "width": 20.0,
+    "height": 20.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SMD_RH-5015",
+  "pads": [
+   {
+    "number": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 11.0236,
+    "height": 5.9055,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -6.5,
+    "y1": 4.0,
+    "x2": -6.5,
+    "y2": -4.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -6.5,
+    "y1": -4.0,
+    "x2": 6.5,
+    "y2": -4.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 6.5,
+    "y1": -4.0,
+    "x2": 6.5,
+    "y2": 4.0,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 6.5,
+    "y1": 4.0,
+    "x2": -6.5,
+    "y2": 4.0,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 4.920999999999822,
+    "cy": -2.36200000000008,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -4.921249999999873,
+      -2.36220000000003
+     ],
+     [
+      4.921299999999974,
+      -2.36220000000003
+     ],
+     [
+      4.921299999999974,
+      2.36220000000003
+     ],
+     [
+      -4.921249999999873,
+      2.36220000000003
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -4.921200000000226,
+      -2.36220000000003
+     ],
+     [
+      4.921299999999974,
+      -2.36220000000003
+     ],
+     [
+      4.921299999999974,
+      2.36220000000003
+     ],
+     [
+      -4.921200000000226,
+      2.36220000000003
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/11923260fa914773aaf141a8e5795a74",
+  "step_file_path": "model/RH-5015.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 1.2699999968002196e-05,
+   "y": 0.0,
+   "z": 1.6263032587282567e-16
+  },
+  "bbox_center": {
+   "x": 1.2699999967891173e-05,
+   "y": 0.0
+  },
+  "width": 2.499509000972,
+  "height": 1.1999976,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C5199798",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Connector Type": "Ferrite Ring (SMD)",
+  "Plastic Color": "Non-Plastic",
+  "Board Space (Diameter \u03c6/ Length x Width)": "2.67mmx1.02mm"
+ },
+ "ratings": {},
+ "jlc_package": "-",
+ "params": {
+  "kind": "mechanical",
+  "mount": "smd",
+  "function": "test_point"
+ },
+ "params_filed": {
+  "by": "claude",
+  "from": "JLC specs",
+  "date": "2026-12-21"
+ }
+}
