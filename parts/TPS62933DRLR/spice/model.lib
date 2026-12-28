@@ -1,0 +1,103 @@
+* TPS62933 behavioural model: peak current mode synchronous buck, external divider,
+* external soft-start capacitor, PFM at light load. Numbers from TI SLUSEA4D
+* (June 2021, revised August 2022) by section; structure after the house TPS54202 model.
+* Given by the datasheet: 0.8 V reference (8.5), 76/32 mOhm switches at 25 C (8.5),
+* 1200 kHz with RT at GND and 500 kHz with RT open (Table 9-1), 5.5 uA soft-start
+* current into the SS capacitor (8.5, Eq. 6), UVLO 3.6/3.3 V, EN 1.21/1.17 V with a
+* 0.7 uA pull-up and 1.4 uA more above threshold (8.5, 9.3.6), 5 A high-side limit
+* (8.5), 0.75 A minimum peak current in PFM (8.5, 9.4.3), 70 ns minimum on time (8.5).
+* Derived, not in the datasheet: the loop. TI gives no amplifier or current-sense
+* figures (9.2 names RC and CC without values). gm x RC x (A/V of the current sense)
+* is 68 A/V, the value that crosses where Figure 10-7 measures TI's EVM (5 V, 2 x 22 uF
+* taken as 35 uF under 5 V, 49.4 kHz); it is split as 17 uA/V, 500k and 8 A/V. CC puts
+* the zero at 10 kHz, read off the same figure.
+* Assumed: a slope ramp worth 0.7 A a period; 50 ns of current-comparator delay (it
+* brings the PFM frequency to Figure 8-36's within reading error); the open EN pin
+* rises to 4 V; the open RT pin to 1 V; body diodes; 10 ns of dead time and 1 ns gates;
+* 100 pF and 10 ohm on SW, there for the solver.
+* Not modelled: an RT resistor (only GND or open), spread spectrum, the low-side valley
+* limit, hiccup, OVP, thermal, BST (pin loaded only), minimum off time and the
+* frequency foldback of dropout and of minimum on time, a prebiased start, RDS(on)
+* against temperature, and the TPS62933F's forced continuous mode.
+.subckt TPS62933 RT EN VIN GND SW BST SS FB
+* RT: grounded is 1200 kHz, open is 500 kHz
+Brt GND RT I=2u*min(1,max(0,(1-V(RT,GND))/0.1))
+Rrt RT GND 1G
+Crt RT GND 5p
+Bf12 f12 GND V=u(0.3-V(RT,GND))
+* EN: the pull-up that enables an open pin, then UVLO and the EN threshold, each with hysteresis
+Bpu GND EN I=(0.7u+1.4u*u(V(EN,GND)-1.21))*min(1,max(0,(min(V(VIN,GND),4)-V(EN,GND))/0.1))
+Ren EN GND 1G
+Cen EN GND 10p
+Bena ena GND V=(u(V(EN,GND)-1.21)+(1-u(V(EN,GND)-1.21))*u(V(EN,GND)-1.17)*u(V(enad,GND)-0.5))*(u(V(VIN,GND)-3.6)+(1-u(V(VIN,GND)-3.6))*u(V(VIN,GND)-3.3)*u(V(enad,GND)-0.5))
+Rena ena enad 1k
+Cena enad GND 10p
+* soft start: 5.5 uA into the capacitor on SS, the reference follows it to 0.8 V
+Bss GND SS I=V(ena,GND)*5.5u*min(1,max(0,(2-V(SS,GND))/0.05))-(1-V(ena,GND))*V(SS,GND)*1m
+Rss SS GND 1G
+Bref ref GND V=min(V(SS,GND),0.8)
+* feedback: the divider is outside
+Rfb FB GND 1G
+* error amplifier and compensation (derived, see above)
+Bea GND comp I=17u*(V(ref,GND)-V(FB,GND))*V(ena,GND)
+Rea comp GND 100Meg
+Rc comp cc 500k
+Cc cc GND 32p
+Cp comp GND 0.5p
+Dclh comp clh Dcl
+Vclh clh GND 0.8
+Dcll cll comp Dcl
+Vcll cll GND -0.1
+* clock and slope ramp, one period, at the frequency RT picks
+Vc12 c12 GND PULSE(0 1 0 1n 1n 20n {1/1.2Meg})
+Vc5 c5 GND PULSE(0 1 0 1n 1n 20n {1/500k})
+Bclk clk GND V=V(f12,GND)*V(c12,GND)+(1-V(f12,GND))*V(c5,GND)
+Vr12 r12 GND PULSE(0 1 0 {1/1.2Meg-2n} 1n 0 {1/1.2Meg})
+Vr5 r5 GND PULSE(0 1 0 {1/500k-2n} 1n 0 {1/500k})
+Bramp ramp GND V=0.0875*(V(f12,GND)*V(r12,GND)+(1-V(f12,GND))*V(r5,GND))
+* PWM latch: set by the clock unless COMP asks for less than the skip floor; a pulse
+* runs to at least 0.75 A, so light load drops pulses as the chip's PFM does
+Bset set GND V=u(V(clk,GND)-0.5)*u(V(comp,GND)-0.05)*V(ena,GND)
+Bton ton GND V=u(V(qon,GND)-0.5)
+Rton q qon 1k
+Cton qon GND 100p
+* the current comparator, then its 50 ns of delay
+Bcmp cmp GND V=min(1,u(0.125*I(Vhs)+V(ramp,GND)-V(comp,GND))*u(I(Vhs)-0.75)+u(I(Vhs)-5))
+Rcd cmp cmpd 1k
+Ccd cmpd GND 72p
+Brst rst GND V=min(1,u(V(ton,GND)-0.5)*u(V(cmpd,GND)-0.5)+(1-V(ena,GND)))
+Bq q GND V=(1-V(rst,GND))*(V(set,GND)+(1-V(set,GND))*u(V(qd,GND)-0.5))
+Rq q qd 1
+Cq qd GND 5p
+* low side: on after the high side, off at zero current (PFM runs discontinuous)
+* (the zero-cross comparator is blanked for 30 ns after the low side turns on)
+Rzb lsg lsgd 1k
+Czb lsgd GND 43p
+Bzc zc GND V=u(V(lsgd,GND)-0.5)*u(V(lsg,GND)-0.5)*u(-I(Vls)-10m)
+* (a latch held on a capacitor: set by the clock's pulse, reset by the zero crossing)
+Blsok GND lsokd I=1m*(V(set,GND)*(1-V(lsokd,GND))+(1-V(set,GND))*((1-V(zc,GND))*u(V(lsokd,GND)-0.5)*(1-V(lsokd,GND))-(V(zc,GND)+u(0.5-V(lsokd,GND)))*V(lsokd,GND)))
+Clsok lsokd GND 2p
+Rlsok lsokd GND 1G
+Rdt q qdt 1k
+Cdt qdt GND 14p
+Bhsg hsg GND V=u(V(q,GND)-0.5)*u(V(qdt,GND)-0.5)*V(ena,GND)
+Blsg lsg GND V=(1-u(V(q,GND)-0.5))*(1-u(V(qdt,GND)-0.5))*u(V(lsokd,GND)-0.5)*V(ena,GND)
+* power stage: each FET a conductance that follows its gate over about 1 ns, 76 and
+* 32 mOhm when on; 10 ns of dead time on each edge, the body diode carrying it
+Vhs VIN nhs 0
+Rhg hsg hsgf 1k
+Chg hsgf GND 1p
+Bshs nhs SW I=V(nhs,SW)*(1e-7+13.158*V(hsgf,GND)*V(hsgf,GND))
+Vls nls SW 0
+Rlg lsg lsgf 1k
+Clg lsgf GND 1p
+Bsls nls GND I=V(nls,GND)*(1e-7+31.25*V(lsgf,GND)*V(lsgf,GND))
+Dhs SW VIN Dbody
+Dls GND SW Dbody
+Rbst BST SW 10Meg
+Rsn SW nsn 10
+Csn nsn GND 100p
+Rq0 VIN GND 1Meg
+.model Dbody D(Is=1e-9 N=1.5 Cjo=50p)
+.model Dcl D(Is=1e-14 N=0.1)
+.ends TPS62933

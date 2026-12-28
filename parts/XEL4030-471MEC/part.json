@@ -1,0 +1,302 @@
+{
+ "lcsc_id": "C19191694",
+ "manufacturer": "Coilcraft",
+ "mpn": "XEL4030-471MEC",
+ "description": "Power Inductors. XEL4030-471MEC",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C19191694",
+ "jlcpcb_basic_part": false,
+ "package": "IND-SMD_L4.0-W4.0_B",
+ "ref_des": "L",
+ "component_type": "Inductors",
+ "category": "Power Inductors",
+ "value": "470nH",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "2",
+    "name": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "right",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "1",
+    "name": "1",
+    "x": -20.0,
+    "y": 0.0,
+    "length": 4.0,
+    "orientation": "left",
+    "electrical_type": "passive",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": false,
+    "show_number": false,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [],
+  "lines": [],
+  "arcs": [
+   {
+    "start_x": -16.0,
+    "start_y": -0.01999999999998181,
+    "end_x": -8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": -8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 0.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 8.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 16.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   },
+   {
+    "start_x": 0.0,
+    "start_y": -0.01999999999998181,
+    "end_x": 8.0,
+    "end_y": 0.01999999999998181,
+    "radius": 4.0,
+    "large_arc": true,
+    "sweep": true,
+    "line_width": 0.0,
+    "owner_part_id": 1
+   }
+  ],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "IND-SMD_L4.0-W4.0_B",
+  "pads": [
+   {
+    "number": "1",
+    "x": -6.692999999999756,
+    "y": 0.0,
+    "width": 14.1732,
+    "height": 4.7244,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 6.693000000000211,
+    "y": 0.0,
+    "width": 14.1732,
+    "height": 4.7244,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 90.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": 7.874000000000251,
+    "y1": 7.873999999999796,
+    "x2": -7.4802999999997155,
+    "y2": 7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -7.873999999999796,
+    "y1": -7.873999999999796,
+    "x2": 7.874000000000251,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": 7.874000000000251,
+    "y1": -7.873999999999796,
+    "x2": 7.874000000000251,
+    "y2": -7.873999999999796,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": -7.873999999999796,
+    "cy": 7.873999999999796,
+    "radius": 0.118,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      -4.6457000000000335,
+      -6.397599999999784
+     ],
+     [
+      -4.6457000000000335,
+      6.397599999999784
+     ],
+     [
+      -7.8740999999999985,
+      6.397599999999784
+     ],
+     [
+      -7.8740999999999985,
+      -6.397599999999784
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      7.8740999999999985,
+      -6.397599999999784
+     ],
+     [
+      7.8740999999999985,
+      6.397599999999784
+     ],
+     [
+      4.6457000000000335,
+      6.397599999999784
+     ],
+     [
+      4.6457000000000335,
+      -6.397599999999784
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -7.873999999999796,
+      7.873999999999796
+     ],
+     [
+      -7.873999999999796,
+      -7.873999999999796
+     ],
+     [
+      7.874000000000251,
+      -7.873999999999796
+     ],
+     [
+      7.874000000000251,
+      7.873999999999796
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/2ec116918e7d4669944813f95373c08b",
+  "step_file_path": "model/XEL4030-471MEC.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": -0.004999999999942606,
+   "y": 0.0,
+   "z": 2.1
+  },
+  "bbox_center": {
+   "x": 5.773159728050814e-14,
+   "y": 0.0
+  },
+  "width": 4.00999198,
+  "height": 3.9999919999999998,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C19191694",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Current - Saturation(Isat)": "15.5A",
+  "Inductance": "470nH",
+  "Tolerance": "\u00b120%",
+  "Current Rating": "15.6A",
+  "Application Grade": "Automotive Grade",
+  "DC Resistance(DCR)": "4.1m\u03a9"
+ },
+ "ratings": {
+  "tolerance": "\u00b120%",
+  "current": "15.6A"
+ },
+ "jlc_package": "SMD,4x4mm",
+ "params": {
+  "kind": "inductor",
+  "inductance": 4.7e-07,
+  "tolerance": 20,
+  "current": 15.6,
+  "isat": 15.5,
+  "dcr": 0.0046,
+  "srf": 95000000.0,
+  "shielded": true,
+  "mount": "smd",
+  "temp": [
+   -40,
+   125
+  ]
+ },
+ "params_filed": {
+  "by": "parts get",
+  "from": "Coilcraft Document 1321-1, revised 02/19/26, p.1 row XEL4030-471ME_: 0.47 uH +-20 % at 1 MHz; DCR 4.10 typ, 4.60 mohm max (max filed); SRF 95 MHz typ; Isat 15.5 A at a 30 % drop (typ); Irms 15.6 A for a 40 C rise (filed), 12.3 A for a 20 C rise; ambient -40 to 125 C with the 40 C Irms",
+  "date": "2026-12-21"
+ }
+}

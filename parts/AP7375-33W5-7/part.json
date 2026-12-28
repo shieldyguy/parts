@@ -1,0 +1,567 @@
+{
+ "lcsc_id": "C5588118",
+ "manufacturer": "Diodes Incorporated",
+ "mpn": "AP7375-33W5-7",
+ "description": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators. AP7375-33W5-7",
+ "datasheet_url": "",
+ "jlcpcb_part_number": "C5588118",
+ "jlcpcb_basic_part": false,
+ "package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR_1",
+ "ref_des": "U",
+ "component_type": "Integrated Circuits",
+ "category": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+ "value": "",
+ "part_count": 1,
+ "symbol": {
+  "pins": [
+   {
+    "number": "1",
+    "name": "VIN",
+    "x": -40.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "2",
+    "name": "GND",
+    "x": -40.0,
+    "y": 0.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "3",
+    "name": "EN",
+    "x": -40.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "left",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "4",
+    "name": "NC",
+    "x": 40.0,
+    "y": 10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   },
+   {
+    "number": "5",
+    "name": "VOUT",
+    "x": 40.0,
+    "y": -10.0,
+    "length": 10.0,
+    "orientation": "right",
+    "electrical_type": "unspecified",
+    "kicad_type": null,
+    "is_hidden": false,
+    "show_name": true,
+    "show_number": true,
+    "owner_part_id": 1,
+    "number_size": null
+   }
+  ],
+  "rectangles": [
+   {
+    "x": -30.0,
+    "y": -20.0,
+    "width": 60.0,
+    "height": 40.0,
+    "line_width": 10.0,
+    "owner_part_id": 1
+   }
+  ],
+  "lines": [],
+  "arcs": [],
+  "circles": [],
+  "polylines": [],
+  "text": []
+ },
+ "footprint": {
+  "name": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR_1",
+  "pads": [
+   {
+    "number": "5",
+    "x": -5.094499999999698,
+    "y": 3.736000000000331,
+    "width": 4.3307,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "4",
+    "x": -5.094499999999698,
+    "y": -3.743999999999687,
+    "width": 4.3307,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 180.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "3",
+    "x": 5.094500000000153,
+    "y": -3.743999999999687,
+    "width": 4.3307,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "2",
+    "x": 5.094500000000153,
+    "y": 0.0039999999999054126,
+    "width": 4.3307,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   },
+   {
+    "number": "1",
+    "x": 5.094500000000153,
+    "y": 3.744000000000142,
+    "width": 4.3307,
+    "height": 2.7559,
+    "shape": "rect",
+    "hole_diameter": 0.0,
+    "hole_length": 0.0,
+    "rotation": 0.0,
+    "layer": "smd",
+    "plated": true,
+    "polygon_points": null,
+    "paste_expansion": null,
+    "mask_expansion": null
+   }
+  ],
+  "lines": [
+   {
+    "x1": -3.0153999999997723,
+    "y1": 6.334000000000287,
+    "x2": 3.0476000000003296,
+    "y2": 6.334000000000287,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -3.1730999999999767,
+    "y1": -6.335199999999986,
+    "x2": 3.1262000000001535,
+    "y2": -6.334699999999884,
+    "layer": "top_silk",
+    "width": 1.0
+   },
+   {
+    "x1": -3.8029999999998836,
+    "y1": 1.7044000000000779,
+    "x2": -3.8029999999998836,
+    "y2": -1.7750999999998385,
+    "layer": "top_silk",
+    "width": 1.0
+   }
+  ],
+  "arcs": [],
+  "circles": [
+   {
+    "cx": 5.511800000000221,
+    "cy": 5.708300000000236,
+    "radius": 0.1181,
+    "layer": "component_polarity",
+    "line_width": 0.2362
+   },
+   {
+    "cx": 5.433500000000095,
+    "cy": 6.220000000000255,
+    "radius": 0.492,
+    "layer": "assembly",
+    "line_width": 0.9843
+   },
+   {
+    "cx": 5.732500000000073,
+    "cy": 6.256000000000313,
+    "radius": 0.252,
+    "layer": "top_silk",
+    "line_width": 1.0
+   }
+  ],
+  "polygons": [
+   {
+    "points": [
+     [
+      3.444900000000416,
+      4.530999999999949
+     ],
+     [
+      3.444900000000416,
+      2.9562000000000808
+     ],
+     [
+      5.511800000000221,
+      2.9562000000000808
+     ],
+     [
+      5.511800000000221,
+      4.530999999999949
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.110200000000077,
+      4.530999999999949
+     ],
+     [
+      3.110200000000077,
+      2.9562000000000808
+     ],
+     [
+      3.4843000000000757,
+      2.9562000000000808
+     ],
+     [
+      3.4843000000000757,
+      4.530999999999949
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.444900000000416,
+      0.7910000000001673
+     ],
+     [
+      3.444900000000416,
+      -0.783799999999701
+     ],
+     [
+      5.511800000000221,
+      -0.783799999999701
+     ],
+     [
+      5.511800000000221,
+      0.7910000000001673
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.110200000000077,
+      0.7910000000001673
+     ],
+     [
+      3.110200000000077,
+      -0.783799999999701
+     ],
+     [
+      3.4843000000000757,
+      -0.783799999999701
+     ],
+     [
+      3.4843000000000757,
+      0.7910000000001673
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.444900000000416,
+      -2.95699999999988
+     ],
+     [
+      3.444900000000416,
+      -4.531799999999748
+     ],
+     [
+      5.511800000000221,
+      -4.531799999999748
+     ],
+     [
+      5.511800000000221,
+      -2.95699999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      3.110200000000077,
+      -2.95699999999988
+     ],
+     [
+      3.110200000000077,
+      -4.531799999999748
+     ],
+     [
+      3.4843000000000757,
+      -4.531799999999748
+     ],
+     [
+      3.4843000000000757,
+      -2.95699999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.511799999999766,
+      -2.95699999999988
+     ],
+     [
+      -5.511799999999766,
+      -4.531799999999748
+     ],
+     [
+      -3.4448999999999614,
+      -4.531799999999748
+     ],
+     [
+      -3.4448999999999614,
+      -2.95699999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.484299999999621,
+      -2.95699999999988
+     ],
+     [
+      -3.484299999999621,
+      -4.531799999999748
+     ],
+     [
+      -3.1101999999996224,
+      -4.531799999999748
+     ],
+     [
+      -3.1101999999996224,
+      -2.95699999999988
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      -5.511799999999766,
+      4.524000000000342
+     ],
+     [
+      -5.511799999999766,
+      2.949200000000019
+     ],
+     [
+      -3.4448999999999614,
+      2.949200000000019
+     ],
+     [
+      -3.4448999999999614,
+      4.524000000000342
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "solid"
+   },
+   {
+    "points": [
+     [
+      -3.484299999999621,
+      4.524000000000342
+     ],
+     [
+      -3.484299999999621,
+      2.949200000000019
+     ],
+     [
+      -3.1101999999996224,
+      2.949200000000019
+     ],
+     [
+      -3.1101999999996224,
+      4.524000000000342
+     ]
+    ],
+    "layer": "lead_shape",
+    "region_type": "cutout"
+   },
+   {
+    "points": [
+     [
+      3.1496000000001914,
+      5.708300000000236
+     ],
+     [
+      -3.1495999999997366,
+      5.708300000000236
+     ],
+     [
+      -3.1495999999997366,
+      -5.709100000000035
+     ],
+     [
+      3.1496000000001914,
+      -5.709100000000035
+     ]
+    ],
+    "layer": "assembly",
+    "region_type": "solid"
+   }
+  ],
+  "text": []
+ },
+ "model_3d": {
+  "step_url": "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/111f218d547740b78cda5a758ced2629",
+  "step_file_path": "model/AP7375-33W5-7.step",
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "offset": {
+   "x": 0.024003000000096586,
+   "y": -0.06198870000006185,
+   "z": 0.8600000000000001
+  },
+  "bbox_center": {
+   "x": 0.024003000000096586,
+   "y": -0.061988700000061625
+  },
+  "width": 2.7999944,
+  "height": 2.8999941999999996,
+  "seated": true,
+  "seat_note": null
+ },
+ "_filed": {
+  "from": "C5588118",
+  "by": "parts get",
+  "converter": "lcsc-part"
+ },
+ "specs": {
+  "Power Supply Rejection Ratio (PSRR)": "85dB@(1kHz)",
+  "standby current": "2.1uA",
+  "Operating Temperature": "-40\u2103~+125\u2103@(Tj)",
+  "Noise": "-",
+  "Voltage - Supply": "45V",
+  "Output Type": "Fixed",
+  "Output Current": "300mA",
+  "Features": "Short Circuit Protection\u3001Thermal shutdown\u3001Enable control",
+  "Output Configuration": "Positive",
+  "Output Voltage": "3.3V",
+  "Voltage Dropout": "350mV@(100mA)",
+  "Number of Outputs": "1"
+ },
+ "ratings": {},
+ "jlc_package": "SOT-25",
+ "params": {
+  "kind": "ldo",
+  "mount": "smd",
+  "polarity": "positive",
+  "vin": [
+   3,
+   45
+  ],
+  "iout": 0.3,
+  "temp": [
+   -40,
+   125
+  ],
+  "vout": 3.3,
+  "adjustable": false,
+  "dropout": [
+   {
+    "value": 0.05,
+    "iout": 0.01
+   },
+   {
+    "value": 0.36,
+    "iout": 0.1
+   }
+  ],
+  "iq": 2.1e-06,
+  "psrr": 85,
+  "accuracy": 2,
+  "enable": true
+ },
+ "params_filed": {
+  "by": "Claude, regulator study",
+  "from": "Diodes DS44490 Rev. 8-2 (March 2025): pins p.1-2; vin, temp (TJ), Recommended Operating Conditions p.4; iout, dropout (max, VIN = VOUTNOM - 0.1 V), iq (typ), psrr (typ, 1 kHz), accuracy (+-2 % at TA 25 C, VIN 12 V, IOUT 10 mA only; no figure over temperature), Electrical Characteristics p.4",
+  "date": "2026-12-27"
+ }
+}

@@ -1,0 +1,10 @@
+* VLS6045EX-100M (TDK, C360734): 10 uH with its winding resistance in series.
+* Figures from TDK's Product Center page, read 2026-12-25:
+*   product.tdk.com/en/search/inductor/inductor/smd/info?part_no=VLS6045EX-100M
+*   10 uH +/-20 % at 100 kHz; DC resistance 47 mOhm typ, 61 mOhm max.
+* The 61 mOhm maximum is used. This is not TDK's SPICE netlist (not downloaded):
+* no saturation (3.9 A max for a 30 % drop), no core loss, no self-resonance.
+.subckt VLS6045EX_100M 1 2
+L1 1 m 10u
+R1 m 2 61m
+.ends VLS6045EX_100M
