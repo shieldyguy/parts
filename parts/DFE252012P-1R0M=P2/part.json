@@ -102,10 +102,10 @@
   "pads": [
    {
     "number": "2",
-    "x": 4.5965000000001055,
+    "x": 3.937008,
     "y": 0.0,
-    "width": 6.437,
-    "height": 8.5039,
+    "width": 3.149606,
+    "height": 7.874016,
     "shape": "rect",
     "hole_diameter": 0.0,
     "hole_length": 0.0,
@@ -118,10 +118,10 @@
    },
    {
     "number": "1",
-    "x": -4.5965000000001055,
+    "x": -3.937008,
     "y": 0.0,
-    "width": 6.437,
-    "height": 8.5039,
+    "width": 3.149606,
+    "height": 7.874016,
     "shape": "rect",
     "hole_diameter": 0.0,
     "hole_length": 0.0,
@@ -509,5 +509,29 @@
   "by": "Claude, regulator study",
   "from": "Murata product data sheet DFE252012P-1R0M# (English, last updated 04/05/2022, 4 pp.) p. 2 Specifications: 1 uH +/-20 % at 1 MHz; current = Itemp 3200 mA (40 C rise, defined p. 1); isat = Isat 4300 mA (inductance down 30 %, defined p. 1); dcr = 0.042 ohm maximum; -40 to 125 C self-heating included; 20 V DC absolute maximum; no SRF given",
   "date": "2026-12-27"
- }
+ },
+ "pad_edits": [
+  {
+   "pads": [
+    "1",
+    "2"
+   ],
+   "size": [
+    0.8,
+    2.0
+   ],
+   "drill": null,
+   "from": "Murata reference specification J(E)TE243A-9102G-01, DFE252012P Type, p.4/11, Recommended PCB pattern: 2.8 over the pads, 1.2 between them, 2.0 long"
+  },
+  {
+   "pads": [
+    "all"
+   ],
+   "span": [
+    0.6,
+    1.4
+   ],
+   "from": "Murata reference specification J(E)TE243A-9102G-01, DFE252012P Type, p.4/11, Recommended PCB pattern: 2.8 over the pads, 1.2 between them, 2.0 long"
+  }
+ ]
 }
