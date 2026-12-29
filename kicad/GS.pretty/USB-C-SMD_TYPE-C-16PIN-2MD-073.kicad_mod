@@ -1298,6 +1298,34 @@
 		(remove_unused_layers no)
 		(uuid "b0dd86c1-edd7-4aca-8e99-0b0b04013120")
 	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(uuid "ff89797d-f85f-5662-b183-cca03a6a3037")
+		(name "usbc-undershell-keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -3.6 -6.68) (xy 3.6 -6.68) (xy 3.6 0) (xy -3.6 0)
+			)
+		)
+	)
 	(model "${GS_LIB}/GS.3dshapes/TYPE-C_16PIN_2MD(073).step"
 		(offset
 			(xyz 0 3.65 1.68)
